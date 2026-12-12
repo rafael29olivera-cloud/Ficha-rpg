@@ -451,8 +451,12 @@ test("Eladrin e Meio-elfo possuem dados das escolhas e características raciais"
   assert.ok(eladrin.featureIds.includes("elf-darkvision"));
   assert.ok(eladrin.featureIds.includes("eladrin-fey-step"));
   assert.equal(darkvision.effects.darkvision, 60);
-  assert.equal(feyStep.choices[0].availableFromLevel, 3);
-  assert.deepEqual(feyStep.choices[0].options.map((option) => option.id), ["autumn", "winter", "spring", "summer"]);
+  const abilityChoice = feyStep.choices.find((choice) => choice.id === "eladrinFeyStepAbility");
+  const seasonChoice = feyStep.choices.find((choice) => choice.id === "eladrinSeason");
+  assert.equal(abilityChoice.availableFromLevel, 1);
+  assert.deepEqual(abilityChoice.options.map((option) => option.id), ["intelligence", "wisdom", "charisma"]);
+  assert.equal(seasonChoice.availableFromLevel, 3);
+  assert.deepEqual(seasonChoice.options.map((option) => option.id), ["autumn", "winter", "spring", "summer"]);
   assert.equal(halfElf.skillChoices.count, 2);
   assert.equal(halfElf.skillChoices.options, "all");
 });
