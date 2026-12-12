@@ -2,6 +2,8 @@ import { loadCatalogs } from "./catalogs.js";
 import { loadCharacters, saveCharacters } from "./storage.js";
 import { fillSelect, renderSavedCharacters, updateSavedCount } from "../ui/render.js";
 import { getSubracesForRace, isSubraceRequired } from "../domain/races.js";
+import { ABILITIES, getAbilityModifier, formatModifier, isValidAbilityScore } from "../domain/abilities.js";
+import { getProficiencyBonus } from "../domain/progression.js";
 
 function createId() {
   return globalThis.crypto?.randomUUID?.() || `character-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -19,14 +21,46 @@ export async function startApp() {
   const feedback = document.querySelector("#form-feedback");
   const savedContainer = document.querySelector("#saved-characters");
   const savedCount = document.querySelector("#saved-count");
+  const proficiencyOutput = document.querySelector("#proficiency-bonus");
 
-  if (!form || !nameInput || !levelInput || !raceSelect || !subraceField || !subraceSelect || !subraceHint || !classSelect || !feedback || !savedContainer || !savedCount) {
+  const abilityInputs = Object.fromEntries(
+    ABILITIES.map(({ id }) => [id, document.querySelector(`#ability-${id}`)])
+  );
+  const modifierOutputs = Object.fromEntries(
+    ABILITIES.map(({ id }) => [id, document.querySelector(`#modifier-${id}`)])
+  );
+
+  if (!form || !nameInput || !levelInput || !raceSelect || !subraceField || !subraceSelect || !subraceHint || !classSelect || !feedback || !savedContainer || !savedCount || !proficiencyOutput) {
     throw new Error("A estrutura HTML da ficha está incompleta.");
+  }
+  if (ABILITIES.some(({ id }) => !abilityInputs[id] || !modifierOutputs[id])) {
+    throw new Error("Os campos de atributos da ficha estão incompletos.");
   }
 
   const catalogs = await loadCatalogs();
   fillSelect(raceSelect, catalogs.races, "Catálogo de raças ainda não preenchido");
   fillSelect(classSelect, catalogs.classes, "Catálogo de classes ainda não preenchido");
+
+  function updateDerivedStats() {
+    for (const { id } of ABILITIES) {
+      const score = Number(abilityInputs[id].value);
+      modifierOutputs[id].textContent = isValidAbilityScore(score)
+        ? formatModifier(getAbilityModifier(score))
+        : "—";
+    }
+
+    const level = Number(levelInput.value);
+    proficiencyOutput.textContent = Number.isInteger(level) && level >= 1 && level <= 20
+      ? formatModifier(getProficiencyBonus(level))
+      : "—";
+  }
+
+  for (const { id } of ABILITIES) {
+    abilityInputs[id].addEventListener("input", updateDerivedStats);
+    abilityInputs[id].addEventListener("change", updateDerivedStats);
+  }
+  levelInput.addEventListener("input", updateDerivedStats);
+  updateDerivedStats();
 
   function updateSubraceOptions() {
     const race = catalogs.races.find((entry) => entry.id === raceSelect.value);
@@ -98,6 +132,16 @@ export async function startApp() {
       levelInput.focus();
       return;
     }
+    const abilityScores = Object.fromEntries(
+      ABILITIES.map(({ id }) => [id, Number(abilityInputs[id].value)])
+    );
+    const invalidAbility = ABILITIES.find(({ id }) => !isValidAbilityScore(abilityScores[id]));
+    if (invalidAbility) {
+      feedback.textContent = `${invalidAbility.label} precisa ser um número inteiro entre 1 e 30.`;
+      feedback.className = "feedback error";
+      abilityInputs[invalidAbility.id].focus();
+      return;
+    }
     if (race && isSubraceRequired(race, raceSubraces) && !selectedSubrace) {
       feedback.textContent = "Escolha uma sub-raça para a raça selecionada.";
       feedback.className = "feedback error";
@@ -110,6 +154,8 @@ export async function startApp() {
       id: createId(),
       name,
       level,
+      proficiencyBonus: getProficiencyBonus(level),
+      abilityScores,
       raceId: race?.id || "",
       raceName: race?.name || "",
       subraceId: selectedSubrace?.id || "",
@@ -117,7 +163,7 @@ export async function startApp() {
       classId: characterClass?.id || "",
       className: characterClass?.name || "",
       createdAt: new Date().toISOString(),
-      schemaVersion: 2
+      schemaVersion: 3
     };
 
     characters = [character, ...characters];
@@ -131,6 +177,7 @@ export async function startApp() {
     form.reset();
     levelInput.value = "1";
     updateSubraceOptions();
+    updateDerivedStats();
     feedback.textContent = "Personagem salvo neste aparelho.";
     feedback.className = "feedback";
     refreshList();
