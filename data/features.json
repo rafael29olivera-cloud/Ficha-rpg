@@ -2411,6 +2411,1776 @@
       "level": 9,
       "description": "O Defensor de Aço recebe melhorias de combate e pode proteger seus aliados com maior eficácia.",
       "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "barbarian-level-11",
+      "name": "Fúria Implacável",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 11,
+      "description": "Pode continuar lutando após sofrer dano que normalmente o deixaria a 0 PV durante a Fúria.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "barbarian-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "barbarian-level-13",
+      "name": "Crítico Brutal (3 dados)",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 13,
+      "description": "Adiciona dois dados de dano da arma aos acertos críticos.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "barbarian-level-14",
+      "name": "Característica do Caminho Primitivo",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível do Caminho Primitivo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "barbarian-level-15",
+      "name": "Fúria Persistente",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 15,
+      "description": "A Fúria pode continuar sem atacar ou sofrer dano, conforme as condições da classe.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "barbarian-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "barbarian-level-17",
+      "name": "Crítico Brutal (4 dados)",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 17,
+      "description": "Adiciona três dados de dano da arma aos acertos críticos.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "barbarian-level-18",
+      "name": "Força Indomável",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 18,
+      "description": "O resultado de um teste de Força não pode ser inferior ao valor de Força.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "barbarian-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "barbarian-level-20",
+      "name": "Campeão Primal",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 20,
+      "description": "Força e Constituição aumentam em 4, até o máximo de 24.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "bard-level-11",
+      "name": "Segredos Mágicos",
+      "category": "class",
+      "classId": "bard",
+      "level": 11,
+      "description": "Aprende duas magias de qualquer classe, respeitando os limites de nível.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "bard-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "bard",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "bard-level-13",
+      "name": "Canção de Descanso (d10)",
+      "category": "class",
+      "classId": "bard",
+      "level": 13,
+      "description": "A recuperação adicional no descanso curto passa a 1d10.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "bard-level-14",
+      "name": "Segredos Mágicos e característica do Colégio",
+      "category": "class",
+      "classId": "bard",
+      "level": 14,
+      "description": "Aprende duas magias de qualquer classe e recebe a característica de 14º nível do Colégio.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "bard-level-15",
+      "name": "Inspiração de Bardo (d12)",
+      "category": "class",
+      "classId": "bard",
+      "level": 15,
+      "description": "O dado de Inspiração de Bardo aumenta para d12.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "bard-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "bard",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "bard-level-17",
+      "name": "Canção de Descanso (d12)",
+      "category": "class",
+      "classId": "bard",
+      "level": 17,
+      "description": "A recuperação adicional no descanso curto passa a 1d12.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "bard-level-18",
+      "name": "Segredos Mágicos",
+      "category": "class",
+      "classId": "bard",
+      "level": 18,
+      "description": "Aprende duas magias de qualquer classe.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "bard-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "bard",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "bard-level-20",
+      "name": "Inspiração Superior",
+      "category": "class",
+      "classId": "bard",
+      "level": 20,
+      "description": "Recupera uma utilização de Inspiração ao rolar iniciativa sem usos restantes.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "cleric-level-11",
+      "name": "Destruir Mortos-Vivos (ND 2)",
+      "category": "class",
+      "classId": "cleric",
+      "level": 11,
+      "description": "A Canalização de Divindade pode destruir mortos-vivos de ND 2 ou inferior.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "cleric-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "cleric",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "cleric-level-13",
+      "name": "Magias de 7º círculo",
+      "category": "class",
+      "classId": "cleric",
+      "level": 13,
+      "description": "Pode preparar magias de 7º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "cleric-level-14",
+      "name": "Destruir Mortos-Vivos (ND 3)",
+      "category": "class",
+      "classId": "cleric",
+      "level": 14,
+      "description": "A Canalização de Divindade pode destruir mortos-vivos de ND 3 ou inferior.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "cleric-level-15",
+      "name": "Magias de 8º círculo",
+      "category": "class",
+      "classId": "cleric",
+      "level": 15,
+      "description": "Pode preparar magias de 8º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "cleric-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "cleric",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "cleric-level-17",
+      "name": "Característica do Domínio e Destruir Mortos-Vivos (ND 4)",
+      "category": "class",
+      "classId": "cleric",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível do Domínio e aprimora Destruir Mortos-Vivos.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "cleric-level-18",
+      "name": "Canalizar Divindade (3 usos)",
+      "category": "class",
+      "classId": "cleric",
+      "level": 18,
+      "description": "Pode usar Canalizar Divindade três vezes entre descansos.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "cleric-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "cleric",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "cleric-level-20",
+      "name": "Intervenção Divina Aprimorada",
+      "category": "class",
+      "classId": "cleric",
+      "level": 20,
+      "description": "A Intervenção Divina funciona automaticamente, respeitadas as limitações da habilidade.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "druid-level-11",
+      "name": "Magias de 6º círculo",
+      "category": "class",
+      "classId": "druid",
+      "level": 11,
+      "description": "Pode preparar magias de 6º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "druid-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "druid",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "druid-level-13",
+      "name": "Magias de 7º círculo",
+      "category": "class",
+      "classId": "druid",
+      "level": 13,
+      "description": "Pode preparar magias de 7º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "druid-level-14",
+      "name": "Corpo Atemporal e característica do Círculo",
+      "category": "class",
+      "classId": "druid",
+      "level": 14,
+      "description": "Envelhece mais lentamente e recebe a característica de 14º nível do Círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "druid-level-15",
+      "name": "Magias de 8º círculo",
+      "category": "class",
+      "classId": "druid",
+      "level": 15,
+      "description": "Pode preparar magias de 8º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "druid-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "druid",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "druid-level-17",
+      "name": "Magias de 9º círculo",
+      "category": "class",
+      "classId": "druid",
+      "level": 17,
+      "description": "Pode preparar magias de 9º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "druid-level-18",
+      "name": "Magias da Besta",
+      "category": "class",
+      "classId": "druid",
+      "level": 18,
+      "description": "Pode conjurar muitas magias druídicas em Forma Selvagem.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "druid-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "druid",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "druid-level-20",
+      "name": "Arquidruida",
+      "category": "class",
+      "classId": "druid",
+      "level": 20,
+      "description": "Pode usar Forma Selvagem ilimitadamente e conjurar componentes verbais e somáticos em Forma Selvagem.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "fighter-level-11",
+      "name": "Ataque Extra (2)",
+      "category": "class",
+      "classId": "fighter",
+      "level": 11,
+      "description": "Pode realizar três ataques ao usar a ação Atacar.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "fighter-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "fighter",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "fighter-level-13",
+      "name": "Indomável (2 usos)",
+      "category": "class",
+      "classId": "fighter",
+      "level": 13,
+      "description": "Pode usar Indomável duas vezes entre descansos longos.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "fighter-level-14",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "fighter",
+      "level": 14,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "fighter-level-15",
+      "name": "Característica do Arquétipo Marcial",
+      "category": "class",
+      "classId": "fighter",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível do Arquétipo Marcial.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "fighter-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "fighter",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "fighter-level-17",
+      "name": "Surto de Ação (2 usos) e Indomável (3 usos)",
+      "category": "class",
+      "classId": "fighter",
+      "level": 17,
+      "description": "Pode usar Surto de Ação duas vezes e Indomável três vezes entre descansos.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "fighter-level-18",
+      "name": "Característica do Arquétipo Marcial",
+      "category": "class",
+      "classId": "fighter",
+      "level": 18,
+      "description": "Recebe a característica de 18º nível do Arquétipo Marcial.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "fighter-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "fighter",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "fighter-level-20",
+      "name": "Ataque Extra (3)",
+      "category": "class",
+      "classId": "fighter",
+      "level": 20,
+      "description": "Pode realizar quatro ataques ao usar a ação Atacar.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "monk-level-11",
+      "name": "Característica da Tradição Monástica",
+      "category": "class",
+      "classId": "monk",
+      "level": 11,
+      "description": "Recebe a característica de 11º nível da Tradição Monástica.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "monk-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "monk",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "monk-level-13",
+      "name": "Língua do Sol e da Lua",
+      "category": "class",
+      "classId": "monk",
+      "level": 13,
+      "description": "Compreende todos os idiomas falados e pode ser compreendido por quem entende um idioma.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "monk-level-14",
+      "name": "Alma de Diamante",
+      "category": "class",
+      "classId": "monk",
+      "level": 14,
+      "description": "Recebe proficiência em todos os testes de resistência e pode gastar ki para repetir um teste falho.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "monk-level-15",
+      "name": "Corpo Atemporal",
+      "category": "class",
+      "classId": "monk",
+      "level": 15,
+      "description": "Não sofre as fragilidades da velhice e não precisa de alimento ou água.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "monk-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "monk",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "monk-level-17",
+      "name": "Característica da Tradição Monástica",
+      "category": "class",
+      "classId": "monk",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível da Tradição Monástica.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "monk-level-18",
+      "name": "Corpo Vazio",
+      "category": "class",
+      "classId": "monk",
+      "level": 18,
+      "description": "Pode ficar invisível e resistente a dano, além de projetar-se no Plano Etéreo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "monk-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "monk",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "monk-level-20",
+      "name": "Eu Perfeito",
+      "category": "class",
+      "classId": "monk",
+      "level": 20,
+      "description": "Recupera 4 pontos de ki ao rolar iniciativa sem nenhum ponto restante.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "paladin-level-11",
+      "name": "Destruição Divina Aprimorada",
+      "category": "class",
+      "classId": "paladin",
+      "level": 11,
+      "description": "Ataques corpo a corpo com arma causam 1d8 de dano radiante adicional.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "paladin-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "paladin",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "paladin-level-13",
+      "name": "Magias de 4º círculo",
+      "category": "class",
+      "classId": "paladin",
+      "level": 13,
+      "description": "Pode preparar magias de 4º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "paladin-level-14",
+      "name": "Toque Purificador",
+      "category": "class",
+      "classId": "paladin",
+      "level": 14,
+      "description": "Pode encerrar uma magia que afete a si ou outra criatura com um toque.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "paladin-level-15",
+      "name": "Característica do Juramento Sagrado",
+      "category": "class",
+      "classId": "paladin",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível do Juramento Sagrado.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "paladin-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "paladin",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "paladin-level-17",
+      "name": "Magias de 5º círculo",
+      "category": "class",
+      "classId": "paladin",
+      "level": 17,
+      "description": "Pode preparar magias de 5º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "paladin-level-18",
+      "name": "Auras Aprimoradas",
+      "category": "class",
+      "classId": "paladin",
+      "level": 18,
+      "description": "O alcance das auras do paladino aumenta para 9 metros.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "paladin-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "paladin",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "paladin-level-20",
+      "name": "Característica do Juramento Sagrado",
+      "category": "class",
+      "classId": "paladin",
+      "level": 20,
+      "description": "Recebe a característica de 20º nível do Juramento Sagrado.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "ranger-level-11",
+      "name": "Característica do Arquétipo",
+      "category": "class",
+      "classId": "ranger",
+      "level": 11,
+      "description": "Recebe a característica de 11º nível do Arquétipo de Patrulheiro.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "ranger-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "ranger",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "ranger-level-13",
+      "name": "Magias de 4º círculo",
+      "category": "class",
+      "classId": "ranger",
+      "level": 13,
+      "description": "Pode conhecer magias de 4º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "ranger-level-14",
+      "name": "Desaparecer",
+      "category": "class",
+      "classId": "ranger",
+      "level": 14,
+      "description": "Pode usar Esconder-se como ação bônus e não pode ser rastreado por meios não mágicos, salvo se desejar.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "ranger-level-15",
+      "name": "Característica do Arquétipo",
+      "category": "class",
+      "classId": "ranger",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível do Arquétipo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "ranger-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "ranger",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "ranger-level-17",
+      "name": "Magias de 5º círculo",
+      "category": "class",
+      "classId": "ranger",
+      "level": 17,
+      "description": "Pode conhecer magias de 5º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "ranger-level-18",
+      "name": "Sentidos Ferais",
+      "category": "class",
+      "classId": "ranger",
+      "level": 18,
+      "description": "Percebe a localização de criaturas invisíveis próximas que não estejam escondidas de você.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "ranger-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "ranger",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "ranger-level-20",
+      "name": "Matador de Inimigos",
+      "category": "class",
+      "classId": "ranger",
+      "level": 20,
+      "description": "Adiciona Sabedoria à jogada de ataque ou dano contra um inimigo favorito, uma vez por turno.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "rogue-level-11",
+      "name": "Talento Confiável",
+      "category": "class",
+      "classId": "rogue",
+      "level": 11,
+      "description": "Testes de atributo com proficiência tratam resultados 9 ou menores no d20 como 10.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "rogue-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "rogue",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "rogue-level-13",
+      "name": "Característica do Arquétipo Ladino",
+      "category": "class",
+      "classId": "rogue",
+      "level": 13,
+      "description": "Recebe a característica de 13º nível do Arquétipo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "rogue-level-14",
+      "name": "Sentido Cego",
+      "category": "class",
+      "classId": "rogue",
+      "level": 14,
+      "description": "Percebe a localização de criaturas escondidas ou invisíveis próximas, se não estiverem totalmente ocultas.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "rogue-level-15",
+      "name": "Mente Escorregadia",
+      "category": "class",
+      "classId": "rogue",
+      "level": 15,
+      "description": "Recebe proficiência em testes de resistência de Sabedoria.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "rogue-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "rogue",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "rogue-level-17",
+      "name": "Característica do Arquétipo Ladino",
+      "category": "class",
+      "classId": "rogue",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível do Arquétipo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "rogue-level-18",
+      "name": "Evasivo",
+      "category": "class",
+      "classId": "rogue",
+      "level": 18,
+      "description": "Ataques não têm vantagem contra você enquanto não estiver incapacitado.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "rogue-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "rogue",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "rogue-level-20",
+      "name": "Golpe de Sorte",
+      "category": "class",
+      "classId": "rogue",
+      "level": 20,
+      "description": "Transforma um ataque perdido em acerto ou um teste falho em 20, uma vez por descanso.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "sorcerer-level-11",
+      "name": "Magias de 6º círculo",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 11,
+      "description": "Pode conhecer magias de 6º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "sorcerer-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "sorcerer-level-13",
+      "name": "Magias de 7º círculo",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 13,
+      "description": "Pode conhecer magias de 7º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "sorcerer-level-14",
+      "name": "Característica da Origem Feiticeira",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível da Origem.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "sorcerer-level-15",
+      "name": "Magias de 8º círculo",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 15,
+      "description": "Pode conhecer magias de 8º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "sorcerer-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "sorcerer-level-17",
+      "name": "Magias de 9º círculo",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 17,
+      "description": "Pode conhecer magias de 9º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "sorcerer-level-18",
+      "name": "Característica da Origem Feiticeira",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 18,
+      "description": "Recebe a característica de 18º nível da Origem.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "sorcerer-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "sorcerer-level-20",
+      "name": "Restauração Mística",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 20,
+      "description": "Recupera 4 pontos de feitiçaria ao terminar um descanso curto.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "warlock-level-11",
+      "name": "Arcano Místico (6º círculo)",
+      "category": "class",
+      "classId": "warlock",
+      "level": 11,
+      "description": "Recebe um uso de Arcano Místico para conjurar uma magia de 6º círculo sem gastar espaço de pacto.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "warlock-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "warlock",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "warlock-level-13",
+      "name": "Arcano Místico (7º círculo)",
+      "category": "class",
+      "classId": "warlock",
+      "level": 13,
+      "description": "Recebe um uso de Arcano Místico para conjurar uma magia de 7º círculo sem gastar espaço de pacto.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "warlock-level-14",
+      "name": "Característica do Patrono",
+      "category": "class",
+      "classId": "warlock",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível do Patrono Sobrenatural.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "warlock-level-15",
+      "name": "Arcano Místico (8º círculo)",
+      "category": "class",
+      "classId": "warlock",
+      "level": 15,
+      "description": "Recebe um uso de Arcano Místico para conjurar uma magia de 8º círculo sem gastar espaço de pacto.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "warlock-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "warlock",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "warlock-level-17",
+      "name": "Arcano Místico (9º círculo)",
+      "category": "class",
+      "classId": "warlock",
+      "level": 17,
+      "description": "Recebe um uso de Arcano Místico para conjurar uma magia de 9º círculo sem gastar espaço de pacto.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "warlock-level-18",
+      "name": "Invocação Mística adicional",
+      "category": "class",
+      "classId": "warlock",
+      "level": 18,
+      "description": "Aprende uma invocação mística adicional.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "warlock-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "warlock",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "warlock-level-20",
+      "name": "Mestre Místico",
+      "category": "class",
+      "classId": "warlock",
+      "level": 20,
+      "description": "Recupera todos os espaços de Magia de Pacto após um minuto de concentração.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "wizard-level-11",
+      "name": "Magias de 6º círculo",
+      "category": "class",
+      "classId": "wizard",
+      "level": 11,
+      "description": "Pode preparar magias de 6º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "wizard-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "wizard",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "wizard-level-13",
+      "name": "Magias de 7º círculo",
+      "category": "class",
+      "classId": "wizard",
+      "level": 13,
+      "description": "Pode preparar magias de 7º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "wizard-level-14",
+      "name": "Característica da Tradição Arcana",
+      "category": "class",
+      "classId": "wizard",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível da Tradição.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "wizard-level-15",
+      "name": "Magias de 8º círculo",
+      "category": "class",
+      "classId": "wizard",
+      "level": 15,
+      "description": "Pode preparar magias de 8º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "wizard-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "wizard",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "wizard-level-17",
+      "name": "Magias de 9º círculo",
+      "category": "class",
+      "classId": "wizard",
+      "level": 17,
+      "description": "Pode preparar magias de 9º círculo.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "wizard-level-18",
+      "name": "Maestria em Magia",
+      "category": "class",
+      "classId": "wizard",
+      "level": 18,
+      "description": "Escolhe uma magia de 1º e uma de 2º círculo para conjurar à vontade.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "wizard-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "wizard",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "wizard-level-20",
+      "name": "Magias Características",
+      "category": "class",
+      "classId": "wizard",
+      "level": 20,
+      "description": "Escolhe duas magias de 3º círculo para conjurar uma vez cada sem gastar espaço, recuperando no descanso.",
+      "source": "SRD 5.1"
+    },
+    {
+      "id": "artificer-level-11",
+      "name": "Item Armazenador de Magia",
+      "category": "class",
+      "classId": "artificer",
+      "level": 11,
+      "description": "Armazena uma magia de até 2º círculo em um objeto para usos posteriores.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-12",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "artificer",
+      "level": 12,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-13",
+      "name": "Magias de 4º círculo",
+      "category": "class",
+      "classId": "artificer",
+      "level": 13,
+      "description": "Pode preparar magias de 4º círculo.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-14",
+      "name": "Especialista em Itens Mágicos",
+      "category": "class",
+      "classId": "artificer",
+      "level": 14,
+      "description": "Pode sintonizar até cinco itens mágicos e ignora vários requisitos de sintonização.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-15",
+      "name": "Característica da Especialização",
+      "category": "class",
+      "classId": "artificer",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível da Especialização de Artífice.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-16",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "artificer",
+      "level": 16,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-17",
+      "name": "Magias de 5º círculo",
+      "category": "class",
+      "classId": "artificer",
+      "level": 17,
+      "description": "Pode preparar magias de 5º círculo.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-18",
+      "name": "Mestre em Itens Mágicos",
+      "category": "class",
+      "classId": "artificer",
+      "level": 18,
+      "description": "Pode sintonizar até seis itens mágicos.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-19",
+      "name": "Aumento de atributo ou talento",
+      "category": "class",
+      "classId": "artificer",
+      "level": 19,
+      "description": "Recebe um novo aumento de atributo ou talento.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-20",
+      "name": "Alma do Artifício",
+      "category": "class",
+      "classId": "artificer",
+      "level": 20,
+      "description": "Recebe bônus em testes de resistência por item sintonizado e pode encerrar uma sintonização para evitar cair a 0 PV.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "berserker-level-14",
+      "name": "Retaliação",
+      "category": "subclass",
+      "classId": "barbarian",
+      "subclassId": "berserker",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Caminho do Furioso. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "totem-warrior-level-14",
+      "name": "Sintonia Totêmica",
+      "category": "subclass",
+      "classId": "barbarian",
+      "subclassId": "totem-warrior",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Caminho do Guerreiro Totêmico. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "lore-level-14",
+      "name": "Perícias Incomparáveis",
+      "category": "subclass",
+      "classId": "bard",
+      "subclassId": "lore",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Colégio do Conhecimento. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "valor-level-14",
+      "name": "Magia de Batalha",
+      "category": "subclass",
+      "classId": "bard",
+      "subclassId": "valor",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Colégio da Bravura. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "knowledge-level-17",
+      "name": "Visões do Passado",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "knowledge",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Domínio do Conhecimento. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "life-level-17",
+      "name": "Cura Suprema",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "life",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Domínio da Vida. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "light-level-17",
+      "name": "Coroa de Luz",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "light",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Domínio da Luz. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "nature-level-17",
+      "name": "Mestre da Natureza",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "nature",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Domínio da Natureza. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "tempest-level-17",
+      "name": "Fúria da Tempestade",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "tempest",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Domínio da Tempestade. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "trickery-level-17",
+      "name": "Duplicidade Aprimorada",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "trickery",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Domínio da Trapaça. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "war-level-17",
+      "name": "Avatar da Batalha",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "war",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Domínio da Guerra. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "land-level-14",
+      "name": "Santuário da Natureza",
+      "category": "subclass",
+      "classId": "druid",
+      "subclassId": "land",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Círculo da Terra. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "moon-level-14",
+      "name": "Mil Formas",
+      "category": "subclass",
+      "classId": "druid",
+      "subclassId": "moon",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Círculo da Lua. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "champion-level-15",
+      "name": "Crítico Superior",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "champion",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Campeão. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "champion-level-18",
+      "name": "Sobrevivente",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "champion",
+      "level": 18,
+      "description": "Recebe a característica de 18º nível de Campeão. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "battle-master-level-15",
+      "name": "Implacável",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "battle-master",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Mestre de Batalha. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "battle-master-level-18",
+      "name": "Inimigo Superior",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "battle-master",
+      "level": 18,
+      "description": "Recebe a característica de 18º nível de Mestre de Batalha. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "eldritch-knight-level-15",
+      "name": "Carga Arcana",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "eldritch-knight",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Cavaleiro Arcano. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "eldritch-knight-level-18",
+      "name": "Golpe Arcano Aprimorado",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "eldritch-knight",
+      "level": 18,
+      "description": "Recebe a característica de 18º nível de Cavaleiro Arcano. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "open-hand-level-11",
+      "name": "Tranquilidade",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "open-hand",
+      "level": 11,
+      "description": "Recebe a característica de 11º nível de Caminho da Mão Aberta. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "open-hand-level-17",
+      "name": "Palma Vibrante",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "open-hand",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Caminho da Mão Aberta. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "shadow-level-11",
+      "name": "Manto das Sombras",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "shadow",
+      "level": 11,
+      "description": "Recebe a característica de 11º nível de Caminho da Sombra. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "shadow-level-17",
+      "name": "Oportunista",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "shadow",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Caminho da Sombra. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "four-elements-level-11",
+      "name": "Disciplina Elemental Adicional",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "four-elements",
+      "level": 11,
+      "description": "Recebe a característica de 11º nível de Caminho dos Quatro Elementos. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "four-elements-level-17",
+      "name": "Disciplina Elemental Adicional",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "four-elements",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Caminho dos Quatro Elementos. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "devotion-level-15",
+      "name": "Pureza de Espírito",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "devotion",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Juramento de Devoção. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "devotion-level-20",
+      "name": "Santo Nimbus",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "devotion",
+      "level": 20,
+      "description": "Recebe a característica de 20º nível de Juramento de Devoção. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "ancients-level-15",
+      "name": "Sentinela Imortal",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "ancients",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Juramento dos Anciões. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "ancients-level-20",
+      "name": "Campeão Ancião",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "ancients",
+      "level": 20,
+      "description": "Recebe a característica de 20º nível de Juramento dos Anciões. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "vengeance-level-15",
+      "name": "Vingador Implacável",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "vengeance",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Juramento de Vingança. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "vengeance-level-20",
+      "name": "Anjo Vingador",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "vengeance",
+      "level": 20,
+      "description": "Recebe a característica de 20º nível de Juramento de Vingança. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "hunter-level-11",
+      "name": "Defesa Superior do Caçador",
+      "category": "subclass",
+      "classId": "ranger",
+      "subclassId": "hunter",
+      "level": 11,
+      "description": "Recebe a característica de 11º nível de Caçador. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "hunter-level-15",
+      "name": "Defesa Superior do Caçador",
+      "category": "subclass",
+      "classId": "ranger",
+      "subclassId": "hunter",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Caçador. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "beast-master-level-11",
+      "name": "Fúria Bestial",
+      "category": "subclass",
+      "classId": "ranger",
+      "subclassId": "beast-master",
+      "level": 11,
+      "description": "Recebe a característica de 11º nível de Mestre das Feras. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "beast-master-level-15",
+      "name": "Compartilhar Magias",
+      "category": "subclass",
+      "classId": "ranger",
+      "subclassId": "beast-master",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Mestre das Feras. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "thief-level-13",
+      "name": "Usar Dispositivo Mágico",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "thief",
+      "level": 13,
+      "description": "Recebe a característica de 13º nível de Ladrão. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "thief-level-17",
+      "name": "Reflexos de Ladrão",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "thief",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Ladrão. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "assassin-level-13",
+      "name": "Impostor",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "assassin",
+      "level": 13,
+      "description": "Recebe a característica de 13º nível de Assassino. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "assassin-level-17",
+      "name": "Golpe Mortal",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "assassin",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Assassino. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "arcane-trickster-level-13",
+      "name": "Trapaceiro Versátil",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "arcane-trickster",
+      "level": 13,
+      "description": "Recebe a característica de 13º nível de Trapaceiro Arcano. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "arcane-trickster-level-17",
+      "name": "Ladrão de Magia",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "arcane-trickster",
+      "level": 17,
+      "description": "Recebe a característica de 17º nível de Trapaceiro Arcano. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "draconic-bloodline-level-14",
+      "name": "Asas de Dragão",
+      "category": "subclass",
+      "classId": "sorcerer",
+      "subclassId": "draconic-bloodline",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Linhagem Dracônica. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "draconic-bloodline-level-18",
+      "name": "Presença Dracônica",
+      "category": "subclass",
+      "classId": "sorcerer",
+      "subclassId": "draconic-bloodline",
+      "level": 18,
+      "description": "Recebe a característica de 18º nível de Linhagem Dracônica. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "wild-magic-level-14",
+      "name": "Dobra da Sorte",
+      "category": "subclass",
+      "classId": "sorcerer",
+      "subclassId": "wild-magic",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Magia Selvagem. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "wild-magic-level-18",
+      "name": "Controle do Caos",
+      "category": "subclass",
+      "classId": "sorcerer",
+      "subclassId": "wild-magic",
+      "level": 18,
+      "description": "Recebe a característica de 18º nível de Magia Selvagem. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "archfey-level-14",
+      "name": "Defesas Enganosas",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "archfey",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de A Arquifada. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "fiend-level-14",
+      "name": "Arremessar pelo Inferno",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "fiend",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de O Corruptor. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "great-old-one-level-14",
+      "name": "Criar Servo",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "great-old-one",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de O Grande Antigo. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "abjuration-level-14",
+      "name": "Resistência à Magia",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "abjuration",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Escola de Abjuração. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "conjuration-level-14",
+      "name": "Invocação Duradoura",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "conjuration",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Escola de Conjuração. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "divination-level-14",
+      "name": "O Terceiro Olho",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "divination",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Escola de Adivinhação. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "enchantment-level-14",
+      "name": "Alterar Memórias",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "enchantment",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Escola de Encantamento. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "evocation-level-14",
+      "name": "Sobrecarga",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "evocation",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Escola de Evocação. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "illusion-level-14",
+      "name": "Realidade Ilusória",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "illusion",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Escola de Ilusão. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "necromancy-level-14",
+      "name": "Comandar Mortos-Vivos",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "necromancy",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Escola de Necromancia. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "transmutation-level-14",
+      "name": "Mestre Transmutador",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "transmutation",
+      "level": 14,
+      "description": "Recebe a característica de 14º nível de Escola de Transmutação. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "PHB 2014"
+    },
+    {
+      "id": "alchemist-level-15",
+      "name": "Reagentes Químicos",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "alchemist",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Alquimista. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "armorer-level-15",
+      "name": "Armadura Perfeita",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "armorer",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Armeiro. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artillerist-level-15",
+      "name": "Posição Fortificada",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "artillerist",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Artilheiro. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "battle-smith-level-15",
+      "name": "Defensor Aprimorado",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "battle-smith",
+      "level": 15,
+      "description": "Recebe a característica de 15º nível de Ferreiro de Batalha. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "source": "Tasha's Cauldron of Everything"
     }
   ],
   "entryFields": {
@@ -2422,5 +4192,8 @@
     "effects": "Efeitos estruturados que o motor aplicará à ficha.",
     "prerequisites": "Condições necessárias para receber ou utilizar a característica."
   },
-  "notes": "Características resumidas em linguagem própria para exibição da progressão. Os IDs são referenciados pelas classes e subclasses; descrições completas dos livros não são reproduzidas."
+  "notes": [
+    "Resumos próprios de características de classe e subclasse, sem reproduzir texto integral de livros.",
+    "Progressão 1–20 cadastrada; opções internas complexas ainda pendentes."
+  ]
 }
