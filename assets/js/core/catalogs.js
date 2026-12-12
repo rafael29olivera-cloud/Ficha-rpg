@@ -5,6 +5,7 @@ const CATALOG_PATHS = {
   subclasses: "data/subclasses.json",
   features: "data/features.json",
   backgrounds: "data/backgrounds.json",
+  skills: "data/skills.json",
   spells: "data/spells.json"
 };
 
@@ -36,9 +37,19 @@ export async function loadCatalogs() {
   }
   const featureIds = new Set(catalogs.features.map((item) => item.id));
   const invalidReferences = [
+    ...catalogs.races.flatMap((item) => (item.featureIds || []).filter((id) => !featureIds.has(id))),
+    ...catalogs.subraces.flatMap((item) => (item.featureIds || []).filter((id) => !featureIds.has(id))),
     ...catalogs.classes.flatMap((item) => (item.levels || []).flatMap((level) => (level.featureIds || []).filter((id) => !featureIds.has(id)))),
     ...catalogs.subclasses.flatMap((item) => (item.levels || []).flatMap((level) => (level.featureIds || []).filter((id) => !featureIds.has(id))))
   ];
+  const skillIds = new Set(catalogs.skills.map((skill) => skill.id));
+  const invalidSkillReferences = [
+    ...catalogs.classes.flatMap((entry) => (entry.skillChoices?.options || []).filter((id) => id !== "all" && !skillIds.has(id))),
+    ...catalogs.backgrounds.flatMap((entry) => (entry.skillProficiencies || []).filter((id) => !skillIds.has(id))),
+    ...catalogs.features.flatMap((entry) => (entry.effects?.skillProficiencies || []).filter((id) => !skillIds.has(id)))
+  ];
+  if (invalidSkillReferences.length) throw new Error(`Há perícias não cadastradas: ${invalidSkillReferences.join(", ")}`);
+
   if (invalidReferences.length) {
     throw new Error(`Há características não cadastradas: ${invalidReferences.join(", ")}`);
   }
