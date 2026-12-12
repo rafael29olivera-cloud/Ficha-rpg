@@ -121,3 +121,17 @@ test("catálogos iniciais incluem as nove raças SRD, sub-raças vinculadas e do
   assert.ok(subraces.entries.every((subrace) => raceIds.has(subrace.raceId)));
   assert.ok(classes.entries.every((entry) => /^d(6|8|10|12)$/.test(entry.hitDie)));
 });
+
+
+import { completeShortRest } from "../assets/js/domain/resources.js";
+
+test("descanso curto recupera espaços de pacto do Bruxo, mas preserva espaços de conjuradores comuns", () => {
+  const warlock = {
+    spellSlots: { max: { 1: 2 }, spent: { 1: 2 }, recovery: "short" }
+  };
+  const wizard = {
+    spellSlots: { max: { 1: 2 }, spent: { 1: 2 }, recovery: "long" }
+  };
+  assert.deepEqual(completeShortRest(warlock).spellSlots.spent, { 1: 0 });
+  assert.deepEqual(completeShortRest(wizard).spellSlots.spent, { 1: 2 });
+});
