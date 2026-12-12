@@ -140,3 +140,18 @@ input::placeholder { color: #737f94; }
   .spell-slot-row { grid-template-columns: 1fr 1fr; }
   .spell-slot-row button { grid-column: 1 / -1; }
 }
+
+
+.readonly-value { display: flex; align-items: center; min-height: 47px; padding: 11px 13px; border: 1px solid #3a4559; border-radius: 9px; background: #202635; color: var(--accent-light); font-weight: 800; }
+.ability-section > .field-hint { margin: 0 0 17px; }
+.ability-field small { grid-column: 1 / -1; color: var(--muted); font-size: .7rem; }
+.ability-field output { min-width: 66px; padding: 5px 6px; font-size: .82rem; white-space: nowrap; }
+.racial-bonus-editor { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+.racial-bonus-editor .field { margin-bottom: 10px; }
+.racial-bonus-choices { display: grid; gap: 10px; margin: 12px 0; }
+.racial-choice-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, .8fr); align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 9px; background: #151a25; }
+.racial-choice-row label { color: #dce1eb; font-size: .8rem; font-weight: 650; }
+.racial-choice-row select { min-height: 40px; padding: 8px 10px; }
+.racial-bonus-summary { margin: 10px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
+.ability-proficiency { justify-content: flex-end; margin-top: 16px; }
+#character-max-hp[readonly] { color: var(--accent-light); font-weight: 800; }
