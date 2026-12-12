@@ -46,7 +46,7 @@ Os nomes, os dados de vida e os ajustes de atributos registrados no catálogo n�
 - Espaços de pacto do Bruxo recuperam no descanso curto; espaços das demais classes conjuradoras recuperam no descanso longo.
 - O rolador de dados aceita quantidade, tipo de dado e modificador.
 
-O catálogo de magias contém 319 entradas do SRD 5.1, com filtros por classe/subclasse, círculo e escola, além de metadados de dano, cura, testes de resistência, alcance, componentes, concentração, ritual e escalonamento. O modo de jogo calcula CD e ataque mágico pelo atributo da classe/subclasse, permite escolher o espaço gasto e rola automaticamente os dados estruturados. As magias conhecidas/preparadas individualmente, efeitos completos de cada magia e listas de suplementos fora do SRD serão desenvolvidos em etapas próprias.
+O catálogo de magias contém 319 entradas do SRD 5.1 (318 com nome localizado e uma ainda com nome original), com filtros por classe/subclasse, círculo e escola, além de metadados de dano, cura, testes de resistência, alcance, componentes, concentração, ritual e escalonamento. O SRD cobre Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago; ainda não inclui a lista de magias do Artífice nem magias de suplementos como Xanathar e Tasha. O modo de jogo calcula CD e ataque mágico pelo atributo da classe/subclasse, permite escolher o espaço gasto e rola automaticamente os dados estruturados. As magias conhecidas/preparadas individualmente e os efeitos completos de cada magia serão desenvolvidos em etapas próprias.
 
 ## Executar e testar
 
