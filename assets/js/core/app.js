@@ -3,7 +3,7 @@ import { loadCharacters, saveCharacters } from "./storage.js";
 import { fillSelect, renderSavedCharacters, updateSavedCount } from "../ui/render.js";
 import { getSubracesForRace, isSubraceRequired } from "../domain/races.js";
 import { ABILITIES, getAbilityModifier, formatModifier, isValidAbilityScore } from "../domain/abilities.js";
-import { getProficiencyBonus } from "../domain/progression.js";
+import { getProficiencyBonus, calculateMaximumHitPoints } from "../domain/progression.js";
 import { rollDice } from "../domain/dice.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot } from "../domain/resources.js";
 
@@ -112,8 +112,7 @@ export async function startApp() {
     const constitution = Number(abilityInputs.constitution.value);
     if (!die || !Number.isInteger(level) || level < 1 || level > 20 || !isValidAbilityScore(constitution)) return;
     const constitutionModifier = getAbilityModifier(constitution);
-    const averageAtHigherLevels = Math.ceil((die + 1) / 2);
-    const calculated = Math.max(1, die + constitutionModifier + ((level - 1) * (averageAtHigherLevels + constitutionModifier)));
+    const calculated = calculateMaximumHitPoints({ hitDie: die, level, constitutionModifier });
     const previousMaximum = maxHpInput.value;
     maxHpInput.value = String(calculated);
     if (!currentHpInput.value.trim() || currentHpInput.value === previousMaximum) {
