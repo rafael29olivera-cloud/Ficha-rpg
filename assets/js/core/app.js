@@ -482,6 +482,7 @@ export async function startApp() {
       );
       for (const id of saved) used.add(id);
     }
+    renderSkillBonuses();
   }
 
   function renderSkillChoices() {
