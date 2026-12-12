@@ -56,7 +56,8 @@ export function getRacialIncreaseTokens(race, subrace) {
           amount: choice.amount,
           defaultAbility: choice.abilities[index] || choice.abilities[0],
           allowedAbilities: choice.abilities.filter((id) => ABILITIES.some((ability) => ability.id === id)),
-          flexible: true
+          flexible: true,
+          allowOneDuplicate: Boolean(choice.allowOneDuplicate)
         });
       }
     }
@@ -87,6 +88,7 @@ export function resolveRacialAbilityBonuses(race, subrace, mode = "fixed", alloc
   const tokens = getRacialIncreaseTokens(race, subrace);
   const bonuses = Object.fromEntries(ABILITIES.map(({ id }) => [id, 0]));
   const usedTargets = new Set();
+  const targetCounts = new Map();
   const resolved = [];
 
   for (const token of tokens) {
@@ -103,14 +105,21 @@ export function resolveRacialAbilityBonuses(race, subrace, mode = "fixed", alloc
       if (!allowed.includes(target)) {
         return { valid: false, reason: `O bônus de ${token.sourceName} não pode ser aplicado a esse atributo.`, bonuses, tokens };
       }
-      if (usedTargets.has(target)) {
-        return { valid: false, reason: "Cada aumento racial deve ser aplicado a um atributo diferente.", bonuses, tokens };
+      const currentCount = targetCounts.get(target) || 0;
+      if (token.allowOneDuplicate ? currentCount >= 2 : usedTargets.has(target)) {
+        return { valid: false, reason: "Cada aumento racial deve respeitar as opções de distribuição permitidas.", bonuses, tokens };
       }
+      targetCounts.set(target, currentCount + 1);
       usedTargets.add(target);
     }
 
     bonuses[target] += token.amount;
     resolved.push({ tokenId: token.id, sourceName: token.sourceName, amount: token.amount, abilityId: target });
+  }
+
+  const flexibleTriples = tokens.filter((token) => token.allowOneDuplicate);
+  if (flexibleTriples.length >= 3 && new Set(resolved.filter((item) => flexibleTriples.some((token) => token.id === item.tokenId)).map((item) => item.abilityId)).size < 2) {
+    return { valid: false, reason: "Distribua os três aumentos em pelo menos dois atributos diferentes.", bonuses, tokens, resolved };
   }
 
   return { valid: true, bonuses, tokens, resolved };
@@ -125,6 +134,6 @@ export function applyRacialAbilityBonuses(baseScores, racialBonuses) {
 export function validateFinalAbilityScores(scores) {
   const invalid = ABILITIES.find(({ id }) => !Number.isInteger(scores?.[id]) || scores[id] < 1 || scores[id] > 20);
   return invalid
-    ? { valid: false, reason: `${invalid.label} ultrapassou o limite de 20 após os bônus raciais.` }
+    ? { valid: false, reason: `${invalid.label} ultrapassou o limite de 20 após os bônus de raça e progressão.` }
     : { valid: true };
 }
