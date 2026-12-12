@@ -75,6 +75,22 @@
               </select>
             </div>
 
+            <div class="field" id="subclass-field" hidden>
+              <label for="character-subclass">Subclasse</label>
+              <select id="character-subclass" name="subclassId" disabled>
+                <option value="">Escolha primeiro uma classe</option>
+              </select>
+              <p class="field-hint" id="subclass-hint">A escolha será liberada no nível previsto para a classe.</p>
+            </div>
+
+            <section class="panel subpanel progression-panel" id="progression-panel" hidden>
+              <p class="eyebrow">PROGRESSÃO DE CLASSE</p>
+              <h3>Desbloqueios do personagem</h3>
+              <p class="field-hint" id="progression-help">Escolha uma classe para consultar os recursos desbloqueados por nível.</p>
+              <div id="asi-choice-list" class="asi-choice-list"></div>
+              <div id="progression-levels" class="progression-levels"></div>
+            </section>
+
             <section class="ability-section" aria-labelledby="ability-heading">
               <div class="ability-heading">
                 <div>
@@ -88,12 +104,12 @@
               </div>
               <p class="field-hint">Cada atributo começa em 10. A compra usa a tabela oficial de 27 pontos: valores-base de 8 a 15. Os bônus de raça e sub-raça são aplicados depois, respeitando o máximo de 20.</p>
               <div class="ability-grid">
-                <div class="ability-field"><label for="ability-strength">FOR · Força</label><input id="ability-strength" name="strength" type="number" min="8" max="15" value="10" required><small id="cost-strength">Custo: 2</small><output id="modifier-strength">10 (+0)</output></div>
-                <div class="ability-field"><label for="ability-dexterity">DES · Destreza</label><input id="ability-dexterity" name="dexterity" type="number" min="8" max="15" value="10" required><small id="cost-dexterity">Custo: 2</small><output id="modifier-dexterity">10 (+0)</output></div>
-                <div class="ability-field"><label for="ability-constitution">CON · Constituição</label><input id="ability-constitution" name="constitution" type="number" min="8" max="15" value="10" required><small id="cost-constitution">Custo: 2</small><output id="modifier-constitution">10 (+0)</output></div>
-                <div class="ability-field"><label for="ability-intelligence">INT · Inteligência</label><input id="ability-intelligence" name="intelligence" type="number" min="8" max="15" value="10" required><small id="cost-intelligence">Custo: 2</small><output id="modifier-intelligence">10 (+0)</output></div>
-                <div class="ability-field"><label for="ability-wisdom">SAB · Sabedoria</label><input id="ability-wisdom" name="wisdom" type="number" min="8" max="15" value="10" required><small id="cost-wisdom">Custo: 2</small><output id="modifier-wisdom">10 (+0)</output></div>
-                <div class="ability-field"><label for="ability-charisma">CAR · Carisma</label><input id="ability-charisma" name="charisma" type="number" min="8" max="15" value="10" required><small id="cost-charisma">Custo: 2</small><output id="modifier-charisma">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-strength">FOR · Força</label><div class="ability-stepper"><button class="ability-adjust" type="button" data-ability-id="strength" data-step="-1" aria-label="Diminuir FOR · Força">−</button><input id="ability-strength" name="strength" type="number" min="8" max="15" value="10" readonly required><button class="ability-adjust" type="button" data-ability-id="strength" data-step="1" aria-label="Aumentar FOR · Força">+</button></div><small id="cost-strength">Custo: 2</small><output id="modifier-strength">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-dexterity">DES · Destreza</label><div class="ability-stepper"><button class="ability-adjust" type="button" data-ability-id="dexterity" data-step="-1" aria-label="Diminuir DES · Destreza">−</button><input id="ability-dexterity" name="dexterity" type="number" min="8" max="15" value="10" readonly required><button class="ability-adjust" type="button" data-ability-id="dexterity" data-step="1" aria-label="Aumentar DES · Destreza">+</button></div><small id="cost-dexterity">Custo: 2</small><output id="modifier-dexterity">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-constitution">CON · Constituição</label><div class="ability-stepper"><button class="ability-adjust" type="button" data-ability-id="constitution" data-step="-1" aria-label="Diminuir CON · Constituição">−</button><input id="ability-constitution" name="constitution" type="number" min="8" max="15" value="10" readonly required><button class="ability-adjust" type="button" data-ability-id="constitution" data-step="1" aria-label="Aumentar CON · Constituição">+</button></div><small id="cost-constitution">Custo: 2</small><output id="modifier-constitution">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-intelligence">INT · Inteligência</label><div class="ability-stepper"><button class="ability-adjust" type="button" data-ability-id="intelligence" data-step="-1" aria-label="Diminuir INT · Inteligência">−</button><input id="ability-intelligence" name="intelligence" type="number" min="8" max="15" value="10" readonly required><button class="ability-adjust" type="button" data-ability-id="intelligence" data-step="1" aria-label="Aumentar INT · Inteligência">+</button></div><small id="cost-intelligence">Custo: 2</small><output id="modifier-intelligence">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-wisdom">SAB · Sabedoria</label><div class="ability-stepper"><button class="ability-adjust" type="button" data-ability-id="wisdom" data-step="-1" aria-label="Diminuir SAB · Sabedoria">−</button><input id="ability-wisdom" name="wisdom" type="number" min="8" max="15" value="10" readonly required><button class="ability-adjust" type="button" data-ability-id="wisdom" data-step="1" aria-label="Aumentar SAB · Sabedoria">+</button></div><small id="cost-wisdom">Custo: 2</small><output id="modifier-wisdom">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-charisma">CAR · Carisma</label><div class="ability-stepper"><button class="ability-adjust" type="button" data-ability-id="charisma" data-step="-1" aria-label="Diminuir CAR · Carisma">−</button><input id="ability-charisma" name="charisma" type="number" min="8" max="15" value="10" readonly required><button class="ability-adjust" type="button" data-ability-id="charisma" data-step="1" aria-label="Aumentar CAR · Carisma">+</button></div><small id="cost-charisma">Custo: 2</small><output id="modifier-charisma">10 (+0)</output></div>
               </div>
               <div class="racial-bonus-editor">
                 <div class="field">
