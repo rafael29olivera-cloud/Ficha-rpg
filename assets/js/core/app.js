@@ -663,6 +663,8 @@ export async function startApp() {
       characterClass ? `Classe: ${skillSelections.classSkills.length}/${characterClass.skillChoices.count} escolhidas` : "Classe: ainda não escolhida",
       raceChoice?.count ? `Raça: ${skillSelections.raceSkills.length}/${raceChoice.count} escolhidas` : (racialFixed.length ? `Raça: ${racialFixed.join(", ")}` : "Raça: sem perícias adicionais automáticas"),
       ...subclassSkillChoices.map((choice) => `${choice.name}: ${(skillSelections.subclassSkills?.[choice.id] || []).length}/${choice.count}`),
+      ...(subclass?.languageChoices || []).filter((choice) => (choice.level || 1) <= level).map((choice) => `${choice.name}: ${(skillSelections.subclassLanguages?.[choice.id] || []).length}/${choice.count} idiomas`),
+      ...(subclass?.toolChoices || []).filter((choice) => (choice.level || 1) <= level).map((choice) => `${choice.name}: ${(skillSelections.subclassTools?.[choice.id] || []).length}/${choice.count} ferramenta(s)`),
       `Total de perícias distintas: ${total}`
     ];
     skillChoiceSummary.textContent = lines.join(" · ");
@@ -905,7 +907,17 @@ export async function startApp() {
 
     const selectedSubclass = options.find((entry) => entry.id === subclassSelect.value) || null;
     progressionPanel.hidden = false;
-    progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}. Testes de resistência: ${(characterClass.savingThrowProficiencyLabels || characterClass.savingThrowProficiencies || []).join(" e ") || "não cadastrados"}. Armaduras: ${(characterClass.armorProficiencies || []).join(", ") || "nenhuma"}. Armas: ${(characterClass.weaponProficiencies || []).join(", ") || "nenhuma"}. Ferramentas: ${(characterClass.toolProficiencies || []).join(", ") || "nenhuma"}.`;
+    const subclassProficiencies = selectedSubclass?.bonusProficiencies || {};
+    const subclassProficiencyDetails = [
+      ...(subclassProficiencies.armor || []),
+      ...(subclassProficiencies.shields ? ["Escudos"] : []),
+      ...(subclassProficiencies.weapons || []),
+      ...(subclassProficiencies.tools || [])
+    ];
+    const subclassProficiencySummary = subclassProficiencyDetails.length
+      ? ` Bônus de ${selectedSubclass.name}: ${subclassProficiencyDetails.join(", ")}.`
+      : "";
+    progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}. Testes de resistência: ${(characterClass.savingThrowProficiencyLabels || characterClass.savingThrowProficiencies || []).join(" e ") || "não cadastrados"}. Armaduras: ${(characterClass.armorProficiencies || []).join(", ") || "nenhuma"}. Armas: ${(characterClass.weaponProficiencies || []).join(", ") || "nenhuma"}. Ferramentas: ${(characterClass.toolProficiencies || []).join(", ") || "nenhuma"}.${subclassProficiencySummary}`;
 
     const classFeatures = getUnlockedFeatures(characterClass, level, catalogs.features);
     const subclassFeatures = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features);
@@ -1550,6 +1562,18 @@ export async function startApp() {
     const incompleteExpertise = (characterClass?.expertiseChoices || []).find((milestone) =>
       milestone.level <= level && (skillSelections.expertise?.[milestone.id] || []).length !== milestone.count
     );
+    const activeSubclassSkillChoices = (selectedSubclass?.skillChoices || []).filter((choice) => (choice.level || 1) <= level);
+    const incompleteSubclassSkillChoice = activeSubclassSkillChoices.find((choice) =>
+      (skillSelections.subclassSkills?.[choice.id] || []).length !== choice.count
+    );
+    const activeSubclassLanguageChoices = (selectedSubclass?.languageChoices || []).filter((choice) => (choice.level || 1) <= level);
+    const incompleteSubclassLanguageChoice = activeSubclassLanguageChoices.find((choice) =>
+      (skillSelections.subclassLanguages?.[choice.id] || []).length !== choice.count
+    );
+    const activeSubclassToolChoices = (selectedSubclass?.toolChoices || []).filter((choice) => (choice.level || 1) <= level);
+    const incompleteSubclassToolChoice = activeSubclassToolChoices.find((choice) =>
+      (skillSelections.subclassTools?.[choice.id] || []).length !== choice.count
+    );
     const expectedClassSkills = characterClass?.skillChoices?.count || 0;
     const expectedRaceSkills = getSelectedRace()?.skillChoices?.count || 0;
     const incompleteRaceChoice = expectedRaceSkills > 0 && (skillSelections.raceSkills || []).length !== expectedRaceSkills;
@@ -1602,6 +1626,24 @@ export async function startApp() {
       feedback.textContent = `Escolha ${expectedRaceSkills} perícia(s) adicionais da raça.`;
       feedback.className = "feedback error";
       skillChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteSubclassSkillChoice) {
+      feedback.textContent = `Complete a escolha de perícias de ${incompleteSubclassSkillChoice.name} (nível ${incompleteSubclassSkillChoice.level}).`;
+      feedback.className = "feedback error";
+      skillChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteSubclassLanguageChoice) {
+      feedback.textContent = `Escolha ${incompleteSubclassLanguageChoice.count} idiomas em ${incompleteSubclassLanguageChoice.name}.`;
+      feedback.className = "feedback error";
+      subclassLanguageChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteSubclassToolChoice) {
+      feedback.textContent = `Escolha ${incompleteSubclassToolChoice.count} ferramenta(s) em ${incompleteSubclassToolChoice.name}.`;
+      feedback.className = "feedback error";
+      subclassToolChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteExpertise) {
