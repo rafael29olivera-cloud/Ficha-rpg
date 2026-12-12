@@ -342,7 +342,7 @@ export async function startApp() {
       typeSelect.innerHTML = '<option value="">Escolha uma opção</option><option value="asi">Aumentar atributos</option><option value="feat">Escolher um talento</option>';
       typeSelect.value = saved.type || "";
       typeSelect.addEventListener("change", () => {
-        advancementChoices[unlockedLevel] = { ...saved, type: typeSelect.value };
+        advancementChoices[unlockedLevel] = { ...(advancementChoices[unlockedLevel] || saved), type: typeSelect.value };
         renderClassProgression(true);
         updateDerivedStats();
       });
@@ -375,7 +375,8 @@ export async function startApp() {
           }
           select.value = saved.abilities?.[index] || "";
           select.addEventListener("change", () => {
-            const next = { ...(advancementChoices[unlockedLevel] || saved), type: "asi", abilities: [...(saved.abilities || ["", ""])] };
+            const current = advancementChoices[unlockedLevel] || saved;
+            const next = { ...current, type: "asi", abilities: [...(current.abilities || ["", ""])] };
             next.abilities[index] = select.value;
             advancementChoices[unlockedLevel] = next;
             updateDerivedStats();
@@ -698,6 +699,7 @@ export async function startApp() {
   cancelEditButton.addEventListener("click", resetEditor);
   classSelect.addEventListener("change", () => {
     subclassSelect.value = "";
+    advancementChoices = {};
     renderClassProgression(false);
     updateHitDieFromClass();
     updateDerivedStats();
