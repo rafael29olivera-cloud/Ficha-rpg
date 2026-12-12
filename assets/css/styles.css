@@ -155,3 +155,6 @@ input::placeholder { color: #737f94; }
 .racial-bonus-summary { margin: 10px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
 .ability-proficiency { justify-content: flex-end; margin-top: 16px; }
 #character-max-hp[readonly] { color: var(--accent-light); font-weight: 800; }
+
+#ability-points-remaining.error, .racial-bonus-summary.error { color: var(--danger); }
+#character-max-hp[readonly] { background: #202635; }
