@@ -46,6 +46,8 @@ export async function startApp() {
   const skillChoiceList = document.querySelector("#skill-choice-list");
   const skillChoiceSummary = document.querySelector("#skill-choice-summary");
   const expertiseChoiceList = document.querySelector("#expertise-choice-list");
+  const subclassLanguageChoiceList = document.querySelector("#subclass-language-choice-list");
+  const subclassToolChoiceList = document.querySelector("#subclass-tool-choice-list");
   const skillBonusList = document.querySelector("#skill-bonus-list");
   const classFeatureChoiceList = document.querySelector("#class-feature-choice-list");
   const subclassField = document.querySelector("#subclass-field");
@@ -119,7 +121,7 @@ export async function startApp() {
 
   const requiredElements = [
     form, nameInput, levelInput, raceSelect, subraceField, subraceSelect, subraceHint,
-    classSelect, backgroundSelect, racialFeaturePanel, racialFeatureList, skillChoiceList, skillChoiceSummary, expertiseChoiceList, skillBonusList, classFeatureChoiceList,
+    classSelect, backgroundSelect, racialFeaturePanel, racialFeatureList, skillChoiceList, skillChoiceSummary, expertiseChoiceList, subclassLanguageChoiceList, subclassToolChoiceList, skillBonusList, classFeatureChoiceList,
     subclassField, subclassSelect, subclassHint, progressionPanel, progressionHelp, asiChoiceList, progressionLevels, hitDieDisplay, maxHpInput, currentHpInput, feedback, savedContainer,
     pointRemainingOutput, racialModeSelect, racialChoicesContainer, racialBonusSummary,
     ...Object.values(pointCostOutputs),
@@ -356,6 +358,10 @@ export async function startApp() {
   }
 
 
+  function getSelectedSubclass() {
+    return catalogs.subclasses.find((entry) => entry.id === subclassSelect.value && entry.classId === classSelect.value) || null;
+  }
+
   function getSelectedBackground() {
     return catalogs.backgrounds.find((entry) => entry.id === backgroundSelect.value) || null;
   }
@@ -374,12 +380,21 @@ export async function startApp() {
     return new Set([...(background?.skillProficiencies || []), ...racial]);
   }
 
+  function getSelectedSubclassSkillIds() {
+    const subclass = getSelectedSubclass();
+    const level = Number(levelInput.value);
+    return (subclass?.skillChoices || [])
+      .filter((choice) => (choice.level || 1) <= level)
+      .flatMap((choice) => skillSelections.subclassSkills?.[choice.id] || []);
+  }
+
   function getCharacterSkillProficiencies() {
     const automatic = getAutomaticSkillProficiencies();
     return new Set([
       ...automatic,
       ...(skillSelections.classSkills || []),
-      ...(skillSelections.raceSkills || [])
+      ...(skillSelections.raceSkills || []),
+      ...getSelectedSubclassSkillIds()
     ]);
   }
 
@@ -428,7 +443,11 @@ export async function startApp() {
   function renderSkillBonuses(finalScores = getFinalAbilityScores()) {
     skillBonusList.replaceChildren();
     const proficient = getCharacterSkillProficiencies();
-    const expertise = new Set(Object.values(skillSelections.expertise || {}).flat());
+    const subclass = getSelectedSubclass();
+    const subclassExpertise = (subclass?.skillChoices || [])
+      .filter((choice) => choice.expertise && (choice.level || 1) <= Number(levelInput.value))
+      .flatMap((choice) => skillSelections.subclassSkills?.[choice.id] || []);
+    const expertise = new Set([...Object.values(skillSelections.expertise || {}).flat(), ...subclassExpertise]);
     const level = Number(levelInput.value);
     const proficiencyBonus = Number.isInteger(level) && level >= 1 && level <= 20 ? getProficiencyBonus(level) : 0;
     for (const skill of catalogs.skills) {
@@ -460,7 +479,11 @@ export async function startApp() {
     if (!milestones.length) return;
     const proficient = getCharacterSkillProficiencies();
     if (characterClass?.id === "rogue" && (characterClass.toolProficiencies || []).includes("Ferramentas de ladrão")) proficient.add("tool:thieves-tools");
-    const used = new Set();
+    const subclass = getSelectedSubclass();
+    const subclassExpertise = (subclass?.skillChoices || [])
+      .filter((choice) => choice.expertise && (choice.level || 1) <= level)
+      .flatMap((choice) => skillSelections.subclassSkills?.[choice.id] || []);
+    const used = new Set(subclassExpertise);
     for (const milestone of milestones) {
       const saved = Array.isArray(skillSelections.expertise?.[milestone.id])
         ? skillSelections.expertise[milestone.id].filter((id) => proficient.has(id) && !used.has(id))
@@ -494,8 +517,12 @@ export async function startApp() {
 
   function renderSkillChoices() {
     skillChoiceList.replaceChildren();
+    subclassLanguageChoiceList.replaceChildren();
+    subclassToolChoiceList.replaceChildren();
+
     const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value) || null;
     const race = getSelectedRace();
+    const subclass = getSelectedSubclass();
     const level = Number(levelInput.value);
     const automatic = getAutomaticSkillProficiencies();
 
@@ -523,7 +550,7 @@ export async function startApp() {
           skillSelections.classSkills = [...next];
           renderSkillChoices();
         },
-        `Escolha ${count} perícia(s) entre as opções da classe. As perícias já recebidas pelo antecedente ou pela raça não podem ser escolhidas novamente.`
+        `Escolha ${count} perícia(s) entre as opções da classe. As perícias já recebidas do antecedente ou como benefício fixo da raça não podem ser escolhidas novamente.`
       );
     } else {
       const empty = document.createElement("p");
@@ -558,6 +585,72 @@ export async function startApp() {
       );
     }
 
+    const subclassSkillChoices = (subclass?.skillChoices || []).filter((choice) => (choice.level || 1) <= level);
+    const blockedSubclassSkills = new Set([
+      ...automatic,
+      ...(skillSelections.classSkills || []),
+      ...(skillSelections.raceSkills || [])
+    ]);
+    for (const choice of subclassSkillChoices) {
+      const saved = Array.isArray(skillSelections.subclassSkills?.[choice.id])
+        ? skillSelections.subclassSkills[choice.id]
+        : [];
+      const available = choice.options === "all"
+        ? catalogs.skills
+        : catalogs.skills.filter((skill) => (choice.options || []).includes(skill.id));
+      const options = available.filter((skill) => !blockedSubclassSkills.has(skill.id) || saved.includes(skill.id));
+      const optionIds = new Set(options.map((skill) => skill.id));
+      const selected = saved.filter((id) => optionIds.has(id)).slice(0, choice.count);
+      skillSelections.subclassSkills[choice.id] = selected;
+      createSkillCheckboxGroup(
+        skillChoiceList,
+        `${choice.name || "Proficiências adicionais"} · ${subclass.name}`,
+        options,
+        choice.count,
+        selected,
+        (skillId, checked) => {
+          const next = new Set(skillSelections.subclassSkills[choice.id] || []);
+          if (checked) next.add(skillId);
+          else next.delete(skillId);
+          skillSelections.subclassSkills[choice.id] = [...next];
+          renderSkillChoices();
+        },
+        choice.label || `Escolha ${choice.count} perícia(s) adicionais.`
+      );
+      for (const id of selected) blockedSubclassSkills.add(id);
+    }
+
+    function renderNamedChoiceGroups(container, choices, stateKey, prefix) {
+      const alreadyChosen = new Set();
+      for (const choice of (choices || []).filter((entry) => (entry.level || 1) <= level)) {
+        const saved = Array.isArray(skillSelections[stateKey]?.[choice.id])
+          ? skillSelections[stateKey][choice.id]
+          : [];
+        const options = (choice.options || []).filter((option) => !alreadyChosen.has(option.id) || saved.includes(option.id));
+        const availableIds = new Set(options.map((option) => option.id));
+        const selected = saved.filter((id) => availableIds.has(id)).slice(0, choice.count);
+        skillSelections[stateKey][choice.id] = selected;
+        createSkillCheckboxGroup(
+          container,
+          `${choice.name || prefix} · ${subclass.name}`,
+          options,
+          choice.count,
+          selected,
+          (optionId, checked) => {
+            const next = new Set(skillSelections[stateKey][choice.id] || []);
+            if (checked) next.add(optionId);
+            else next.delete(optionId);
+            skillSelections[stateKey][choice.id] = [...next];
+            renderSkillChoices();
+          },
+          choice.label || `Escolha ${choice.count} opção(ões).`
+        );
+        for (const id of selected) alreadyChosen.add(id);
+      }
+    }
+    renderNamedChoiceGroups(subclassLanguageChoiceList, subclass?.languageChoices, "subclassLanguages", "Idiomas adicionais");
+    renderNamedChoiceGroups(subclassToolChoiceList, subclass?.toolChoices, "subclassTools", "Proficiência com ferramentas");
+
     const background = getSelectedBackground();
     const backgroundSkills = (background?.skillProficiencies || [])
       .map((id) => catalogs.skills.find((skill) => skill.id === id)?.name)
@@ -569,6 +662,7 @@ export async function startApp() {
       background ? `Antecedente: ${backgroundSkills.join(", ")}` : "Antecedente: ainda não escolhido",
       characterClass ? `Classe: ${skillSelections.classSkills.length}/${characterClass.skillChoices.count} escolhidas` : "Classe: ainda não escolhida",
       raceChoice?.count ? `Raça: ${skillSelections.raceSkills.length}/${raceChoice.count} escolhidas` : (racialFixed.length ? `Raça: ${racialFixed.join(", ")}` : "Raça: sem perícias adicionais automáticas"),
+      ...subclassSkillChoices.map((choice) => `${choice.name}: ${(skillSelections.subclassSkills?.[choice.id] || []).length}/${choice.count}`),
       `Total de perícias distintas: ${total}`
     ];
     skillChoiceSummary.textContent = lines.join(" · ");
@@ -866,7 +960,7 @@ export async function startApp() {
     racialModeSelect.value = "tasha";
     racialAllocations = {};
     advancementChoices = {};
-    skillSelections = { classSkills: [], raceSkills: [], expertise: {} };
+    skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
     raceFeatureChoices = {};
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
     subraceSelect.value = "";
@@ -899,7 +993,10 @@ export async function startApp() {
     skillSelections = {
       classSkills: [...(character.skillSelections?.classSkills || [])],
       raceSkills: [...(character.skillSelections?.raceSkills || [])],
-      expertise: JSON.parse(JSON.stringify(character.skillSelections?.expertise || {}))
+      expertise: JSON.parse(JSON.stringify(character.skillSelections?.expertise || {})),
+      subclassSkills: JSON.parse(JSON.stringify(character.skillSelections?.subclassSkills || {})),
+      subclassLanguages: JSON.parse(JSON.stringify(character.skillSelections?.subclassLanguages || {})),
+      subclassTools: JSON.parse(JSON.stringify(character.skillSelections?.subclassTools || {}))
     };
     raceFeatureChoices = { ...(character.raceFeatureChoices || {}) };
     advancementChoices = JSON.parse(JSON.stringify(character.advancementChoices || {}));
@@ -1260,13 +1357,22 @@ export async function startApp() {
     const racialSkills = catalogs.features
       .filter((feature) => featureIds.has(feature.id))
       .flatMap((feature) => feature.effects?.skillProficiencies || []);
+    const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId && entry.classId === character.classId);
+    const subclassSkillChoices = (subclass?.skillChoices || []).filter((choice) => (choice.level || 1) <= Number(character.level));
+    const subclassSkills = subclassSkillChoices.flatMap((choice) => character.skillSelections?.subclassSkills?.[choice.id] || []);
     const proficient = new Set([
       ...(background?.skillProficiencies || []),
       ...racialSkills,
       ...(character.skillSelections?.classSkills || []),
-      ...(character.skillSelections?.raceSkills || [])
+      ...(character.skillSelections?.raceSkills || []),
+      ...subclassSkills
     ]);
-    const expertise = new Set(Object.values(character.skillSelections?.expertise || {}).filter(Array.isArray).flat());
+    const subclassExpertise = subclassSkillChoices.filter((choice) => choice.expertise)
+      .flatMap((choice) => character.skillSelections?.subclassSkills?.[choice.id] || []);
+    const expertise = new Set([
+      ...Object.values(character.skillSelections?.expertise || {}).filter(Array.isArray).flat(),
+      ...subclassExpertise
+    ]);
     const level = Number(character.level);
     const proficiencyBonus = Number.isInteger(character.proficiencyBonus)
       ? character.proficiencyBonus
@@ -1341,6 +1447,9 @@ export async function startApp() {
     advancementChoices = {};
     skillSelections.classSkills = [];
     skillSelections.expertise = {};
+    skillSelections.subclassSkills = {};
+    skillSelections.subclassLanguages = {};
+    skillSelections.subclassTools = {};
     renderClassProgression(false);
     updateHitDieFromClass();
     renderSkillChoices();
@@ -1606,7 +1715,7 @@ export async function startApp() {
         recovery: characterClass?.spellcasting?.recovery || selectedSubclass?.spellcasting?.recovery || previous?.spellSlots?.recovery || "long"
       },
       createdAt: previous?.createdAt || new Date().toISOString(),
-      schemaVersion: 7
+      schemaVersion: 8
     };
 
     const before = characters;
