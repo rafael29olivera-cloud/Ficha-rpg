@@ -2371,6 +2371,46 @@
       "level": 10,
       "description": "Artífice: Adepto de Itens Mágicos.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "alchemist-level-9",
+      "name": "Reagentes Restauradores",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "alchemist",
+      "level": 9,
+      "description": "Pode incorporar benefícios restauradores aos elixires e aprimorar a recuperação.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "armorer-level-9",
+      "name": "Modificações na Armadura",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "armorer",
+      "level": 9,
+      "description": "Aumenta a quantidade de infusões especiais aplicadas à Armadura Arcana.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artillerist-level-9",
+      "name": "Canhão Explosivo",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "artillerist",
+      "level": 9,
+      "description": "Aprimora o Canhão Místico e permite fazê-lo explodir em uma descarga de energia.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "battle-smith-level-9",
+      "name": "Defensor Aprimorado",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "battle-smith",
+      "level": 9,
+      "description": "O Defensor de Aço recebe melhorias de combate e pode proteger seus aliados com maior eficácia.",
+      "source": "Tasha's Cauldron of Everything"
     }
   ],
   "entryFields": {
