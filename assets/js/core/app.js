@@ -40,6 +40,13 @@ export async function startApp() {
   const subraceSelect = document.querySelector("#character-subrace");
   const subraceHint = document.querySelector("#subrace-hint");
   const classSelect = document.querySelector("#character-class");
+  const backgroundSelect = document.querySelector("#character-background");
+  const racialFeaturePanel = document.querySelector("#racial-feature-panel");
+  const racialFeatureList = document.querySelector("#racial-feature-list");
+  const skillChoiceList = document.querySelector("#skill-choice-list");
+  const skillChoiceSummary = document.querySelector("#skill-choice-summary");
+  const expertiseChoiceList = document.querySelector("#expertise-choice-list");
+  const classFeatureChoiceList = document.querySelector("#class-feature-choice-list");
   const subclassField = document.querySelector("#subclass-field");
   const subclassSelect = document.querySelector("#character-subclass");
   const subclassHint = document.querySelector("#subclass-hint");
@@ -110,7 +117,8 @@ export async function startApp() {
 
   const requiredElements = [
     form, nameInput, levelInput, raceSelect, subraceField, subraceSelect, subraceHint,
-    classSelect, subclassField, subclassSelect, subclassHint, progressionPanel, progressionHelp, asiChoiceList, progressionLevels, hitDieDisplay, maxHpInput, currentHpInput, feedback, savedContainer,
+    classSelect, backgroundSelect, racialFeaturePanel, racialFeatureList, skillChoiceList, skillChoiceSummary, expertiseChoiceList, classFeatureChoiceList,
+    subclassField, subclassSelect, subclassHint, progressionPanel, progressionHelp, asiChoiceList, progressionLevels, hitDieDisplay, maxHpInput, currentHpInput, feedback, savedContainer,
     pointRemainingOutput, racialModeSelect, racialChoicesContainer, racialBonusSummary,
     ...Object.values(pointCostOutputs),
     savedCount, proficiencyOutput, editModeButton, playModeButton, editorView, playView,
@@ -124,11 +132,14 @@ export async function startApp() {
   const catalogs = await loadCatalogs();
   fillSelect(raceSelect, catalogs.races, "Catálogo de raças ainda não preenchido");
   fillSelect(classSelect, catalogs.classes, "Catálogo de classes ainda não preenchido");
+  fillSelect(backgroundSelect, catalogs.backgrounds, "Catálogo de antecedentes ainda não preenchido", "Escolha um antecedente");
 
   let characters = loadCharacters();
   let editingCharacterId = null;
   let racialAllocations = {};
   let advancementChoices = {};
+  let skillSelections = { classSkills: [], raceSkills: [], expertise: {} };
+  let raceFeatureChoices = {};
   let availableSpellsForCharacter = [];
   let selectedCharacterId = null;
 
@@ -341,6 +352,292 @@ export async function startApp() {
       : "A escolha de uma sub-raça é opcional para esta raça.";
   }
 
+
+  function getSelectedBackground() {
+    return catalogs.backgrounds.find((entry) => entry.id === backgroundSelect.value) || null;
+  }
+
+  function getSelectedRaceFeatures() {
+    const ids = new Set([
+      ...(getSelectedRace()?.featureIds || []),
+      ...(getSelectedSubrace()?.featureIds || [])
+    ]);
+    return catalogs.features.filter((feature) => ids.has(feature.id));
+  }
+
+  function getAutomaticSkillProficiencies() {
+    const background = getSelectedBackground();
+    const racial = getSelectedRaceFeatures().flatMap((feature) => feature.effects?.skillProficiencies || []);
+    return new Set([...(background?.skillProficiencies || []), ...racial]);
+  }
+
+  function getCharacterSkillProficiencies() {
+    const automatic = getAutomaticSkillProficiencies();
+    return new Set([
+      ...automatic,
+      ...(skillSelections.classSkills || []),
+      ...(skillSelections.raceSkills || [])
+    ]);
+  }
+
+  function createSkillCheckboxGroup(container, titleText, skills, count, selectedIds, onChange, helpText = "") {
+    const card = document.createElement("section");
+    card.className = "skill-choice-card";
+    const heading = document.createElement("h4");
+    heading.textContent = titleText;
+    const countText = document.createElement("span");
+    countText.className = "skill-choice-count";
+    countText.textContent = `${selectedIds.length}/${count} escolhidas`;
+    const header = document.createElement("div");
+    header.className = "skill-choice-heading";
+    header.append(heading, countText);
+    card.append(header);
+    if (helpText) {
+      const help = document.createElement("p");
+      help.className = "field-hint";
+      help.textContent = helpText;
+      card.append(help);
+    }
+    const grid = document.createElement("div");
+    grid.className = "skill-checkbox-grid";
+    for (const skill of skills) {
+      const label = document.createElement("label");
+      label.className = "skill-checkbox";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = skill.id;
+      input.checked = selectedIds.includes(skill.id);
+      input.disabled = !input.checked && selectedIds.length >= count;
+      input.addEventListener("change", () => onChange(skill.id, input.checked));
+      const text = document.createElement("span");
+      text.textContent = skill.name;
+      const ability = document.createElement("small");
+      const abilityLabels = { strength: "Força", dexterity: "Destreza", constitution: "Constituição", intelligence: "Inteligência", wisdom: "Sabedoria", charisma: "Carisma" };
+      ability.textContent = abilityLabels[skill.ability] || "";
+      label.append(input, text, ability);
+      grid.append(label);
+    }
+    card.append(grid);
+    container.append(card);
+  }
+
+  function renderExpertiseChoices(characterClass, level) {
+    expertiseChoiceList.replaceChildren();
+    const milestones = (characterClass?.expertiseChoices || []).filter((item) => item.level <= level);
+    if (!milestones.length) return;
+    const proficient = getCharacterSkillProficiencies();
+    const used = new Set();
+    for (const milestone of milestones) {
+      const saved = Array.isArray(skillSelections.expertise?.[milestone.id])
+        ? skillSelections.expertise[milestone.id].filter((id) => proficient.has(id) && !used.has(id))
+        : [];
+      skillSelections.expertise[milestone.id] = saved;
+      const options = catalogs.skills.filter((skill) => proficient.has(skill.id) && (!used.has(skill.id) || saved.includes(skill.id)));
+      createSkillCheckboxGroup(
+        expertiseChoiceList,
+        `Nível ${milestone.level} · ${milestone.name}`,
+        options,
+        milestone.count,
+        saved,
+        (skillId, checked) => {
+          const next = new Set(skillSelections.expertise[milestone.id] || []);
+          if (checked) next.add(skillId);
+          else next.delete(skillId);
+          skillSelections.expertise[milestone.id] = [...next];
+          renderExpertiseChoices(characterClass, level);
+        },
+        "Escolha entre as perícias nas quais já possui proficiência. A Especialização dobra o bônus de proficiência nesses testes."
+      );
+      for (const id of saved) used.add(id);
+    }
+  }
+
+  function renderSkillChoices() {
+    skillChoiceList.replaceChildren();
+    const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value) || null;
+    const race = getSelectedRace();
+    const level = Number(levelInput.value);
+    const automatic = getAutomaticSkillProficiencies();
+
+    if (characterClass?.skillChoices) {
+      const count = characterClass.skillChoices.count;
+      let options = (characterClass.skillChoices.options || [])
+        .map((id) => catalogs.skills.find((skill) => skill.id === id))
+        .filter((skill) => skill && !automatic.has(skill.id));
+      if (options.length < count) {
+        const existing = new Set(options.map((skill) => skill.id));
+        options = [...options, ...catalogs.skills.filter((skill) => !automatic.has(skill.id) && !existing.has(skill.id))];
+      }
+      const optionIds = new Set(options.map((skill) => skill.id));
+      skillSelections.classSkills = (skillSelections.classSkills || []).filter((id) => optionIds.has(id)).slice(0, count);
+      createSkillCheckboxGroup(
+        skillChoiceList,
+        `Perícias da classe · ${characterClass.name}`,
+        options,
+        count,
+        skillSelections.classSkills,
+        (skillId, checked) => {
+          const next = new Set(skillSelections.classSkills);
+          if (checked) next.add(skillId);
+          else next.delete(skillId);
+          skillSelections.classSkills = [...next];
+          renderSkillChoices();
+        },
+        `Escolha ${count} perícia(s) entre as opções da classe. As perícias já recebidas pelo antecedente ou pela raça não podem ser escolhidas novamente.`
+      );
+    } else {
+      const empty = document.createElement("p");
+      empty.className = "field-hint";
+      empty.textContent = "Escolha uma classe para ver as perícias disponíveis.";
+      skillChoiceList.append(empty);
+    }
+
+    const raceChoice = race?.skillChoices;
+    if (raceChoice?.count) {
+      const available = raceChoice.options === "all"
+        ? catalogs.skills
+        : catalogs.skills.filter((skill) => (raceChoice.options || []).includes(skill.id));
+      const blocked = new Set([...automatic, ...skillSelections.classSkills]);
+      const options = available.filter((skill) => !blocked.has(skill.id));
+      const validIds = new Set(options.map((skill) => skill.id));
+      skillSelections.raceSkills = (skillSelections.raceSkills || []).filter((id) => validIds.has(id)).slice(0, raceChoice.count);
+      createSkillCheckboxGroup(
+        skillChoiceList,
+        `Perícias adicionais da raça · ${race.name}`,
+        options,
+        raceChoice.count,
+        skillSelections.raceSkills,
+        (skillId, checked) => {
+          const next = new Set(skillSelections.raceSkills);
+          if (checked) next.add(skillId);
+          else next.delete(skillId);
+          skillSelections.raceSkills = [...next];
+          renderSkillChoices();
+        },
+        raceChoice.label || `Escolha ${raceChoice.count} perícia(s) adicionais.`
+      );
+    }
+
+    const background = getSelectedBackground();
+    const backgroundSkills = (background?.skillProficiencies || [])
+      .map((id) => catalogs.skills.find((skill) => skill.id === id)?.name)
+      .filter(Boolean);
+    const racialFixed = [...automatic].filter((id) => !(background?.skillProficiencies || []).includes(id))
+      .map((id) => catalogs.skills.find((skill) => skill.id === id)?.name).filter(Boolean);
+    const total = getCharacterSkillProficiencies().size;
+    const lines = [
+      background ? `Antecedente: ${backgroundSkills.join(", ")}` : "Antecedente: ainda não escolhido",
+      characterClass ? `Classe: ${skillSelections.classSkills.length}/${characterClass.skillChoices.count} escolhidas` : "Classe: ainda não escolhida",
+      raceChoice?.count ? `Raça: ${skillSelections.raceSkills.length}/${raceChoice.count} escolhidas` : (racialFixed.length ? `Raça: ${racialFixed.join(", ")}` : "Raça: sem perícias adicionais automáticas"),
+      `Total de perícias distintas: ${total}`
+    ];
+    skillChoiceSummary.textContent = lines.join(" · ");
+    renderExpertiseChoices(characterClass, level);
+  }
+
+  function renderRacialFeatures() {
+    const features = getSelectedRaceFeatures();
+    racialFeatureList.replaceChildren();
+    racialFeaturePanel.hidden = features.length === 0;
+    const level = Number(levelInput.value);
+    for (const feature of features) {
+      const card = document.createElement("article");
+      card.className = "racial-feature-card";
+      const title = document.createElement("h4");
+      title.textContent = feature.name;
+      const description = document.createElement("p");
+      description.textContent = feature.description || "Característica racial cadastrada.";
+      card.append(title, description);
+      const skillEffects = feature.effects?.skillProficiencies || [];
+      if (skillEffects.length) {
+        const skillNames = skillEffects.map((id) => catalogs.skills.find((skill) => skill.id === id)?.name || id);
+        const note = document.createElement("small");
+        note.textContent = `Proficiência automática: ${skillNames.join(", ")}.`;
+        card.append(note);
+      }
+      for (const choice of feature.choices || []) {
+        const field = document.createElement("div");
+        field.className = "field";
+        const label = document.createElement("label");
+        label.textContent = choice.label || "Escolha uma opção";
+        const select = document.createElement("select");
+        const availableFromLevel = choice.availableFromLevel || 1;
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = level >= availableFromLevel ? "Escolha uma opção" : `Disponível no nível ${availableFromLevel}`;
+        select.append(placeholder);
+        for (const optionEntry of choice.options || []) {
+          const option = document.createElement("option");
+          option.value = optionEntry.id;
+          option.textContent = optionEntry.name;
+          select.append(option);
+        }
+        select.value = raceFeatureChoices[choice.id] || "";
+        select.disabled = level < availableFromLevel;
+        select.required = level >= availableFromLevel;
+        select.addEventListener("change", () => {
+          raceFeatureChoices[choice.id] = select.value;
+        });
+        field.append(label, select);
+        const chosen = (choice.options || []).find((item) => item.id === select.value);
+        if (chosen?.description) {
+          const detail = document.createElement("small");
+          detail.textContent = chosen.description;
+          field.append(detail);
+        }
+        card.append(field);
+      }
+      racialFeatureList.append(card);
+    }
+  }
+
+  function renderClassFeatureChoices(characterClass, level) {
+    classFeatureChoiceList.replaceChildren();
+    const choices = getAvailableClassChoices(characterClass, level)
+      .filter((choice) => choice.type === "feature-choice");
+    for (const choice of choices) {
+      const unlockedLevel = choice.unlockedAtLevel;
+      const saved = advancementChoices[unlockedLevel] || {};
+      const selections = saved.featureChoices || {};
+      const card = document.createElement("article");
+      card.className = "feature-choice-card";
+      const title = document.createElement("h4");
+      title.textContent = `Nível ${unlockedLevel} · ${choice.name}`;
+      const field = document.createElement("div");
+      field.className = "field";
+      const label = document.createElement("label");
+      label.textContent = "Escolha sua opção";
+      const select = document.createElement("select");
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Selecione uma opção";
+      select.append(placeholder);
+      for (const optionEntry of choice.options || []) {
+        const option = document.createElement("option");
+        option.value = optionEntry.id;
+        option.textContent = optionEntry.name;
+        select.append(option);
+      }
+      select.value = selections[choice.id] || "";
+      select.required = choice.required !== false;
+      select.addEventListener("change", () => {
+        const current = advancementChoices[unlockedLevel] || {};
+        advancementChoices[unlockedLevel] = {
+          ...current,
+          featureChoices: { ...(current.featureChoices || {}), [choice.id]: select.value }
+        };
+      });
+      field.append(label, select);
+      card.append(title, field);
+      const description = document.createElement("p");
+      description.className = "field-hint";
+      const selectedOption = (choice.options || []).find((option) => option.id === select.value);
+      description.textContent = selectedOption?.description || "Escolha a opção que seu personagem recebeu nesta característica.";
+      card.append(description);
+      classFeatureChoiceList.append(card);
+    }
+  }
+
   function renderASIChoices(characterClass, level) {
     asiChoiceList.replaceChildren();
     const choices = getAvailableClassChoices(characterClass, level)
@@ -432,6 +729,7 @@ export async function startApp() {
       progressionPanel.hidden = true;
       progressionLevels.replaceChildren();
       asiChoiceList.replaceChildren();
+      classFeatureChoiceList.replaceChildren();
       return;
     }
 
@@ -456,7 +754,7 @@ export async function startApp() {
 
     const selectedSubclass = options.find((entry) => entry.id === subclassSelect.value) || null;
     progressionPanel.hidden = false;
-    progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}.`;
+    progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}. Armaduras: ${(characterClass.armorProficiencies || []).join(", ") || "nenhuma"}. Armas: ${(characterClass.weaponProficiencies || []).join(", ") || "nenhuma"}. Ferramentas: ${(characterClass.toolProficiencies || []).join(", ") || "nenhuma"}.`;
 
     const classFeatures = getUnlockedFeatures(characterClass, level, catalogs.features);
     const subclassFeatures = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features);
@@ -493,6 +791,7 @@ export async function startApp() {
       progressionLevels.prepend(note);
     }
     renderASIChoices(characterClass, level);
+    renderClassFeatureChoices(characterClass, level);
   }
 
   function updateHitDieFromClass() {
@@ -510,13 +809,17 @@ export async function startApp() {
     racialModeSelect.value = "tasha";
     racialAllocations = {};
     advancementChoices = {};
+    skillSelections = { classSkills: [], raceSkills: [], expertise: {} };
+    raceFeatureChoices = {};
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
     subraceSelect.value = "";
     subclassSelect.value = "";
     updateSubraceOptions();
     renderRacialBonusControls();
+    renderRacialFeatures();
     updateHitDieFromClass();
     renderClassProgression(false);
+    renderSkillChoices();
     updateDerivedStats();
     saveButton.textContent = "Salvar personagem";
     cancelEditButton.hidden = true;
@@ -535,6 +838,13 @@ export async function startApp() {
     updateSubraceOptions();
     subraceSelect.value = character.subraceId || "";
     classSelect.value = character.classId || "";
+    backgroundSelect.value = character.backgroundId || "";
+    skillSelections = {
+      classSkills: [...(character.skillSelections?.classSkills || [])],
+      raceSkills: [...(character.skillSelections?.raceSkills || [])],
+      expertise: JSON.parse(JSON.stringify(character.skillSelections?.expertise || {}))
+    };
+    raceFeatureChoices = { ...(character.raceFeatureChoices || {}) };
     advancementChoices = JSON.parse(JSON.stringify(character.advancementChoices || {}));
     subclassSelect.value = "";
     renderClassProgression(false);
@@ -549,7 +859,10 @@ export async function startApp() {
       abilityInputs[abilityId].value = String(savedBaseScore);
     }
     renderRacialBonusControls(true);
+    renderRacialFeatures();
     updateHitDieFromClass();
+    renderClassProgression(true);
+    renderSkillChoices();
     updateDerivedStats();
     saveButton.textContent = "Salvar alterações";
     cancelEditButton.hidden = false;
@@ -922,22 +1235,36 @@ export async function startApp() {
   classSelect.addEventListener("change", () => {
     subclassSelect.value = "";
     advancementChoices = {};
+    skillSelections.classSkills = [];
+    skillSelections.expertise = {};
     renderClassProgression(false);
     updateHitDieFromClass();
+    renderSkillChoices();
     updateDerivedStats();
   });
   subclassSelect.addEventListener("change", () => {
     renderClassProgression(true);
+    renderSkillChoices();
     updateDerivedStats();
   });
   raceSelect.addEventListener("change", () => {
     updateSubraceOptions();
+    skillSelections.raceSkills = [];
+    raceFeatureChoices = {};
     renderRacialBonusControls();
+    renderRacialFeatures();
+    renderSkillChoices();
     updateDerivedStats();
   });
   subraceSelect.addEventListener("change", () => {
+    raceFeatureChoices = {};
     renderRacialBonusControls();
+    renderRacialFeatures();
+    renderSkillChoices();
     updateDerivedStats();
+  });
+  backgroundSelect.addEventListener("change", () => {
+    renderSkillChoices();
   });
   racialModeSelect.addEventListener("change", () => {
     renderRacialBonusControls();
@@ -977,6 +1304,8 @@ export async function startApp() {
   });
   levelInput.addEventListener("input", () => {
     renderClassProgression(true);
+    renderRacialFeatures();
+    renderSkillChoices();
     updateDerivedStats();
   });
 
@@ -988,6 +1317,7 @@ export async function startApp() {
     const raceSubraces = race ? getSubracesForRace(race, catalogs.subraces) : [];
     const selectedSubrace = raceSubraces.find((entry) => entry.id === subraceSelect.value);
     const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value);
+    const background = getSelectedBackground();
     const selectedSubclass = catalogs.subclasses.find((entry) => entry.id === subclassSelect.value && entry.classId === characterClass?.id) || null;
     const baseAbilityScores = getBaseAbilityScores();
     const pointValidation = validatePointBuyScores(baseAbilityScores);
@@ -1001,6 +1331,18 @@ export async function startApp() {
     const finalScoreValidation = validateFinalAbilityScores(abilityScores);
     const asiChoices = getAvailableClassChoices(characterClass, level)
       .filter((choice) => choice.type === "ability-score-improvement");
+    const incompleteClassChoice = getAvailableClassChoices(characterClass, level).find((choice) =>
+      choice.type === "feature-choice" && choice.required !== false && !advancementChoices[choice.unlockedAtLevel]?.featureChoices?.[choice.id]
+    );
+    const incompleteExpertise = (characterClass?.expertiseChoices || []).find((milestone) =>
+      milestone.level <= level && (skillSelections.expertise?.[milestone.id] || []).length !== milestone.count
+    );
+    const expectedClassSkills = characterClass?.skillChoices?.count || 0;
+    const expectedRaceSkills = getSelectedRace()?.skillChoices?.count || 0;
+    const incompleteRaceChoice = expectedRaceSkills > 0 && (skillSelections.raceSkills || []).length !== expectedRaceSkills;
+    const incompleteRaceFeature = getSelectedRaceFeatures().flatMap((feature) => feature.choices || []).find((choice) =>
+      (choice.availableFromLevel || 1) <= level && !raceFeatureChoices[choice.id]
+    );
     const incompleteASI = asiChoices.find((choice) => {
       const selection = advancementChoices[choice.unlockedAtLevel];
       if (selection?.type === "asi") return !Array.isArray(selection.abilities) || selection.abilities.length !== 2 || selection.abilities.some((id) => !ABILITIES.some((ability) => ability.id === id));
@@ -1020,6 +1362,12 @@ export async function startApp() {
       levelInput.focus();
       return;
     }
+    if (!background) {
+      feedback.textContent = "Escolha um antecedente para receber as duas perícias correspondentes.";
+      feedback.className = "feedback error";
+      backgroundSelect.focus();
+      return;
+    }
     if (!pointValidation.valid) {
       feedback.textContent = pointValidation.reason || "Confira a compra de pontos de atributo.";
       feedback.className = "feedback error";
@@ -1029,6 +1377,36 @@ export async function startApp() {
       feedback.textContent = `Escolha uma subclasse para ${characterClass.name}; ela é liberada no nível ${characterClass.subclassSelectionLevel || 3}.`;
       feedback.className = "feedback error";
       subclassSelect.focus();
+      return;
+    }
+    if (characterClass && skillSelections.classSkills.length !== expectedClassSkills) {
+      feedback.textContent = `Escolha ${expectedClassSkills} perícia(s) da classe.`;
+      feedback.className = "feedback error";
+      skillChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteRaceChoice) {
+      feedback.textContent = `Escolha ${expectedRaceSkills} perícia(s) adicionais da raça.`;
+      feedback.className = "feedback error";
+      skillChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteExpertise) {
+      feedback.textContent = `Complete a Especialização liberada no nível ${incompleteExpertise.level}: escolha ${incompleteExpertise.count} perícias já treinadas.`;
+      feedback.className = "feedback error";
+      expertiseChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteClassChoice) {
+      feedback.textContent = `Escolha uma opção para ${incompleteClassChoice.name} (nível ${incompleteClassChoice.unlockedAtLevel}).`;
+      feedback.className = "feedback error";
+      classFeatureChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteRaceFeature) {
+      feedback.textContent = "Complete a escolha da característica racial antes de salvar.";
+      feedback.className = "feedback error";
+      racialFeaturePanel.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteASI) {
@@ -1099,6 +1477,10 @@ export async function startApp() {
       racialAbilityBonuses: racialResult.bonuses,
       raceId: race?.id || "",
       raceName: race?.name || "",
+      raceFeatureChoices: { ...raceFeatureChoices },
+      backgroundId: background?.id || "",
+      backgroundName: background?.name || "",
+      skillSelections: JSON.parse(JSON.stringify(skillSelections)),
       subraceId: selectedSubrace?.id || "",
       subraceName: selectedSubrace?.name || "",
       classId: characterClass?.id || "",
@@ -1120,7 +1502,7 @@ export async function startApp() {
         recovery: characterClass?.spellcasting?.recovery || selectedSubclass?.spellcasting?.recovery || previous?.spellSlots?.recovery || "long"
       },
       createdAt: previous?.createdAt || new Date().toISOString(),
-      schemaVersion: 6
+      schemaVersion: 7
     };
 
     const before = characters;
@@ -1210,7 +1592,9 @@ export async function startApp() {
 
   updateHitDieFromClass();
   renderRacialBonusControls();
+  renderRacialFeatures();
   renderClassProgression(false);
+  renderSkillChoices();
   refreshList();
   updateDerivedStats();
   renderGame();
