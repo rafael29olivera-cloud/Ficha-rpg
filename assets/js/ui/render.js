@@ -45,7 +45,10 @@ export function renderSavedCharacters(container, characters, onEdit, onPlay, onD
       ? `${character.raceName} · ${character.subraceName}`
       : (character.raceName || "Raça não definida");
     const summary = document.createElement("small");
-    summary.textContent = `Nível ${character.level} · ${ancestry} · ${character.className || "Classe não definida"}`;
+    const classSummary = character.subclassName
+      ? `${character.className} · ${character.subclassName}`
+      : (character.className || "Classe não definida");
+    summary.textContent = `Nível ${character.level} · ${ancestry} · ${classSummary}`;
     details.append(name, summary);
 
     const abilityText = formatAbilitySummary(character.abilityScores);
