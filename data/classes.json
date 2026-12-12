@@ -213,7 +213,11 @@
         "Armas simples",
         "Armas marciais"
       ],
-      "toolProficiencies": []
+      "toolProficiencies": [],
+      "savingThrowProficiencyLabels": [
+        "Força",
+        "Constituição"
+      ]
     },
     {
       "id": "bard",
@@ -609,6 +613,10 @@
           "id": "bard-expertise-10",
           "name": "Especialização adicional"
         }
+      ],
+      "savingThrowProficiencyLabels": [
+        "Destreza",
+        "Carisma"
       ]
     },
     {
@@ -974,7 +982,11 @@
       "weaponProficiencies": [
         "Armas simples"
       ],
-      "toolProficiencies": []
+      "toolProficiencies": [],
+      "savingThrowProficiencyLabels": [
+        "Sabedoria",
+        "Carisma"
+      ]
     },
     {
       "id": "druid",
@@ -1353,6 +1365,10 @@
       ],
       "toolProficiencies": [
         "Kit de herbalismo"
+      ],
+      "savingThrowProficiencyLabels": [
+        "Inteligência",
+        "Sabedoria"
       ]
     },
     {
@@ -1580,7 +1596,11 @@
         "Armas simples",
         "Armas marciais"
       ],
-      "toolProficiencies": []
+      "toolProficiencies": [],
+      "savingThrowProficiencyLabels": [
+        "Força",
+        "Constituição"
+      ]
     },
     {
       "id": "monk",
@@ -1789,7 +1809,11 @@
         "Espadas curtas"
       ],
       "toolProficiencies": [
-        "Uma ferramenta ou instrumento à escolha (tradição do monastério)"
+        "Uma ferramenta de artesão ou um instrumento musical à escolha"
+      ],
+      "savingThrowProficiencyLabels": [
+        "Força",
+        "Destreza"
       ]
     },
     {
@@ -2106,7 +2130,11 @@
         "Armas simples",
         "Armas marciais"
       ],
-      "toolProficiencies": []
+      "toolProficiencies": [],
+      "savingThrowProficiencyLabels": [
+        "Sabedoria",
+        "Carisma"
+      ]
     },
     {
       "id": "ranger",
@@ -2425,7 +2453,11 @@
         "Armas simples",
         "Armas marciais"
       ],
-      "toolProficiencies": []
+      "toolProficiencies": [],
+      "savingThrowProficiencyLabels": [
+        "Força",
+        "Destreza"
+      ]
     },
     {
       "id": "rogue",
@@ -2666,6 +2698,10 @@
           "id": "rogue-expertise-6",
           "name": "Especialização adicional"
         }
+      ],
+      "savingThrowProficiencyLabels": [
+        "Destreza",
+        "Inteligência"
       ]
     },
     {
@@ -3032,7 +3068,11 @@
         "Bordão",
         "Besta leve"
       ],
-      "toolProficiencies": []
+      "toolProficiencies": [],
+      "savingThrowProficiencyLabels": [
+        "Constituição",
+        "Carisma"
+      ]
     },
     {
       "id": "warlock",
@@ -3334,7 +3374,11 @@
       "weaponProficiencies": [
         "Armas simples"
       ],
-      "toolProficiencies": []
+      "toolProficiencies": [],
+      "savingThrowProficiencyLabels": [
+        "Sabedoria",
+        "Carisma"
+      ]
     },
     {
       "id": "wizard",
@@ -3700,7 +3744,11 @@
         "Bordão",
         "Besta leve"
       ],
-      "toolProficiencies": []
+      "toolProficiencies": [],
+      "savingThrowProficiencyLabels": [
+        "Inteligência",
+        "Sabedoria"
+      ]
     },
     {
       "id": "artificer",
@@ -4023,6 +4071,10 @@
         "Ferramentas de ladrão",
         "Ferramentas de funileiro",
         "Um tipo de ferramenta de artesão à escolha"
+      ],
+      "savingThrowProficiencyLabels": [
+        "Constituição",
+        "Inteligência"
       ]
     }
   ],
