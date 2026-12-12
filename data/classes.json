@@ -203,7 +203,17 @@
         12,
         16,
         19
-      ]
+      ],
+      "armorProficiencies": [
+        "Armaduras leves",
+        "Armaduras médias",
+        "Escudos"
+      ],
+      "weaponProficiencies": [
+        "Armas simples",
+        "Armas marciais"
+      ],
+      "toolProficiencies": []
     },
     {
       "id": "bard",
@@ -572,6 +582,33 @@
         12,
         16,
         19
+      ],
+      "armorProficiencies": [
+        "Armaduras leves"
+      ],
+      "weaponProficiencies": [
+        "Armas simples",
+        "Besta de mão",
+        "Espada longa",
+        "Rapieira",
+        "Espada curta"
+      ],
+      "toolProficiencies": [
+        "Três instrumentos musicais à escolha"
+      ],
+      "expertiseChoices": [
+        {
+          "level": 3,
+          "count": 2,
+          "id": "bard-expertise-3",
+          "name": "Especialização"
+        },
+        {
+          "level": 10,
+          "count": 2,
+          "id": "bard-expertise-10",
+          "name": "Especialização adicional"
+        }
       ]
     },
     {
@@ -928,7 +965,16 @@
         12,
         16,
         19
-      ]
+      ],
+      "armorProficiencies": [
+        "Armaduras leves",
+        "Armaduras médias",
+        "Escudos"
+      ],
+      "weaponProficiencies": [
+        "Armas simples"
+      ],
+      "toolProficiencies": []
     },
     {
       "id": "druid",
@@ -1287,6 +1333,26 @@
         12,
         16,
         19
+      ],
+      "armorProficiencies": [
+        "Armaduras leves",
+        "Armaduras médias",
+        "Escudos (não metálicos)"
+      ],
+      "weaponProficiencies": [
+        "Clava",
+        "Adaga",
+        "Dardo",
+        "Azagaia",
+        "Maça",
+        "Bordão",
+        "Cimitarra",
+        "Foice",
+        "Funda",
+        "Lança"
+      ],
+      "toolProficiencies": [
+        "Kit de herbalismo"
       ]
     },
     {
@@ -1505,7 +1571,16 @@
         14,
         16,
         19
-      ]
+      ],
+      "armorProficiencies": [
+        "Todas as armaduras",
+        "Escudos"
+      ],
+      "weaponProficiencies": [
+        "Armas simples",
+        "Armas marciais"
+      ],
+      "toolProficiencies": []
     },
     {
       "id": "monk",
@@ -1707,6 +1782,14 @@
         12,
         16,
         19
+      ],
+      "armorProficiencies": [],
+      "weaponProficiencies": [
+        "Armas simples",
+        "Espadas curtas"
+      ],
+      "toolProficiencies": [
+        "Uma ferramenta ou instrumento à escolha (tradição do monastério)"
       ]
     },
     {
@@ -2014,7 +2097,16 @@
         12,
         16,
         19
-      ]
+      ],
+      "armorProficiencies": [
+        "Todas as armaduras",
+        "Escudos"
+      ],
+      "weaponProficiencies": [
+        "Armas simples",
+        "Armas marciais"
+      ],
+      "toolProficiencies": []
     },
     {
       "id": "ranger",
@@ -2323,7 +2415,17 @@
         12,
         16,
         19
-      ]
+      ],
+      "armorProficiencies": [
+        "Armaduras leves",
+        "Armaduras médias",
+        "Escudos"
+      ],
+      "weaponProficiencies": [
+        "Armas simples",
+        "Armas marciais"
+      ],
+      "toolProficiencies": []
     },
     {
       "id": "rogue",
@@ -2537,6 +2639,33 @@
         12,
         16,
         19
+      ],
+      "armorProficiencies": [
+        "Armaduras leves"
+      ],
+      "weaponProficiencies": [
+        "Armas simples",
+        "Besta de mão",
+        "Espada longa",
+        "Rapieira",
+        "Espada curta"
+      ],
+      "toolProficiencies": [
+        "Ferramentas de ladrão"
+      ],
+      "expertiseChoices": [
+        {
+          "level": 1,
+          "count": 2,
+          "id": "rogue-expertise-1",
+          "name": "Especialização"
+        },
+        {
+          "level": 6,
+          "count": 2,
+          "id": "rogue-expertise-6",
+          "name": "Especialização adicional"
+        }
       ]
     },
     {
@@ -2894,7 +3023,16 @@
         12,
         16,
         19
-      ]
+      ],
+      "armorProficiencies": [],
+      "weaponProficiencies": [
+        "Adaga",
+        "Dardo",
+        "Funda",
+        "Bordão",
+        "Besta leve"
+      ],
+      "toolProficiencies": []
     },
     {
       "id": "warlock",
@@ -3189,7 +3327,14 @@
         12,
         16,
         19
-      ]
+      ],
+      "armorProficiencies": [
+        "Armaduras leves"
+      ],
+      "weaponProficiencies": [
+        "Armas simples"
+      ],
+      "toolProficiencies": []
     },
     {
       "id": "wizard",
@@ -3546,7 +3691,16 @@
         12,
         16,
         19
-      ]
+      ],
+      "armorProficiencies": [],
+      "weaponProficiencies": [
+        "Adaga",
+        "Dardo",
+        "Funda",
+        "Bordão",
+        "Besta leve"
+      ],
+      "toolProficiencies": []
     },
     {
       "id": "artificer",
@@ -3856,6 +4010,19 @@
         12,
         16,
         19
+      ],
+      "armorProficiencies": [
+        "Armaduras leves",
+        "Armaduras médias",
+        "Escudos"
+      ],
+      "weaponProficiencies": [
+        "Armas simples"
+      ],
+      "toolProficiencies": [
+        "Ferramentas de ladrão",
+        "Ferramentas de funileiro",
+        "Um tipo de ferramenta de artesão à escolha"
       ]
     }
   ],
