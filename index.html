@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171923">
+  <meta name="description" content="Ficha de personagem de RPG modular e expansível.">
+  <title>Ficha RPG</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Página inicial da Ficha RPG">
+      <span class="brand-mark">R</span>
+      <span>FICHA RPG</span>
+    </a>
+    <span class="header-tag">Projeto em construção</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow">PERSONAGEM • AVENTURA • PROGRESSÃO</p>
+      <h1>Sua próxima aventura começa aqui.</h1>
+      <p class="intro-copy">Uma ficha modular: interface, regras e conteúdo ficam separados para que o projeto possa crescer sem apagar o que já existe.</p>
+    </section>
+
+    <section class="content-grid" aria-label="Área de personagens">
+      <section class="panel editor-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">NOVA FICHA</p>
+            <h2>Dados do personagem</h2>
+          </div>
+          <span class="step-indicator">01 / BASE</span>
+        </div>
+
+        <form id="character-form">
+          <div class="field">
+            <label for="character-name">Nome do personagem</label>
+            <input id="character-name" name="name" type="text" maxlength="80" placeholder="Como seu personagem se chama?" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="character-level">Nível</label>
+              <input id="character-level" name="level" type="number" min="1" max="20" value="1" required>
+            </div>
+            <div class="field">
+              <label for="character-race">Raça</label>
+              <select id="character-race" name="raceId">
+                <option value="">Carregando catálogo...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="character-class">Classe</label>
+            <select id="character-class" name="classId">
+              <option value="">Carregando catálogo...</option>
+            </select>
+          </div>
+
+          <p class="field-hint">Os catálogos estão preparados, mas ainda não receberam as opções e regras oficiais. Nenhuma habilidade foi removida ou substituída: o conteúdo será cadastrado em arquivos próprios.</p>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Salvar personagem</button>
+            <span id="form-feedback" class="feedback" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel saved-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SEUS PERSONAGENS</p>
+            <h2>Fichas salvas</h2>
+          </div>
+          <span id="saved-count" class="count-pill">0</span>
+        </div>
+        <div id="saved-characters" class="saved-list">
+          <p class="empty-state">Nenhum personagem salvo neste aparelho.</p>
+        </div>
+        <p class="storage-note">Por enquanto, as fichas ficam salvas neste navegador/aparelho. Sincronização entre dispositivos poderá ser adicionada com um backend no futuro.</p>
+      </aside>
+    </section>
+
+    <section class="roadmap panel">
+      <div>
+        <p class="eyebrow">ESTRUTURA MODULAR</p>
+        <h2>O sistema será construído por partes</h2>
+      </div>
+      <div class="module-list">
+        <span><b>01</b> Interface</span>
+        <span><b>02</b> Regras e cálculos</span>
+        <span><b>03</b> Raças e classes</span>
+        <span><b>04</b> Progressão 1–20</span>
+        <span><b>05</b> Habilidades e escolhas</span>
+        <span><b>06</b> Salvamento</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Ficha RPG · Base modular · Conteúdo e regras serão cadastrados em módulos independentes.</footer>
+</body>
+</html>
