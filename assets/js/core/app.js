@@ -12,8 +12,10 @@ function createId() {
 }
 
 function parseDie(value) {
-  if (Number.isInteger(value)) return value;
-  const match = /^d(6|8|10|12)$/i.exec(String(value || ""));
+  if (Number.isInteger(value) && [6, 8, 10, 12].includes(value)) return value;
+  const text = String(value || "").trim();
+  if (/^(6|8|10|12)$/.test(text)) return Number(text);
+  const match = /^d(6|8|10|12)$/i.exec(text);
   return match ? Number(match[1]) : null;
 }
 
