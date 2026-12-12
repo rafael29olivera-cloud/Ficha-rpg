@@ -14,6 +14,21 @@ export function fillSelect(select, entries, emptyLabel, placeholderLabel = "Sele
   }
 }
 
+function formatAbilitySummary(scores = {}) {
+  const labels = [
+    ["strength", "FOR"],
+    ["dexterity", "DES"],
+    ["constitution", "CON"],
+    ["intelligence", "INT"],
+    ["wisdom", "SAB"],
+    ["charisma", "CAR"]
+  ];
+  return labels
+    .filter(([id]) => Number.isInteger(scores[id]))
+    .map(([id, label]) => `${label} ${scores[id]}`)
+    .join(" · ");
+}
+
 export function renderSavedCharacters(container, characters, onDelete) {
   container.replaceChildren();
   if (!characters.length) {
@@ -37,6 +52,13 @@ export function renderSavedCharacters(container, characters, onDelete) {
     const summary = document.createElement("small");
     summary.textContent = `Nível ${character.level} · ${ancestry} · ${character.className || "Classe não definida"}`;
     details.append(name, summary);
+
+    const abilitySummaryText = formatAbilitySummary(character.abilityScores);
+    if (abilitySummaryText) {
+      const abilitySummary = document.createElement("small");
+      abilitySummary.textContent = abilitySummaryText;
+      details.append(abilitySummary);
+    }
 
     const remove = document.createElement("button");
     remove.type = "button";
