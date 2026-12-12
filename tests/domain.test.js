@@ -398,3 +398,17 @@ test("Cavaleiro Arcano e Trapaceiro Arcano usam magias de mago e slots de conjur
   assert.deepEqual(eldritchKnight.spellcasting.slotsByCharacterLevel["7"], { "1": 4, "2": 2 });
   assert.deepEqual(arcaneTrickster.spellcasting.slotsByCharacterLevel["13"], { "1": 4, "2": 3, "3": 2 });
 });
+
+
+test("nomes do catálogo indicam corretamente traduções que ainda não foram revisadas", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 318);
+  assert.equal(catalog.entries.find((spell) => spell.id === "clone").localized, false);
+});
+
+test("lista SRD não inventa magias de Artífice nem de classes não incluídas no SRD", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  assert.ok(catalog.entries.every((spell) => !spell.classes.includes("artificer")));
+  assert.ok(catalog.entries.every((spell) => !spell.classes.includes("barbarian")));
+  assert.ok(catalog.entries.every((spell) => !spell.classes.includes("fighter")));
+});
