@@ -142,7 +142,7 @@ export async function startApp() {
   let editingCharacterId = null;
   let racialAllocations = {};
   let advancementChoices = {};
-  let skillSelections = { classSkills: [], raceSkills: [], expertise: {} };
+  let skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
   let raceFeatureChoices = {};
   let availableSpellsForCharacter = [];
   let selectedCharacterId = null;
