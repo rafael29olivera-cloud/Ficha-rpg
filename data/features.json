@@ -1,7 +1,2328 @@
 {
   "schemaVersion": 1,
   "catalog": "features",
-  "entries": [],
+  "entries": [
+    {
+      "id": "barbarian-level-1",
+      "name": "Fúria e Defesa sem Armadura",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 1,
+      "description": "Bárbaro: Fúria e Defesa sem Armadura.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "barbarian-level-2",
+      "name": "Ataque Descuidado e Sentido de Perigo",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 2,
+      "description": "Bárbaro: Ataque Descuidado e Sentido de Perigo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "barbarian-level-3",
+      "name": "Escolha do Caminho Primitivo",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 3,
+      "description": "Bárbaro: Escolha do Caminho Primitivo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "barbarian-level-4",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 4,
+      "description": "Bárbaro: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "barbarian-level-5",
+      "name": "Ataque Extra e Movimento Rápido",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 5,
+      "description": "Bárbaro: Ataque Extra e Movimento Rápido.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "barbarian-level-6",
+      "name": "Característica do Caminho Primitivo",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 6,
+      "description": "Bárbaro: Característica do Caminho Primitivo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "barbarian-level-7",
+      "name": "Instinto Selvagem",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 7,
+      "description": "Bárbaro: Instinto Selvagem.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "barbarian-level-8",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 8,
+      "description": "Bárbaro: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "barbarian-level-9",
+      "name": "Crítico Brutal",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 9,
+      "description": "Bárbaro: Crítico Brutal.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "barbarian-level-10",
+      "name": "Característica do Caminho Primitivo",
+      "category": "class",
+      "classId": "barbarian",
+      "level": 10,
+      "description": "Bárbaro: Característica do Caminho Primitivo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "bard-level-1",
+      "name": "Conjuração e Inspiração de Bardo (d6)",
+      "category": "class",
+      "classId": "bard",
+      "level": 1,
+      "description": "Bardo: Conjuração e Inspiração de Bardo (d6).",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "bard-level-2",
+      "name": "Especialização em Tudo e Canção de Descanso (d6)",
+      "category": "class",
+      "classId": "bard",
+      "level": 2,
+      "description": "Bardo: Especialização em Tudo e Canção de Descanso (d6).",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "bard-level-3",
+      "name": "Colégio de Bardo e Especialização",
+      "category": "class",
+      "classId": "bard",
+      "level": 3,
+      "description": "Bardo: Colégio de Bardo e Especialização.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "bard-level-4",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "bard",
+      "level": 4,
+      "description": "Bardo: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "bard-level-5",
+      "name": "Inspiração de Bardo (d8) e Fonte de Inspiração",
+      "category": "class",
+      "classId": "bard",
+      "level": 5,
+      "description": "Bardo: Inspiração de Bardo (d8) e Fonte de Inspiração.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "bard-level-6",
+      "name": "Contracanto e característica do Colégio",
+      "category": "class",
+      "classId": "bard",
+      "level": 6,
+      "description": "Bardo: Contracanto e característica do Colégio.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "bard-level-7",
+      "name": "Acesso a magias de 4º círculo",
+      "category": "class",
+      "classId": "bard",
+      "level": 7,
+      "description": "Bardo: Acesso a magias de 4º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "bard-level-8",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "bard",
+      "level": 8,
+      "description": "Bardo: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "bard-level-9",
+      "name": "Canção de Descanso (d8)",
+      "category": "class",
+      "classId": "bard",
+      "level": 9,
+      "description": "Bardo: Canção de Descanso (d8).",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "bard-level-10",
+      "name": "Inspiração de Bardo (d10), Especialização e Segredos Mágicos",
+      "category": "class",
+      "classId": "bard",
+      "level": 10,
+      "description": "Bardo: Inspiração de Bardo (d10), Especialização e Segredos Mágicos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "cleric-level-1",
+      "name": "Conjuração e Domínio Divino",
+      "category": "class",
+      "classId": "cleric",
+      "level": 1,
+      "description": "Clérigo: Conjuração e Domínio Divino.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "cleric-level-2",
+      "name": "Canalizar Divindade e característica do Domínio",
+      "category": "class",
+      "classId": "cleric",
+      "level": 2,
+      "description": "Clérigo: Canalizar Divindade e característica do Domínio.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "cleric-level-3",
+      "name": "Acesso a magias de 2º círculo",
+      "category": "class",
+      "classId": "cleric",
+      "level": 3,
+      "description": "Clérigo: Acesso a magias de 2º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "cleric-level-4",
+      "name": "Aumento de Atributo ou Talento; Destruir Mortos-Vivos",
+      "category": "class",
+      "classId": "cleric",
+      "level": 4,
+      "description": "Clérigo: Aumento de Atributo ou Talento; Destruir Mortos-Vivos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "cleric-level-5",
+      "name": "Acesso a magias de 3º círculo; Destruir Mortos-Vivos aprimorado",
+      "category": "class",
+      "classId": "cleric",
+      "level": 5,
+      "description": "Clérigo: Acesso a magias de 3º círculo; Destruir Mortos-Vivos aprimorado.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "cleric-level-6",
+      "name": "Canalizar Divindade (2 usos) e característica do Domínio",
+      "category": "class",
+      "classId": "cleric",
+      "level": 6,
+      "description": "Clérigo: Canalizar Divindade (2 usos) e característica do Domínio.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "cleric-level-7",
+      "name": "Acesso a magias de 4º círculo",
+      "category": "class",
+      "classId": "cleric",
+      "level": 7,
+      "description": "Clérigo: Acesso a magias de 4º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "cleric-level-8",
+      "name": "Aumento de Atributo ou Talento; característica do Domínio",
+      "category": "class",
+      "classId": "cleric",
+      "level": 8,
+      "description": "Clérigo: Aumento de Atributo ou Talento; característica do Domínio.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "cleric-level-9",
+      "name": "Acesso a magias de 5º círculo",
+      "category": "class",
+      "classId": "cleric",
+      "level": 9,
+      "description": "Clérigo: Acesso a magias de 5º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "cleric-level-10",
+      "name": "Intervenção Divina",
+      "category": "class",
+      "classId": "cleric",
+      "level": 10,
+      "description": "Clérigo: Intervenção Divina.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "druid-level-1",
+      "name": "Druídico e Conjuração",
+      "category": "class",
+      "classId": "druid",
+      "level": 1,
+      "description": "Druida: Druídico e Conjuração.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "druid-level-2",
+      "name": "Forma Selvagem e Círculo Druídico",
+      "category": "class",
+      "classId": "druid",
+      "level": 2,
+      "description": "Druida: Forma Selvagem e Círculo Druídico.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "druid-level-3",
+      "name": "Acesso a magias de 2º círculo",
+      "category": "class",
+      "classId": "druid",
+      "level": 3,
+      "description": "Druida: Acesso a magias de 2º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "druid-level-4",
+      "name": "Aumento de Atributo ou Talento; Forma Selvagem aprimorada",
+      "category": "class",
+      "classId": "druid",
+      "level": 4,
+      "description": "Druida: Aumento de Atributo ou Talento; Forma Selvagem aprimorada.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "druid-level-5",
+      "name": "Acesso a magias de 3º círculo",
+      "category": "class",
+      "classId": "druid",
+      "level": 5,
+      "description": "Druida: Acesso a magias de 3º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "druid-level-6",
+      "name": "Característica do Círculo Druídico",
+      "category": "class",
+      "classId": "druid",
+      "level": 6,
+      "description": "Druida: Característica do Círculo Druídico.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "druid-level-7",
+      "name": "Acesso a magias de 4º círculo",
+      "category": "class",
+      "classId": "druid",
+      "level": 7,
+      "description": "Druida: Acesso a magias de 4º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "druid-level-8",
+      "name": "Aumento de Atributo ou Talento; Forma Selvagem aprimorada",
+      "category": "class",
+      "classId": "druid",
+      "level": 8,
+      "description": "Druida: Aumento de Atributo ou Talento; Forma Selvagem aprimorada.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "druid-level-9",
+      "name": "Acesso a magias de 5º círculo",
+      "category": "class",
+      "classId": "druid",
+      "level": 9,
+      "description": "Druida: Acesso a magias de 5º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "druid-level-10",
+      "name": "Característica do Círculo Druídico",
+      "category": "class",
+      "classId": "druid",
+      "level": 10,
+      "description": "Druida: Característica do Círculo Druídico.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fighter-level-1",
+      "name": "Estilo de Luta e Segundo Fôlego",
+      "category": "class",
+      "classId": "fighter",
+      "level": 1,
+      "description": "Guerreiro: Estilo de Luta e Segundo Fôlego.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fighter-level-2",
+      "name": "Surto de Ação (1 uso)",
+      "category": "class",
+      "classId": "fighter",
+      "level": 2,
+      "description": "Guerreiro: Surto de Ação (1 uso).",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fighter-level-3",
+      "name": "Arquétipo Marcial",
+      "category": "class",
+      "classId": "fighter",
+      "level": 3,
+      "description": "Guerreiro: Arquétipo Marcial.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fighter-level-4",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "fighter",
+      "level": 4,
+      "description": "Guerreiro: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fighter-level-5",
+      "name": "Ataque Extra",
+      "category": "class",
+      "classId": "fighter",
+      "level": 5,
+      "description": "Guerreiro: Ataque Extra.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fighter-level-6",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "fighter",
+      "level": 6,
+      "description": "Guerreiro: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fighter-level-7",
+      "name": "Característica do Arquétipo Marcial",
+      "category": "class",
+      "classId": "fighter",
+      "level": 7,
+      "description": "Guerreiro: Característica do Arquétipo Marcial.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fighter-level-8",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "fighter",
+      "level": 8,
+      "description": "Guerreiro: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fighter-level-9",
+      "name": "Indomável (1 uso)",
+      "category": "class",
+      "classId": "fighter",
+      "level": 9,
+      "description": "Guerreiro: Indomável (1 uso).",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fighter-level-10",
+      "name": "Característica do Arquétipo Marcial",
+      "category": "class",
+      "classId": "fighter",
+      "level": 10,
+      "description": "Guerreiro: Característica do Arquétipo Marcial.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "monk-level-1",
+      "name": "Defesa sem Armadura e Artes Marciais",
+      "category": "class",
+      "classId": "monk",
+      "level": 1,
+      "description": "Monge: Defesa sem Armadura e Artes Marciais.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "monk-level-2",
+      "name": "Ki e Movimento sem Armadura",
+      "category": "class",
+      "classId": "monk",
+      "level": 2,
+      "description": "Monge: Ki e Movimento sem Armadura.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "monk-level-3",
+      "name": "Tradição Monástica e Aparar Projéteis",
+      "category": "class",
+      "classId": "monk",
+      "level": 3,
+      "description": "Monge: Tradição Monástica e Aparar Projéteis.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "monk-level-4",
+      "name": "Aumento de Atributo ou Talento; Queda Lenta",
+      "category": "class",
+      "classId": "monk",
+      "level": 4,
+      "description": "Monge: Aumento de Atributo ou Talento; Queda Lenta.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "monk-level-5",
+      "name": "Ataque Extra e Golpe Atordoante",
+      "category": "class",
+      "classId": "monk",
+      "level": 5,
+      "description": "Monge: Ataque Extra e Golpe Atordoante.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "monk-level-6",
+      "name": "Golpes com Ki e característica da Tradição",
+      "category": "class",
+      "classId": "monk",
+      "level": 6,
+      "description": "Monge: Golpes com Ki e característica da Tradição.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "monk-level-7",
+      "name": "Evasão e Quietude da Mente",
+      "category": "class",
+      "classId": "monk",
+      "level": 7,
+      "description": "Monge: Evasão e Quietude da Mente.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "monk-level-8",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "monk",
+      "level": 8,
+      "description": "Monge: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "monk-level-9",
+      "name": "Movimento sem Armadura aprimorado",
+      "category": "class",
+      "classId": "monk",
+      "level": 9,
+      "description": "Monge: Movimento sem Armadura aprimorado.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "monk-level-10",
+      "name": "Pureza Corporal",
+      "category": "class",
+      "classId": "monk",
+      "level": 10,
+      "description": "Monge: Pureza Corporal.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "paladin-level-1",
+      "name": "Sentido Divino e Imposição das Mãos",
+      "category": "class",
+      "classId": "paladin",
+      "level": 1,
+      "description": "Paladino: Sentido Divino e Imposição das Mãos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "paladin-level-2",
+      "name": "Estilo de Luta, Conjuração e Destruição Divina",
+      "category": "class",
+      "classId": "paladin",
+      "level": 2,
+      "description": "Paladino: Estilo de Luta, Conjuração e Destruição Divina.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "paladin-level-3",
+      "name": "Saúde Divina e Juramento Sagrado",
+      "category": "class",
+      "classId": "paladin",
+      "level": 3,
+      "description": "Paladino: Saúde Divina e Juramento Sagrado.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "paladin-level-4",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "paladin",
+      "level": 4,
+      "description": "Paladino: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "paladin-level-5",
+      "name": "Ataque Extra",
+      "category": "class",
+      "classId": "paladin",
+      "level": 5,
+      "description": "Paladino: Ataque Extra.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "paladin-level-6",
+      "name": "Aura de Proteção",
+      "category": "class",
+      "classId": "paladin",
+      "level": 6,
+      "description": "Paladino: Aura de Proteção.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "paladin-level-7",
+      "name": "Característica do Juramento Sagrado",
+      "category": "class",
+      "classId": "paladin",
+      "level": 7,
+      "description": "Paladino: Característica do Juramento Sagrado.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "paladin-level-8",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "paladin",
+      "level": 8,
+      "description": "Paladino: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "paladin-level-9",
+      "name": "Acesso a magias de 3º círculo",
+      "category": "class",
+      "classId": "paladin",
+      "level": 9,
+      "description": "Paladino: Acesso a magias de 3º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "paladin-level-10",
+      "name": "Aura de Coragem",
+      "category": "class",
+      "classId": "paladin",
+      "level": 10,
+      "description": "Paladino: Aura de Coragem.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ranger-level-1",
+      "name": "Inimigo Favorito e Explorador Natural",
+      "category": "class",
+      "classId": "ranger",
+      "level": 1,
+      "description": "Patrulheiro: Inimigo Favorito e Explorador Natural.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ranger-level-2",
+      "name": "Estilo de Luta e Conjuração",
+      "category": "class",
+      "classId": "ranger",
+      "level": 2,
+      "description": "Patrulheiro: Estilo de Luta e Conjuração.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ranger-level-3",
+      "name": "Arquétipo de Patrulheiro e Consciência Primitiva",
+      "category": "class",
+      "classId": "ranger",
+      "level": 3,
+      "description": "Patrulheiro: Arquétipo de Patrulheiro e Consciência Primitiva.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ranger-level-4",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "ranger",
+      "level": 4,
+      "description": "Patrulheiro: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ranger-level-5",
+      "name": "Ataque Extra",
+      "category": "class",
+      "classId": "ranger",
+      "level": 5,
+      "description": "Patrulheiro: Ataque Extra.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ranger-level-6",
+      "name": "Aprimoramento de Inimigo Favorito e Explorador Natural",
+      "category": "class",
+      "classId": "ranger",
+      "level": 6,
+      "description": "Patrulheiro: Aprimoramento de Inimigo Favorito e Explorador Natural.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ranger-level-7",
+      "name": "Característica do Arquétipo",
+      "category": "class",
+      "classId": "ranger",
+      "level": 7,
+      "description": "Patrulheiro: Característica do Arquétipo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ranger-level-8",
+      "name": "Aumento de Atributo ou Talento; Passo da Terra",
+      "category": "class",
+      "classId": "ranger",
+      "level": 8,
+      "description": "Patrulheiro: Aumento de Atributo ou Talento; Passo da Terra.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ranger-level-9",
+      "name": "Acesso a magias de 3º círculo",
+      "category": "class",
+      "classId": "ranger",
+      "level": 9,
+      "description": "Patrulheiro: Acesso a magias de 3º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ranger-level-10",
+      "name": "Esconder-se à Plena Vista",
+      "category": "class",
+      "classId": "ranger",
+      "level": 10,
+      "description": "Patrulheiro: Esconder-se à Plena Vista.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rogue-level-1",
+      "name": "Especialização, Ataque Furtivo e Gíria dos Ladrões",
+      "category": "class",
+      "classId": "rogue",
+      "level": 1,
+      "description": "Ladino: Especialização, Ataque Furtivo e Gíria dos Ladrões.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rogue-level-2",
+      "name": "Ação Ardilosa",
+      "category": "class",
+      "classId": "rogue",
+      "level": 2,
+      "description": "Ladino: Ação Ardilosa.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rogue-level-3",
+      "name": "Arquétipo Ladino",
+      "category": "class",
+      "classId": "rogue",
+      "level": 3,
+      "description": "Ladino: Arquétipo Ladino.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rogue-level-4",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "rogue",
+      "level": 4,
+      "description": "Ladino: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rogue-level-5",
+      "name": "Esquiva Sobrenatural",
+      "category": "class",
+      "classId": "rogue",
+      "level": 5,
+      "description": "Ladino: Esquiva Sobrenatural.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rogue-level-6",
+      "name": "Especialização adicional",
+      "category": "class",
+      "classId": "rogue",
+      "level": 6,
+      "description": "Ladino: Especialização adicional.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rogue-level-7",
+      "name": "Evasão",
+      "category": "class",
+      "classId": "rogue",
+      "level": 7,
+      "description": "Ladino: Evasão.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rogue-level-8",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "rogue",
+      "level": 8,
+      "description": "Ladino: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rogue-level-9",
+      "name": "Característica do Arquétipo",
+      "category": "class",
+      "classId": "rogue",
+      "level": 9,
+      "description": "Ladino: Característica do Arquétipo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rogue-level-10",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "rogue",
+      "level": 10,
+      "description": "Ladino: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sorcerer-level-1",
+      "name": "Conjuração e Origem Feiticeira",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 1,
+      "description": "Feiticeiro: Conjuração e Origem Feiticeira.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sorcerer-level-2",
+      "name": "Fonte de Magia",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 2,
+      "description": "Feiticeiro: Fonte de Magia.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sorcerer-level-3",
+      "name": "Metamagia",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 3,
+      "description": "Feiticeiro: Metamagia.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sorcerer-level-4",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 4,
+      "description": "Feiticeiro: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sorcerer-level-5",
+      "name": "Acesso a magias de 3º círculo",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 5,
+      "description": "Feiticeiro: Acesso a magias de 3º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sorcerer-level-6",
+      "name": "Característica da Origem Feiticeira",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 6,
+      "description": "Feiticeiro: Característica da Origem Feiticeira.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sorcerer-level-7",
+      "name": "Acesso a magias de 4º círculo",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 7,
+      "description": "Feiticeiro: Acesso a magias de 4º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sorcerer-level-8",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 8,
+      "description": "Feiticeiro: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sorcerer-level-9",
+      "name": "Acesso a magias de 5º círculo",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 9,
+      "description": "Feiticeiro: Acesso a magias de 5º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sorcerer-level-10",
+      "name": "Metamagia adicional",
+      "category": "class",
+      "classId": "sorcerer",
+      "level": 10,
+      "description": "Feiticeiro: Metamagia adicional.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "warlock-level-1",
+      "name": "Magia de Pacto e Patrono Sobrenatural",
+      "category": "class",
+      "classId": "warlock",
+      "level": 1,
+      "description": "Bruxo: Magia de Pacto e Patrono Sobrenatural.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "warlock-level-2",
+      "name": "Invocações Místicas",
+      "category": "class",
+      "classId": "warlock",
+      "level": 2,
+      "description": "Bruxo: Invocações Místicas.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "warlock-level-3",
+      "name": "Dádiva do Pacto",
+      "category": "class",
+      "classId": "warlock",
+      "level": 3,
+      "description": "Bruxo: Dádiva do Pacto.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "warlock-level-4",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "warlock",
+      "level": 4,
+      "description": "Bruxo: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "warlock-level-5",
+      "name": "Acesso a magias de 3º círculo",
+      "category": "class",
+      "classId": "warlock",
+      "level": 5,
+      "description": "Bruxo: Acesso a magias de 3º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "warlock-level-6",
+      "name": "Característica do Patrono",
+      "category": "class",
+      "classId": "warlock",
+      "level": 6,
+      "description": "Bruxo: Característica do Patrono.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "warlock-level-7",
+      "name": "Acesso a magias de 4º círculo",
+      "category": "class",
+      "classId": "warlock",
+      "level": 7,
+      "description": "Bruxo: Acesso a magias de 4º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "warlock-level-8",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "warlock",
+      "level": 8,
+      "description": "Bruxo: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "warlock-level-9",
+      "name": "Acesso a magias de 5º círculo",
+      "category": "class",
+      "classId": "warlock",
+      "level": 9,
+      "description": "Bruxo: Acesso a magias de 5º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "warlock-level-10",
+      "name": "Característica do Patrono",
+      "category": "class",
+      "classId": "warlock",
+      "level": 10,
+      "description": "Bruxo: Característica do Patrono.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wizard-level-1",
+      "name": "Conjuração e Recuperação Arcana",
+      "category": "class",
+      "classId": "wizard",
+      "level": 1,
+      "description": "Mago: Conjuração e Recuperação Arcana.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wizard-level-2",
+      "name": "Tradição Arcana",
+      "category": "class",
+      "classId": "wizard",
+      "level": 2,
+      "description": "Mago: Tradição Arcana.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wizard-level-3",
+      "name": "Acesso a magias de 2º círculo",
+      "category": "class",
+      "classId": "wizard",
+      "level": 3,
+      "description": "Mago: Acesso a magias de 2º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wizard-level-4",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "wizard",
+      "level": 4,
+      "description": "Mago: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wizard-level-5",
+      "name": "Acesso a magias de 3º círculo",
+      "category": "class",
+      "classId": "wizard",
+      "level": 5,
+      "description": "Mago: Acesso a magias de 3º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wizard-level-6",
+      "name": "Característica da Tradição Arcana",
+      "category": "class",
+      "classId": "wizard",
+      "level": 6,
+      "description": "Mago: Característica da Tradição Arcana.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wizard-level-7",
+      "name": "Acesso a magias de 4º círculo",
+      "category": "class",
+      "classId": "wizard",
+      "level": 7,
+      "description": "Mago: Acesso a magias de 4º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wizard-level-8",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "wizard",
+      "level": 8,
+      "description": "Mago: Aumento de Atributo ou Talento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wizard-level-9",
+      "name": "Acesso a magias de 5º círculo",
+      "category": "class",
+      "classId": "wizard",
+      "level": 9,
+      "description": "Mago: Acesso a magias de 5º círculo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wizard-level-10",
+      "name": "Característica da Tradição Arcana",
+      "category": "class",
+      "classId": "wizard",
+      "level": 10,
+      "description": "Mago: Característica da Tradição Arcana.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "berserker-level-3",
+      "name": "Frenesi",
+      "category": "subclass",
+      "classId": "barbarian",
+      "subclassId": "berserker",
+      "level": 3,
+      "description": "Pode entrar em um frenesi durante a Fúria, com custos próprios.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "berserker-level-6",
+      "name": "Fúria Irracional",
+      "category": "subclass",
+      "classId": "barbarian",
+      "subclassId": "berserker",
+      "level": 6,
+      "description": "A fúria protege contra certos efeitos de encantamento e medo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "berserker-level-10",
+      "name": "Presença Intimidante",
+      "category": "subclass",
+      "classId": "barbarian",
+      "subclassId": "berserker",
+      "level": 10,
+      "description": "Projeta uma presença aterradora sobre uma criatura.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "totem-warrior-level-3",
+      "name": "Buscador Espiritual e Espírito Totêmico",
+      "category": "subclass",
+      "classId": "barbarian",
+      "subclassId": "totem-warrior",
+      "level": 3,
+      "description": "Obtém rituais ligados à natureza e escolhe um espírito animal.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "totem-warrior-level-6",
+      "name": "Aspecto da Besta",
+      "category": "subclass",
+      "classId": "barbarian",
+      "subclassId": "totem-warrior",
+      "level": 6,
+      "description": "Recebe um benefício ligado ao animal totêmico.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "totem-warrior-level-10",
+      "name": "Andarilho Espiritual",
+      "category": "subclass",
+      "classId": "barbarian",
+      "subclassId": "totem-warrior",
+      "level": 10,
+      "description": "Pode consultar espíritos da natureza por meio de rituais.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "lore-level-3",
+      "name": "Proficiências Adicionais e Palavras Cortantes",
+      "category": "subclass",
+      "classId": "bard",
+      "subclassId": "lore",
+      "level": 3,
+      "description": "Amplia o repertório de perícias e atrapalha uma jogada inimiga com a Inspiração.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "lore-level-6",
+      "name": "Segredos Mágicos Adicionais",
+      "category": "subclass",
+      "classId": "bard",
+      "subclassId": "lore",
+      "level": 6,
+      "description": "Aprende magias de outras listas antes do normal.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "valor-level-3",
+      "name": "Proficiências Adicionais e Inspiração de Combate",
+      "category": "subclass",
+      "classId": "bard",
+      "subclassId": "valor",
+      "level": 3,
+      "description": "A Inspiração pode fortalecer ataques e defesa dos aliados.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "valor-level-6",
+      "name": "Ataque Extra",
+      "category": "subclass",
+      "classId": "bard",
+      "subclassId": "valor",
+      "level": 6,
+      "description": "Pode atacar duas vezes ao usar a ação Atacar.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "knowledge-level-1",
+      "name": "Bênçãos do Conhecimento",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "knowledge",
+      "level": 1,
+      "description": "Recebe conhecimentos e proficiências adicionais.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "knowledge-level-2",
+      "name": "Conhecimento das Eras",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "knowledge",
+      "level": 2,
+      "description": "Canaliza Divindade para obter proficiência temporária.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "knowledge-level-6",
+      "name": "Ler Pensamentos",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "knowledge",
+      "level": 6,
+      "description": "Usa Canalizar Divindade para sondar pensamentos e influenciar.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "knowledge-level-8",
+      "name": "Conjuração Potente",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "knowledge",
+      "level": 8,
+      "description": "Adiciona Sabedoria ao dano de truques.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "life-level-1",
+      "name": "Proficiência Bônus e Discípulo da Vida",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "life",
+      "level": 1,
+      "description": "Aprimora a cura realizada por magias.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "life-level-2",
+      "name": "Preservar a Vida",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "life",
+      "level": 2,
+      "description": "Canaliza Divindade para restaurar pontos de vida.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "life-level-6",
+      "name": "Curandeiro Abençoado",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "life",
+      "level": 6,
+      "description": "Receber cura também pode restaurar seus próprios PV.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "life-level-8",
+      "name": "Golpe Divino",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "life",
+      "level": 8,
+      "description": "Acrescenta dano radiante a um ataque com arma.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "light-level-1",
+      "name": "Truque Bônus e Labareda de Proteção",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "light",
+      "level": 1,
+      "description": "Recebe um truque e pode impor desvantagem a ataques contra si.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "light-level-2",
+      "name": "Aurora do Amanhecer",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "light",
+      "level": 2,
+      "description": "Canaliza Divindade para irradiar energia luminosa.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "light-level-6",
+      "name": "Labareda Aprimorada",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "light",
+      "level": 6,
+      "description": "Pode proteger aliados próximos com sua reação.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "light-level-8",
+      "name": "Conjuração Potente",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "light",
+      "level": 8,
+      "description": "Adiciona Sabedoria ao dano de truques.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "nature-level-1",
+      "name": "Acólito da Natureza",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "nature",
+      "level": 1,
+      "description": "Recebe proficiência e um truque ligado à natureza.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "nature-level-2",
+      "name": "Enfeitiçar Animais e Plantas",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "nature",
+      "level": 2,
+      "description": "Canaliza Divindade para influenciar criaturas naturais.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "nature-level-6",
+      "name": "Amortecer Elementos",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "nature",
+      "level": 6,
+      "description": "Reduz dano elemental recebido por uma criatura próxima.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "nature-level-8",
+      "name": "Golpe Divino",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "nature",
+      "level": 8,
+      "description": "Acrescenta dano elemental a um ataque com arma.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "tempest-level-1",
+      "name": "Proficiências Bônus e Ira da Tormenta",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "tempest",
+      "level": 1,
+      "description": "Recebe proficiências e pode retaliar contra atacantes.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "tempest-level-2",
+      "name": "Ira Destruidora",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "tempest",
+      "level": 2,
+      "description": "Maximiza dano de trovão ou elétrico por Canalizar Divindade.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "tempest-level-6",
+      "name": "Golpe Trovejante",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "tempest",
+      "level": 6,
+      "description": "Empurra criaturas grandes ou menores atingidas por dano elétrico.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "tempest-level-8",
+      "name": "Golpe Divino",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "tempest",
+      "level": 8,
+      "description": "Acrescenta dano trovejante a um ataque com arma.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "trickery-level-1",
+      "name": "Bênção do Trapaceiro",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "trickery",
+      "level": 1,
+      "description": "Concede vantagem em Furtividade a uma criatura.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "trickery-level-2",
+      "name": "Invocar Duplicidade",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "trickery",
+      "level": 2,
+      "description": "Cria uma duplicata ilusória para confundir inimigos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "trickery-level-6",
+      "name": "Manto das Sombras",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "trickery",
+      "level": 6,
+      "description": "Pode ficar invisível por um breve período.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "trickery-level-8",
+      "name": "Golpe Divino",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "trickery",
+      "level": 8,
+      "description": "Acrescenta dano venenoso a um ataque com arma.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "war-level-1",
+      "name": "Proficiências Bônus e Sacerdote da Guerra",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "war",
+      "level": 1,
+      "description": "Recebe proficiências e ataques adicionais com arma.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "war-level-2",
+      "name": "Golpe Guiado",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "war",
+      "level": 2,
+      "description": "Aumenta a precisão de um ataque por Canalizar Divindade.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "war-level-6",
+      "name": "Bênção do Deus da Guerra",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "war",
+      "level": 6,
+      "description": "Pode conceder bônus de ataque a um aliado.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "war-level-8",
+      "name": "Golpe Divino",
+      "category": "subclass",
+      "classId": "cleric",
+      "subclassId": "war",
+      "level": 8,
+      "description": "Acrescenta dano extra a um ataque com arma.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "land-level-2",
+      "name": "Truque Bônus e Recuperação Natural",
+      "category": "subclass",
+      "classId": "druid",
+      "subclassId": "land",
+      "level": 2,
+      "description": "Aprende um truque adicional e recupera espaços de magia em descanso curto.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "land-level-6",
+      "name": "Passo da Terra",
+      "category": "subclass",
+      "classId": "druid",
+      "subclassId": "land",
+      "level": 6,
+      "description": "Move-se por terreno natural com maior facilidade e resiste a efeitos da natureza.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "land-level-10",
+      "name": "Proteção da Natureza",
+      "category": "subclass",
+      "classId": "druid",
+      "subclassId": "land",
+      "level": 10,
+      "description": "Recebe proteção contra veneno, doença e certos efeitos naturais.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "moon-level-2",
+      "name": "Forma Selvagem de Combate e Formas do Círculo",
+      "category": "subclass",
+      "classId": "druid",
+      "subclassId": "moon",
+      "level": 2,
+      "description": "Transforma-se em combate com maior rapidez e assume formas mais poderosas.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "moon-level-6",
+      "name": "Golpe Primordial",
+      "category": "subclass",
+      "classId": "druid",
+      "subclassId": "moon",
+      "level": 6,
+      "description": "Ataques de formas selvagens contam como mágicos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "moon-level-10",
+      "name": "Forma Selvagem Elemental",
+      "category": "subclass",
+      "classId": "druid",
+      "subclassId": "moon",
+      "level": 10,
+      "description": "Pode gastar dois usos de Forma Selvagem para assumir forma elemental.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "champion-level-3",
+      "name": "Crítico Aprimorado",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "champion",
+      "level": 3,
+      "description": "Amplia a faixa de resultados que geram acertos críticos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "champion-level-7",
+      "name": "Atleta Notável",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "champion",
+      "level": 7,
+      "description": "Aprimora certos testes físicos e a iniciativa.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "champion-level-10",
+      "name": "Estilo de Luta Adicional",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "champion",
+      "level": 10,
+      "description": "Escolhe um segundo Estilo de Luta.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "battle-master-level-3",
+      "name": "Superioridade em Combate e Manobras",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "battle-master",
+      "level": 3,
+      "description": "Usa dados de superioridade para executar manobras táticas.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "battle-master-level-7",
+      "name": "Conheça seu Inimigo",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "battle-master",
+      "level": 7,
+      "description": "Estuda as capacidades relativas de outra criatura.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "battle-master-level-10",
+      "name": "Superioridade Aprimorada",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "battle-master",
+      "level": 10,
+      "description": "Os dados de superioridade aumentam.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "eldritch-knight-level-3",
+      "name": "Conjuração e Vínculo com Arma",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "eldritch-knight",
+      "level": 3,
+      "description": "Aprende magia arcana e cria um vínculo mágico com uma arma.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "eldritch-knight-level-7",
+      "name": "Magia de Guerra",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "eldritch-knight",
+      "level": 7,
+      "description": "Pode combinar truque e ataque com arma em determinadas condições.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "eldritch-knight-level-10",
+      "name": "Golpe Místico",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "eldritch-knight",
+      "level": 10,
+      "description": "Ataques podem prejudicar a resistência do alvo às suas magias.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "open-hand-level-3",
+      "name": "Técnica da Mão Aberta",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "open-hand",
+      "level": 3,
+      "description": "Adiciona efeitos de controle aos golpes da rajada de golpes.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "open-hand-level-6",
+      "name": "Integridade Corporal",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "open-hand",
+      "level": 6,
+      "description": "Recupera pontos de vida por meio do próprio Ki.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "open-hand-level-10",
+      "name": "Tranquilidade",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "open-hand",
+      "level": 10,
+      "description": "Recebe proteção espiritual após concluir um descanso.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "shadow-level-3",
+      "name": "Artes das Sombras",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "shadow",
+      "level": 3,
+      "description": "Usa Ki para conjurar magias de escuridão, furtividade e silêncio.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "shadow-level-6",
+      "name": "Passo das Sombras",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "shadow",
+      "level": 6,
+      "description": "Teleporta-se entre áreas de penumbra ou escuridão.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "shadow-level-10",
+      "name": "Manto das Sombras",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "shadow",
+      "level": 10,
+      "description": "Pode tornar-se invisível em condições apropriadas.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "four-elements-level-3",
+      "name": "Discípulo dos Elementos",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "four-elements",
+      "level": 3,
+      "description": "Aprende disciplinas que canalizam poderes elementais.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "four-elements-level-6",
+      "name": "Disciplina Elemental Adicional",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "four-elements",
+      "level": 6,
+      "description": "Aprende uma nova disciplina elemental.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "four-elements-level-10",
+      "name": "Disciplina Elemental Adicional",
+      "category": "subclass",
+      "classId": "monk",
+      "subclassId": "four-elements",
+      "level": 10,
+      "description": "Amplia o repertório de técnicas elementais.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "devotion-level-3",
+      "name": "Canalizar Divindade: Arma Sagrada e Expulsar o Profano",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "devotion",
+      "level": 3,
+      "description": "Fortalece uma arma e afasta seres profanos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "devotion-level-7",
+      "name": "Aura de Devoção",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "devotion",
+      "level": 7,
+      "description": "Você e aliados próximos ficam protegidos contra encantamento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ancients-level-3",
+      "name": "Canalizar Divindade: Ira da Natureza e Expulsar o Infiel",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "ancients",
+      "level": 3,
+      "description": "Prende inimigos com forças naturais e afasta seres feéricos ou demoníacos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "ancients-level-7",
+      "name": "Aura de Proteção contra Magia",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "ancients",
+      "level": 7,
+      "description": "Você e aliados próximos resistem melhor ao dano de magias.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "vengeance-level-3",
+      "name": "Canalizar Divindade: Abjurar Inimigo e Voto de Inimizade",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "vengeance",
+      "level": 3,
+      "description": "Amedronta um inimigo ou concentra sua determinação contra um alvo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "vengeance-level-7",
+      "name": "Vingador Implacável",
+      "category": "subclass",
+      "classId": "paladin",
+      "subclassId": "vengeance",
+      "level": 7,
+      "description": "Persegue inimigos que tentam escapar de seu alcance.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "hunter-level-3",
+      "name": "Presa do Caçador",
+      "category": "subclass",
+      "classId": "ranger",
+      "subclassId": "hunter",
+      "level": 3,
+      "description": "Escolhe uma técnica especializada para enfrentar inimigos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "hunter-level-7",
+      "name": "Táticas Defensivas",
+      "category": "subclass",
+      "classId": "ranger",
+      "subclassId": "hunter",
+      "level": 7,
+      "description": "Escolhe uma defesa especial contra ameaças.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "beast-master-level-3",
+      "name": "Companheiro Animal",
+      "category": "subclass",
+      "classId": "ranger",
+      "subclassId": "beast-master",
+      "level": 3,
+      "description": "Forma um vínculo com uma fera que o acompanha em aventuras.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "beast-master-level-7",
+      "name": "Treinamento Excepcional",
+      "category": "subclass",
+      "classId": "ranger",
+      "subclassId": "beast-master",
+      "level": 7,
+      "description": "Aprimora a cooperação e as ações do companheiro.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "beast-master-level-10",
+      "name": "Fúria Bestial",
+      "category": "subclass",
+      "classId": "ranger",
+      "subclassId": "beast-master",
+      "level": 10,
+      "description": "O companheiro pode realizar dois ataques ao atacar.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "thief-level-3",
+      "name": "Mãos Rápidas e Trabalho no Segundo Andar",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "thief",
+      "level": 3,
+      "description": "Usa ferramentas e objetos com agilidade extraordinária.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "thief-level-9",
+      "name": "Furtividade Suprema",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "thief",
+      "level": 9,
+      "description": "Move-se com discrição excepcional.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "assassin-level-3",
+      "name": "Proficiências Bônus e Assassinar",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "assassin",
+      "level": 3,
+      "description": "Aprimora disfarces e ataques contra criaturas desprevenidas.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "assassin-level-9",
+      "name": "Especialização em Infiltração",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "assassin",
+      "level": 9,
+      "description": "Constrói identidades falsas convincentes.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "arcane-trickster-level-3",
+      "name": "Conjuração e Mão Mágica Legerdemain",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "arcane-trickster",
+      "level": 3,
+      "description": "Aprende magias e manipula objetos à distância com truques arcanos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "arcane-trickster-level-9",
+      "name": "Emboscada Mágica",
+      "category": "subclass",
+      "classId": "rogue",
+      "subclassId": "arcane-trickster",
+      "level": 9,
+      "description": "Dificulta resistências contra magias lançadas de surpresa.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "draconic-bloodline-level-1",
+      "name": "Ancestralidade Dracônica e Resiliência Dracônica",
+      "category": "subclass",
+      "classId": "sorcerer",
+      "subclassId": "draconic-bloodline",
+      "level": 1,
+      "description": "Define uma linhagem ancestral e recebe resistência e defesa adicionais.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "draconic-bloodline-level-6",
+      "name": "Afinidade Elemental",
+      "category": "subclass",
+      "classId": "sorcerer",
+      "subclassId": "draconic-bloodline",
+      "level": 6,
+      "description": "Acrescenta poder do elemento ancestral a determinadas magias.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wild-magic-level-1",
+      "name": "Surto de Magia Selvagem e Marés do Caos",
+      "category": "subclass",
+      "classId": "sorcerer",
+      "subclassId": "wild-magic",
+      "level": 1,
+      "description": "A magia pode produzir efeitos imprevisíveis; manipula a sorte ocasionalmente.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wild-magic-level-6",
+      "name": "Curvar a Sorte",
+      "category": "subclass",
+      "classId": "sorcerer",
+      "subclassId": "wild-magic",
+      "level": 6,
+      "description": "Usa magia selvagem para alterar resultados de criaturas próximas.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "archfey-level-1",
+      "name": "Lista Expandida e Presença Feérica",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "archfey",
+      "level": 1,
+      "description": "Recebe magias adicionais e pode encantar ou amedrontar criaturas próximas.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "archfey-level-6",
+      "name": "Fuga Nebulosa",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "archfey",
+      "level": 6,
+      "description": "Reage ao dano desaparecendo e reaparecendo em outro ponto.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "archfey-level-10",
+      "name": "Defesas Sedutoras",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "archfey",
+      "level": 10,
+      "description": "Resiste a encantamento e pode devolver seus efeitos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fiend-level-1",
+      "name": "Bênção do Sombrio",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "fiend",
+      "level": 1,
+      "description": "Recebe pontos de vida temporários ao derrotar inimigos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fiend-level-6",
+      "name": "Sorte do Próprio Sombrio",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "fiend",
+      "level": 6,
+      "description": "Altera um teste de habilidade ou resistência ocasionalmente.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "fiend-level-10",
+      "name": "Resiliência Demoníaca",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "fiend",
+      "level": 10,
+      "description": "Escolhe um tipo de dano ao qual passa a resistir.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "great-old-one-level-1",
+      "name": "Lista Expandida e Mente Desperta",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "great-old-one",
+      "level": 1,
+      "description": "Recebe magias adicionais e comunicação telepática.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "great-old-one-level-6",
+      "name": "Proteção Entrópica",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "great-old-one",
+      "level": 6,
+      "description": "Desestabiliza um ataque inimigo e favorece uma resposta.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "great-old-one-level-10",
+      "name": "Escudo de Pensamentos",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "great-old-one",
+      "level": 10,
+      "description": "Protege a mente e reflete parte do dano psíquico.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "abjuration-level-2",
+      "name": "Erudito da Abjuração e Proteção Arcana",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "abjuration",
+      "level": 2,
+      "description": "Aprende técnicas da escola e cria uma proteção mágica.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "abjuration-level-6",
+      "name": "Proteção Projetada",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "abjuration",
+      "level": 6,
+      "description": "Pode transferir parte da proteção arcana a aliados.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "abjuration-level-10",
+      "name": "Abjuração Aprimorada",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "abjuration",
+      "level": 10,
+      "description": "Aprimora testes de habilidade ligados a magias de abjuração.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "conjuration-level-2",
+      "name": "Erudito da Conjuração e Conjuração Menor",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "conjuration",
+      "level": 2,
+      "description": "Aprende técnicas da escola e cria pequenos objetos temporários.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "conjuration-level-6",
+      "name": "Transposição Benigna",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "conjuration",
+      "level": 6,
+      "description": "Teleporta-se por meio de uma troca espacial.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "conjuration-level-10",
+      "name": "Conjuração Concentrada",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "conjuration",
+      "level": 10,
+      "description": "Concentrar-se em magias de conjuração fica mais seguro.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "divination-level-2",
+      "name": "Erudito da Adivinhação e Presságio",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "divination",
+      "level": 2,
+      "description": "Prevê resultados de duas jogadas futuras.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "divination-level-6",
+      "name": "Adivinhação Especializada",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "divination",
+      "level": 6,
+      "description": "Recupera espaços ao conjurar magias de adivinhação.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "divination-level-10",
+      "name": "O Terceiro Olho",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "divination",
+      "level": 10,
+      "description": "Desperta um sentido mágico especial.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "enchantment-level-2",
+      "name": "Erudito do Encantamento e Olhar Hipnótico",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "enchantment",
+      "level": 2,
+      "description": "Aprende técnicas da escola e prende uma criatura com o olhar.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "enchantment-level-6",
+      "name": "Encanto Instintivo",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "enchantment",
+      "level": 6,
+      "description": "Redireciona um ataque contra outra criatura.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "enchantment-level-10",
+      "name": "Encantamento Dividido",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "enchantment",
+      "level": 10,
+      "description": "Pode afetar dois alvos com certas magias de alvo único.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "evocation-level-2",
+      "name": "Erudito da Evocação e Esculpir Magias",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "evocation",
+      "level": 2,
+      "description": "Protege aliados dos efeitos de certas magias de evocação.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "evocation-level-6",
+      "name": "Truque Potente",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "evocation",
+      "level": 6,
+      "description": "Truques ainda causam efeito parcial em caso de resistência.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "evocation-level-10",
+      "name": "Evocação Potencializada",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "evocation",
+      "level": 10,
+      "description": "Adiciona Inteligência ao dano de magias de evocação.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "illusion-level-2",
+      "name": "Erudito da Ilusão e Ilusão Menor Aprimorada",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "illusion",
+      "level": 2,
+      "description": "Aprimora ilusões menores e seu estudo da escola.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "illusion-level-6",
+      "name": "Ilusões Maleáveis",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "illusion",
+      "level": 6,
+      "description": "Altera ilusões em andamento.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "illusion-level-10",
+      "name": "Eu Ilusório",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "illusion",
+      "level": 10,
+      "description": "Cria uma cópia ilusória para evitar um ataque.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "necromancy-level-2",
+      "name": "Erudito da Necromancia e Colheita Sombria",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "necromancy",
+      "level": 2,
+      "description": "Recupera vitalidade ao derrotar criaturas com magias.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "necromancy-level-6",
+      "name": "Servos Mortos-Vivos",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "necromancy",
+      "level": 6,
+      "description": "Aprimora a criação e o controle de mortos-vivos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "necromancy-level-10",
+      "name": "Resistência à Não Morte",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "necromancy",
+      "level": 10,
+      "description": "Recebe resistência a dano necrótico e proteção contra redução de PV máximos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "transmutation-level-2",
+      "name": "Erudito da Transmutação e Alquimia Menor",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "transmutation",
+      "level": 2,
+      "description": "Altera temporariamente propriedades físicas de objetos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "transmutation-level-6",
+      "name": "Pedra do Transmutador",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "transmutation",
+      "level": 6,
+      "description": "Cria uma pedra com benefício mágico escolhível.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "transmutation-level-10",
+      "name": "Metamorfo",
+      "category": "subclass",
+      "classId": "wizard",
+      "subclassId": "transmutation",
+      "level": 10,
+      "description": "Pode transformar o próprio corpo em diferentes formas.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "alchemist-level-3",
+      "name": "Proficiência com Ferramentas e Elixir Experimental",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "alchemist",
+      "level": 3,
+      "description": "Cria elixires mágicos com efeitos variados.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "alchemist-level-5",
+      "name": "Sábio Alquímico",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "alchemist",
+      "level": 5,
+      "description": "Aprimora dano e cura de certas magias usando ferramentas alquímicas.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "armorer-level-3",
+      "name": "Armadura Arcana e Modelo de Armadura",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "armorer",
+      "level": 3,
+      "description": "Transforma uma armadura em equipamento mágico especializado.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "armorer-level-5",
+      "name": "Ataque Extra",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "armorer",
+      "level": 5,
+      "description": "Pode atacar duas vezes ao usar a ação Atacar.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artillerist-level-3",
+      "name": "Ferramentas e Canhão Místico",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "artillerist",
+      "level": 3,
+      "description": "Constrói um canhão mágico com diferentes modos de disparo.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artillerist-level-5",
+      "name": "Arma de Fogo Arcana",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "artillerist",
+      "level": 5,
+      "description": "Canaliza magias ofensivas por um foco aprimorado.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "battle-smith-level-3",
+      "name": "Proficiência com Ferramentas, Pronto para a Batalha e Defensor de Aço",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "battle-smith",
+      "level": 3,
+      "description": "Luta com inteligência e constrói um companheiro mecânico.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "battle-smith-level-5",
+      "name": "Ataque Extra",
+      "category": "subclass",
+      "classId": "artificer",
+      "subclassId": "battle-smith",
+      "level": 5,
+      "description": "Pode atacar duas vezes ao usar a ação Atacar.",
+      "source": "Tasha's Cauldron of Everything"
+    }
+  ],
   "entryFields": {
     "id": "Identificador único da característica.",
     "name": "Nome exibido ao jogador.",
@@ -11,5 +2332,5 @@
     "effects": "Efeitos estruturados que o motor aplicará à ficha.",
     "prerequisites": "Condições necessárias para receber ou utilizar a característica."
   },
-  "notes": "As características são armazenadas separadamente das classes e raças. Os catálogos de classes, raças e sub-raças referenciam as características por ID."
+  "notes": "Características resumidas em linguagem própria para exibição da progressão. Os IDs são referenciados pelas classes e subclasses; descrições completas dos livros não são reproduzidas."
 }
