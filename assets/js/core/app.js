@@ -3,7 +3,7 @@ import { loadCharacters, saveCharacters } from "./storage.js";
 import { fillSelect, renderSavedCharacters, updateSavedCount } from "../ui/render.js";
 import { getSubracesForRace, isSubraceRequired } from "../domain/races.js";
 import { ABILITIES, getAbilityModifier, formatModifier, isValidAbilityScore } from "../domain/abilities.js";
-import { getProficiencyBonus, calculateMaximumHitPoints } from "../domain/progression.js";
+import { getProficiencyBonus, calculateMaximumHitPoints, getUnlockedFeatures, getUnlockedSubclassFeatures, getAvailableClassChoices } from "../domain/progression.js";
 import {
   getPointBuyCost, getPointBuyRemaining, validatePointBuyScores,
   getRacialIncreaseTokens, makeDefaultRacialAllocations,
@@ -39,6 +39,13 @@ export async function startApp() {
   const subraceSelect = document.querySelector("#character-subrace");
   const subraceHint = document.querySelector("#subrace-hint");
   const classSelect = document.querySelector("#character-class");
+  const subclassField = document.querySelector("#subclass-field");
+  const subclassSelect = document.querySelector("#character-subclass");
+  const subclassHint = document.querySelector("#subclass-hint");
+  const progressionPanel = document.querySelector("#progression-panel");
+  const progressionHelp = document.querySelector("#progression-help");
+  const asiChoiceList = document.querySelector("#asi-choice-list");
+  const progressionLevels = document.querySelector("#progression-levels");
   const hitDieDisplay = document.querySelector("#character-hit-die");
   const maxHpInput = document.querySelector("#character-max-hp");
   const currentHpInput = document.querySelector("#character-current-hp");
@@ -92,7 +99,7 @@ export async function startApp() {
 
   const requiredElements = [
     form, nameInput, levelInput, raceSelect, subraceField, subraceSelect, subraceHint,
-    classSelect, hitDieDisplay, maxHpInput, currentHpInput, feedback, savedContainer,
+    classSelect, subclassField, subclassSelect, subclassHint, progressionPanel, progressionHelp, asiChoiceList, progressionLevels, hitDieDisplay, maxHpInput, currentHpInput, feedback, savedContainer,
     pointRemainingOutput, racialModeSelect, racialChoicesContainer, racialBonusSummary,
     ...Object.values(pointCostOutputs),
     savedCount, proficiencyOutput, editModeButton, playModeButton, editorView, playView,
@@ -110,6 +117,7 @@ export async function startApp() {
   let characters = loadCharacters();
   let editingCharacterId = null;
   let racialAllocations = {};
+  let advancementChoices = {};
   let selectedCharacterId = null;
 
   function findCharacter(id) {
@@ -130,6 +138,17 @@ export async function startApp() {
     return Object.fromEntries(ABILITIES.map(({ id }) => [id, Number(abilityInputs[id].value)]));
   }
 
+  function getLevelUpAbilityBonuses(level = Number(levelInput.value)) {
+    const bonuses = Object.fromEntries(ABILITIES.map(({ id }) => [id, 0]));
+    for (const [unlockedLevel, choice] of Object.entries(advancementChoices)) {
+      if (Number(unlockedLevel) > level || choice?.type !== "asi" || !Array.isArray(choice.abilities) || choice.abilities.length !== 2) continue;
+      for (const abilityId of choice.abilities) {
+        if (ABILITIES.some((ability) => ability.id === abilityId)) bonuses[abilityId] += 1;
+      }
+    }
+    return bonuses;
+  }
+
   function getResolvedRacialBonuses() {
     return resolveRacialAbilityBonuses(
       getSelectedRace(),
@@ -142,7 +161,9 @@ export async function startApp() {
   function getFinalAbilityScores() {
     const baseScores = getBaseAbilityScores();
     const racial = getResolvedRacialBonuses();
-    return racial.valid ? applyRacialAbilityBonuses(baseScores, racial.bonuses) : baseScores;
+    const racialScores = racial.valid ? applyRacialAbilityBonuses(baseScores, racial.bonuses) : baseScores;
+    const levelBonuses = getLevelUpAbilityBonuses();
+    return Object.fromEntries(ABILITIES.map(({ id }) => [id, Number(racialScores[id]) + Number(levelBonuses[id] || 0)]));
   }
 
   function updateAutomaticMaxHp(finalScores = getFinalAbilityScores()) {
@@ -251,7 +272,7 @@ export async function startApp() {
     }
 
     const racial = getResolvedRacialBonuses();
-    const finalScores = racial.valid ? applyRacialAbilityBonuses(baseScores, racial.bonuses) : baseScores;
+    const finalScores = getFinalAbilityScores();
     const finalValidation = validateFinalAbilityScores(finalScores);
 
     for (const { id } of ABILITIES) {
@@ -273,6 +294,14 @@ export async function startApp() {
     const level = Number(levelInput.value);
     proficiencyOutput.textContent = Number.isInteger(level) && level >= 1 && level <= 20
       ? formatModifier(getProficiencyBonus(level)) : "—";
+    document.querySelectorAll(".ability-adjust").forEach((button) => {
+      const id = button.dataset.abilityId;
+      const direction = Number(button.dataset.step);
+      const score = Number(abilityInputs[id]?.value);
+      const next = score + direction;
+      const delta = direction > 0 ? getPointBuyCost(next) - getPointBuyCost(score) : 0;
+      button.disabled = direction < 0 ? score <= 8 : (score >= 15 || delta > getPointBuyRemaining(baseScores));
+    });
     updateAutomaticMaxHp(finalScores);
   }
 
@@ -296,6 +325,161 @@ export async function startApp() {
       : "A escolha de uma sub-raça é opcional para esta raça.";
   }
 
+  function renderASIChoices(characterClass, level) {
+    asiChoiceList.replaceChildren();
+    const choices = getAvailableClassChoices(characterClass, level)
+      .filter((choice) => choice.type === "ability-score-improvement");
+    for (const choice of choices) {
+      const unlockedLevel = choice.unlockedAtLevel;
+      const saved = advancementChoices[unlockedLevel] || { type: "", abilities: ["", ""], featName: "" };
+      const card = document.createElement("div");
+      card.className = "asi-choice-card";
+      const title = document.createElement("h4");
+      title.textContent = `Nível ${unlockedLevel} · Aumento de atributo ou talento`;
+      const selectLabel = document.createElement("label");
+      selectLabel.textContent = "Como deseja usar este benefício?";
+      const typeSelect = document.createElement("select");
+      typeSelect.innerHTML = '<option value="">Escolha uma opção</option><option value="asi">Aumentar atributos</option><option value="feat">Escolher um talento</option>';
+      typeSelect.value = saved.type || "";
+      typeSelect.addEventListener("change", () => {
+        advancementChoices[unlockedLevel] = { ...saved, type: typeSelect.value };
+        renderClassProgression(true);
+        updateDerivedStats();
+      });
+      const typeField = document.createElement("div");
+      typeField.className = "field";
+      typeField.append(selectLabel, typeSelect);
+      card.append(title, typeField);
+
+      if (saved.type === "asi") {
+        const explanation = document.createElement("p");
+        explanation.className = "field-hint";
+        explanation.textContent = "Escolha dois aumentos: repetir o mesmo atributo concede +2; escolher dois diferentes concede +1 em cada.";
+        const row = document.createElement("div");
+        row.className = "asi-ability-row";
+        for (let index = 0; index < 2; index += 1) {
+          const field = document.createElement("div");
+          field.className = "field";
+          const label = document.createElement("label");
+          label.textContent = `Atributo ${index + 1}`;
+          const select = document.createElement("select");
+          const placeholder = document.createElement("option");
+          placeholder.value = "";
+          placeholder.textContent = "Selecione";
+          select.append(placeholder);
+          for (const ability of ABILITIES) {
+            const option = document.createElement("option");
+            option.value = ability.id;
+            option.textContent = ability.label;
+            select.append(option);
+          }
+          select.value = saved.abilities?.[index] || "";
+          select.addEventListener("change", () => {
+            const next = { ...(advancementChoices[unlockedLevel] || saved), type: "asi", abilities: [...(saved.abilities || ["", ""])] };
+            next.abilities[index] = select.value;
+            advancementChoices[unlockedLevel] = next;
+            updateDerivedStats();
+          });
+          field.append(label, select);
+          row.append(field);
+        }
+        card.append(explanation, row);
+      } else if (saved.type === "feat") {
+        const field = document.createElement("div");
+        field.className = "field";
+        const label = document.createElement("label");
+        label.textContent = "Nome do talento";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.maxLength = 100;
+        input.placeholder = "Digite o nome do talento escolhido";
+        input.value = saved.featName || "";
+        input.addEventListener("input", () => {
+          advancementChoices[unlockedLevel] = { ...(advancementChoices[unlockedLevel] || saved), type: "feat", featName: input.value };
+        });
+        field.append(label, input);
+        card.append(field);
+      }
+      asiChoiceList.append(card);
+    }
+  }
+
+  function renderClassProgression(preserveSelection = true) {
+    const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value);
+    const level = Number(levelInput.value);
+    if (!characterClass || !Number.isInteger(level) || level < 1 || level > 20) {
+      subclassField.hidden = true;
+      subclassSelect.disabled = true;
+      subclassSelect.required = false;
+      fillSelect(subclassSelect, [], "Escolha uma classe primeiro");
+      progressionPanel.hidden = true;
+      progressionLevels.replaceChildren();
+      asiChoiceList.replaceChildren();
+      return;
+    }
+
+    const previousSubclass = preserveSelection ? subclassSelect.value : "";
+    const options = catalogs.subclasses.filter((entry) => entry.classId === characterClass.id);
+    const selectionLevel = characterClass.subclassSelectionLevel || 3;
+    const subclassUnlocked = level >= selectionLevel;
+    if (subclassUnlocked) {
+      subclassField.hidden = false;
+      subclassSelect.disabled = false;
+      subclassSelect.required = options.length > 0;
+      fillSelect(subclassSelect, options, "Nenhuma subclasse cadastrada", "Escolha uma subclasse");
+      subclassSelect.value = options.some((entry) => entry.id === previousSubclass) ? previousSubclass : "";
+      subclassHint.textContent = `Esta classe escolhe sua subclasse no nível ${selectionLevel}. A partir daí, as características dela aparecem na progressão.`;
+    } else {
+      subclassField.hidden = true;
+      subclassSelect.disabled = true;
+      subclassSelect.required = false;
+      subclassSelect.value = "";
+      fillSelect(subclassSelect, [], `A escolha será liberada no nível ${selectionLevel}`);
+    }
+
+    const selectedSubclass = options.find((entry) => entry.id === subclassSelect.value) || null;
+    progressionPanel.hidden = false;
+    progressionHelp.textContent = level > 10
+      ? "A progressão exibida está cadastrada até o nível 10. Os níveis 11 a 20 serão detalhados em uma etapa posterior."
+      : `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}.`;
+
+    const classFeatures = getUnlockedFeatures(characterClass, Math.min(level, 10), catalogs.features);
+    const subclassFeatures = getUnlockedSubclassFeatures(selectedSubclass, Math.min(level, 10), catalogs.features);
+    const grouped = new Map();
+    for (const feature of [...classFeatures, ...subclassFeatures]) {
+      if (!grouped.has(feature.level)) grouped.set(feature.level, []);
+      grouped.get(feature.level).push(feature);
+    }
+    progressionLevels.replaceChildren();
+    for (let currentLevel = 1; currentLevel <= Math.min(level, 10); currentLevel += 1) {
+      const card = document.createElement("div");
+      card.className = "progression-level-card";
+      const title = document.createElement("strong");
+      title.textContent = `Nível ${currentLevel}`;
+      card.append(title);
+      const features = grouped.get(currentLevel) || [];
+      if (!features.length) {
+        const line = document.createElement("span");
+        line.textContent = "Sem nova característica cadastrada neste nível.";
+        card.append(line);
+      } else {
+        for (const feature of features) {
+          const line = document.createElement("span");
+          line.textContent = `${feature.name} — ${feature.description}`;
+          card.append(line);
+        }
+      }
+      progressionLevels.append(card);
+    }
+    if (subclassUnlocked && options.length && !selectedSubclass) {
+      const note = document.createElement("p");
+      note.className = "field-hint";
+      note.textContent = "Selecione uma subclasse para completar a progressão do personagem.";
+      progressionLevels.prepend(note);
+    }
+    renderASIChoices(characterClass, Math.min(level, 10));
+  }
+
   function updateHitDieFromClass() {
     const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value);
     const classDie = parseDie(characterClass?.hitDie);
@@ -310,11 +494,14 @@ export async function startApp() {
     levelInput.value = "1";
     racialModeSelect.value = "tasha";
     racialAllocations = {};
+    advancementChoices = {};
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
     subraceSelect.value = "";
+    subclassSelect.value = "";
     updateSubraceOptions();
     renderRacialBonusControls();
     updateHitDieFromClass();
+    renderClassProgression(false);
     updateDerivedStats();
     saveButton.textContent = "Salvar personagem";
     cancelEditButton.hidden = true;
@@ -333,6 +520,11 @@ export async function startApp() {
     updateSubraceOptions();
     subraceSelect.value = character.subraceId || "";
     classSelect.value = character.classId || "";
+    advancementChoices = JSON.parse(JSON.stringify(character.advancementChoices || {}));
+    subclassSelect.value = "";
+    renderClassProgression(false);
+    subclassSelect.value = character.subclassId || "";
+    renderClassProgression(true);
     maxHpInput.value = character.maxHp ?? "";
     racialModeSelect.value = character.racialMode || "tasha";
     racialAllocations = { ...(character.racialAllocations || {}) };
@@ -478,7 +670,8 @@ export async function startApp() {
     game.dashboard.hidden = false;
     game.name.textContent = character.name;
     const ancestry = character.subraceName ? `${character.raceName} · ${character.subraceName}` : (character.raceName || "Raça não definida");
-    game.summary.textContent = `Nível ${character.level} · ${ancestry} · ${character.className || "Classe não definida"}`;
+    const classSummary = character.subclassName ? `${character.className} · ${character.subclassName}` : (character.className || "Classe não definida");
+    game.summary.textContent = `Nível ${character.level} · ${ancestry} · ${classSummary}`;
     game.currentHp.textContent = Number.isInteger(character.currentHp) ? String(character.currentHp) : "—";
     game.maxHp.textContent = Number.isInteger(character.maxHp) ? String(character.maxHp) : "PV máx. não definido";
     game.hpInput.value = Number.isInteger(character.currentHp) ? String(character.currentHp) : "";
@@ -504,7 +697,13 @@ export async function startApp() {
   playModeButton.addEventListener("click", () => setMode("play"));
   cancelEditButton.addEventListener("click", resetEditor);
   classSelect.addEventListener("change", () => {
+    subclassSelect.value = "";
+    renderClassProgression(false);
     updateHitDieFromClass();
+    updateDerivedStats();
+  });
+  subclassSelect.addEventListener("change", () => {
+    renderClassProgression(true);
     updateDerivedStats();
   });
   raceSelect.addEventListener("change", () => {
@@ -528,11 +727,29 @@ export async function startApp() {
     if (selectedCharacterId) beginEdit(selectedCharacterId);
   });
 
-  for (const { id } of ABILITIES) {
-    abilityInputs[id].addEventListener("input", updateDerivedStats);
-    abilityInputs[id].addEventListener("change", updateDerivedStats);
-  }
-  levelInput.addEventListener("input", updateDerivedStats);
+  document.querySelectorAll(".ability-adjust").forEach((button) => {
+    button.addEventListener("click", () => {
+      const id = button.dataset.abilityId;
+      const direction = Number(button.dataset.step);
+      const current = Number(abilityInputs[id].value);
+      const next = current + direction;
+      if (next < 8 || next > 15) return;
+      const candidate = { ...getBaseAbilityScores(), [id]: next };
+      if (getPointBuyRemaining(candidate) < 0) {
+        feedback.textContent = "Você não tem pontos suficientes para aumentar esse atributo.";
+        feedback.className = "feedback error";
+        return;
+      }
+      abilityInputs[id].value = String(next);
+      feedback.textContent = "";
+      feedback.className = "feedback";
+      updateDerivedStats();
+    });
+  });
+  levelInput.addEventListener("input", () => {
+    renderClassProgression(true);
+    updateDerivedStats();
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -542,14 +759,25 @@ export async function startApp() {
     const raceSubraces = race ? getSubracesForRace(race, catalogs.subraces) : [];
     const selectedSubrace = raceSubraces.find((entry) => entry.id === subraceSelect.value);
     const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value);
+    const selectedSubclass = catalogs.subclasses.find((entry) => entry.id === subclassSelect.value && entry.classId === characterClass?.id) || null;
     const baseAbilityScores = getBaseAbilityScores();
     const pointValidation = validatePointBuyScores(baseAbilityScores);
     const racialMode = racialModeSelect.value;
     const racialResult = resolveRacialAbilityBonuses(race, selectedSubrace, racialMode, racialAllocations);
-    const abilityScores = racialResult.valid
+    const racialScores = racialResult.valid
       ? applyRacialAbilityBonuses(baseAbilityScores, racialResult.bonuses)
       : baseAbilityScores;
+    const levelBonuses = getLevelUpAbilityBonuses(level);
+    const abilityScores = Object.fromEntries(ABILITIES.map(({ id }) => [id, Number(racialScores[id]) + Number(levelBonuses[id] || 0)]));
     const finalScoreValidation = validateFinalAbilityScores(abilityScores);
+    const asiChoices = getAvailableClassChoices(characterClass, Math.min(level, 10))
+      .filter((choice) => choice.type === "ability-score-improvement");
+    const incompleteASI = asiChoices.find((choice) => {
+      const selection = advancementChoices[choice.unlockedAtLevel];
+      if (selection?.type === "asi") return !Array.isArray(selection.abilities) || selection.abilities.length !== 2 || selection.abilities.some((id) => !ABILITIES.some((ability) => ability.id === id));
+      if (selection?.type === "feat") return !String(selection.featName || "").trim();
+      return true;
+    });
 
     if (!name) {
       feedback.textContent = "Informe o nome do personagem.";
@@ -566,6 +794,18 @@ export async function startApp() {
     if (!pointValidation.valid) {
       feedback.textContent = pointValidation.reason || "Confira a compra de pontos de atributo.";
       feedback.className = "feedback error";
+      return;
+    }
+    if (characterClass && level >= (characterClass.subclassSelectionLevel || 3) && catalogs.subclasses.some((entry) => entry.classId === characterClass.id) && !selectedSubclass) {
+      feedback.textContent = `Escolha uma subclasse para ${characterClass.name}; ela é liberada no nível ${characterClass.subclassSelectionLevel || 3}.`;
+      feedback.className = "feedback error";
+      subclassSelect.focus();
+      return;
+    }
+    if (incompleteASI) {
+      feedback.textContent = `Complete a escolha de aumento de atributo ou talento liberada no nível ${incompleteASI.unlockedAtLevel}.`;
+      feedback.className = "feedback error";
+      asiChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (race && isSubraceRequired(race, raceSubraces) && !selectedSubrace) {
@@ -632,6 +872,9 @@ export async function startApp() {
       subraceName: selectedSubrace?.name || "",
       classId: characterClass?.id || "",
       className: characterClass?.name || "",
+      subclassId: selectedSubclass?.id || "",
+      subclassName: selectedSubclass?.name || "",
+      advancementChoices: JSON.parse(JSON.stringify(advancementChoices)),
       maxHp,
       maxHpMode: "automatic",
       currentHp,
@@ -646,7 +889,7 @@ export async function startApp() {
         recovery: characterClass?.spellcasting?.recovery || previous?.spellSlots?.recovery || "long"
       },
       createdAt: previous?.createdAt || new Date().toISOString(),
-      schemaVersion: 5
+      schemaVersion: 6
     };
 
     const before = characters;
@@ -736,6 +979,7 @@ export async function startApp() {
 
   updateHitDieFromClass();
   renderRacialBonusControls();
+  renderClassProgression(false);
   refreshList();
   updateDerivedStats();
   renderGame();
