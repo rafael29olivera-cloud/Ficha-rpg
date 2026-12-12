@@ -116,7 +116,7 @@ test("catálogos incluem raças SRD, Volo e Monstros do Multiverso, subclasses e
   const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
 
-  assert.equal(races.entries.length, 53);
+  assert.equal(races.entries.length, 54);
   assert.equal(subraces.entries.length, 12);
   assert.equal(classes.entries.length, 13);
   assert.equal(subclasses.entries.length, 44);
@@ -267,4 +267,23 @@ test("Monstros do Multiverso aceita +2/+1 ou +1 em três atributos diferentes", 
   });
   assert.equal(invalid.valid, false);
   assert.match(invalid.reason, /no máximo dois aumentos/);
+});
+
+
+test("Kobold legado de Volo mantém penalidade fixa ou usa bônus personalizado de Tasha", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const kobold = races.entries.find((race) => race.id === "kobold-volo");
+  assert.ok(kobold);
+  const fixed = resolveRacialAbilityBonuses(kobold, null, "fixed", {});
+  assert.equal(fixed.valid, true);
+  assert.equal(fixed.bonuses.strength, -2);
+  assert.equal(fixed.bonuses.dexterity, 2);
+
+  const custom = resolveRacialAbilityBonuses(kobold, null, "tasha", {
+    "kobold-volo-dexterity": "charisma"
+  });
+  assert.equal(custom.valid, true);
+  assert.equal(custom.bonuses.strength, 0);
+  assert.equal(custom.bonuses.dexterity, 0);
+  assert.equal(custom.bonuses.charisma, 2);
 });
