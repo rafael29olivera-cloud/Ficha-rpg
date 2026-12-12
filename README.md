@@ -1,58 +1,65 @@
 # Ficha RPG
 
-Projeto de ficha de personagem para RPG, desenvolvido como site estático e organizado em módulos.
+Projeto de ficha de personagem de D&D 5e 2014, desenvolvido como site estático e organizado em módulos.
 
-## Objetivo
+## Modos da ficha
 
-Manter interface, lógica e conteúdo separados. Acrescentar regras ou opções não deve exigir apagar funcionalidades existentes nem reescrever a página inteira.
+- **Editar personagem:** cria e altera fichas salvas, atributos, raça, sub-raça, classe, dado de vida e PV.
+- **Modo de jogo:** abre um personagem salvo e oferece controle de PV, rolagens, dados de vida, descansos e espaços de magia cadastrados.
 
-## Estrutura atual
+## Estrutura
 
-- `index.html`: estrutura da interface.
-- `assets/css/styles.css`: aparência e responsividade.
-- `assets/js/main.js`: ponto de entrada.
+- `index.html`: interface com áreas separadas de edição e jogo.
+- `assets/css/styles.css`: apresentação e responsividade.
 - `assets/js/core/`: carregamento de catálogos, armazenamento e coordenação da aplicação.
-- `assets/js/domain/`: regras de domínio independentes da interface (atributos, raças e progressão).
-- `assets/js/ui/`: funções de renderização da interface.
+- `assets/js/domain/`: cálculos de atributos, progressão, dados, raças e recursos.
+- `assets/js/ui/`: renderização dos personagens.
 - `data/races.json`: raças-base.
-- `data/subraces.json`: sub-raças vinculadas a uma raça por `raceId`.
-- `data/classes.json`: classes e, futuramente, referências à progressão.
-- `data/backgrounds.json`: antecedentes.
+- `data/subraces.json`: sub-raças vinculadas por `raceId`.
+- `data/classes.json`: classes, dados de vida e estrutura de conjuração/progressão.
 - `data/subclasses.json`: subclasses.
 - `data/features.json`: características reutilizáveis.
-- `data/rules.json`: parâmetros globais das regras.
+- `data/spells.json`: estrutura do catálogo de magias.
+- `data/rules.json`: regras gerais da edição.
 
-## Raças e sub-raças
+## Conteúdo cadastrado
 
-O campo de sub-raça só aparece quando a raça selecionada possui opções vinculadas. A escolha pode ser obrigatória ou opcional conforme `subracePolicy`; raças sem sub-raças não exibem esse campo. Consulte `docs/ARCHITECTURE.md`.
+O catálogo inicial inclui as 9 raças, as 9 sub-raças e as 12 classes do SRD 5.1. Esse é apenas o núcleo inicial: opções dos suplementos de 2014 (como Eladrin e outras linhagens, subclasses, características e magias) serão adicionadas em módulos separados e com fonte identificada.
 
-## Estado do conteúdo
+Os nomes, os dados de vida e os ajustes de atributos registrados no catálogo não significam que todas as características raciais e progressões de classe já estejam completas. A implementação completa será construída e testada por etapas.
 
-Os catálogos ainda não receberam as opções e regras completas. Essa separação é intencional: primeiro preparamos a estrutura para não misturar dados com a interface; depois cadastramos e verificamos o conteúdo de jogo.
+## Recursos de jogo
 
-## Como executar
+- O dado de vida vem da classe, e o total de dados acompanha o nível do personagem.
+- O PV máximo usa o valor máximo do dado no 1º nível e o valor médio arredondado para cima nos níveis seguintes, somando o modificador de Constituição.
+- Durante descanso curto, o jogador escolhe quantos dados de vida gastar; cada dado recupera o resultado mais o modificador de Constituição, limitado aos PV máximos.
+- Descanso longo restaura os PV máximos, recupera até metade dos dados de vida gastos (mínimo de um) e recupera espaços de magia.
+- Espaços de pacto do Bruxo recuperam no descanso curto; espaços das demais classes conjuradoras recuperam no descanso longo.
+- O rolador de dados aceita quantidade, tipo de dado e modificador.
 
-O projeto usa módulos JavaScript e carrega arquivos JSON por `fetch`. Portanto, deve ser servido por HTTP, não aberto diretamente como arquivo `file://`.
+O painel de magias ainda é uma estrutura inicial: selecionar uma magia da lista e consumir automaticamente o espaço correspondente será implementado junto do catálogo e das regras completas de conjuração.
 
-- Publicado: abrir pelo endereço do GitHub Pages.
-- Local: usar um servidor local, como a opção de servidor/preview do editor de código.
+## Executar e testar
 
-## Testes
+O projeto usa ES Modules e carrega JSON por `fetch`; deve ser executado por HTTP, não abrindo o HTML diretamente com `file://`.
 
-Execute `npm test` com Node.js 22 ou superior para validar os cálculos de atributos e progressão. O GitHub Actions executa os testes automaticamente em cada envio para a ramificação principal.
+- Publicado: GitHub Pages.
+- Local: servidor/preview do editor de código.
+
+Com Node.js 22 ou superior, execute `npm test`. O GitHub Actions também verifica a sintaxe dos módulos e executa os testes a cada atualização.
 
 ## Salvamento
 
-A versão inicial salva fichas em `localStorage` no navegador/aparelho atual. Isso não sincroniza automaticamente entre dispositivos. Sincronização online exige um backend e será uma etapa separada.
+As fichas ficam inicialmente em `localStorage`, neste navegador/aparelho. Sincronização entre dispositivos exige backend e será uma etapa futura.
 
-## Publicação no GitHub Pages
+## Atribuição de conteúdo
 
-A publicação está configurada na branch principal do repositório e na pasta raiz. Alterações enviadas para essa branch serão publicadas pelo GitHub Pages.
+This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
 
-## Regra de manutenção
+## Manutenção
 
-1. Antes de alterar um módulo, ler sua versão atual.
-2. Modificar somente os arquivos necessários.
+1. Ler a versão atual antes de alterar qualquer arquivo.
+2. Modificar somente os módulos necessários.
 3. Preservar funcionalidades já implementadas.
-4. Atualizar a documentação quando a arquitetura mudar.
-5. Verificar os fluxos afetados antes de considerar uma alteração concluída.
+4. Manter conteúdo e regras separados da interface.
+5. Verificar testes e publicação antes de considerar uma etapa concluída.
