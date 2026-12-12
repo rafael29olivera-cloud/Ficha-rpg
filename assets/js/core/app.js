@@ -4,6 +4,11 @@ import { fillSelect, renderSavedCharacters, updateSavedCount } from "../ui/rende
 import { getSubracesForRace, isSubraceRequired } from "../domain/races.js";
 import { ABILITIES, getAbilityModifier, formatModifier, isValidAbilityScore } from "../domain/abilities.js";
 import { getProficiencyBonus, calculateMaximumHitPoints } from "../domain/progression.js";
+import {
+  getPointBuyCost, getPointBuyRemaining, validatePointBuyScores,
+  getRacialIncreaseTokens, makeDefaultRacialAllocations,
+  resolveRacialAbilityBonuses, applyRacialAbilityBonuses, validateFinalAbilityScores
+} from "../domain/point-buy.js";
 import { rollDice } from "../domain/dice.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot } from "../domain/resources.js";
 
@@ -34,7 +39,7 @@ export async function startApp() {
   const subraceSelect = document.querySelector("#character-subrace");
   const subraceHint = document.querySelector("#subrace-hint");
   const classSelect = document.querySelector("#character-class");
-  const hitDieSelect = document.querySelector("#character-hit-die");
+  const hitDieDisplay = document.querySelector("#character-hit-die");
   const maxHpInput = document.querySelector("#character-max-hp");
   const currentHpInput = document.querySelector("#character-current-hp");
   const feedback = document.querySelector("#form-feedback");
@@ -51,6 +56,11 @@ export async function startApp() {
 
   const abilityInputs = Object.fromEntries(ABILITIES.map(({ id }) => [id, document.querySelector(`#ability-${id}`)]));
   const modifierOutputs = Object.fromEntries(ABILITIES.map(({ id }) => [id, document.querySelector(`#modifier-${id}`)]));
+  const pointCostOutputs = Object.fromEntries(ABILITIES.map(({ id }) => [id, document.querySelector(`#cost-${id}`)]));
+  const pointRemainingOutput = document.querySelector("#ability-points-remaining");
+  const racialModeSelect = document.querySelector("#racial-score-mode");
+  const racialChoicesContainer = document.querySelector("#racial-bonus-choices");
+  const racialBonusSummary = document.querySelector("#racial-bonus-summary");
 
   const game = {
     select: document.querySelector("#game-character-select"),
@@ -82,7 +92,9 @@ export async function startApp() {
 
   const requiredElements = [
     form, nameInput, levelInput, raceSelect, subraceField, subraceSelect, subraceHint,
-    classSelect, hitDieSelect, maxHpInput, currentHpInput, feedback, savedContainer,
+    classSelect, hitDieDisplay, maxHpInput, currentHpInput, feedback, savedContainer,
+    pointRemainingOutput, racialModeSelect, racialChoicesContainer, racialBonusSummary,
+    ...Object.values(pointCostOutputs),
     savedCount, proficiencyOutput, editModeButton, playModeButton, editorView, playView,
     saveButton, cancelEditButton, editorTitle, ...Object.values(abilityInputs),
     ...Object.values(modifierOutputs), ...Object.values(game)
@@ -97,38 +109,171 @@ export async function startApp() {
 
   let characters = loadCharacters();
   let editingCharacterId = null;
-  let manualMaxHp = false;
+  let racialAllocations = {};
   let selectedCharacterId = null;
 
   function findCharacter(id) {
     return characters.find((character) => character.id === id);
   }
 
-  function updateAutomaticMaxHp() {
-    if (manualMaxHp) return;
+  function getSelectedRace() {
+    return catalogs.races.find((entry) => entry.id === raceSelect.value) || null;
+  }
+
+  function getSelectedSubrace() {
+    const race = getSelectedRace();
+    if (!race) return null;
+    return catalogs.subraces.find((entry) => entry.id === subraceSelect.value && entry.raceId === race.id) || null;
+  }
+
+  function getBaseAbilityScores() {
+    return Object.fromEntries(ABILITIES.map(({ id }) => [id, Number(abilityInputs[id].value)]));
+  }
+
+  function getResolvedRacialBonuses() {
+    return resolveRacialAbilityBonuses(
+      getSelectedRace(),
+      getSelectedSubrace(),
+      racialModeSelect.value,
+      racialAllocations
+    );
+  }
+
+  function getFinalAbilityScores() {
+    const baseScores = getBaseAbilityScores();
+    const racial = getResolvedRacialBonuses();
+    return racial.valid ? applyRacialAbilityBonuses(baseScores, racial.bonuses) : baseScores;
+  }
+
+  function updateAutomaticMaxHp(finalScores = getFinalAbilityScores()) {
     const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value);
-    const die = parseDie(characterClass?.hitDie) || parseDie(hitDieSelect.value);
+    const die = parseDie(characterClass?.hitDie);
+    if (!characterClass || !die) {
+      hitDieDisplay.textContent = characterClass ? "Dado de vida não cadastrado" : "Escolha uma classe";
+      maxHpInput.value = "";
+      return;
+    }
+    hitDieDisplay.textContent = `${characterClass.name} · d${die}`;
     const level = Number(levelInput.value);
-    const constitution = Number(abilityInputs.constitution.value);
-    if (!die || !Number.isInteger(level) || level < 1 || level > 20 || !isValidAbilityScore(constitution)) return;
+    const constitution = Number(finalScores.constitution);
+    if (!Number.isInteger(level) || level < 1 || level > 20 || !isValidAbilityScore(constitution)) {
+      maxHpInput.value = "";
+      return;
+    }
     const constitutionModifier = getAbilityModifier(constitution);
     const calculated = calculateMaximumHitPoints({ hitDie: die, level, constitutionModifier });
     const previousMaximum = maxHpInput.value;
     maxHpInput.value = String(calculated);
     if (!currentHpInput.value.trim() || currentHpInput.value === previousMaximum) {
       currentHpInput.value = String(calculated);
+    } else if (Number(currentHpInput.value) > calculated) {
+      currentHpInput.value = String(calculated);
     }
   }
 
+  function renderRacialBonusControls(preserveAllocations = false) {
+    const race = getSelectedRace();
+    const subrace = getSelectedSubrace();
+    const mode = racialModeSelect.value;
+    const tokens = getRacialIncreaseTokens(race, subrace);
+    if (!preserveAllocations) {
+      racialAllocations = makeDefaultRacialAllocations(tokens, mode);
+    }
+    racialChoicesContainer.replaceChildren();
+
+    if (!race || tokens.length === 0) {
+      racialBonusSummary.textContent = race
+        ? "Esta raça e sua sub-raça não concedem aumentos de atributo."
+        : "Escolha uma raça para ver os aumentos de atributo.";
+      return;
+    }
+
+    if (race.id === "human" && tokens.length === 6 && tokens.every((token) => token.amount === 1)) {
+      racialBonusSummary.textContent = "Humano: +1 em cada um dos seis atributos. Esse resultado permanece igual na regra de origem personalizada.";
+      return;
+    }
+
+    const controls = tokens.filter((token) => mode === "tasha" || token.flexible);
+    if (controls.length === 0) {
+      racialBonusSummary.textContent = "Os bônus fixos desta raça e sub-raça serão somados automaticamente aos atributos comprados.";
+      return;
+    }
+
+    if (mode === "tasha") {
+      const help = document.createElement("p");
+      help.className = "racial-bonus-summary";
+      help.textContent = "Redistribua os aumentos da raça e da sub-raça. Cada aumento deve ir para um atributo diferente; nenhum atributo pode passar de 20.";
+      racialChoicesContainer.append(help);
+    }
+
+    for (const token of controls) {
+      const row = document.createElement("div");
+      row.className = "racial-choice-row";
+      const label = document.createElement("label");
+      label.textContent = `${token.sourceName}: +${token.amount}`;
+      const select = document.createElement("select");
+      select.dataset.tokenId = token.id;
+      const allowed = mode === "tasha"
+        ? ABILITIES.map((ability) => ability.id)
+        : token.allowedAbilities;
+      for (const abilityId of allowed) {
+        const ability = ABILITIES.find((item) => item.id === abilityId);
+        if (!ability) continue;
+        const option = document.createElement("option");
+        option.value = ability.id;
+        option.textContent = ability.label;
+        select.append(option);
+      }
+      const defaultAllocation = racialAllocations[token.id] || token.defaultAbility || allowed[0] || "";
+      select.value = allowed.includes(defaultAllocation) ? defaultAllocation : (allowed[0] || "");
+      racialAllocations[token.id] = select.value;
+      select.addEventListener("change", () => {
+        racialAllocations[token.id] = select.value;
+        updateDerivedStats();
+      });
+      row.append(label, select);
+      racialChoicesContainer.append(row);
+    }
+    racialBonusSummary.textContent = mode === "tasha"
+      ? "Os aumentos raciais são redistribuíveis, mas não podem ser acumulados no mesmo atributo."
+      : "Escolha os aumentos flexíveis oferecidos por esta raça, respeitando as opções permitidas.";
+  }
+
   function updateDerivedStats() {
+    const baseScores = getBaseAbilityScores();
+    const pointValidation = validatePointBuyScores(baseScores);
+    pointRemainingOutput.textContent = String(getPointBuyRemaining(baseScores));
+    pointRemainingOutput.classList.toggle("error", getPointBuyRemaining(baseScores) < 0);
+
     for (const { id } of ABILITIES) {
-      const score = Number(abilityInputs[id].value);
-      modifierOutputs[id].textContent = isValidAbilityScore(score) ? formatModifier(getAbilityModifier(score)) : "—";
+      const cost = getPointBuyCost(baseScores[id]);
+      pointCostOutputs[id].textContent = cost === null ? "Custo: —" : `Custo: ${cost}`;
+    }
+
+    const racial = getResolvedRacialBonuses();
+    const finalScores = racial.valid ? applyRacialAbilityBonuses(baseScores, racial.bonuses) : baseScores;
+    const finalValidation = validateFinalAbilityScores(finalScores);
+
+    for (const { id } of ABILITIES) {
+      const score = Number(finalScores[id]);
+      modifierOutputs[id].textContent = isValidAbilityScore(score)
+        ? `${score} (${formatModifier(getAbilityModifier(score))})`
+        : "—";
+    }
+
+    if (!racial.valid) {
+      racialBonusSummary.textContent = racial.reason;
+      racialBonusSummary.classList.add("error");
+    } else if (!finalValidation.valid) {
+      racialBonusSummary.textContent = finalValidation.reason;
+      racialBonusSummary.classList.add("error");
+    } else if (pointValidation.valid) {
+      racialBonusSummary.classList.remove("error");
     }
     const level = Number(levelInput.value);
     proficiencyOutput.textContent = Number.isInteger(level) && level >= 1 && level <= 20
       ? formatModifier(getProficiencyBonus(level)) : "—";
-    updateAutomaticMaxHp();
+    updateAutomaticMaxHp(finalScores);
   }
 
   function updateSubraceOptions() {
@@ -154,7 +299,9 @@ export async function startApp() {
   function updateHitDieFromClass() {
     const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value);
     const classDie = parseDie(characterClass?.hitDie);
-    if (classDie) hitDieSelect.value = String(classDie);
+    hitDieDisplay.textContent = characterClass && classDie
+      ? `${characterClass.name} · d${classDie}`
+      : (characterClass ? "Dado de vida não cadastrado" : "Escolha uma classe");
   }
 
   function resetEditor() {
