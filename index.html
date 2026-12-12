@@ -22,96 +22,221 @@
     <section class="intro">
       <p class="eyebrow">PERSONAGEM • AVENTURA • PROGRESSÃO</p>
       <h1>Sua próxima aventura começa aqui.</h1>
-      <p class="intro-copy">Uma ficha modular: interface, regras e conteúdo ficam separados para que o projeto possa crescer sem apagar o que já existe.</p>
+      <p class="intro-copy">Crie e edite o personagem na área de preparação. Durante a sessão, use o modo de jogo para acompanhar recursos e rolagens sem perder os dados da ficha.</p>
     </section>
 
-    <section class="content-grid" aria-label="Área de personagens">
-      <section class="panel editor-panel">
-        <div class="panel-heading">
-          <div>
-            <p class="eyebrow">NOVA FICHA</p>
-            <h2>Dados do personagem</h2>
-          </div>
-          <span class="step-indicator">01 / BASE</span>
-        </div>
+    <nav class="mode-tabs" aria-label="Áreas da ficha">
+      <button class="mode-tab is-active" id="edit-mode-button" type="button" aria-pressed="true">Editar personagem</button>
+      <button class="mode-tab" id="play-mode-button" type="button" aria-pressed="false">Modo de jogo</button>
+    </nav>
 
-        <form id="character-form">
-          <div class="field">
-            <label for="character-name">Nome do personagem</label>
-            <input id="character-name" name="name" type="text" maxlength="80" placeholder="Como seu personagem se chama?" required>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="character-level">Nível</label>
-              <input id="character-level" name="level" type="number" min="1" max="20" value="1" required>
+    <section id="editor-view">
+      <section class="content-grid" aria-label="Editor e personagens salvos">
+        <section class="panel editor-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PREPARAÇÃO</p>
+              <h2 id="editor-title">Dados do personagem</h2>
             </div>
+            <span class="step-indicator">EDITAR</span>
+          </div>
+
+          <form id="character-form">
             <div class="field">
-              <label for="character-race">Raça</label>
-              <select id="character-race" name="raceId">
+              <label for="character-name">Nome do personagem</label>
+              <input id="character-name" name="name" type="text" maxlength="80" placeholder="Como seu personagem se chama?" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="character-level">Nível</label>
+                <input id="character-level" name="level" type="number" min="1" max="20" value="1" required>
+              </div>
+              <div class="field">
+                <label for="character-race">Raça</label>
+                <select id="character-race" name="raceId">
+                  <option value="">Carregando catálogo...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" id="subrace-field" hidden>
+              <label for="character-subrace">Sub-raça</label>
+              <select id="character-subrace" name="subraceId" disabled>
+                <option value="">Selecione primeiro uma raça</option>
+              </select>
+              <p class="field-hint subrace-hint" id="subrace-hint">As opções de sub-raça dependem da raça escolhida.</p>
+            </div>
+
+            <div class="field">
+              <label for="character-class">Classe</label>
+              <select id="character-class" name="classId">
                 <option value="">Carregando catálogo...</option>
               </select>
             </div>
-          </div>
 
-          <div class="field" id="subrace-field" hidden>
-            <label for="character-subrace">Sub-raça</label>
-            <select id="character-subrace" name="subraceId" disabled>
-              <option value="">Selecione primeiro uma raça</option>
-            </select>
-            <p class="field-hint subrace-hint" id="subrace-hint">As opções de sub-raça dependem da raça escolhida.</p>
-          </div>
-
-          <div class="field">
-            <label for="character-class">Classe</label>
-            <select id="character-class" name="classId">
-              <option value="">Carregando catálogo...</option>
-            </select>
-          </div>
-
-          <section class="ability-section" aria-labelledby="ability-heading">
-            <div class="ability-heading">
-              <div>
-                <p class="eyebrow">ATRIBUTOS</p>
-                <h3 id="ability-heading">Pontuações de habilidade</h3>
+            <section class="ability-section" aria-labelledby="ability-heading">
+              <div class="ability-heading">
+                <div>
+                  <p class="eyebrow">ATRIBUTOS</p>
+                  <h3 id="ability-heading">Pontuações de habilidade</h3>
+                </div>
+                <div class="proficiency-summary">
+                  <span>Bônus de proficiência</span>
+                  <output id="proficiency-bonus">+2</output>
+                </div>
               </div>
-              <div class="proficiency-summary">
-                <span>Bônus de proficiência</span>
-                <output id="proficiency-bonus">+2</output>
+              <div class="ability-grid">
+                <div class="ability-field"><label for="ability-strength">FOR · Força</label><input id="ability-strength" name="strength" type="number" min="1" max="30" value="10" required><output id="modifier-strength">+0</output></div>
+                <div class="ability-field"><label for="ability-dexterity">DES · Destreza</label><input id="ability-dexterity" name="dexterity" type="number" min="1" max="30" value="10" required><output id="modifier-dexterity">+0</output></div>
+                <div class="ability-field"><label for="ability-constitution">CON · Constituição</label><input id="ability-constitution" name="constitution" type="number" min="1" max="30" value="10" required><output id="modifier-constitution">+0</output></div>
+                <div class="ability-field"><label for="ability-intelligence">INT · Inteligência</label><input id="ability-intelligence" name="intelligence" type="number" min="1" max="30" value="10" required><output id="modifier-intelligence">+0</output></div>
+                <div class="ability-field"><label for="ability-wisdom">SAB · Sabedoria</label><input id="ability-wisdom" name="wisdom" type="number" min="1" max="30" value="10" required><output id="modifier-wisdom">+0</output></div>
+                <div class="ability-field"><label for="ability-charisma">CAR · Carisma</label><input id="ability-charisma" name="charisma" type="number" min="1" max="30" value="10" required><output id="modifier-charisma">+0</output></div>
               </div>
-            </div>
-            <div class="ability-grid">
-              <div class="ability-field"><label for="ability-strength">FOR · Força</label><input id="ability-strength" name="strength" type="number" min="1" max="30" value="10" required><output id="modifier-strength">+0</output></div>
-              <div class="ability-field"><label for="ability-dexterity">DES · Destreza</label><input id="ability-dexterity" name="dexterity" type="number" min="1" max="30" value="10" required><output id="modifier-dexterity">+0</output></div>
-              <div class="ability-field"><label for="ability-constitution">CON · Constituição</label><input id="ability-constitution" name="constitution" type="number" min="1" max="30" value="10" required><output id="modifier-constitution">+0</output></div>
-              <div class="ability-field"><label for="ability-intelligence">INT · Inteligência</label><input id="ability-intelligence" name="intelligence" type="number" min="1" max="30" value="10" required><output id="modifier-intelligence">+0</output></div>
-              <div class="ability-field"><label for="ability-wisdom">SAB · Sabedoria</label><input id="ability-wisdom" name="wisdom" type="number" min="1" max="30" value="10" required><output id="modifier-wisdom">+0</output></div>
-              <div class="ability-field"><label for="ability-charisma">CAR · Carisma</label><input id="ability-charisma" name="charisma" type="number" min="1" max="30" value="10" required><output id="modifier-charisma">+0</output></div>
-            </div>
-            <p class="field-hint">Os modificadores e o bônus de proficiência são calculados automaticamente conforme os valores e o nível.</p>
-          </section>
+            </section>
 
-          <p class="field-hint">A seleção de sub-raça aparece somente quando a raça escolhida possui opções cadastradas. Os catálogos de conteúdo serão preenchidos em módulos próprios, sem misturar regras com a interface.</p>
-          <div class="form-actions">
-            <button class="button button-primary" type="submit">Salvar personagem</button>
-            <span id="form-feedback" class="feedback" role="status" aria-live="polite"></span>
+            <section class="panel subpanel">
+              <p class="eyebrow">COMBATE E RECURSOS</p>
+              <h3>Dados de vida e pontos de vida</h3>
+              <p class="field-hint">Quando a classe for cadastrada, o dado de vida será preenchido automaticamente. Até lá, você pode definir os valores manualmente para testar a ficha.</p>
+              <div class="field-row">
+                <div class="field">
+                  <label for="character-hit-die">Dado de vida</label>
+                  <select id="character-hit-die" name="hitDie">
+                    <option value="">Não definido</option>
+                    <option value="6">d6</option>
+                    <option value="8">d8</option>
+                    <option value="10">d10</option>
+                    <option value="12">d12</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="character-max-hp">PV máximos</label>
+                  <input id="character-max-hp" name="maxHp" type="number" min="1" max="9999" placeholder="A definir">
+                </div>
+              </div>
+              <div class="field">
+                <label for="character-current-hp">PV atuais</label>
+                <input id="character-current-hp" name="currentHp" type="number" min="0" max="9999" placeholder="A definir">
+              </div>
+            </section>
+
+            <p class="field-hint">Raças, sub-raças, classes e características serão cadastradas em arquivos próprios. A interface não precisa ser reescrita quando o conteúdo aumentar.</p>
+            <div class="form-actions">
+              <button class="button button-primary" id="save-character-button" type="submit">Salvar personagem</button>
+              <button class="button button-secondary" id="cancel-edit-button" type="button" hidden>Cancelar edição</button>
+              <span id="form-feedback" class="feedback" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </section>
+
+        <aside class="panel saved-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SEUS PERSONAGENS</p>
+              <h2>Fichas salvas</h2>
+            </div>
+            <span id="saved-count" class="count-pill">0</span>
           </div>
-        </form>
+          <div id="saved-characters" class="saved-list">
+            <p class="empty-state">Nenhum personagem salvo neste aparelho.</p>
+          </div>
+          <p class="storage-note">As fichas ficam salvas neste navegador/aparelho. A sincronização entre dispositivos será adicionada com um serviço de backend.</p>
+        </aside>
       </section>
+    </section>
 
-      <aside class="panel saved-panel">
+    <section id="play-view" hidden>
+      <section class="panel game-panel">
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">SEUS PERSONAGENS</p>
-            <h2>Fichas salvas</h2>
+            <p class="eyebrow">DURANTE A SESSÃO</p>
+            <h2>Modo de jogo</h2>
           </div>
-          <span id="saved-count" class="count-pill">0</span>
+          <span class="step-indicator">MESA</span>
         </div>
-        <div id="saved-characters" class="saved-list">
-          <p class="empty-state">Nenhum personagem salvo neste aparelho.</p>
+
+        <div class="field">
+          <label for="game-character-select">Personagem em jogo</label>
+          <select id="game-character-select">
+            <option value="">Selecione uma ficha salva</option>
+          </select>
         </div>
-        <p class="storage-note">Por enquanto, as fichas ficam salvas neste navegador/aparelho. Sincronização entre dispositivos poderá ser adicionada com um backend no futuro.</p>
-      </aside>
+        <div id="game-empty" class="empty-state">Salve um personagem na área de edição para abrir seus recursos aqui.</div>
+
+        <div id="game-dashboard" hidden>
+          <div class="game-character-heading">
+            <div>
+              <p class="eyebrow">PERSONAGEM ATIVO</p>
+              <h3 id="game-character-name">—</h3>
+              <p id="game-character-summary" class="game-muted">—</p>
+            </div>
+            <button class="button button-secondary" id="game-edit-button" type="button">Editar ficha</button>
+          </div>
+
+          <div class="game-grid">
+            <section class="resource-card hp-card">
+              <p class="eyebrow">PONTOS DE VIDA</p>
+              <div class="hp-readout"><output id="game-current-hp">—</output><span>/</span><output id="game-max-hp">—</output></div>
+              <div class="field">
+                <label for="game-hp-input">PV atuais</label>
+                <input id="game-hp-input" type="number" min="0" max="9999" inputmode="numeric">
+              </div>
+              <button class="button button-primary" id="game-hp-save" type="button">Atualizar PV</button>
+            </section>
+
+            <section class="resource-card">
+              <p class="eyebrow">DADOS DE VIDA</p>
+              <div class="resource-number" id="game-hit-dice">—</div>
+              <p id="game-hit-dice-note" class="game-muted">Dados disponíveis / total</p>
+              <div class="field">
+                <label for="game-hit-dice-count">Quantos dados rolar?</label>
+                <input id="game-hit-dice-count" type="number" min="1" max="20" value="1">
+              </div>
+              <button class="button button-primary" id="game-hit-dice-roll" type="button">Rolar dados de vida</button>
+              <p id="game-hit-dice-result" class="result-line" role="status"></p>
+            </section>
+          </div>
+
+          <section class="resource-card rest-card">
+            <p class="eyebrow">DESCANSOS</p>
+            <div class="rest-actions">
+              <button class="button button-secondary" id="game-short-rest" type="button">Concluir descanso curto</button>
+              <button class="button button-primary" id="game-long-rest" type="button">Concluir descanso longo</button>
+            </div>
+            <p id="game-rest-result" class="result-line" role="status">O descanso curto permite gastar dados de vida. O descanso longo recupera PV, parte dos dados de vida e espaços de magia.</p>
+          </section>
+
+          <section class="resource-card">
+            <p class="eyebrow">ESPAÇOS DE MAGIA</p>
+            <div id="game-spell-slots" class="spell-slot-list"></div>
+            <p id="game-spell-note" class="game-muted">Os espaços serão exibidos quando uma classe conjuradora e sua progressão forem cadastradas. A integração das magias será ligada a este controle.</p>
+          </section>
+
+          <section class="resource-card">
+            <p class="eyebrow">ROLADOR DE DADOS</p>
+            <div class="dice-controls">
+              <div class="field">
+                <label for="dice-count">Quantidade</label>
+                <input id="dice-count" type="number" min="1" max="100" value="1">
+              </div>
+              <div class="field">
+                <label for="dice-sides">Dado</label>
+                <select id="dice-sides">
+                  <option value="4">d4</option><option value="6">d6</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option><option value="20" selected>d20</option><option value="100">d100</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dice-modifier">Modificador</label>
+                <input id="dice-modifier" type="number" min="-1000" max="1000" value="0">
+              </div>
+            </div>
+            <button class="button button-primary" id="dice-roll-button" type="button">Rolar dados</button>
+            <p id="dice-roll-result" class="dice-result" role="status">Nenhuma rolagem realizada.</p>
+          </section>
+        </div>
+      </section>
     </section>
 
     <section class="roadmap panel">
@@ -120,16 +245,16 @@
         <h2>O sistema será construído por partes</h2>
       </div>
       <div class="module-list">
-        <span><b>01</b> Interface</span>
-        <span><b>02</b> Regras e cálculos</span>
-        <span><b>03</b> Raças, sub-raças e classes</span>
-        <span><b>04</b> Progressão 1–20</span>
-        <span><b>05</b> Habilidades e escolhas</span>
-        <span><b>06</b> Salvamento</span>
+        <span><b>01</b> Interface e edição</span>
+        <span><b>02</b> Modo de jogo</span>
+        <span><b>03</b> Raças e sub-raças</span>
+        <span><b>04</b> Classes e progressão 1–20</span>
+        <span><b>05</b> Magias e recursos</span>
+        <span><b>06</b> Combate e equipamentos</span>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">Ficha RPG · Base modular · Conteúdo e regras serão cadastrados em módulos independentes.</footer>
+  <footer class="site-footer">Ficha RPG · Interface de preparação e modo de jogo · Conteúdo modular.</footer>
 </body>
 </html>
