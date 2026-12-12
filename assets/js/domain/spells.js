@@ -47,7 +47,8 @@ export function getSpellsForCharacter(spells, character) {
   return (spells || []).filter((spell) => {
     const belongsToClass = (spell.classes || []).includes(classId);
     const belongsToSubclass = subclassId && (spell.subclasses || []).includes(subclassId);
-    return (belongsToClass || belongsToSubclass) && (spell.level === 0 || spell.level <= maxSpellLevel);
+    const usesWizardList = ["eldritch-knight", "arcane-trickster"].includes(subclassId) && (spell.classes || []).includes("wizard");
+    return (belongsToClass || belongsToSubclass || usesWizardList) && (spell.level === 0 || spell.level <= maxSpellLevel);
   });
 }
 
