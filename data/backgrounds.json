@@ -1,6 +1,137 @@
 {
   "schemaVersion": 1,
   "catalog": "backgrounds",
-  "entries": [],
-  "notes": "Catálogo estrutural vazio. Antecedentes e seus benefícios serão cadastrados separadamente."
+  "entries": [
+    {
+      "id": "acolyte",
+      "name": "Acólito",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "insight",
+        "religion"
+      ],
+      "featureName": "Abrigo dos Fiéis"
+    },
+    {
+      "id": "charlatan",
+      "name": "Charlatão",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "deception",
+        "sleight-of-hand"
+      ],
+      "featureName": "Identidade Falsa"
+    },
+    {
+      "id": "criminal",
+      "name": "Criminoso",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "deception",
+        "stealth"
+      ],
+      "featureName": "Contato Criminal"
+    },
+    {
+      "id": "entertainer",
+      "name": "Artista",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "acrobatics",
+        "performance"
+      ],
+      "featureName": "Pela Demanda Popular"
+    },
+    {
+      "id": "folk-hero",
+      "name": "Herói do Povo",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "animal-handling",
+        "survival"
+      ],
+      "featureName": "Hospitalidade Rústica"
+    },
+    {
+      "id": "guild-artisan",
+      "name": "Artesão de Guilda",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "insight",
+        "persuasion"
+      ],
+      "featureName": "Membro da Guilda"
+    },
+    {
+      "id": "hermit",
+      "name": "Eremita",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "medicine",
+        "religion"
+      ],
+      "featureName": "Descoberta"
+    },
+    {
+      "id": "noble",
+      "name": "Nobre",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "history",
+        "persuasion"
+      ],
+      "featureName": "Posição de Privilégio"
+    },
+    {
+      "id": "outlander",
+      "name": "Forasteiro",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "athletics",
+        "survival"
+      ],
+      "featureName": "Errante"
+    },
+    {
+      "id": "sage",
+      "name": "Sábio",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "arcana",
+        "history"
+      ],
+      "featureName": "Pesquisador"
+    },
+    {
+      "id": "sailor",
+      "name": "Marinheiro",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "athletics",
+        "perception"
+      ],
+      "featureName": "Passagem de Navio"
+    },
+    {
+      "id": "soldier",
+      "name": "Soldado",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "athletics",
+        "intimidation"
+      ],
+      "featureName": "Patente Militar"
+    },
+    {
+      "id": "urchin",
+      "name": "Órfão de Rua",
+      "source": "Player's Handbook 2014",
+      "skillProficiencies": [
+        "sleight-of-hand",
+        "stealth"
+      ],
+      "featureName": "Segredos da Cidade"
+    }
+  ],
+  "notes": "Antecedentes básicos do Player's Handbook 2014. Cada antecedente concede duas perícias; ferramentas, idiomas, equipamento e características narrativas serão detalhados em etapas próprias."
 }
