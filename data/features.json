@@ -4181,6 +4181,90 @@
       "level": 15,
       "description": "Recebe a característica de 15º nível de Ferreiro de Batalha. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
       "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "elf-darkvision",
+      "name": "Visão no Escuro",
+      "category": "race",
+      "raceId": "elf",
+      "description": "Você enxerga na penumbra como se fosse luz plena e na escuridão como se fosse penumbra, em um raio de 18 metros (60 pés). Na escuridão, enxerga apenas tons de cinza.",
+      "source": "SRD 5.1 / Player's Handbook 2014",
+      "effects": {
+        "darkvision": 60
+      }
+    },
+    {
+      "id": "elf-fey-ancestry",
+      "name": "Ancestralidade Feérica",
+      "category": "race",
+      "raceId": "elf",
+      "description": "Você tem vantagem nos testes de resistência para evitar ou encerrar a condição enfeitiçado. Magia não pode fazê-lo dormir.",
+      "source": "SRD 5.1 / Player's Handbook 2014"
+    },
+    {
+      "id": "elf-keen-senses",
+      "name": "Sentidos Aguçados",
+      "category": "race",
+      "raceId": "elf",
+      "description": "Você recebe proficiência na perícia Percepção.",
+      "source": "SRD 5.1 / Player's Handbook 2014",
+      "effects": {
+        "skillProficiencies": [
+          "perception"
+        ]
+      }
+    },
+    {
+      "id": "elf-trance",
+      "name": "Transe",
+      "category": "race",
+      "raceId": "elf",
+      "description": "Você não precisa dormir e pode concluir um descanso longo em 4 horas de meditação, permanecendo consciente. Ao concluir o transe, pode receber duas proficiências temporárias em armas ou ferramentas do Player's Handbook até o próximo descanso longo.",
+      "source": "SRD 5.1 / Player's Handbook 2014"
+    },
+    {
+      "id": "half-elf-skill-versatility",
+      "name": "Versatilidade em Perícias",
+      "category": "race",
+      "raceId": "half-elf",
+      "description": "Você escolhe duas perícias à sua escolha para receber proficiência.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "eladrin-fey-step",
+      "name": "Passo Feérico",
+      "category": "race",
+      "raceId": "eladrin-mpmm",
+      "description": "Como ação bônus, teleporta-se até 9 metros (30 pés) para um espaço desocupado que possa ver. Pode usar essa característica um número de vezes igual ao bônus de proficiência e recupera todos os usos ao terminar um descanso longo. A partir do 3º nível, o passo recebe um efeito adicional conforme a estação escolhida.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "choices": [
+        {
+          "id": "eladrinSeason",
+          "label": "Estação Feérica (pode mudar ao concluir um Transe)",
+          "options": [
+            {
+              "id": "autumn",
+              "name": "Outono",
+              "description": "Até duas criaturas próximas podem ficar enfeitiçadas."
+            },
+            {
+              "id": "winter",
+              "name": "Inverno",
+              "description": "Uma criatura próxima pode ficar amedrontada."
+            },
+            {
+              "id": "spring",
+              "name": "Primavera",
+              "description": "Pode teleportar uma criatura voluntária em seu lugar."
+            },
+            {
+              "id": "summer",
+              "name": "Verão",
+              "description": "Criaturas próximas sofrem dano ígneo igual ao bônus de proficiência."
+            }
+          ]
+        }
+      ]
     }
   ],
   "entryFields": {
@@ -4194,6 +4278,7 @@
   },
   "notes": [
     "Resumos próprios de características de classe e subclasse, sem reproduzir texto integral de livros.",
-    "Progressão 1–20 cadastrada; opções internas complexas ainda pendentes."
+    "Progressão 1–20 cadastrada; opções internas complexas ainda pendentes.",
+    "Características raciais detalhadas inicialmente para Elfo, Meio-elfo e Eladrin; o restante do catálogo racial ainda será ampliado."
   ]
 }
