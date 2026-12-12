@@ -97,3 +97,27 @@ test("gastar espaço de magia reduz a disponibilidade do nível correspondente",
   assert.equal(updated.spellSlots.spent[1], 1);
   assert.throws(() => spendSpellSlot({ spellSlots: { max: { 1: 1 }, spent: { 1: 1 } } }, 1), /Não há espaços/);
 });
+
+
+import { calculateMaximumHitPoints } from "../assets/js/domain/progression.js";
+import { readFile } from "node:fs/promises";
+
+test("calcula PV máximos com valor médio fixo da classe", () => {
+  assert.equal(calculateMaximumHitPoints({ hitDie: 8, level: 1, constitutionModifier: 2 }), 10);
+  assert.equal(calculateMaximumHitPoints({ hitDie: "d8", level: 5, constitutionModifier: 2 }), 35);
+  assert.equal(calculateMaximumHitPoints({ hitDie: 12, level: 3, constitutionModifier: -1 }), 19);
+  assert.throws(() => calculateMaximumHitPoints({ hitDie: 4, level: 1, constitutionModifier: 0 }), RangeError);
+});
+
+test("catálogos iniciais incluem as nove raças SRD, sub-raças vinculadas e doze classes", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const subraces = JSON.parse(await readFile(new URL("../data/subraces.json", import.meta.url), "utf8"));
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+
+  assert.equal(races.entries.length, 9);
+  assert.equal(subraces.entries.length, 9);
+  assert.equal(classes.entries.length, 12);
+  const raceIds = new Set(races.entries.map((race) => race.id));
+  assert.ok(subraces.entries.every((subrace) => raceIds.has(subrace.raceId)));
+  assert.ok(classes.entries.every((entry) => /^d(6|8|10|12)$/.test(entry.hitDie)));
+});
