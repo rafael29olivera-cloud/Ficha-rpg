@@ -223,7 +223,9 @@ export async function startApp() {
     if (mode === "tasha") {
       const help = document.createElement("p");
       help.className = "racial-bonus-summary";
-      help.textContent = "Redistribua os aumentos da raça e da sub-raça. Cada aumento deve ir para um atributo diferente; nenhum atributo pode passar de 20.";
+      help.textContent = race.tags?.includes("monstros-do-multiverso")
+        ? "Distribua três aumentos de +1: você pode colocar +2 em um atributo e +1 em outro, ou +1 em três atributos diferentes. Nenhum atributo pode passar de 20."
+        : "Redistribua os aumentos da raça e da sub-raça. Cada aumento deve ir para um atributo diferente; nenhum atributo pode passar de 20.";
       racialChoicesContainer.append(help);
     }
 
@@ -256,7 +258,9 @@ export async function startApp() {
       racialChoicesContainer.append(row);
     }
     racialBonusSummary.textContent = mode === "tasha"
-      ? "Os aumentos raciais são redistribuíveis, mas não podem ser acumulados no mesmo atributo."
+      ? (race.tags?.includes("monstros-do-multiverso")
+        ? "Os três aumentos de +1 podem ser distribuídos como +2/+1 ou +1/+1/+1."
+        : "Os aumentos raciais são redistribuíveis, mas não podem ser acumulados no mesmo atributo.")
       : "Escolha os aumentos flexíveis oferecidos por esta raça, respeitando as opções permitidas.";
   }
 
