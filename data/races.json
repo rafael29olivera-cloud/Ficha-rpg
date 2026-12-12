@@ -1139,6 +1139,24 @@
       "tags": [
         "volos-guide"
       ]
+    },
+    {
+      "id": "kobold-volo",
+      "name": "Kobold (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Pequeno",
+      "speed": 30,
+      "abilityBonuses": {
+        "dexterity": 2
+      },
+      "abilityPenalties": {
+        "strength": -2
+      },
+      "tags": [
+        "volos-guide",
+        "legacy"
+      ]
     }
   ],
   "notes": "As entradas MPMM usam três aumentos flexíveis de +1 (compatíveis com +2 em um atributo e +1 em outro, ou +1 em três atributos diferentes). As opções de Volo são versões originais separadas. A ficha registra a escolha racial; características específicas de cada raça serão estruturadas em etapa própria."
