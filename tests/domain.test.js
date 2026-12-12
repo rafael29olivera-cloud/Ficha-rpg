@@ -471,3 +471,49 @@ test("Bruxo escolhe uma das três Dádivas do Pacto no nível 3", async () => {
   assert.equal(levelThreeChoice.required, true);
   assert.deepEqual(levelThreeChoice.options.map((option) => option.id), ["pact-of-chain", "pact-of-blade", "pact-of-tome"]);
 });
+
+
+test("subclasses aplicam perícias bônus e Especialização própria no nível correto", async () => {
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const skills = JSON.parse(await readFile(new URL("../data/skills.json", import.meta.url), "utf8"));
+  const lore = subclasses.entries.find((entry) => entry.id === "lore");
+  const knowledge = subclasses.entries.find((entry) => entry.id === "knowledge");
+  const nature = subclasses.entries.find((entry) => entry.id === "nature");
+  assert.deepEqual(lore.skillChoices.map((choice) => [choice.level, choice.count, choice.options]), [[3, 3, "all"]]);
+  assert.equal(knowledge.skillChoices[0].level, 1);
+  assert.equal(knowledge.skillChoices[0].count, 2);
+  assert.equal(knowledge.skillChoices[0].expertise, true);
+  assert.deepEqual(knowledge.skillChoices[0].options, ["arcana", "history", "nature", "religion"]);
+  assert.equal(knowledge.languageChoices[0].count, 2);
+  assert.equal(nature.skillChoices[0].count, 1);
+  assert.deepEqual(nature.skillChoices[0].options, ["animal-handling", "nature", "survival"]);
+  for (const subclass of [lore, knowledge, nature]) {
+    for (const choice of subclass.skillChoices) {
+      if (choice.options === "all") continue;
+      assert.ok(choice.options.every((id) => skills.entries.some((skill) => skill.id === id)), subclass.id);
+    }
+  }
+  const bard = classes.entries.find((entry) => entry.id === "bard");
+  const rogue = classes.entries.find((entry) => entry.id === "rogue");
+  assert.deepEqual(bard.expertiseChoices.map((choice) => [choice.level, choice.count]), [[3, 2], [10, 2]]);
+  assert.deepEqual(rogue.expertiseChoices.map((choice) => [choice.level, choice.count]), [[1, 2], [6, 2]]);
+});
+
+test("subclasses registram proficiências de armadura, armas, ferramentas e idiomas", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const find = (id) => catalog.entries.find((entry) => entry.id === id);
+  assert.deepEqual(find("valor").bonusProficiencies, { armor: ["Armaduras médias"], shields: true, weapons: ["Armas marciais"] });
+  assert.deepEqual(find("life").bonusProficiencies.armor, ["Armaduras pesadas"]);
+  assert.deepEqual(find("tempest").bonusProficiencies.weapons, ["Armas marciais"]);
+  assert.ok(find("assassin").bonusProficiencies.tools.includes("Kit de envenenador"));
+  assert.equal(find("battle-master").toolChoices[0].count, 1);
+  assert.equal(find("battle-smith").bonusProficiencies.weapons[0], "Armas marciais");
+});
+
+test("Artífice recebe Especialização em Ferramentas no 6º nível", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const feature = features.entries.find((entry) => entry.id === "artificer-level-6");
+  assert.match(feature.name, /Especialização em Ferramentas/);
+  assert.match(feature.description, /bônus de proficiência é dobrado/);
+});
