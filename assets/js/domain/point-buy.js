@@ -1,0 +1,130 @@
+import { ABILITIES } from "./abilities.js";
+
+export const POINT_BUY_BUDGET = 27;
+export const POINT_BUY_COSTS = Object.freeze({
+  8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9
+});
+
+export function getPointBuyCost(score) {
+  return POINT_BUY_COSTS[score] ?? null;
+}
+
+export function getPointBuySpent(scores) {
+  return ABILITIES.reduce((total, ability) => {
+    const cost = getPointBuyCost(scores?.[ability.id]);
+    return total + (cost === null ? 0 : cost);
+  }, 0);
+}
+
+export function getPointBuyRemaining(scores, budget = POINT_BUY_BUDGET) {
+  return budget - getPointBuySpent(scores);
+}
+
+export function validatePointBuyScores(scores, budget = POINT_BUY_BUDGET) {
+  const invalid = ABILITIES.find(({ id }) => getPointBuyCost(scores?.[id]) === null);
+  if (invalid) {
+    return { valid: false, reason: `${invalid.label} precisa ficar entre 8 e 15 antes dos bônus raciais.` };
+  }
+  const spent = getPointBuySpent(scores);
+  if (spent > budget) {
+    return { valid: false, spent, remaining: budget - spent, reason: `Você ultrapassou o orçamento em ${spent - budget} pontos.` };
+  }
+  return { valid: true, spent, remaining: budget - spent };
+}
+
+export function getRacialIncreaseTokens(race, subrace) {
+  const tokens = [];
+  for (const source of [race, subrace]) {
+    if (!source) continue;
+    for (const [abilityId, amount] of Object.entries(source.abilityBonuses || {})) {
+      if (!ABILITIES.some((ability) => ability.id === abilityId) || !Number.isInteger(amount) || amount <= 0) continue;
+      tokens.push({
+        id: `${source.id}-${abilityId}`,
+        sourceName: source.name,
+        amount,
+        defaultAbility: abilityId,
+        allowedAbilities: [abilityId],
+        flexible: false
+      });
+    }
+    const choice = source.choiceBonuses;
+    if (choice && Number.isInteger(choice.count) && Number.isInteger(choice.amount) && Array.isArray(choice.abilities)) {
+      for (let index = 0; index < choice.count; index += 1) {
+        tokens.push({
+          id: `${source.id}-choice-${index + 1}`,
+          sourceName: source.name,
+          amount: choice.amount,
+          defaultAbility: choice.abilities[index] || choice.abilities[0],
+          allowedAbilities: choice.abilities.filter((id) => ABILITIES.some((ability) => ability.id === id)),
+          flexible: true
+        });
+      }
+    }
+  }
+  return tokens;
+}
+
+export function makeDefaultRacialAllocations(tokens, mode = "fixed") {
+  const used = new Set();
+  const allocations = {};
+  for (const token of tokens) {
+    if (mode === "fixed" && !token.flexible) continue;
+    const candidates = mode === "tasha"
+      ? ABILITIES.map((ability) => ability.id)
+      : token.allowedAbilities;
+    const preferred = token.defaultAbility;
+    let target = candidates.includes(preferred) && !used.has(preferred) ? preferred : null;
+    if (!target) target = candidates.find((abilityId) => !used.has(abilityId)) || "";
+    if (target) {
+      allocations[token.id] = target;
+      used.add(target);
+    }
+  }
+  return allocations;
+}
+
+export function resolveRacialAbilityBonuses(race, subrace, mode = "fixed", allocations = {}) {
+  const tokens = getRacialIncreaseTokens(race, subrace);
+  const bonuses = Object.fromEntries(ABILITIES.map(({ id }) => [id, 0]));
+  const usedTargets = new Set();
+  const resolved = [];
+
+  for (const token of tokens) {
+    const movable = mode === "tasha" || token.flexible;
+    const target = movable
+      ? (allocations[token.id] || token.defaultAbility || "")
+      : token.defaultAbility;
+
+    if (!target || !ABILITIES.some((ability) => ability.id === target)) {
+      return { valid: false, reason: `Escolha onde aplicar o bônus de ${token.sourceName}.`, bonuses, tokens };
+    }
+    if (movable) {
+      const allowed = mode === "tasha" ? ABILITIES.map((ability) => ability.id) : token.allowedAbilities;
+      if (!allowed.includes(target)) {
+        return { valid: false, reason: `O bônus de ${token.sourceName} não pode ser aplicado a esse atributo.`, bonuses, tokens };
+      }
+      if (usedTargets.has(target)) {
+        return { valid: false, reason: "Cada aumento racial deve ser aplicado a um atributo diferente.", bonuses, tokens };
+      }
+      usedTargets.add(target);
+    }
+
+    bonuses[target] += token.amount;
+    resolved.push({ tokenId: token.id, sourceName: token.sourceName, amount: token.amount, abilityId: target });
+  }
+
+  return { valid: true, bonuses, tokens, resolved };
+}
+
+export function applyRacialAbilityBonuses(baseScores, racialBonuses) {
+  return Object.fromEntries(
+    ABILITIES.map(({ id }) => [id, Number(baseScores[id]) + Number(racialBonuses[id] || 0)])
+  );
+}
+
+export function validateFinalAbilityScores(scores) {
+  const invalid = ABILITIES.find(({ id }) => !Number.isInteger(scores?.[id]) || scores[id] < 1 || scores[id] > 20);
+  return invalid
+    ? { valid: false, reason: `${invalid.label} ultrapassou o limite de 20 após os bônus raciais.` }
+    : { valid: true };
+}
