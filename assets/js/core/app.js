@@ -30,7 +30,7 @@ export async function startApp() {
 
   function updateSubraceOptions() {
     const race = catalogs.races.find((entry) => entry.id === raceSelect.value);
-    const options = race ? getSubracesForRace(race.id, catalogs.subraces) : [];
+    const options = race ? getSubracesForRace(race, catalogs.subraces) : [];
     subraceSelect.value = "";
 
     if (!race || options.length === 0) {
@@ -83,7 +83,7 @@ export async function startApp() {
     const name = nameInput.value.trim();
     const level = Number(levelInput.value);
     const race = catalogs.races.find((entry) => entry.id === raceSelect.value);
-    const raceSubraces = race ? getSubracesForRace(race.id, catalogs.subraces) : [];
+    const raceSubraces = race ? getSubracesForRace(race, catalogs.subraces) : [];
     const selectedSubrace = raceSubraces.find((entry) => entry.id === subraceSelect.value);
 
     if (!name) {
