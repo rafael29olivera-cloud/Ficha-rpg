@@ -412,3 +412,55 @@ test("lista SRD não inventa magias de Artífice nem de classes não incluídas 
   assert.ok(catalog.entries.every((spell) => !spell.classes.includes("barbarian")));
   assert.ok(catalog.entries.every((spell) => !spell.classes.includes("fighter")));
 });
+
+
+test("classes e antecedentes concedem as quantidades corretas de perícias", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const backgrounds = JSON.parse(await readFile(new URL("../data/backgrounds.json", import.meta.url), "utf8"));
+  const skills = JSON.parse(await readFile(new URL("../data/skills.json", import.meta.url), "utf8"));
+  const expected = {
+    barbarian: 2, bard: 3, cleric: 2, druid: 2, fighter: 2, monk: 2,
+    paladin: 2, ranger: 3, rogue: 4, sorcerer: 2, warlock: 2, wizard: 2, artificer: 2
+  };
+  for (const [id, count] of Object.entries(expected)) {
+    const entry = classes.entries.find((item) => item.id === id);
+    assert.equal(entry.skillChoices.count, count, id);
+    assert.ok(entry.skillChoices.options.every((skillId) => skills.entries.some((skill) => skill.id === skillId)), id);
+  }
+  assert.equal(skills.entries.length, 18);
+  assert.equal(backgrounds.entries.length, 13);
+  assert.ok(backgrounds.entries.every((background) => background.skillProficiencies.length === 2));
+  assert.ok(backgrounds.entries.every((background) => background.skillProficiencies.every((skillId) => skills.entries.some((skill) => skill.id === skillId))));
+});
+
+test("Especialização do Ladino e do Bardo é liberada nos níveis certos", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const rogue = catalog.entries.find((entry) => entry.id === "rogue");
+  const bard = catalog.entries.find((entry) => entry.id === "bard");
+  assert.deepEqual(rogue.expertiseChoices.map(({ level, count }) => [level, count]), [[1, 2], [6, 2]]);
+  assert.deepEqual(bard.expertiseChoices.map(({ level, count }) => [level, count]), [[3, 2], [10, 2]]);
+});
+
+test("Eladrin e Meio-elfo possuem dados das escolhas e características raciais", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const eladrin = races.entries.find((entry) => entry.id === "eladrin-mpmm");
+  const halfElf = races.entries.find((entry) => entry.id === "half-elf");
+  const darkvision = features.entries.find((entry) => entry.id === "elf-darkvision");
+  const feyStep = features.entries.find((entry) => entry.id === "eladrin-fey-step");
+  assert.ok(eladrin.featureIds.includes("elf-darkvision"));
+  assert.ok(eladrin.featureIds.includes("eladrin-fey-step"));
+  assert.equal(darkvision.effects.darkvision, 60);
+  assert.equal(feyStep.choices[0].availableFromLevel, 3);
+  assert.deepEqual(feyStep.choices[0].options.map((option) => option.id), ["autumn", "winter", "spring", "summer"]);
+  assert.equal(halfElf.skillChoices.count, 2);
+  assert.equal(halfElf.skillChoices.options, "all");
+});
+
+test("Bruxo escolhe uma das três Dádivas do Pacto no nível 3", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const warlock = classes.entries.find((entry) => entry.id === "warlock");
+  const levelThreeChoice = warlock.levels.find((entry) => entry.level === 3).choices.find((choice) => choice.id === "warlock-pact-boon");
+  assert.equal(levelThreeChoice.required, true);
+  assert.deepEqual(levelThreeChoice.options.map((option) => option.id), ["pact-of-chain", "pact-of-blade", "pact-of-tome"]);
+});
