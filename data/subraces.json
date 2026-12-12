@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "catalog": "subraces",
+  "entries": [],
+  "entryFields": {
+    "id": "Identificador único e estável da sub-raça.",
+    "raceId": "Identificador da raça à qual esta sub-raça pertence; deve corresponder a uma entrada em races.json.",
+    "name": "Nome exibido na ficha.",
+    "source": "Livro ou referência de origem do conteúdo.",
+    "traits": "Características próprias da sub-raça, sem repetir características já concedidas pela raça-base."
+  },
+  "notes": "O seletor de sub-raça só aparece quando existem entradas para a raça escolhida. Uma raça sem sub-raças não exibe esse campo."
+}
