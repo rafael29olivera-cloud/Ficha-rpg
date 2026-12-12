@@ -1633,16 +1633,6 @@
       "source": "Player's Handbook 2014"
     },
     {
-      "id": "open-hand-level-10",
-      "name": "Tranquilidade",
-      "category": "subclass",
-      "classId": "monk",
-      "subclassId": "open-hand",
-      "level": 10,
-      "description": "Recebe proteção espiritual após concluir um descanso.",
-      "source": "Player's Handbook 2014"
-    },
-    {
       "id": "shadow-level-3",
       "name": "Artes das Sombras",
       "category": "subclass",
@@ -1663,16 +1653,6 @@
       "source": "Player's Handbook 2014"
     },
     {
-      "id": "shadow-level-10",
-      "name": "Manto das Sombras",
-      "category": "subclass",
-      "classId": "monk",
-      "subclassId": "shadow",
-      "level": 10,
-      "description": "Pode tornar-se invisível em condições apropriadas.",
-      "source": "Player's Handbook 2014"
-    },
-    {
       "id": "four-elements-level-3",
       "name": "Discípulo dos Elementos",
       "category": "subclass",
@@ -1690,16 +1670,6 @@
       "subclassId": "four-elements",
       "level": 6,
       "description": "Aprende uma nova disciplina elemental.",
-      "source": "Player's Handbook 2014"
-    },
-    {
-      "id": "four-elements-level-10",
-      "name": "Disciplina Elemental Adicional",
-      "category": "subclass",
-      "classId": "monk",
-      "subclassId": "four-elements",
-      "level": 10,
-      "description": "Amplia o repertório de técnicas elementais.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1800,16 +1770,6 @@
       "subclassId": "beast-master",
       "level": 7,
       "description": "Aprimora a cooperação e as ações do companheiro.",
-      "source": "Player's Handbook 2014"
-    },
-    {
-      "id": "beast-master-level-10",
-      "name": "Fúria Bestial",
-      "category": "subclass",
-      "classId": "ranger",
-      "subclassId": "beast-master",
-      "level": 10,
-      "description": "O companheiro pode realizar dois ataques ao atacar.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -2321,6 +2281,96 @@
       "level": 5,
       "description": "Pode atacar duas vezes ao usar a ação Atacar.",
       "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-1",
+      "name": "Bugiganga Mágica e Conjuração",
+      "category": "class",
+      "classId": "artificer",
+      "level": 1,
+      "description": "Artífice: Bugiganga Mágica e Conjuração.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-2",
+      "name": "Infundir Item",
+      "category": "class",
+      "classId": "artificer",
+      "level": 2,
+      "description": "Artífice: Infundir Item.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-3",
+      "name": "Especialista Artífice e Ferramenta Certa para o Trabalho",
+      "category": "class",
+      "classId": "artificer",
+      "level": 3,
+      "description": "Artífice: Especialista Artífice e Ferramenta Certa para o Trabalho.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-4",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "artificer",
+      "level": 4,
+      "description": "Artífice: Aumento de Atributo ou Talento.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-5",
+      "name": "Característica do Especialista",
+      "category": "class",
+      "classId": "artificer",
+      "level": 5,
+      "description": "Artífice: Característica do Especialista.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-6",
+      "name": "Especialização em Ferramentas e mais infusões",
+      "category": "class",
+      "classId": "artificer",
+      "level": 6,
+      "description": "Artífice: Especialização em Ferramentas e mais infusões.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-7",
+      "name": "Clarão de Genialidade",
+      "category": "class",
+      "classId": "artificer",
+      "level": 7,
+      "description": "Artífice: Clarão de Genialidade.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-8",
+      "name": "Aumento de Atributo ou Talento",
+      "category": "class",
+      "classId": "artificer",
+      "level": 8,
+      "description": "Artífice: Aumento de Atributo ou Talento.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-9",
+      "name": "Acesso a magias de 3º círculo",
+      "category": "class",
+      "classId": "artificer",
+      "level": 9,
+      "description": "Artífice: Acesso a magias de 3º círculo.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "artificer-level-10",
+      "name": "Adepto de Itens Mágicos",
+      "category": "class",
+      "classId": "artificer",
+      "level": 10,
+      "description": "Artífice: Adepto de Itens Mágicos.",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     }
   ],
   "entryFields": {
