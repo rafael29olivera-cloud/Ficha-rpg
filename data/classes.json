@@ -1,22 +1,331 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "catalog": "classes",
-  "entries": [],
-  "entryFields": {
-    "id": "Identificador único e estável da classe.",
-    "name": "Nome da classe.",
-    "source": "Livro e referência de origem.",
-    "hitDie": "Dado de vida da classe (por exemplo, d8).",
-    "savingThrowProficiencies": "Atributos nos quais a classe concede proficiência em testes de resistência.",
-    "skillChoices": "Quantidade e lista de perícias entre as quais o jogador escolhe.",
-    "equipmentChoices": "Pacotes ou opções de equipamento inicial.",
-    "levels": "Lista de níveis, contendo featureIds automáticos e choices oferecidas naquele nível.",
-    "spellcasting": "Configuração de conjuração da classe, quando aplicável."
-  },
-  "levelEntryFields": {
-    "level": "Nível de classe entre 1 e 20.",
-    "featureIds": "IDs das características concedidas automaticamente neste nível.",
-    "choices": "Decisões que o jogador precisa ou pode realizar neste nível, com IDs de opções e pré-requisitos."
-  },
-  "notes": "Cada classe deverá documentar todos os níveis de 1 a 20. Características e escolhas ficam em catálogo separado, vinculadas por IDs para evitar duplicação."
+  "ruleset": "D&D 5e 2014 — SRD 5.1",
+  "entries": [
+    {
+      "id": "barbarian",
+      "name": "Bárbaro",
+      "source": "SRD 5.1",
+      "hitDie": "d12",
+      "savingThrowProficiencies": [
+        "strength",
+        "constitution"
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "animal-handling",
+          "athletics",
+          "intimidation",
+          "nature",
+          "perception",
+          "survival"
+        ]
+      },
+      "levels": [],
+      "spellcasting": null
+    },
+    {
+      "id": "bard",
+      "name": "Bardo",
+      "source": "SRD 5.1",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "dexterity",
+        "charisma"
+      ],
+      "skillChoices": {
+        "count": 3,
+        "options": [
+          "acrobatics",
+          "animal-handling",
+          "arcana",
+          "athletics",
+          "deception",
+          "history",
+          "insight",
+          "intimidation",
+          "investigation",
+          "medicine",
+          "nature",
+          "perception",
+          "performance",
+          "persuasion",
+          "religion",
+          "sleight-of-hand",
+          "stealth",
+          "survival"
+        ]
+      },
+      "levels": [],
+      "spellcasting": {
+        "type": "full-caster",
+        "slotsByCharacterLevel": {}
+      }
+    },
+    {
+      "id": "cleric",
+      "name": "Clérigo",
+      "source": "SRD 5.1",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "wisdom",
+        "charisma"
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "history",
+          "insight",
+          "medicine",
+          "persuasion",
+          "religion"
+        ]
+      },
+      "levels": [],
+      "spellcasting": {
+        "type": "full-caster",
+        "slotsByCharacterLevel": {}
+      }
+    },
+    {
+      "id": "druid",
+      "name": "Druida",
+      "source": "SRD 5.1",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "intelligence",
+        "wisdom"
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "arcana",
+          "animal-handling",
+          "insight",
+          "medicine",
+          "nature",
+          "perception",
+          "religion",
+          "survival"
+        ]
+      },
+      "levels": [],
+      "spellcasting": {
+        "type": "full-caster",
+        "slotsByCharacterLevel": {}
+      }
+    },
+    {
+      "id": "fighter",
+      "name": "Guerreiro",
+      "source": "SRD 5.1",
+      "hitDie": "d10",
+      "savingThrowProficiencies": [
+        "strength",
+        "constitution"
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "acrobatics",
+          "animal-handling",
+          "athletics",
+          "history",
+          "insight",
+          "intimidation",
+          "perception",
+          "survival"
+        ]
+      },
+      "levels": [],
+      "spellcasting": null
+    },
+    {
+      "id": "monk",
+      "name": "Monge",
+      "source": "SRD 5.1",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "strength",
+        "dexterity"
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "acrobatics",
+          "athletics",
+          "history",
+          "insight",
+          "religion",
+          "stealth"
+        ]
+      },
+      "levels": [],
+      "spellcasting": null
+    },
+    {
+      "id": "paladin",
+      "name": "Paladino",
+      "source": "SRD 5.1",
+      "hitDie": "d10",
+      "savingThrowProficiencies": [
+        "wisdom",
+        "charisma"
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "athletics",
+          "insight",
+          "intimidation",
+          "medicine",
+          "persuasion",
+          "religion"
+        ]
+      },
+      "levels": [],
+      "spellcasting": {
+        "type": "half-caster",
+        "slotsByCharacterLevel": {}
+      }
+    },
+    {
+      "id": "ranger",
+      "name": "Patrulheiro",
+      "source": "SRD 5.1",
+      "hitDie": "d10",
+      "savingThrowProficiencies": [
+        "strength",
+        "dexterity"
+      ],
+      "skillChoices": {
+        "count": 3,
+        "options": [
+          "animal-handling",
+          "athletics",
+          "insight",
+          "investigation",
+          "nature",
+          "perception",
+          "stealth",
+          "survival"
+        ]
+      },
+      "levels": [],
+      "spellcasting": {
+        "type": "half-caster",
+        "slotsByCharacterLevel": {}
+      }
+    },
+    {
+      "id": "rogue",
+      "name": "Ladino",
+      "source": "SRD 5.1",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "dexterity",
+        "intelligence"
+      ],
+      "skillChoices": {
+        "count": 4,
+        "options": [
+          "acrobatics",
+          "athletics",
+          "deception",
+          "insight",
+          "intimidation",
+          "investigation",
+          "perception",
+          "performance",
+          "persuasion",
+          "sleight-of-hand",
+          "stealth"
+        ]
+      },
+      "levels": [],
+      "spellcasting": null
+    },
+    {
+      "id": "sorcerer",
+      "name": "Feiticeiro",
+      "source": "SRD 5.1",
+      "hitDie": "d6",
+      "savingThrowProficiencies": [
+        "constitution",
+        "charisma"
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "arcana",
+          "deception",
+          "insight",
+          "intimidation",
+          "persuasion",
+          "religion"
+        ]
+      },
+      "levels": [],
+      "spellcasting": {
+        "type": "full-caster",
+        "slotsByCharacterLevel": {}
+      }
+    },
+    {
+      "id": "warlock",
+      "name": "Bruxo",
+      "source": "SRD 5.1",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "wisdom",
+        "charisma"
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "arcana",
+          "deception",
+          "history",
+          "intimidation",
+          "investigation",
+          "nature",
+          "religion"
+        ]
+      },
+      "levels": [],
+      "spellcasting": {
+        "type": "pact-magic",
+        "slotsByCharacterLevel": {}
+      }
+    },
+    {
+      "id": "wizard",
+      "name": "Mago",
+      "source": "SRD 5.1",
+      "hitDie": "d6",
+      "savingThrowProficiencies": [
+        "intelligence",
+        "wisdom"
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "arcana",
+          "history",
+          "insight",
+          "investigation",
+          "medicine",
+          "religion"
+        ]
+      },
+      "levels": [],
+      "spellcasting": {
+        "type": "full-caster",
+        "slotsByCharacterLevel": {}
+      }
+    }
+  ],
+  "notes": "Catálogo inicial para seleção de classe e dado de vida. Características de classe, escolhas e tabelas completas de progressão serão preenchidas nos próximos módulos."
 }
