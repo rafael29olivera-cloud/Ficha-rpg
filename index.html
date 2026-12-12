@@ -78,42 +78,52 @@
             <section class="ability-section" aria-labelledby="ability-heading">
               <div class="ability-heading">
                 <div>
-                  <p class="eyebrow">ATRIBUTOS</p>
-                  <h3 id="ability-heading">Pontuações de habilidade</h3>
+                  <p class="eyebrow">COMPRA DE ATRIBUTOS</p>
+                  <h3 id="ability-heading">Distribua seus 27 pontos</h3>
                 </div>
                 <div class="proficiency-summary">
-                  <span>Bônus de proficiência</span>
-                  <output id="proficiency-bonus">+2</output>
+                  <span>Pontos restantes</span>
+                  <output id="ability-points-remaining">15</output>
                 </div>
               </div>
+              <p class="field-hint">Cada atributo começa em 10. A compra usa a tabela oficial de 27 pontos: valores-base de 8 a 15. Os bônus de raça e sub-raça são aplicados depois, respeitando o máximo de 20.</p>
               <div class="ability-grid">
-                <div class="ability-field"><label for="ability-strength">FOR · Força</label><input id="ability-strength" name="strength" type="number" min="1" max="30" value="10" required><output id="modifier-strength">+0</output></div>
-                <div class="ability-field"><label for="ability-dexterity">DES · Destreza</label><input id="ability-dexterity" name="dexterity" type="number" min="1" max="30" value="10" required><output id="modifier-dexterity">+0</output></div>
-                <div class="ability-field"><label for="ability-constitution">CON · Constituição</label><input id="ability-constitution" name="constitution" type="number" min="1" max="30" value="10" required><output id="modifier-constitution">+0</output></div>
-                <div class="ability-field"><label for="ability-intelligence">INT · Inteligência</label><input id="ability-intelligence" name="intelligence" type="number" min="1" max="30" value="10" required><output id="modifier-intelligence">+0</output></div>
-                <div class="ability-field"><label for="ability-wisdom">SAB · Sabedoria</label><input id="ability-wisdom" name="wisdom" type="number" min="1" max="30" value="10" required><output id="modifier-wisdom">+0</output></div>
-                <div class="ability-field"><label for="ability-charisma">CAR · Carisma</label><input id="ability-charisma" name="charisma" type="number" min="1" max="30" value="10" required><output id="modifier-charisma">+0</output></div>
+                <div class="ability-field"><label for="ability-strength">FOR · Força</label><input id="ability-strength" name="strength" type="number" min="8" max="15" value="10" required><small id="cost-strength">Custo: 2</small><output id="modifier-strength">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-dexterity">DES · Destreza</label><input id="ability-dexterity" name="dexterity" type="number" min="8" max="15" value="10" required><small id="cost-dexterity">Custo: 2</small><output id="modifier-dexterity">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-constitution">CON · Constituição</label><input id="ability-constitution" name="constitution" type="number" min="8" max="15" value="10" required><small id="cost-constitution">Custo: 2</small><output id="modifier-constitution">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-intelligence">INT · Inteligência</label><input id="ability-intelligence" name="intelligence" type="number" min="8" max="15" value="10" required><small id="cost-intelligence">Custo: 2</small><output id="modifier-intelligence">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-wisdom">SAB · Sabedoria</label><input id="ability-wisdom" name="wisdom" type="number" min="8" max="15" value="10" required><small id="cost-wisdom">Custo: 2</small><output id="modifier-wisdom">10 (+0)</output></div>
+                <div class="ability-field"><label for="ability-charisma">CAR · Carisma</label><input id="ability-charisma" name="charisma" type="number" min="8" max="15" value="10" required><small id="cost-charisma">Custo: 2</small><output id="modifier-charisma">10 (+0)</output></div>
+              </div>
+              <div class="racial-bonus-editor">
+                <div class="field">
+                  <label for="racial-score-mode">Distribuição dos bônus raciais</label>
+                  <select id="racial-score-mode" name="racialScoreMode">
+                    <option value="fixed">Bônus padrão da raça e sub-raça</option>
+                    <option value="tasha">Origem personalizada — regra de Tasha</option>
+                  </select>
+                </div>
+                <div id="racial-bonus-choices" class="racial-bonus-choices"></div>
+                <p class="field-hint" id="racial-bonus-summary">Escolha uma raça e uma sub-raça para ver os aumentos de atributo recebidos.</p>
+              </div>
+              <div class="proficiency-summary ability-proficiency">
+                <span>Bônus de proficiência</span>
+                <output id="proficiency-bonus">+2</output>
               </div>
             </section>
 
             <section class="panel subpanel">
               <p class="eyebrow">COMBATE E RECURSOS</p>
               <h3>Dados de vida e pontos de vida</h3>
-              <p class="field-hint">Quando a classe for cadastrada, o dado de vida será preenchido automaticamente. Até lá, você pode definir os valores manualmente para testar a ficha.</p>
+              <p class="field-hint">O dado de vida vem automaticamente da classe escolhida e não pode ser alterado manualmente. Os PV máximos são calculados pelo nível, dado de vida e modificador de Constituição.</p>
               <div class="field-row">
                 <div class="field">
-                  <label for="character-hit-die">Dado de vida</label>
-                  <select id="character-hit-die" name="hitDie">
-                    <option value="">Não definido</option>
-                    <option value="6">d6</option>
-                    <option value="8">d8</option>
-                    <option value="10">d10</option>
-                    <option value="12">d12</option>
-                  </select>
+                  <label>Dado de vida da classe</label>
+                  <output id="character-hit-die" class="readonly-value">Escolha uma classe</output>
                 </div>
                 <div class="field">
-                  <label for="character-max-hp">PV máximos</label>
-                  <input id="character-max-hp" name="maxHp" type="number" min="1" max="9999" placeholder="A definir">
+                  <label for="character-max-hp">PV máximos calculados</label>
+                  <input id="character-max-hp" name="maxHp" type="number" min="1" max="9999" placeholder="Calculado automaticamente" readonly>
                 </div>
               </div>
               <div class="field">
