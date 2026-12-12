@@ -69,6 +69,28 @@
             </select>
           </div>
 
+          <section class="ability-section" aria-labelledby="ability-heading">
+            <div class="ability-heading">
+              <div>
+                <p class="eyebrow">ATRIBUTOS</p>
+                <h3 id="ability-heading">Pontuações de habilidade</h3>
+              </div>
+              <div class="proficiency-summary">
+                <span>Bônus de proficiência</span>
+                <output id="proficiency-bonus">+2</output>
+              </div>
+            </div>
+            <div class="ability-grid">
+              <div class="ability-field"><label for="ability-strength">FOR · Força</label><input id="ability-strength" name="strength" type="number" min="1" max="30" value="10" required><output id="modifier-strength">+0</output></div>
+              <div class="ability-field"><label for="ability-dexterity">DES · Destreza</label><input id="ability-dexterity" name="dexterity" type="number" min="1" max="30" value="10" required><output id="modifier-dexterity">+0</output></div>
+              <div class="ability-field"><label for="ability-constitution">CON · Constituição</label><input id="ability-constitution" name="constitution" type="number" min="1" max="30" value="10" required><output id="modifier-constitution">+0</output></div>
+              <div class="ability-field"><label for="ability-intelligence">INT · Inteligência</label><input id="ability-intelligence" name="intelligence" type="number" min="1" max="30" value="10" required><output id="modifier-intelligence">+0</output></div>
+              <div class="ability-field"><label for="ability-wisdom">SAB · Sabedoria</label><input id="ability-wisdom" name="wisdom" type="number" min="1" max="30" value="10" required><output id="modifier-wisdom">+0</output></div>
+              <div class="ability-field"><label for="ability-charisma">CAR · Carisma</label><input id="ability-charisma" name="charisma" type="number" min="1" max="30" value="10" required><output id="modifier-charisma">+0</output></div>
+            </div>
+            <p class="field-hint">Os modificadores e o bônus de proficiência são calculados automaticamente conforme os valores e o nível.</p>
+          </section>
+
           <p class="field-hint">A seleção de sub-raça aparece somente quando a raça escolhida possui opções cadastradas. Os catálogos de conteúdo serão preenchidos em módulos próprios, sem misturar regras com a interface.</p>
           <div class="form-actions">
             <button class="button button-primary" type="submit">Salvar personagem</button>
