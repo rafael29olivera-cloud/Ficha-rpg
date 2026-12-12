@@ -40,3 +40,60 @@ test("libera características e escolhas apenas até o nível alcançado", () =>
   assert.deepEqual(getAvailableClassChoices(classEntry, 2).map((choice) => choice.id), ["choice-two"]);
   assert.deepEqual(getUnlockedClassFeatureIds(classEntry, 5), ["class-start", "class-growth", "class-extra"]);
 });
+
+import { rollDice } from "../assets/js/domain/dice.js";
+import { completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot } from "../assets/js/domain/resources.js";
+
+test("rolador valida quantidade e dados e retorna resultados consistentes", () => {
+  const result = rollDice({ count: 4, sides: 6, modifier: 2 });
+  assert.equal(result.rolls.length, 4);
+  assert.ok(result.rolls.every((value) => value >= 1 && value <= 6));
+  assert.equal(result.total, result.diceTotal + 2);
+  assert.throws(() => rollDice({ count: 0, sides: 20 }), RangeError);
+  assert.throws(() => rollDice({ count: 1, sides: 7 }), RangeError);
+});
+
+test("dados de vida respeitam total, gastos e disponibilidade", () => {
+  const character = {
+    level: 4,
+    abilityScores: { constitution: 14 },
+    maxHp: 40,
+    currentHp: 20,
+    hitDice: { total: 4, spent: 1, die: 8 }
+  };
+  assert.deepEqual(getHitDiceState(character), { total: 4, spent: 1, available: 3, die: 8 });
+  const result = rollHitDice(character, 2);
+  assert.equal(result.character.hitDice.spent, 3);
+  assert.equal(result.rolls.length, 2);
+  assert.ok(result.character.currentHp >= 20 && result.character.currentHp <= 40);
+  assert.throws(() => rollHitDice(character, 4), RangeError);
+});
+
+test("descanso longo recupera PV, metade dos dados gastos e espaços de magia", () => {
+  const character = {
+    level: 6,
+    currentHp: 9,
+    maxHp: 42,
+    hitDice: { total: 6, spent: 4, die: 10 },
+    spellSlots: { max: { 1: 4, 2: 3 }, spent: { 1: 2, 2: 1 } }
+  };
+  const rested = completeLongRest(character, Date.parse("2026-01-01T12:00:00Z"));
+  assert.equal(rested.currentHp, 42);
+  assert.equal(rested.hitDice.spent, 1);
+  assert.deepEqual(rested.spellSlots.spent, { 1: 0, 2: 0 });
+  assert.throws(
+    () => completeLongRest(rested, Date.parse("2026-01-02T00:00:00Z")),
+    /últimas 24 horas/
+  );
+});
+
+test("descanso longo não pode ser concluído a 0 PV", () => {
+  assert.throws(() => completeLongRest({ level: 1, currentHp: 0, hitDice: { total: 1, spent: 0 } }), /pelo menos 1 ponto de vida/);
+});
+
+test("gastar espaço de magia reduz a disponibilidade do nível correspondente", () => {
+  const character = { spellSlots: { max: { 1: 2 }, spent: { 1: 0 } } };
+  const updated = spendSpellSlot(character, 1);
+  assert.equal(updated.spellSlots.spent[1], 1);
+  assert.throws(() => spendSpellSlot({ spellSlots: { max: { 1: 1 }, spent: { 1: 1 } } }, 1), /Não há espaços/);
+});
