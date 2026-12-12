@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "catalog": "classes",
-  "ruleset": "D&D 5e 2014 — SRD 5.1",
+  "ruleset": "D&D 5e 2014 — SRD 5.1 + opções oficiais de suplementos de 2014",
   "entries": [
     {
       "id": "barbarian",
@@ -23,8 +23,92 @@
           "survival"
         ]
       },
-      "levels": [],
-      "spellcasting": null
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "barbarian-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "barbarian-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "barbarian-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "barbarian-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "barbarian-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "barbarian-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "barbarian-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "barbarian-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "barbarian-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "barbarian-level-10"
+          ],
+          "choices": []
+        }
+      ],
+      "spellcasting": null,
+      "subclassSelectionLevel": 3
     },
     {
       "id": "bard",
@@ -58,12 +142,96 @@
           "survival"
         ]
       },
-      "levels": [],
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "bard-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "bard-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "bard-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "bard-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "bard-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "bard-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "bard-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "bard-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "bard-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "bard-level-10"
+          ],
+          "choices": []
+        }
+      ],
       "spellcasting": {
         "type": "full-caster",
         "slotsByCharacterLevel": {},
         "recovery": "long"
-      }
+      },
+      "subclassSelectionLevel": 3
     },
     {
       "id": "cleric",
@@ -84,12 +252,96 @@
           "religion"
         ]
       },
-      "levels": [],
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "cleric-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "cleric-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "cleric-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "cleric-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "cleric-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "cleric-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "cleric-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "cleric-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "cleric-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "cleric-level-10"
+          ],
+          "choices": []
+        }
+      ],
       "spellcasting": {
         "type": "full-caster",
         "slotsByCharacterLevel": {},
         "recovery": "long"
-      }
+      },
+      "subclassSelectionLevel": 1
     },
     {
       "id": "druid",
@@ -113,12 +365,96 @@
           "survival"
         ]
       },
-      "levels": [],
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "druid-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "druid-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "druid-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "druid-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "druid-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "druid-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "druid-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "druid-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "druid-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "druid-level-10"
+          ],
+          "choices": []
+        }
+      ],
       "spellcasting": {
         "type": "full-caster",
         "slotsByCharacterLevel": {},
         "recovery": "long"
-      }
+      },
+      "subclassSelectionLevel": 2
     },
     {
       "id": "fighter",
@@ -142,8 +478,98 @@
           "survival"
         ]
       },
-      "levels": [],
-      "spellcasting": null
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "fighter-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "fighter-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "fighter-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "fighter-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "fighter-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "fighter-level-6"
+          ],
+          "choices": [
+            {
+              "id": "asi-6",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "fighter-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "fighter-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "fighter-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "fighter-level-10"
+          ],
+          "choices": []
+        }
+      ],
+      "spellcasting": null,
+      "subclassSelectionLevel": 3
     },
     {
       "id": "monk",
@@ -165,8 +591,92 @@
           "stealth"
         ]
       },
-      "levels": [],
-      "spellcasting": null
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "monk-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "monk-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "monk-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "monk-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "monk-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "monk-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "monk-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "monk-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "monk-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "monk-level-10"
+          ],
+          "choices": []
+        }
+      ],
+      "spellcasting": null,
+      "subclassSelectionLevel": 3
     },
     {
       "id": "paladin",
@@ -188,12 +698,96 @@
           "religion"
         ]
       },
-      "levels": [],
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "paladin-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "paladin-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "paladin-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "paladin-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "paladin-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "paladin-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "paladin-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "paladin-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "paladin-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "paladin-level-10"
+          ],
+          "choices": []
+        }
+      ],
       "spellcasting": {
         "type": "half-caster",
         "slotsByCharacterLevel": {},
         "recovery": "long"
-      }
+      },
+      "subclassSelectionLevel": 3
     },
     {
       "id": "ranger",
@@ -217,12 +811,96 @@
           "survival"
         ]
       },
-      "levels": [],
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "ranger-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "ranger-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "ranger-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "ranger-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "ranger-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "ranger-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "ranger-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "ranger-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "ranger-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "ranger-level-10"
+          ],
+          "choices": []
+        }
+      ],
       "spellcasting": {
         "type": "half-caster",
         "slotsByCharacterLevel": {},
         "recovery": "long"
-      }
+      },
+      "subclassSelectionLevel": 3
     },
     {
       "id": "rogue",
@@ -249,8 +927,98 @@
           "stealth"
         ]
       },
-      "levels": [],
-      "spellcasting": null
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "rogue-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "rogue-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "rogue-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "rogue-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "rogue-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "rogue-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "rogue-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "rogue-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "rogue-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "rogue-level-10"
+          ],
+          "choices": [
+            {
+              "id": "asi-10",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        }
+      ],
+      "spellcasting": null,
+      "subclassSelectionLevel": 3
     },
     {
       "id": "sorcerer",
@@ -272,12 +1040,96 @@
           "religion"
         ]
       },
-      "levels": [],
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "sorcerer-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "sorcerer-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "sorcerer-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "sorcerer-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "sorcerer-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "sorcerer-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "sorcerer-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "sorcerer-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "sorcerer-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "sorcerer-level-10"
+          ],
+          "choices": []
+        }
+      ],
       "spellcasting": {
         "type": "full-caster",
         "slotsByCharacterLevel": {},
         "recovery": "long"
-      }
+      },
+      "subclassSelectionLevel": 1
     },
     {
       "id": "warlock",
@@ -300,12 +1152,96 @@
           "religion"
         ]
       },
-      "levels": [],
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "warlock-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "warlock-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "warlock-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "warlock-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "warlock-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "warlock-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "warlock-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "warlock-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "warlock-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "warlock-level-10"
+          ],
+          "choices": []
+        }
+      ],
       "spellcasting": {
         "type": "pact-magic",
         "slotsByCharacterLevel": {},
         "recovery": "short"
-      }
+      },
+      "subclassSelectionLevel": 1
     },
     {
       "id": "wizard",
@@ -327,13 +1263,248 @@
           "religion"
         ]
       },
-      "levels": [],
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "wizard-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "wizard-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "wizard-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "wizard-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "wizard-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "wizard-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "wizard-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "wizard-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "wizard-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "wizard-level-10"
+          ],
+          "choices": []
+        }
+      ],
       "spellcasting": {
         "type": "full-caster",
         "slotsByCharacterLevel": {},
         "recovery": "long"
+      },
+      "subclassSelectionLevel": 2
+    },
+    {
+      "id": "artificer",
+      "name": "Artífice",
+      "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "constitution",
+        "intelligence"
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "arcana",
+          "history",
+          "investigation",
+          "medicine",
+          "nature",
+          "perception",
+          "sleight-of-hand"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "artificer-level-1"
+          ],
+          "choices": []
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "artificer-level-2"
+          ],
+          "choices": []
+        },
+        {
+          "level": 3,
+          "featureIds": [
+            "artificer-level-3"
+          ],
+          "choices": []
+        },
+        {
+          "level": 4,
+          "featureIds": [
+            "artificer-level-4"
+          ],
+          "choices": [
+            {
+              "id": "asi-4",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "artificer-level-5"
+          ],
+          "choices": []
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "artificer-level-6"
+          ],
+          "choices": []
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "artificer-level-7"
+          ],
+          "choices": []
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "artificer-level-8"
+          ],
+          "choices": [
+            {
+              "id": "asi-8",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "artificer-level-9"
+          ],
+          "choices": []
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "artificer-level-10"
+          ],
+          "choices": []
+        }
+      ],
+      "subclassSelectionLevel": 3,
+      "spellcasting": {
+        "type": "half-caster",
+        "slotsByCharacterLevel": {
+          "1": {
+            "1": 2
+          },
+          "2": {
+            "1": 2
+          },
+          "3": {
+            "1": 3
+          },
+          "4": {
+            "1": 3
+          },
+          "5": {
+            "1": 4,
+            "2": 2
+          },
+          "6": {
+            "1": 4,
+            "2": 2
+          },
+          "7": {
+            "1": 4,
+            "2": 3
+          },
+          "8": {
+            "1": 4,
+            "2": 3
+          },
+          "9": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "10": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          }
+        },
+        "recovery": "long"
       }
     }
   ],
-  "notes": "Catálogo inicial para seleção de classe e dado de vida. Características de classe, escolhas e tabelas completas de progressão serão preenchidas nos próximos módulos."
+  "notes": "Progressão completa do nível 1 ao 10. Os níveis de escolha de subclasse seguem as regras de 2014 por classe. O Artífice usa a versão de Eberron/Tasha's."
 }
