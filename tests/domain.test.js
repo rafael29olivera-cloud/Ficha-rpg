@@ -395,6 +395,6 @@ test("Cavaleiro Arcano e Trapaceiro Arcano usam magias de mago e slots de conjur
   assert.ok(spells.length > 0);
   assert.ok(spells.every((spell) => spell.classes.includes("wizard") || spell.subclasses.includes("eldritch-knight")));
   assert.deepEqual(eldritchKnight.spellcasting.slotsByCharacterLevel["3"], { "1": 2 });
-  assert.deepEqual(eldritchKnight.spellcasting.slotsByCharacterLevel["7"], { "1": 3, "2": 2 });
-  assert.deepEqual(arcaneTrickster.spellcasting.slotsByCharacterLevel["13"], { "1": 4, "2": 2, "3": 2 });
+  assert.deepEqual(eldritchKnight.spellcasting.slotsByCharacterLevel["7"], { "1": 4, "2": 2 });
+  assert.deepEqual(arcaneTrickster.spellcasting.slotsByCharacterLevel["13"], { "1": 4, "2": 3, "3": 2 });
 });
