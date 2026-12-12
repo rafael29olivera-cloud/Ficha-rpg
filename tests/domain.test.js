@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
+import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans } from "../assets/js/domain/spells.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
   const cases = [[1, -5], [8, -1], [10, 0], [11, 0], [12, 1], [14, 2], [20, 5], [30, 10]];
@@ -301,15 +302,23 @@ test("progressão completa das 13 classes alcança o nível 20 e respeita ASIs",
   assert.deepEqual(mapping, { bard: "charisma", cleric: "wisdom", druid: "wisdom", paladin: "charisma", ranger: "wisdom", sorcerer: "charisma", warlock: "charisma", wizard: "intelligence", artificer: "intelligence" });
 });
 
-test("catálogo inicial de magias contém metadados de resistência e aprimoramento da Bola de Fogo", async () => {
+test("catálogo expandido contém 319 magias SRD distribuídas do truque ao 9º círculo", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  assert.equal(catalog.entries.length, 319);
+  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 319);
+  assert.deepEqual(
+    Object.fromEntries(Array.from({ length: 10 }, (_, level) => [level, catalog.entries.filter((spell) => spell.level === level).length])),
+    { 0: 24, 1: 49, 2: 54, 3: 42, 4: 31, 5: 37, 6: 31, 7: 20, 8: 16, 9: 15 }
+  );
   const fireball = catalog.entries.find((spell) => spell.id === "fireball");
-  assert.ok(catalog.entries.length >= 15);
   assert.equal(fireball.level, 3);
   assert.equal(fireball.savingThrow, "dexterity");
   assert.equal(fireball.damage.formula, "8d6");
-  assert.equal(fireball.upcast.type, "damage-dice");
-  assert.equal(fireball.upcast.perLevel, 1);
+  assert.equal(fireball.damage.bySlotLevel["4"], "9d6");
+  assert.equal(fireball.damage.bySlotLevel["9"], "14d6");
+  assert.ok(fireball.classes.includes("wizard"));
+  assert.ok(fireball.classes.includes("sorcerer"));
+  assert.equal(catalog.license, "SRD 5.1 — Creative Commons Attribution 4.0 International (CC-BY-4.0)");
 });
 
 
@@ -321,4 +330,65 @@ test("espaços de magia acompanham conjuradores completos, meio-conjuradores e B
   assert.deepEqual(find("artificer")["1"], { "1": 2 });
   assert.deepEqual(find("artificer")["20"], { "1": 4, "2": 3, "3": 3, "4": 3, "5": 2 });
   assert.deepEqual(find("warlock")["20"], { "5": 4 });
+});
+
+
+test("fórmulas de magia respeitam o círculo escolhido e modificador de conjuração", () => {
+  const fireball = {
+    level: 3,
+    damageEffects: [{
+      type: "fogo",
+      formula: "8d6",
+      bySlotLevel: { "3": "8d6", "4": "9d6", "5": "10d6", "9": "14d6" }
+    }]
+  };
+  assert.equal(getFormulaAtCastLevel(fireball.damageEffects[0], 7, 10), "10d6");
+  const plans = getSpellEffectPlans(fireball, 7, 10, 4);
+  assert.equal(plans[0].dice[0].count, 10);
+  assert.equal(plans[0].dice[0].sides, 6);
+
+  const cure = { level: 1, healing: { formula: "1d8 + MOD", bySlotLevel: { "1": "1d8 + MOD", "3": "3d8 + MOD" } } };
+  const healingPlans = getSpellEffectPlans(cure, 3, 5, 3);
+  assert.equal(healingPlans[0].formula, "3d8 + MOD");
+  assert.equal(healingPlans[0].dice[0].modifier, 3);
+
+  const magicMissile = { level: 1, damageEffects: [{ type: "força", formula: "3d4 + 3", bySlotLevel: { "1": "3d4 + 3", "2": "4d4 + 4" } }] };
+  const missilePlans = getSpellEffectPlans(magicMissile, 2, 5, 3);
+  assert.equal(missilePlans[0].dice[0].count, 4);
+  assert.equal(missilePlans[0].dice[0].modifier, 4);
+});
+
+test("lista de magias considera classe e subclasse e não mostra círculos acima dos espaços", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const wizard = classes.entries.find((entry) => entry.id === "wizard");
+  const character = {
+    classId: "wizard",
+    level: 5,
+    abilityScores: { intelligence: 18 },
+    spellSlots: { max: { 1: 4, 2: 3, 3: 2 }, spent: { 1: 2, 2: 0, 3: 0 } }
+  };
+  const spells = getSpellsForCharacter(catalog.entries, character);
+  assert.ok(spells.every((spell) => spell.classes.includes("wizard") || spell.subclasses.includes(character.subclassId)));
+  assert.ok(spells.every((spell) => spell.level <= 3));
+  assert.ok(spells.some((spell) => spell.id === "fireball"));
+  assert.deepEqual(getAvailableSpellSlotLevels({ level: 3 }, character.spellSlots), [3]);
+
+  const stats = getSpellcastingStats(character, wizard);
+  assert.equal(stats.ability, "intelligence");
+  assert.equal(stats.saveDc, 15);
+  assert.equal(stats.attackBonus, 7);
+});
+
+test("lista de magias também incorpora magias vinculadas à subclasse", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const character = {
+    classId: "fighter",
+    subclassId: "eldritch-knight",
+    level: 7,
+    spellSlots: { max: { 1: 4, 2: 2 }, spent: {} }
+  };
+  const spells = getSpellsForCharacter(catalog.entries, character);
+  assert.ok(spells.length > 0);
+  assert.ok(spells.every((spell) => spell.subclasses.includes("eldritch-knight")));
 });
