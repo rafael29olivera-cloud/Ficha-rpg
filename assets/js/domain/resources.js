@@ -24,11 +24,12 @@ export function rollHitDice(character, count) {
   });
   const rawHealing = rolls.reduce((sum, item) => sum + item.healing, 0);
   const maxHp = Number.isInteger(character.maxHp) ? character.maxHp : null;
+  if (maxHp === null) throw new Error("Defina os PV máximos antes de gastar dados de vida para recuperação.");
   const currentHp = Number.isInteger(character.currentHp) ? character.currentHp : 0;
-  const actualHealing = maxHp === null ? rawHealing : Math.min(rawHealing, Math.max(0, maxHp - currentHp));
+  const actualHealing = Math.min(rawHealing, Math.max(0, maxHp - currentHp));
   const nextCharacter = {
     ...character,
-    currentHp: maxHp === null ? currentHp + actualHealing : Math.min(maxHp, currentHp + actualHealing),
+    currentHp: Math.min(maxHp, currentHp + actualHealing),
     hitDice: { total: state.total, spent: state.spent + count, die: state.die }
   };
   return { character: nextCharacter, rolls, rawHealing, actualHealing, hitDice: getHitDiceState(nextCharacter) };
