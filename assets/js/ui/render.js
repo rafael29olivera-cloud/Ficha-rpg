@@ -1,0 +1,52 @@
+export function fillSelect(select, entries, emptyLabel) {
+  select.replaceChildren();
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = entries.length ? "Selecione uma opção" : emptyLabel;
+  select.append(placeholder);
+
+  for (const entry of entries) {
+    if (!entry || typeof entry.id !== "string" || typeof entry.name !== "string") continue;
+    const option = document.createElement("option");
+    option.value = entry.id;
+    option.textContent = entry.name;
+    select.append(option);
+  }
+}
+
+export function renderSavedCharacters(container, characters, onDelete) {
+  container.replaceChildren();
+  if (!characters.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = "Nenhum personagem salvo neste aparelho.";
+    container.append(empty);
+    return;
+  }
+
+  for (const character of characters) {
+    const card = document.createElement("article");
+    card.className = "saved-card";
+
+    const details = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = character.name;
+    const summary = document.createElement("small");
+    summary.textContent = `Nível ${character.level} · ${character.raceName || "Raça não definida"} · ${character.className || "Classe não definida"}`;
+    details.append(name, summary);
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "delete-button";
+    remove.textContent = "Excluir";
+    remove.setAttribute("aria-label", `Excluir personagem ${character.name}`);
+    remove.addEventListener("click", () => onDelete(character.id));
+
+    card.append(details, remove);
+    container.append(card);
+  }
+}
+
+export function updateSavedCount(element, count) {
+  element.textContent = String(count);
+}
