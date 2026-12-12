@@ -788,7 +788,7 @@ export async function startApp() {
 
     const selectedSubclass = options.find((entry) => entry.id === subclassSelect.value) || null;
     progressionPanel.hidden = false;
-    progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}. Testes de resistência: ${(characterClass.savingThrowProficiencies || []).join(" e ") || "não cadastrados"}. Armaduras: ${(characterClass.armorProficiencies || []).join(", ") || "nenhuma"}. Armas: ${(characterClass.weaponProficiencies || []).join(", ") || "nenhuma"}. Ferramentas: ${(characterClass.toolProficiencies || []).join(", ") || "nenhuma"}.`;
+    progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}. Testes de resistência: ${(characterClass.savingThrowProficiencyLabels || characterClass.savingThrowProficiencies || []).join(" e ") || "não cadastrados"}. Armaduras: ${(characterClass.armorProficiencies || []).join(", ") || "nenhuma"}. Armas: ${(characterClass.weaponProficiencies || []).join(", ") || "nenhuma"}. Ferramentas: ${(characterClass.toolProficiencies || []).join(", ") || "nenhuma"}.`;
 
     const classFeatures = getUnlockedFeatures(characterClass, level, catalogs.features);
     const subclassFeatures = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features);
