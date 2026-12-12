@@ -458,6 +458,7 @@ export async function startApp() {
     const milestones = (characterClass?.expertiseChoices || []).filter((item) => item.level <= level);
     if (!milestones.length) return;
     const proficient = getCharacterSkillProficiencies();
+    if (characterClass?.id === "rogue" && (characterClass.toolProficiencies || []).includes("Ferramentas de ladrão")) proficient.add("tool:thieves-tools");
     const used = new Set();
     for (const milestone of milestones) {
       const saved = Array.isArray(skillSelections.expertise?.[milestone.id])
@@ -465,6 +466,9 @@ export async function startApp() {
         : [];
       skillSelections.expertise[milestone.id] = saved;
       const options = catalogs.skills.filter((skill) => proficient.has(skill.id) && (!used.has(skill.id) || saved.includes(skill.id)));
+      if (characterClass?.id === "rogue" && (!used.has("tool:thieves-tools") || saved.includes("tool:thieves-tools"))) {
+        options.push({ id: "tool:thieves-tools", name: "Ferramentas de ladrão", ability: "dexterity" });
+      }
       createSkillCheckboxGroup(
         expertiseChoiceList,
         `Nível ${milestone.level} · ${milestone.name}`,
@@ -478,7 +482,9 @@ export async function startApp() {
           skillSelections.expertise[milestone.id] = [...next];
           renderExpertiseChoices(characterClass, level);
         },
-        "Escolha entre as perícias nas quais já possui proficiência. A Especialização dobra o bônus de proficiência nesses testes."
+        characterClass?.id === "rogue"
+          ? "Escolha entre suas perícias treinadas ou Ferramentas de ladrão. A Especialização dobra o bônus nos testes correspondentes."
+          : "Escolha entre as perícias nas quais já possui proficiência. A Especialização dobra o bônus de proficiência nesses testes."
       );
       for (const id of saved) used.add(id);
     }
@@ -660,6 +666,8 @@ export async function startApp() {
           ...current,
           featureChoices: { ...(current.featureChoices || {}), [choice.id]: select.value }
         };
+        const selectedOption = (choice.options || []).find((option) => option.id === select.value);
+        description.textContent = selectedOption?.description || "Escolha a opção que seu personagem recebeu nesta característica.";
       });
       field.append(label, select);
       card.append(title, field);
