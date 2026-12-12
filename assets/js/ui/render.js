@@ -1,8 +1,8 @@
-export function fillSelect(select, entries, emptyLabel) {
+export function fillSelect(select, entries, emptyLabel, placeholderLabel = "Selecione uma opção") {
   select.replaceChildren();
   const placeholder = document.createElement("option");
   placeholder.value = "";
-  placeholder.textContent = entries.length ? "Selecione uma opção" : emptyLabel;
+  placeholder.textContent = entries.length ? placeholderLabel : emptyLabel;
   select.append(placeholder);
 
   for (const entry of entries) {
@@ -31,8 +31,11 @@ export function renderSavedCharacters(container, characters, onDelete) {
     const details = document.createElement("div");
     const name = document.createElement("strong");
     name.textContent = character.name;
+    const ancestry = character.subraceName
+      ? `${character.raceName} · ${character.subraceName}`
+      : (character.raceName || "Raça não definida");
     const summary = document.createElement("small");
-    summary.textContent = `Nível ${character.level} · ${character.raceName || "Raça não definida"} · ${character.className || "Classe não definida"}`;
+    summary.textContent = `Nível ${character.level} · ${ancestry} · ${character.className || "Classe não definida"}`;
     details.append(name, summary);
 
     const remove = document.createElement("button");
