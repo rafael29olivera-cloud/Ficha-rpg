@@ -1,6 +1,22 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "catalog": "classes",
   "entries": [],
-  "notes": "Catálogo estrutural vazio. Cada classe deverá possuir progressão e escolhas por nível em dados próprios."
+  "entryFields": {
+    "id": "Identificador único e estável da classe.",
+    "name": "Nome da classe.",
+    "source": "Livro e referência de origem.",
+    "hitDie": "Dado de vida da classe (por exemplo, d8).",
+    "savingThrowProficiencies": "Atributos nos quais a classe concede proficiência em testes de resistência.",
+    "skillChoices": "Quantidade e lista de perícias entre as quais o jogador escolhe.",
+    "equipmentChoices": "Pacotes ou opções de equipamento inicial.",
+    "levels": "Lista de níveis, contendo featureIds automáticos e choices oferecidas naquele nível.",
+    "spellcasting": "Configuração de conjuração da classe, quando aplicável."
+  },
+  "levelEntryFields": {
+    "level": "Nível de classe entre 1 e 20.",
+    "featureIds": "IDs das características concedidas automaticamente neste nível.",
+    "choices": "Decisões que o jogador precisa ou pode realizar neste nível, com IDs de opções e pré-requisitos."
+  },
+  "notes": "Cada classe deverá documentar todos os níveis de 1 a 20. Características e escolhas ficam em catálogo separado, vinculadas por IDs para evitar duplicação."
 }
