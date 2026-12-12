@@ -125,7 +125,7 @@ test("catálogos incluem raças SRD, Volo e Monstros do Multiverso, subclasses e
   const raceIds = new Set(races.entries.map((race) => race.id));
   assert.ok(subraces.entries.every((subrace) => raceIds.has(subrace.raceId)));
   assert.ok(classes.entries.every((entry) => /^d(6|8|10|12)$/.test(entry.hitDie)));
-  assert.ok(classes.entries.every((entry) => entry.levels.length === 10));
+  assert.ok(classes.entries.every((entry) => entry.levels.length === 20));
   assert.ok(classes.entries.some((entry) => entry.id === "artificer"));
   const classIds = new Set(classes.entries.map((entry) => entry.id));
   const featureIds = new Set(features.entries.map((feature) => feature.id));
@@ -141,8 +141,8 @@ test("progressão de classe libera aumento de atributo nos níveis previstos", a
   const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
   const fighter = classes.entries.find((entry) => entry.id === "fighter");
   const rogue = classes.entries.find((entry) => entry.id === "rogue");
-  assert.deepEqual(fighter.levels.filter((entry) => entry.choices.length).map((entry) => entry.level), [4, 6, 8]);
-  assert.deepEqual(rogue.levels.filter((entry) => entry.choices.length).map((entry) => entry.level), [4, 8, 10]);
+  assert.deepEqual(fighter.levels.filter((entry) => entry.choices.length).map((entry) => entry.level), [4, 6, 8, 12, 14, 16, 19]);
+  assert.deepEqual(rogue.levels.filter((entry) => entry.choices.length).map((entry) => entry.level), [4, 8, 10, 12, 16, 19]);
 });
 
 
@@ -286,4 +286,28 @@ test("Kobold legado de Volo mantém penalidade fixa ou usa bônus personalizado 
   assert.equal(custom.bonuses.strength, 0);
   assert.equal(custom.bonuses.dexterity, 0);
   assert.equal(custom.bonuses.charisma, 2);
+});
+
+
+test("progressão completa das 13 classes alcança o nível 20 e respeita ASIs", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  assert.equal(classes.entries.length, 13);
+  for (const entry of classes.entries) {
+    assert.deepEqual(entry.levels.map((level) => level.level), Array.from({ length: 20 }, (_, i) => i + 1));
+    assert.ok(entry.levels.every((level) => level.featureIds.length > 0));
+    assert.deepEqual(entry.asiLevels, entry.levels.filter((level) => level.choices.some((choice) => choice.type === "ability-score-improvement")).map((level) => level.level));
+  }
+  const mapping = Object.fromEntries(classes.entries.filter((entry) => entry.spellcasting).map((entry) => [entry.id, entry.spellcasting.ability]));
+  assert.deepEqual(mapping, { bard: "charisma", cleric: "wisdom", druid: "wisdom", paladin: "charisma", ranger: "wisdom", sorcerer: "charisma", warlock: "charisma", wizard: "intelligence", artificer: "intelligence" });
+});
+
+test("catálogo inicial de magias contém metadados de resistência e aprimoramento da Bola de Fogo", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const fireball = catalog.entries.find((spell) => spell.id === "fireball");
+  assert.ok(catalog.entries.length >= 15);
+  assert.equal(fireball.level, 3);
+  assert.equal(fireball.savingThrow, "dexterity");
+  assert.equal(fireball.damage.formula, "8d6");
+  assert.equal(fireball.upcast.type, "damage-dice");
+  assert.equal(fireball.upcast.perLevel, 1);
 });
