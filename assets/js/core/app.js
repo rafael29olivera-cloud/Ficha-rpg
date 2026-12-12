@@ -84,6 +84,7 @@ export async function startApp() {
     dashboard: document.querySelector("#game-dashboard"),
     name: document.querySelector("#game-character-name"),
     summary: document.querySelector("#game-character-summary"),
+    skillList: document.querySelector("#game-skill-list"),
     currentHp: document.querySelector("#game-current-hp"),
     maxHp: document.querySelector("#game-max-hp"),
     hpInput: document.querySelector("#game-hp-input"),
@@ -1249,6 +1250,51 @@ export async function startApp() {
     }
   }
 
+
+  function renderCharacterSkillBonuses(character) {
+    game.skillList.replaceChildren();
+    const background = catalogs.backgrounds.find((entry) => entry.id === character.backgroundId);
+    const race = catalogs.races.find((entry) => entry.id === character.raceId);
+    const subrace = catalogs.subraces.find((entry) => entry.id === character.subraceId);
+    const featureIds = new Set([...(race?.featureIds || []), ...(subrace?.featureIds || [])]);
+    const racialSkills = catalogs.features
+      .filter((feature) => featureIds.has(feature.id))
+      .flatMap((feature) => feature.effects?.skillProficiencies || []);
+    const proficient = new Set([
+      ...(background?.skillProficiencies || []),
+      ...racialSkills,
+      ...(character.skillSelections?.classSkills || []),
+      ...(character.skillSelections?.raceSkills || [])
+    ]);
+    const expertise = new Set(Object.values(character.skillSelections?.expertise || {}).filter(Array.isArray).flat());
+    const level = Number(character.level);
+    const proficiencyBonus = Number.isInteger(character.proficiencyBonus)
+      ? character.proficiencyBonus
+      : (Number.isInteger(level) && level >= 1 && level <= 20 ? getProficiencyBonus(level) : 0);
+    const abilityScores = character.abilityScores || {};
+    for (const skill of catalogs.skills) {
+      const score = Number(abilityScores[skill.ability]);
+      const abilityModifier = isValidAbilityScore(score) ? getAbilityModifier(score) : 0;
+      const isProficient = proficient.has(skill.id);
+      const isExpert = expertise.has(skill.id);
+      const total = abilityModifier + (isExpert ? proficiencyBonus * 2 : isProficient ? proficiencyBonus : 0);
+      const card = document.createElement("div");
+      card.className = "skill-bonus-card";
+      const name = document.createElement("strong");
+      name.textContent = skill.name;
+      const ability = document.createElement("small");
+      const labels = { strength: "FOR", dexterity: "DES", constitution: "CON", intelligence: "INT", wisdom: "SAB", charisma: "CAR" };
+      ability.textContent = labels[skill.ability] || "";
+      const bonus = document.createElement("output");
+      bonus.textContent = formatModifier(total);
+      const status = document.createElement("span");
+      status.textContent = isExpert ? "Especialização" : isProficient ? "Proficiência" : "Sem proficiência";
+      status.className = isExpert ? "skill-status expert" : isProficient ? "skill-status proficient" : "skill-status";
+      card.append(name, ability, bonus, status);
+      game.skillList.append(card);
+    }
+  }
+
   function renderGame() {
     const character = findCharacter(selectedCharacterId);
     if (!character) {
@@ -1261,7 +1307,9 @@ export async function startApp() {
     game.name.textContent = character.name;
     const ancestry = character.subraceName ? `${character.raceName} · ${character.subraceName}` : (character.raceName || "Raça não definida");
     const classSummary = character.subclassName ? `${character.className} · ${character.subclassName}` : (character.className || "Classe não definida");
-    game.summary.textContent = `Nível ${character.level} · ${ancestry} · ${classSummary}`;
+    const backgroundSummary = character.backgroundName ? ` · ${character.backgroundName}` : "";
+    game.summary.textContent = `Nível ${character.level} · ${ancestry} · ${classSummary}${backgroundSummary}`;
+    renderCharacterSkillBonuses(character);
     game.currentHp.textContent = Number.isInteger(character.currentHp) ? String(character.currentHp) : "—";
     game.maxHp.textContent = Number.isInteger(character.maxHp) ? String(character.maxHp) : "PV máx. não definido";
     game.hpInput.value = Number.isInteger(character.currentHp) ? String(character.currentHp) : "";
