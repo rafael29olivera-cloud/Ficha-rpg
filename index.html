@@ -238,16 +238,32 @@
           <section class="resource-card" id="game-spellcasting-panel" hidden>
             <p class="eyebrow">CONJURAÇÃO</p>
             <p id="game-spellcasting-stats" class="game-muted">Atributo, CD e ataque mágico.</p>
+            <div class="spell-filter-grid">
+              <div class="field">
+                <label for="game-spell-search">Buscar magia</label>
+                <input id="game-spell-search" type="search" placeholder="Nome em português ou inglês">
+              </div>
+              <div class="field">
+                <label for="game-spell-level-filter">Círculo</label>
+                <select id="game-spell-level-filter"><option value="all">Todos os círculos</option></select>
+              </div>
+              <div class="field">
+                <label for="game-spell-school-filter">Escola</label>
+                <select id="game-spell-school-filter"><option value="all">Todas as escolas</option></select>
+              </div>
+            </div>
             <div class="field">
-              <label for="game-spell-select">Magia para lançar</label>
+              <label for="game-spell-select">Magia da lista da classe</label>
               <select id="game-spell-select"><option value="">Selecione uma magia</option></select>
             </div>
+            <div id="game-spell-detail" class="spell-detail-card">Selecione uma magia para consultar seu resumo e seus dados.</div>
             <div class="field">
               <label for="game-spell-slot-level">Espaço que será gasto</label>
               <select id="game-spell-slot-level" disabled><option value="">Selecione uma magia primeiro</option></select>
             </div>
             <button class="button button-primary" id="game-spell-cast" type="button" disabled>Lançar magia</button>
             <p id="game-spell-cast-result" class="result-line" role="status">Selecione uma magia para começar.</p>
+            <p class="game-muted">A lista mostra as magias disponíveis por classe/subclasse e círculo. A seleção de magias realmente conhecidas ou preparadas será uma etapa posterior.</p>
           </section>
 
           <section class="resource-card">
