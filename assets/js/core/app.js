@@ -673,7 +673,7 @@ export async function startApp() {
     const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
     const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId);
     const abilityId = characterClass?.spellcasting?.ability || subclass?.spellcastingAbility || null;
-    const spellList = catalogs.spells.filter((spell) => (spell.classes || []).includes(character.classId));
+    const spellList = catalogs.spells.filter((spell) => (spell.classes || []).includes(character.classId) || (["eldritch-knight", "arcane-trickster"].includes(character.subclassId) && (spell.classes || []).includes("wizard")));
     game.spellSelect.replaceChildren();
     const placeholder = document.createElement("option");
     placeholder.value = "";
