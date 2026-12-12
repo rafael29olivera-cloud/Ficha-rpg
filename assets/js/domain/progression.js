@@ -42,3 +42,19 @@ export function getAvailableClassChoices(classEntry, level) {
       unlockedAtLevel: entry.level
     })) : []));
 }
+
+/**
+ * Calcula PV máximos com o valor fixo médio da classe:
+ * máximo do dado no 1º nível e média arredondada para cima nos níveis seguintes.
+ */
+export function calculateMaximumHitPoints({ hitDie, level, constitutionModifier }) {
+  const die = typeof hitDie === "string" ? Number(/^d(6|8|10|12)$/i.exec(hitDie)?.[1]) : hitDie;
+  if (![6, 8, 10, 12].includes(die)) throw new RangeError("Dado de vida inválido.");
+  if (!Number.isInteger(level) || level < 1 || level > 20) throw new RangeError("Nível inválido.");
+  if (!Number.isInteger(constitutionModifier) || constitutionModifier < -5 || constitutionModifier > 10) {
+    throw new RangeError("Modificador de Constituição inválido.");
+  }
+  const firstLevel = die + constitutionModifier;
+  const averageAtHigherLevels = Math.ceil((die + 1) / 2) + constitutionModifier;
+  return Math.max(1, firstLevel + ((level - 1) * averageAtHigherLevels));
+}
