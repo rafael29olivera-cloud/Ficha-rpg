@@ -483,12 +483,6 @@
           "featureIds": [
             "open-hand-level-6"
           ]
-        },
-        {
-          "level": 10,
-          "featureIds": [
-            "open-hand-level-10"
-          ]
         }
       ]
     },
@@ -510,12 +504,6 @@
           "featureIds": [
             "shadow-level-6"
           ]
-        },
-        {
-          "level": 10,
-          "featureIds": [
-            "shadow-level-10"
-          ]
         }
       ]
     },
@@ -536,12 +524,6 @@
           "level": 6,
           "featureIds": [
             "four-elements-level-6"
-          ]
-        },
-        {
-          "level": 10,
-          "featureIds": [
-            "four-elements-level-10"
           ]
         }
       ]
@@ -647,12 +629,6 @@
           "level": 7,
           "featureIds": [
             "beast-master-level-7"
-          ]
-        },
-        {
-          "level": 10,
-          "featureIds": [
-            "beast-master-level-10"
           ]
         }
       ]
