@@ -36,7 +36,15 @@ export function rollHitDice(character, count) {
 }
 
 export function completeShortRest(character) {
-  return { ...character, lastShortRestAt: new Date().toISOString() };
+  const spellSlots = character.spellSlots || { max: {}, spent: {}, recovery: "long" };
+  const spent = spellSlots.recovery === "short"
+    ? Object.fromEntries(Object.keys(spellSlots.max || {}).map((level) => [level, 0]))
+    : (spellSlots.spent || {});
+  return {
+    ...character,
+    spellSlots: { ...spellSlots, spent },
+    lastShortRestAt: new Date().toISOString()
+  };
 }
 
 export function completeLongRest(character, now = Date.now()) {
@@ -58,7 +66,7 @@ export function completeLongRest(character, now = Date.now()) {
     ...character,
     currentHp: Number.isInteger(character.maxHp) ? character.maxHp : currentHp,
     hitDice: { total: state.total, spent: state.spent - regained, die: state.die },
-    spellSlots: { max: spellSlots.max || {}, spent: resetSpellSlots },
+    spellSlots: { ...spellSlots, max: spellSlots.max || {}, spent: resetSpellSlots },
     lastLongRestAt: new Date(now).toISOString()
   };
 }
@@ -74,6 +82,7 @@ export function spendSpellSlot(character, spellLevel) {
   return {
     ...character,
     spellSlots: {
+      ...slots,
       max: { ...slots.max },
       spent: { ...slots.spent, [spellLevel]: spent + 1 }
     }
