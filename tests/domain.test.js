@@ -311,3 +311,14 @@ test("catálogo inicial de magias contém metadados de resistência e aprimorame
   assert.equal(fireball.upcast.type, "damage-dice");
   assert.equal(fireball.upcast.perLevel, 1);
 });
+
+
+test("espaços de magia acompanham conjuradores completos, meio-conjuradores e Bruxo", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const find = (id) => classes.entries.find((entry) => entry.id === id).spellcasting.slotsByCharacterLevel;
+  assert.deepEqual(find("wizard")["20"], { "1": 4, "2": 3, "3": 3, "4": 3, "5": 3, "6": 2, "7": 2, "8": 1, "9": 1 });
+  assert.deepEqual(find("paladin")["20"], { "1": 4, "2": 3, "3": 3, "4": 3, "5": 2 });
+  assert.deepEqual(find("artificer")["1"], { "1": 2 });
+  assert.deepEqual(find("artificer")["20"], { "1": 4, "2": 3, "3": 3, "4": 3, "5": 2 });
+  assert.deepEqual(find("warlock")["20"], { "5": 4 });
+});
