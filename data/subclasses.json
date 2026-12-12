@@ -27,6 +27,12 @@
           "featureIds": [
             "berserker-level-10"
           ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "berserker-level-14"
+          ]
         }
       ]
     },
@@ -54,6 +60,12 @@
           "featureIds": [
             "totem-warrior-level-10"
           ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "totem-warrior-level-14"
+          ]
         }
       ]
     },
@@ -75,6 +87,12 @@
           "featureIds": [
             "lore-level-6"
           ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "lore-level-14"
+          ]
         }
       ]
     },
@@ -95,6 +113,12 @@
           "level": 6,
           "featureIds": [
             "valor-level-6"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "valor-level-14"
           ]
         }
       ]
@@ -129,6 +153,12 @@
           "featureIds": [
             "knowledge-level-8"
           ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "knowledge-level-17"
+          ]
         }
       ]
     },
@@ -161,6 +191,12 @@
           "level": 8,
           "featureIds": [
             "life-level-8"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "life-level-17"
           ]
         }
       ]
@@ -195,6 +231,12 @@
           "featureIds": [
             "light-level-8"
           ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "light-level-17"
+          ]
         }
       ]
     },
@@ -227,6 +269,12 @@
           "level": 8,
           "featureIds": [
             "nature-level-8"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "nature-level-17"
           ]
         }
       ]
@@ -261,6 +309,12 @@
           "featureIds": [
             "tempest-level-8"
           ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "tempest-level-17"
+          ]
         }
       ]
     },
@@ -293,6 +347,12 @@
           "level": 8,
           "featureIds": [
             "trickery-level-8"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "trickery-level-17"
           ]
         }
       ]
@@ -327,6 +387,12 @@
           "featureIds": [
             "war-level-8"
           ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "war-level-17"
+          ]
         }
       ]
     },
@@ -353,6 +419,12 @@
           "level": 10,
           "featureIds": [
             "land-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "land-level-14"
           ]
         }
       ]
@@ -381,6 +453,12 @@
           "featureIds": [
             "moon-level-10"
           ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "moon-level-14"
+          ]
         }
       ]
     },
@@ -407,6 +485,18 @@
           "level": 10,
           "featureIds": [
             "champion-level-10"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "champion-level-15"
+          ]
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "champion-level-18"
           ]
         }
       ]
@@ -435,6 +525,18 @@
           "featureIds": [
             "battle-master-level-10"
           ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "battle-master-level-15"
+          ]
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "battle-master-level-18"
+          ]
         }
       ]
     },
@@ -462,8 +564,21 @@
           "featureIds": [
             "eldritch-knight-level-10"
           ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "eldritch-knight-level-15"
+          ]
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "eldritch-knight-level-18"
+          ]
         }
-      ]
+      ],
+      "spellcastingAbility": "intelligence"
     },
     {
       "id": "open-hand",
@@ -482,6 +597,18 @@
           "level": 6,
           "featureIds": [
             "open-hand-level-6"
+          ]
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "open-hand-level-11"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "open-hand-level-17"
           ]
         }
       ]
@@ -504,6 +631,18 @@
           "featureIds": [
             "shadow-level-6"
           ]
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "shadow-level-11"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "shadow-level-17"
+          ]
         }
       ]
     },
@@ -525,8 +664,21 @@
           "featureIds": [
             "four-elements-level-6"
           ]
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "four-elements-level-11"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "four-elements-level-17"
+          ]
         }
-      ]
+      ],
+      "spellcastingAbility": "wisdom"
     },
     {
       "id": "devotion",
@@ -545,6 +697,18 @@
           "level": 7,
           "featureIds": [
             "devotion-level-7"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "devotion-level-15"
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "devotion-level-20"
           ]
         }
       ]
@@ -567,6 +731,18 @@
           "featureIds": [
             "ancients-level-7"
           ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "ancients-level-15"
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "ancients-level-20"
+          ]
         }
       ]
     },
@@ -587,6 +763,18 @@
           "level": 7,
           "featureIds": [
             "vengeance-level-7"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "vengeance-level-15"
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "vengeance-level-20"
           ]
         }
       ]
@@ -609,6 +797,18 @@
           "featureIds": [
             "hunter-level-7"
           ]
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "hunter-level-11"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "hunter-level-15"
+          ]
         }
       ]
     },
@@ -629,6 +829,18 @@
           "level": 7,
           "featureIds": [
             "beast-master-level-7"
+          ]
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "beast-master-level-11"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "beast-master-level-15"
           ]
         }
       ]
@@ -651,6 +863,18 @@
           "featureIds": [
             "thief-level-9"
           ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "thief-level-13"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "thief-level-17"
+          ]
         }
       ]
     },
@@ -671,6 +895,18 @@
           "level": 9,
           "featureIds": [
             "assassin-level-9"
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "assassin-level-13"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "assassin-level-17"
           ]
         }
       ]
@@ -693,8 +929,21 @@
           "featureIds": [
             "arcane-trickster-level-9"
           ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "arcane-trickster-level-13"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "arcane-trickster-level-17"
+          ]
         }
-      ]
+      ],
+      "spellcastingAbility": "intelligence"
     },
     {
       "id": "draconic-bloodline",
@@ -713,6 +962,18 @@
           "level": 6,
           "featureIds": [
             "draconic-bloodline-level-6"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "draconic-bloodline-level-14"
+          ]
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "draconic-bloodline-level-18"
           ]
         }
       ]
@@ -734,6 +995,18 @@
           "level": 6,
           "featureIds": [
             "wild-magic-level-6"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "wild-magic-level-14"
+          ]
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "wild-magic-level-18"
           ]
         }
       ]
@@ -762,6 +1035,12 @@
           "featureIds": [
             "archfey-level-10"
           ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "archfey-level-14"
+          ]
         }
       ]
     },
@@ -788,6 +1067,12 @@
           "level": 10,
           "featureIds": [
             "fiend-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "fiend-level-14"
           ]
         }
       ]
@@ -816,6 +1101,12 @@
           "featureIds": [
             "great-old-one-level-10"
           ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "great-old-one-level-14"
+          ]
         }
       ]
     },
@@ -842,6 +1133,12 @@
           "level": 10,
           "featureIds": [
             "abjuration-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "abjuration-level-14"
           ]
         }
       ]
@@ -870,6 +1167,12 @@
           "featureIds": [
             "conjuration-level-10"
           ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "conjuration-level-14"
+          ]
         }
       ]
     },
@@ -896,6 +1199,12 @@
           "level": 10,
           "featureIds": [
             "divination-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "divination-level-14"
           ]
         }
       ]
@@ -924,6 +1233,12 @@
           "featureIds": [
             "enchantment-level-10"
           ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "enchantment-level-14"
+          ]
         }
       ]
     },
@@ -950,6 +1265,12 @@
           "level": 10,
           "featureIds": [
             "evocation-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "evocation-level-14"
           ]
         }
       ]
@@ -978,6 +1299,12 @@
           "featureIds": [
             "illusion-level-10"
           ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "illusion-level-14"
+          ]
         }
       ]
     },
@@ -1004,6 +1331,12 @@
           "level": 10,
           "featureIds": [
             "necromancy-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "necromancy-level-14"
           ]
         }
       ]
@@ -1032,6 +1365,12 @@
           "featureIds": [
             "transmutation-level-10"
           ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "transmutation-level-14"
+          ]
         }
       ]
     },
@@ -1058,6 +1397,12 @@
           "level": 9,
           "featureIds": [
             "alchemist-level-9"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "alchemist-level-15"
           ]
         }
       ]
@@ -1086,6 +1431,12 @@
           "featureIds": [
             "armorer-level-9"
           ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "armorer-level-15"
+          ]
         }
       ]
     },
@@ -1112,6 +1463,12 @@
           "level": 9,
           "featureIds": [
             "artillerist-level-9"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "artillerist-level-15"
           ]
         }
       ]
@@ -1140,9 +1497,19 @@
           "featureIds": [
             "battle-smith-level-9"
           ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "battle-smith-level-15"
+          ]
         }
       ]
     }
   ],
-  "notes": "Subclasses PHB 2014 e quatro especializações oficiais do Artífice (Tasha's). Os níveis de escolha variam conforme a classe."
+  "notes": [
+    "44 subclasses cadastradas; marcos de progressão ampliados até o nível 20 conforme a classe.",
+    "Características descritas em resumos; escolhas internas complexas ainda serão detalhadas.",
+    "Cavaleiro Arcano e Trapaceiro Arcano usam Inteligência para conjuração; Quatro Elementos usa Sabedoria para CD."
+  ]
 }
