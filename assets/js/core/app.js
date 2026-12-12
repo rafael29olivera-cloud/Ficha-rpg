@@ -306,13 +306,15 @@ export async function startApp() {
 
   function resetEditor() {
     editingCharacterId = null;
-    manualMaxHp = false;
     form.reset();
     levelInput.value = "1";
+    racialModeSelect.value = "fixed";
+    racialAllocations = {};
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
-    hitDieSelect.value = "";
     subraceSelect.value = "";
     updateSubraceOptions();
+    renderRacialBonusControls();
+    updateHitDieFromClass();
     updateDerivedStats();
     saveButton.textContent = "Salvar personagem";
     cancelEditButton.hidden = true;
@@ -331,13 +333,15 @@ export async function startApp() {
     updateSubraceOptions();
     subraceSelect.value = character.subraceId || "";
     classSelect.value = character.classId || "";
-    hitDieSelect.value = character.hitDice?.die ? String(character.hitDice.die) : "";
-    maxHpInput.value = character.maxHp ?? "";
-    manualMaxHp = character.maxHpMode === "manual" || (!character.maxHpMode && Number.isInteger(character.maxHp));
+    racialModeSelect.value = character.racialMode || "fixed";
+    racialAllocations = { ...(character.racialAllocations || {}) };
     currentHpInput.value = character.currentHp ?? "";
     for (const { id: abilityId } of ABILITIES) {
-      abilityInputs[abilityId].value = String(character.abilityScores?.[abilityId] ?? 10);
+      const savedBaseScore = character.baseAbilityScores?.[abilityId] ?? character.abilityScores?.[abilityId] ?? 10;
+      abilityInputs[abilityId].value = String(savedBaseScore);
     }
+    renderRacialBonusControls(true);
+    updateHitDieFromClass();
     updateDerivedStats();
     saveButton.textContent = "Salvar alterações";
     cancelEditButton.hidden = false;
@@ -502,12 +506,19 @@ export async function startApp() {
     updateHitDieFromClass();
     updateDerivedStats();
   });
-  hitDieSelect.addEventListener("change", updateDerivedStats);
-  maxHpInput.addEventListener("input", () => {
-    manualMaxHp = maxHpInput.value.trim() !== "";
-    if (!manualMaxHp) updateAutomaticMaxHp();
+  raceSelect.addEventListener("change", () => {
+    updateSubraceOptions();
+    renderRacialBonusControls();
+    updateDerivedStats();
   });
-  raceSelect.addEventListener("change", updateSubraceOptions);
+  subraceSelect.addEventListener("change", () => {
+    renderRacialBonusControls();
+    updateDerivedStats();
+  });
+  racialModeSelect.addEventListener("change", () => {
+    renderRacialBonusControls();
+    updateDerivedStats();
+  });
   game.select.addEventListener("change", () => {
     selectedCharacterId = game.select.value || null;
     renderGame();
@@ -530,8 +541,14 @@ export async function startApp() {
     const raceSubraces = race ? getSubracesForRace(race, catalogs.subraces) : [];
     const selectedSubrace = raceSubraces.find((entry) => entry.id === subraceSelect.value);
     const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value);
-    const abilityScores = Object.fromEntries(ABILITIES.map(({ id }) => [id, Number(abilityInputs[id].value)]));
-    const invalidAbility = ABILITIES.find(({ id }) => !isValidAbilityScore(abilityScores[id]));
+    const baseAbilityScores = getBaseAbilityScores();
+    const pointValidation = validatePointBuyScores(baseAbilityScores);
+    const racialMode = racialModeSelect.value;
+    const racialResult = resolveRacialAbilityBonuses(race, selectedSubrace, racialMode, racialAllocations);
+    const abilityScores = racialResult.valid
+      ? applyRacialAbilityBonuses(baseAbilityScores, racialResult.bonuses)
+      : baseAbilityScores;
+    const finalScoreValidation = validateFinalAbilityScores(abilityScores);
 
     if (!name) {
       feedback.textContent = "Informe o nome do personagem.";
@@ -545,10 +562,9 @@ export async function startApp() {
       levelInput.focus();
       return;
     }
-    if (invalidAbility) {
-      feedback.textContent = `${invalidAbility.label} precisa ser um número inteiro entre 1 e 30.`;
+    if (!pointValidation.valid) {
+      feedback.textContent = pointValidation.reason || "Confira a compra de pontos de atributo.";
       feedback.className = "feedback error";
-      abilityInputs[invalidAbility.id].focus();
       return;
     }
     if (race && isSubraceRequired(race, raceSubraces) && !selectedSubrace) {
@@ -557,23 +573,20 @@ export async function startApp() {
       subraceSelect.focus();
       return;
     }
-
-    const maxHp = readOptionalInteger(maxHpInput);
-    const typedCurrentHp = readOptionalInteger(currentHpInput);
-    if (Number.isNaN(maxHp) || (maxHp !== null && maxHp < 1)) {
-      feedback.textContent = "Os PV máximos precisam ser um número inteiro maior que zero.";
+    if (!racialResult.valid) {
+      feedback.textContent = racialResult.reason;
       feedback.className = "feedback error";
-      maxHpInput.focus();
       return;
     }
+    if (!finalScoreValidation.valid) {
+      feedback.textContent = finalScoreValidation.reason;
+      feedback.className = "feedback error";
+      return;
+    }
+
+    const typedCurrentHp = readOptionalInteger(currentHpInput);
     if (Number.isNaN(typedCurrentHp) || (typedCurrentHp !== null && typedCurrentHp < 0)) {
       feedback.textContent = "Os PV atuais precisam ser um número inteiro igual ou maior que zero.";
-      feedback.className = "feedback error";
-      currentHpInput.focus();
-      return;
-    }
-    if (maxHp !== null && typedCurrentHp !== null && typedCurrentHp > maxHp) {
-      feedback.textContent = "Os PV atuais não podem superar os PV máximos.";
       feedback.className = "feedback error";
       currentHpInput.focus();
       return;
@@ -581,7 +594,24 @@ export async function startApp() {
 
     const previous = editingCharacterId ? findCharacter(editingCharacterId) : null;
     const classHitDie = parseDie(characterClass?.hitDie);
-    const hitDie = classHitDie || parseDie(hitDieSelect.value) || previous?.hitDice?.die || null;
+    const maxHp = classHitDie
+      ? calculateMaximumHitPoints({
+          hitDie: classHitDie,
+          level,
+          constitutionModifier: getAbilityModifier(abilityScores.constitution)
+        })
+      : null;
+    if (maxHp !== null && typedCurrentHp !== null && typedCurrentHp > maxHp) {
+      feedback.textContent = "Os PV atuais não podem superar os PV máximos calculados.";
+      feedback.className = "feedback error";
+      currentHpInput.focus();
+      return;
+    }
+    const currentHp = typedCurrentHp ?? (
+      Number.isInteger(previous?.currentHp)
+        ? (maxHp !== null ? Math.min(previous.currentHp, maxHp) : previous.currentHp)
+        : maxHp
+    );
     const spellSlotsMax = characterClass?.spellcasting?.slotsByCharacterLevel?.[String(level)] || previous?.spellSlots?.max || {};
     const character = {
       ...(previous || {}),
@@ -589,21 +619,25 @@ export async function startApp() {
       name,
       level,
       proficiencyBonus: getProficiencyBonus(level),
+      baseAbilityScores,
       abilityScores,
       abilityModifiers: Object.fromEntries(ABILITIES.map(({ id }) => [id, getAbilityModifier(abilityScores[id])])),
+      racialMode,
+      racialAllocations: { ...racialAllocations },
+      racialAbilityBonuses: racialResult.bonuses,
       raceId: race?.id || "",
       raceName: race?.name || "",
       subraceId: selectedSubrace?.id || "",
       subraceName: selectedSubrace?.name || "",
       classId: characterClass?.id || "",
       className: characterClass?.name || "",
-      maxHp: maxHp ?? previous?.maxHp ?? null,
-      maxHpMode: manualMaxHp ? "manual" : "automatic",
-      currentHp: typedCurrentHp ?? (maxHp !== null ? maxHp : previous?.currentHp ?? null),
+      maxHp,
+      maxHpMode: "automatic",
+      currentHp,
       hitDice: {
         total: level,
         spent: Math.min(previous?.hitDice?.spent || 0, level),
-        die: hitDie
+        die: classHitDie
       },
       spellSlots: {
         max: spellSlotsMax,
@@ -611,7 +645,7 @@ export async function startApp() {
         recovery: characterClass?.spellcasting?.recovery || previous?.spellSlots?.recovery || "long"
       },
       createdAt: previous?.createdAt || new Date().toISOString(),
-      schemaVersion: 4
+      schemaVersion: 5
     };
 
     const before = characters;
@@ -699,6 +733,8 @@ export async function startApp() {
     }
   });
 
+  updateHitDieFromClass();
+  renderRacialBonusControls();
   refreshList();
   updateDerivedStats();
   renderGame();
