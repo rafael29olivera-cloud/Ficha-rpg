@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "catalog": "races",
-  "ruleset": "D&D 5e 2014 — SRD 5.1",
+  "ruleset": "D&D 5e 2014 — SRD 5.1 + raças de Volo e Monstros do Multiverso",
   "entries": [
     {
       "id": "dragonborn",
@@ -149,7 +149,997 @@
       "tags": [
         "infernal"
       ]
+    },
+    {
+      "id": "aarakocra-mpmm",
+      "name": "Aarakocra",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "aasimar-mpmm",
+      "name": "Aasimar",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "bugbear-mpmm",
+      "name": "Bugbear",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "centaur-mpmm",
+      "name": "Centauro",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "changeling-mpmm",
+      "name": "Metamorfo",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "deep-gnome-mpmm",
+      "name": "Gnomo das Profundezas",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "duergar-mpmm",
+      "name": "Duergar",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "eladrin-mpmm",
+      "name": "Eladrin",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "fairy-mpmm",
+      "name": "Fada",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "firbolg-mpmm",
+      "name": "Firbolg",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "genasi-air-mpmm",
+      "name": "Genasi do Ar",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "genasi-earth-mpmm",
+      "name": "Genasi da Terra",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "genasi-fire-mpmm",
+      "name": "Genasi do Fogo",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "genasi-water-mpmm",
+      "name": "Genasi da Água",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "githyanki-mpmm",
+      "name": "Githyanki",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "githzerai-mpmm",
+      "name": "Githzerai",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "goblin-mpmm",
+      "name": "Goblin",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "goliath-mpmm",
+      "name": "Golias",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "harengon-mpmm",
+      "name": "Harengon",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "hobgoblin-mpmm",
+      "name": "Hobgoblin",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "kenku-mpmm",
+      "name": "Kenku",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "kobold-mpmm",
+      "name": "Kobold",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "lizardfolk-mpmm",
+      "name": "Povo-Lagarto",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "minotaur-mpmm",
+      "name": "Minotauro",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "orc-mpmm",
+      "name": "Orc",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "satyr-mpmm",
+      "name": "Sátiro",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "sea-elf-mpmm",
+      "name": "Elfo do Mar",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "shadar-kai-mpmm",
+      "name": "Shadar-kai",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "shifter-mpmm",
+      "name": "Transmorfo",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "tabaxi-mpmm",
+      "name": "Tabaxi",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "tortle-mpmm",
+      "name": "Tortle",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "triton-mpmm",
+      "name": "Tritão",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "yuan-ti-mpmm",
+      "name": "Sangue Puro Yuan-ti",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "subracePolicy": "none",
+      "size": "Variável conforme a opção",
+      "speed": 30,
+      "abilityBonuses": {},
+      "choiceBonuses": {
+        "count": 3,
+        "amount": 1,
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "allowOneDuplicate": true
+      },
+      "tags": [
+        "monstros-do-multiverso"
+      ]
+    },
+    {
+      "id": "aasimar-volo",
+      "name": "Aasimar (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "required",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "charisma": 2
+      },
+      "tags": [
+        "volos-guide"
+      ]
+    },
+    {
+      "id": "bugbear-volo",
+      "name": "Bugbear (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "strength": 2,
+        "dexterity": 1
+      },
+      "tags": [
+        "volos-guide"
+      ]
+    },
+    {
+      "id": "firbolg-volo",
+      "name": "Firbolg (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "wisdom": 2,
+        "strength": 1
+      },
+      "tags": [
+        "volos-guide"
+      ]
+    },
+    {
+      "id": "goblin-volo",
+      "name": "Goblin (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "dexterity": 2,
+        "constitution": 1
+      },
+      "tags": [
+        "volos-guide"
+      ]
+    },
+    {
+      "id": "hobgoblin-volo",
+      "name": "Hobgoblin (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "constitution": 2,
+        "intelligence": 1
+      },
+      "tags": [
+        "volos-guide"
+      ]
+    },
+    {
+      "id": "kenku-volo",
+      "name": "Kenku (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "dexterity": 2,
+        "wisdom": 1
+      },
+      "tags": [
+        "volos-guide"
+      ]
+    },
+    {
+      "id": "lizardfolk-volo",
+      "name": "Povo-Lagarto (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "constitution": 2,
+        "wisdom": 1
+      },
+      "tags": [
+        "volos-guide"
+      ]
+    },
+    {
+      "id": "orc-volo",
+      "name": "Orc (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "strength": 2,
+        "constitution": 1
+      },
+      "tags": [
+        "volos-guide"
+      ]
+    },
+    {
+      "id": "tabaxi-volo",
+      "name": "Tabaxi (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "dexterity": 2,
+        "charisma": 1
+      },
+      "tags": [
+        "volos-guide"
+      ]
+    },
+    {
+      "id": "triton-volo",
+      "name": "Tritão (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "strength": 1,
+        "constitution": 1,
+        "charisma": 1
+      },
+      "tags": [
+        "volos-guide"
+      ]
+    },
+    {
+      "id": "yuan-ti-volo",
+      "name": "Sangue Puro Yuan-ti (versão de Volo)",
+      "source": "Guia de Volo para Monstros (2016)",
+      "subracePolicy": "none",
+      "size": "Médio",
+      "speed": 30,
+      "abilityBonuses": {
+        "charisma": 2,
+        "intelligence": 1
+      },
+      "tags": [
+        "volos-guide"
+      ]
     }
   ],
-  "notes": "Catálogo inicial do SRD 5.1. Opções adicionais de suplementos de 2014 serão incluídas como entradas separadas, com fonte indicada."
+  "notes": "As entradas MPMM usam três aumentos flexíveis de +1 (compatíveis com +2 em um atributo e +1 em outro, ou +1 em três atributos diferentes). As opções de Volo são versões originais separadas. A ficha registra a escolha racial; características específicas de cada raça serão estruturadas em etapa própria."
 }
