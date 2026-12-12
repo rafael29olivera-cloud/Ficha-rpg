@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "catalog": "features",
+  "entries": [],
+  "entryFields": {
+    "id": "Identificador único da característica.",
+    "name": "Nome exibido ao jogador.",
+    "category": "class, subclass, race, subrace, feat, background ou other.",
+    "description": "Descrição da característica.",
+    "source": "Livro e referência de origem.",
+    "effects": "Efeitos estruturados que o motor aplicará à ficha.",
+    "prerequisites": "Condições necessárias para receber ou utilizar a característica."
+  },
+  "notes": "As características são armazenadas separadamente das classes e raças. Os catálogos de classes, raças e sub-raças referenciam as características por ID."
+}
