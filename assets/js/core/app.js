@@ -444,19 +444,17 @@ export async function startApp() {
 
     const selectedSubclass = options.find((entry) => entry.id === subclassSelect.value) || null;
     progressionPanel.hidden = false;
-    progressionHelp.textContent = level > 10
-      ? "A progressão exibida está cadastrada até o nível 10. Os níveis 11 a 20 serão detalhados em uma etapa posterior."
-      : `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}.`;
+    progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}.`;
 
-    const classFeatures = getUnlockedFeatures(characterClass, Math.min(level, 10), catalogs.features);
-    const subclassFeatures = getUnlockedSubclassFeatures(selectedSubclass, Math.min(level, 10), catalogs.features);
+    const classFeatures = getUnlockedFeatures(characterClass, level, catalogs.features);
+    const subclassFeatures = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features);
     const grouped = new Map();
     for (const feature of [...classFeatures, ...subclassFeatures]) {
       if (!grouped.has(feature.level)) grouped.set(feature.level, []);
       grouped.get(feature.level).push(feature);
     }
     progressionLevels.replaceChildren();
-    for (let currentLevel = 1; currentLevel <= Math.min(level, 10); currentLevel += 1) {
+    for (let currentLevel = 1; currentLevel <= level; currentLevel += 1) {
       const card = document.createElement("div");
       card.className = "progression-level-card";
       const title = document.createElement("strong");
@@ -482,7 +480,7 @@ export async function startApp() {
       note.textContent = "Selecione uma subclasse para completar a progressão do personagem.";
       progressionLevels.prepend(note);
     }
-    renderASIChoices(characterClass, Math.min(level, 10));
+    renderASIChoices(characterClass, level);
   }
 
   function updateHitDieFromClass() {
@@ -776,7 +774,7 @@ export async function startApp() {
     const levelBonuses = getLevelUpAbilityBonuses(level);
     const abilityScores = Object.fromEntries(ABILITIES.map(({ id }) => [id, Number(racialScores[id]) + Number(levelBonuses[id] || 0)]));
     const finalScoreValidation = validateFinalAbilityScores(abilityScores);
-    const asiChoices = getAvailableClassChoices(characterClass, Math.min(level, 10))
+    const asiChoices = getAvailableClassChoices(characterClass, level)
       .filter((choice) => choice.type === "ability-score-improvement");
     const incompleteASI = asiChoices.find((choice) => {
       const selection = advancementChoices[choice.unlockedAtLevel];
