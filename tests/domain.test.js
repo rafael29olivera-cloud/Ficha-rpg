@@ -380,15 +380,21 @@ test("lista de magias considera classe e subclasse e não mostra círculos acima
   assert.equal(stats.attackBonus, 7);
 });
 
-test("lista de magias também incorpora magias vinculadas à subclasse", async () => {
+test("Cavaleiro Arcano e Trapaceiro Arcano usam magias de mago e slots de conjurador de um terço", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const eldritchKnight = subclasses.entries.find((entry) => entry.id === "eldritch-knight");
+  const arcaneTrickster = subclasses.entries.find((entry) => entry.id === "arcane-trickster");
   const character = {
     classId: "fighter",
     subclassId: "eldritch-knight",
     level: 7,
-    spellSlots: { max: { 1: 4, 2: 2 }, spent: {} }
+    spellSlots: { max: eldritchKnight.spellcasting.slotsByCharacterLevel["7"], spent: {} }
   };
   const spells = getSpellsForCharacter(catalog.entries, character);
   assert.ok(spells.length > 0);
-  assert.ok(spells.every((spell) => spell.subclasses.includes("eldritch-knight")));
+  assert.ok(spells.every((spell) => spell.classes.includes("wizard") || spell.subclasses.includes("eldritch-knight")));
+  assert.deepEqual(eldritchKnight.spellcasting.slotsByCharacterLevel["3"], { "1": 2 });
+  assert.deepEqual(eldritchKnight.spellcasting.slotsByCharacterLevel["7"], { "1": 3, "2": 2 });
+  assert.deepEqual(arcaneTrickster.spellcasting.slotsByCharacterLevel["13"], { "1": 4, "2": 2, "3": 2 });
 });
