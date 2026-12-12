@@ -72,3 +72,12 @@ This work includes material taken from the System Reference Document 5.1 ("SRD 5
 3. Preservar funcionalidades já implementadas.
 4. Manter conteúdo e regras separados da interface.
 5. Verificar testes e publicação antes de considerar uma etapa concluída.
+
+
+## Progressão de classes e subclasses
+
+O catálogo agora contém as 13 classes, incluindo o Artífice, com a progressão do nível 1 ao 10. A escolha de subclasse respeita o nível de cada classe na regra de 2014: nível 1 para Clérigo, Feiticeiro e Bruxo; nível 2 para Druida e Mago; nível 3 para as demais classes.
+
+As subclasses são mantidas em `data/subclasses.json`, separadas das características em `data/features.json`. O editor mostra as características desbloqueadas até o nível selecionado e registra as escolhas de aumento de atributo ou talento nos níveis apropriados. O aumento de atributo permite +2 em um atributo ou +1 em dois atributos; a escolha de talento registra o nome escolhido.
+
+O catálogo de raças reúne as opções básicas do SRD, 33 opções revisadas de *Monstros do Multiverso* e versões históricas de Volo identificadas separadamente. As características raciais específicas ainda serão integradas como efeitos de ficha em uma etapa dedicada.
