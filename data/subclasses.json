@@ -1,13 +1,1148 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "catalog": "subclasses",
-  "entries": [],
-  "entryFields": {
-    "id": "Identificador único e estável da subclasse.",
-    "classId": "Identificador da classe à qual pertence.",
-    "name": "Nome da subclasse.",
-    "source": "Livro e referência de origem.",
-    "levels": "Níveis em que a subclasse concede características, referenciadas por IDs em features.json."
-  },
-  "notes": "Subclasses são cadastradas separadamente das classes-base. A seleção deverá respeitar os níveis e as regras específicas da classe."
+  "ruleset": "D&D 5e 2014",
+  "entries": [
+    {
+      "id": "berserker",
+      "classId": "barbarian",
+      "name": "Caminho do Furioso",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "berserker-level-3"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "berserker-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "berserker-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "totem-warrior",
+      "classId": "barbarian",
+      "name": "Caminho do Guerreiro Totêmico",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "totem-warrior-level-3"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "totem-warrior-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "totem-warrior-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lore",
+      "classId": "bard",
+      "name": "Colégio do Conhecimento",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "lore-level-3"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "lore-level-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valor",
+      "classId": "bard",
+      "name": "Colégio da Bravura",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "valor-level-3"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "valor-level-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knowledge",
+      "classId": "cleric",
+      "name": "Domínio do Conhecimento",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "knowledge-level-1"
+          ]
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "knowledge-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "knowledge-level-6"
+          ]
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "knowledge-level-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "classId": "cleric",
+      "name": "Domínio da Vida",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "life-level-1"
+          ]
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "life-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "life-level-6"
+          ]
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "life-level-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "classId": "cleric",
+      "name": "Domínio da Luz",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "light-level-1"
+          ]
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "light-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "light-level-6"
+          ]
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "light-level-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "classId": "cleric",
+      "name": "Domínio da Natureza",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "nature-level-1"
+          ]
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "nature-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "nature-level-6"
+          ]
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "nature-level-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tempest",
+      "classId": "cleric",
+      "name": "Domínio da Tempestade",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "tempest-level-1"
+          ]
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "tempest-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "tempest-level-6"
+          ]
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "tempest-level-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trickery",
+      "classId": "cleric",
+      "name": "Domínio da Trapaça",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "trickery-level-1"
+          ]
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "trickery-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "trickery-level-6"
+          ]
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "trickery-level-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "war",
+      "classId": "cleric",
+      "name": "Domínio da Guerra",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "war-level-1"
+          ]
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "war-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "war-level-6"
+          ]
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "war-level-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "classId": "druid",
+      "name": "Círculo da Terra",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "land-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "land-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "land-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "classId": "druid",
+      "name": "Círculo da Lua",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "moon-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "moon-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "moon-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "champion",
+      "classId": "fighter",
+      "name": "Campeão",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "champion-level-3"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "champion-level-7"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "champion-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battle-master",
+      "classId": "fighter",
+      "name": "Mestre de Batalha",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "battle-master-level-3"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "battle-master-level-7"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "battle-master-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eldritch-knight",
+      "classId": "fighter",
+      "name": "Cavaleiro Arcano",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "eldritch-knight-level-3"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "eldritch-knight-level-7"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "eldritch-knight-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-hand",
+      "classId": "monk",
+      "name": "Caminho da Mão Aberta",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "open-hand-level-3"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "open-hand-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "open-hand-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "classId": "monk",
+      "name": "Caminho da Sombra",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "shadow-level-3"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "shadow-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "shadow-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-elements",
+      "classId": "monk",
+      "name": "Caminho dos Quatro Elementos",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "four-elements-level-3"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "four-elements-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "four-elements-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devotion",
+      "classId": "paladin",
+      "name": "Juramento de Devoção",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "devotion-level-3"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "devotion-level-7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ancients",
+      "classId": "paladin",
+      "name": "Juramento dos Anciões",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "ancients-level-3"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "ancients-level-7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vengeance",
+      "classId": "paladin",
+      "name": "Juramento de Vingança",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "vengeance-level-3"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "vengeance-level-7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hunter",
+      "classId": "ranger",
+      "name": "Caçador",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "hunter-level-3"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "hunter-level-7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beast-master",
+      "classId": "ranger",
+      "name": "Mestre das Feras",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "beast-master-level-3"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "beast-master-level-7"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "beast-master-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thief",
+      "classId": "rogue",
+      "name": "Ladrão",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "thief-level-3"
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "thief-level-9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assassin",
+      "classId": "rogue",
+      "name": "Assassino",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "assassin-level-3"
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "assassin-level-9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcane-trickster",
+      "classId": "rogue",
+      "name": "Trapaceiro Arcano",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "arcane-trickster-level-3"
+          ]
+        },
+        {
+          "level": 9,
+          "featureIds": [
+            "arcane-trickster-level-9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draconic-bloodline",
+      "classId": "sorcerer",
+      "name": "Linhagem Dracônica",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "draconic-bloodline-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "draconic-bloodline-level-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wild-magic",
+      "classId": "sorcerer",
+      "name": "Magia Selvagem",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "wild-magic-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "wild-magic-level-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archfey",
+      "classId": "warlock",
+      "name": "A Arquifada",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "archfey-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "archfey-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "archfey-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fiend",
+      "classId": "warlock",
+      "name": "O Corruptor",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "fiend-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "fiend-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "fiend-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "great-old-one",
+      "classId": "warlock",
+      "name": "O Grande Antigo",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "great-old-one-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "great-old-one-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "great-old-one-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abjuration",
+      "classId": "wizard",
+      "name": "Escola de Abjuração",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "abjuration-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "abjuration-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "abjuration-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conjuration",
+      "classId": "wizard",
+      "name": "Escola de Conjuração",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "conjuration-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "conjuration-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "conjuration-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "divination",
+      "classId": "wizard",
+      "name": "Escola de Adivinhação",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "divination-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "divination-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "divination-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enchantment",
+      "classId": "wizard",
+      "name": "Escola de Encantamento",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "enchantment-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "enchantment-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "enchantment-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evocation",
+      "classId": "wizard",
+      "name": "Escola de Evocação",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "evocation-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "evocation-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "evocation-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "illusion",
+      "classId": "wizard",
+      "name": "Escola de Ilusão",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "illusion-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "illusion-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "illusion-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "necromancy",
+      "classId": "wizard",
+      "name": "Escola de Necromancia",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "necromancy-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "necromancy-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "necromancy-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transmutation",
+      "classId": "wizard",
+      "name": "Escola de Transmutação",
+      "source": "Player's Handbook 2014",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "transmutation-level-2"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "transmutation-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "transmutation-level-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alchemist",
+      "classId": "artificer",
+      "name": "Alquimista",
+      "source": "Tasha's Cauldron of Everything",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "alchemist-level-3"
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "alchemist-level-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "armorer",
+      "classId": "artificer",
+      "name": "Armeiro",
+      "source": "Tasha's Cauldron of Everything",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "armorer-level-3"
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "armorer-level-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artillerist",
+      "classId": "artificer",
+      "name": "Artilheiro",
+      "source": "Tasha's Cauldron of Everything",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "artillerist-level-3"
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "artillerist-level-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battle-smith",
+      "classId": "artificer",
+      "name": "battle-smith",
+      "source": "Tasha's Cauldron of Everything",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "battle-smith-level-3"
+          ]
+        },
+        {
+          "level": 5,
+          "featureIds": [
+            "battle-smith-level-5"
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": "Subclasses PHB 2014 e quatro especializações oficiais do Artífice (Tasha's). Os níveis de escolha variam conforme a classe."
 }
