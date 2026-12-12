@@ -617,6 +617,7 @@ export async function startApp() {
         select.required = level >= availableFromLevel;
         select.addEventListener("change", () => {
           raceFeatureChoices[choice.id] = select.value;
+          renderRacialFeatures();
         });
         field.append(label, select);
         const chosen = (choice.options || []).find((item) => item.id === select.value);
@@ -626,6 +627,19 @@ export async function startApp() {
           field.append(detail);
         }
         card.append(field);
+      }
+      if (feature.id === "eladrin-fey-step") {
+        const abilityId = raceFeatureChoices.eladrinFeyStepAbility;
+        const scores = getFinalAbilityScores();
+        const abilityScore = Number(scores[abilityId]);
+        const note = document.createElement("small");
+        if (abilityId && isValidAbilityScore(abilityScore)) {
+          const dc = 8 + getProficiencyBonus(level) + getAbilityModifier(abilityScore);
+          note.textContent = `CD das estações: ${dc} (8 + bônus de proficiência + modificador de ${abilityId === "intelligence" ? "Inteligência" : abilityId === "wisdom" ? "Sabedoria" : "Carisma"}).`;
+        } else {
+          note.textContent = "Escolha Inteligência, Sabedoria ou Carisma para calcular a CD das estações a partir do 3º nível.";
+        }
+        card.append(note);
       }
       racialFeatureList.append(card);
     }
