@@ -4,7 +4,8 @@ const CATALOG_PATHS = {
   classes: "data/classes.json",
   subclasses: "data/subclasses.json",
   features: "data/features.json",
-  backgrounds: "data/backgrounds.json"
+  backgrounds: "data/backgrounds.json",
+  spells: "data/spells.json"
 };
 
 async function readCatalog(path) {
