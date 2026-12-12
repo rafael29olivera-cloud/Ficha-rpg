@@ -12956,7 +12956,8 @@
     "As descrições são resumos breves produzidos para a ficha; não são transcrições dos livros.",
     "Os dados de dano, cura, resistência, duração, componentes, classes e escalonamento foram normalizados para permitir filtros e lançamento.",
     "Magias concedidas por subclasses são marcadas no campo subclasses. Magias adicionais de Artífice e suplementos fora do SRD ficam para lotes posteriores.",
-    "Nomes foram traduzidos para português quando há uma forma localizada cadastrada; onde não há tradução no catálogo, o nome original é mantido e marcado como não localizado."
+    "Nomes foram traduzidos para português quando há uma forma localizada cadastrada; onde não há tradução no catálogo, o nome original é mantido e marcado como não localizado.",
+    "O SRD 5.1 contém listas para Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago. A lista do Artífice e magias de suplementos (por exemplo, Xanathar e Tasha) será adicionada separadamente com a fonte identificada."
   ],
   "license": "SRD 5.1 — Creative Commons Attribution 4.0 International (CC-BY-4.0)"
 }
