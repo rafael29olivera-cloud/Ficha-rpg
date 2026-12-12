@@ -1,0 +1,44 @@
+const PROFICIENCY_BONUS_BY_LEVEL = [
+  2, 2, 2, 2,
+  3, 3, 3, 3,
+  4, 4, 4, 4,
+  5, 5, 5, 5,
+  6, 6, 6, 6
+];
+
+export function getProficiencyBonus(level) {
+  if (!Number.isInteger(level) || level < 1 || level > 20) {
+    throw new RangeError("O nível precisa ser um número inteiro entre 1 e 20.");
+  }
+  return PROFICIENCY_BONUS_BY_LEVEL[level - 1];
+}
+
+/**
+ * Recupera as características de classe desbloqueadas até o nível atual.
+ * A classe declara níveis e IDs; os detalhes das características ficam em features.json.
+ */
+export function getUnlockedClassFeatureIds(classEntry, level) {
+  if (!classEntry || !Array.isArray(classEntry.levels)) return [];
+  return classEntry.levels
+    .filter((entry) => Number.isInteger(entry.level) && entry.level <= level)
+    .flatMap((entry) => Array.isArray(entry.featureIds) ? entry.featureIds : []);
+}
+
+export function getUnlockedFeatures(classEntry, level, featureCatalog) {
+  const unlockedIds = new Set(getUnlockedClassFeatureIds(classEntry, level));
+  return featureCatalog.filter((feature) => unlockedIds.has(feature.id));
+}
+
+/**
+ * Lista escolhas de classe liberadas até o nível atual.
+ * A ficha salva as decisões separadamente; esta função só descreve o que já está disponível.
+ */
+export function getAvailableClassChoices(classEntry, level) {
+  if (!classEntry || !Array.isArray(classEntry.levels)) return [];
+  return classEntry.levels
+    .filter((entry) => Number.isInteger(entry.level) && entry.level <= level)
+    .flatMap((entry) => (Array.isArray(entry.choices) ? entry.choices.map((choice) => ({
+      ...choice,
+      unlockedAtLevel: entry.level
+    })) : []));
+}
