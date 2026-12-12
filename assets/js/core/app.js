@@ -95,10 +95,28 @@ export async function startApp() {
 
   let characters = loadCharacters();
   let editingCharacterId = null;
+  let manualMaxHp = false;
   let selectedCharacterId = null;
 
   function findCharacter(id) {
     return characters.find((character) => character.id === id);
+  }
+
+  function updateAutomaticMaxHp() {
+    if (manualMaxHp) return;
+    const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value);
+    const die = parseDie(characterClass?.hitDie) || parseDie(hitDieSelect.value);
+    const level = Number(levelInput.value);
+    const constitution = Number(abilityInputs.constitution.value);
+    if (!die || !Number.isInteger(level) || level < 1 || level > 20 || !isValidAbilityScore(constitution)) return;
+    const constitutionModifier = getAbilityModifier(constitution);
+    const averageAtHigherLevels = Math.ceil((die + 1) / 2);
+    const calculated = Math.max(1, die + constitutionModifier + ((level - 1) * (averageAtHigherLevels + constitutionModifier)));
+    const previousMaximum = maxHpInput.value;
+    maxHpInput.value = String(calculated);
+    if (!currentHpInput.value.trim() || currentHpInput.value === previousMaximum) {
+      currentHpInput.value = String(calculated);
+    }
   }
 
   function updateDerivedStats() {
@@ -109,6 +127,7 @@ export async function startApp() {
     const level = Number(levelInput.value);
     proficiencyOutput.textContent = Number.isInteger(level) && level >= 1 && level <= 20
       ? formatModifier(getProficiencyBonus(level)) : "—";
+    updateAutomaticMaxHp();
   }
 
   function updateSubraceOptions() {
@@ -139,6 +158,7 @@ export async function startApp() {
 
   function resetEditor() {
     editingCharacterId = null;
+    manualMaxHp = false;
     form.reset();
     levelInput.value = "1";
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
@@ -165,6 +185,7 @@ export async function startApp() {
     classSelect.value = character.classId || "";
     hitDieSelect.value = character.hitDice?.die ? String(character.hitDice.die) : "";
     maxHpInput.value = character.maxHp ?? "";
+    manualMaxHp = character.maxHpMode === "manual" || (!character.maxHpMode && Number.isInteger(character.maxHp));
     currentHpInput.value = character.currentHp ?? "";
     for (const { id: abilityId } of ABILITIES) {
       abilityInputs[abilityId].value = String(character.abilityScores?.[abilityId] ?? 10);
@@ -312,12 +333,14 @@ export async function startApp() {
 
     const hitDice = getHitDiceState(character);
     game.hitDice.textContent = `${hitDice.available} / ${hitDice.total}`;
-    game.hitDiceNote.textContent = hitDice.die
-      ? `Dados de vida d${hitDice.die} disponíveis · ${hitDice.spent} gastos`
-      : "Defina o dado de vida na edição ou selecione uma classe cadastrada.";
+    game.hitDiceNote.textContent = !hitDice.die
+      ? "Defina o dado de vida na edição ou selecione uma classe cadastrada."
+      : (!Number.isInteger(character.maxHp)
+        ? `Dados d${hitDice.die} definidos. Informe os PV máximos para usar a recuperação.`
+        : `Dados de vida d${hitDice.die} disponíveis · ${hitDice.spent} gastos`);
     game.hitDiceCount.max = String(Math.max(1, hitDice.available));
-    game.hitDiceCount.disabled = !hitDice.die || hitDice.available === 0;
-    game.hitDiceRoll.disabled = !hitDice.die || hitDice.available === 0;
+    game.hitDiceCount.disabled = !hitDice.die || hitDice.available === 0 || !Number.isInteger(character.maxHp);
+    game.hitDiceRoll.disabled = !hitDice.die || hitDice.available === 0 || !Number.isInteger(character.maxHp);
     if (hitDice.available > 0 && Number(game.hitDiceCount.value) > hitDice.available) {
       game.hitDiceCount.value = String(hitDice.available);
     }
@@ -327,7 +350,15 @@ export async function startApp() {
   editModeButton.addEventListener("click", () => setMode("edit"));
   playModeButton.addEventListener("click", () => setMode("play"));
   cancelEditButton.addEventListener("click", resetEditor);
-  classSelect.addEventListener("change", updateHitDieFromClass);
+  classSelect.addEventListener("change", () => {
+    updateHitDieFromClass();
+    updateDerivedStats();
+  });
+  hitDieSelect.addEventListener("change", updateDerivedStats);
+  maxHpInput.addEventListener("input", () => {
+    manualMaxHp = maxHpInput.value.trim() !== "";
+    if (!manualMaxHp) updateAutomaticMaxHp();
+  });
   raceSelect.addEventListener("change", updateSubraceOptions);
   game.select.addEventListener("change", () => {
     selectedCharacterId = game.select.value || null;
@@ -419,6 +450,7 @@ export async function startApp() {
       classId: characterClass?.id || "",
       className: characterClass?.name || "",
       maxHp: maxHp ?? previous?.maxHp ?? null,
+      maxHpMode: manualMaxHp ? "manual" : "automatic",
       currentHp: typedCurrentHp ?? (maxHp !== null ? maxHp : previous?.currentHp ?? null),
       hitDice: {
         total: level,
@@ -492,7 +524,11 @@ export async function startApp() {
   });
 
   game.longRest.addEventListener("click", () => {
-    updateActiveCharacter((character) => completeLongRest(character), "Descanso longo concluído: PV restaurados, parte dos dados de vida recuperada e espaços de magia renovados.");
+    const character = findCharacter(selectedCharacterId);
+    const message = Number.isInteger(character?.maxHp)
+      ? "Descanso longo concluído: PV restaurados, parte dos dados de vida recuperada e espaços de magia renovados."
+      : "Descanso longo concluído: dados de vida e espaços de magia recuperados. Defina os PV máximos para que a ficha possa restaurar os PV automaticamente.";
+    updateActiveCharacter((current) => completeLongRest(current), message);
   });
 
   game.diceRoll.addEventListener("click", () => {
