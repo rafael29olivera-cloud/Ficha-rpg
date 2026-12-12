@@ -109,17 +109,40 @@ test("calcula PV máximos com valor médio fixo da classe", () => {
   assert.throws(() => calculateMaximumHitPoints({ hitDie: 4, level: 1, constitutionModifier: 0 }), RangeError);
 });
 
-test("catálogos iniciais incluem as nove raças SRD, sub-raças vinculadas e doze classes", async () => {
+test("catálogos incluem raças SRD, Volo e Monstros do Multiverso, subclasses e 13 classes", async () => {
   const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
   const subraces = JSON.parse(await readFile(new URL("../data/subraces.json", import.meta.url), "utf8"));
   const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
 
-  assert.equal(races.entries.length, 9);
-  assert.equal(subraces.entries.length, 9);
-  assert.equal(classes.entries.length, 12);
+  assert.equal(races.entries.length, 53);
+  assert.equal(subraces.entries.length, 12);
+  assert.equal(classes.entries.length, 13);
+  assert.equal(subclasses.entries.length, 44);
+  assert.ok(races.entries.some((race) => race.source?.includes("Monstros do Multiverso")));
+  assert.ok(races.entries.some((race) => race.source?.includes("Guia de Volo")));
   const raceIds = new Set(races.entries.map((race) => race.id));
   assert.ok(subraces.entries.every((subrace) => raceIds.has(subrace.raceId)));
   assert.ok(classes.entries.every((entry) => /^d(6|8|10|12)$/.test(entry.hitDie)));
+  assert.ok(classes.entries.every((entry) => entry.levels.length === 10));
+  assert.ok(classes.entries.some((entry) => entry.id === "artificer"));
+  const classIds = new Set(classes.entries.map((entry) => entry.id));
+  const featureIds = new Set(features.entries.map((feature) => feature.id));
+  assert.ok(subclasses.entries.every((entry) => classIds.has(entry.classId)));
+  assert.ok(subclasses.entries.every((entry) => entry.levels.every((level) => level.featureIds.every((id) => featureIds.has(id)))));
+  assert.ok(classes.entries.every((entry) => entry.levels.every((level) => level.featureIds.every((id) => featureIds.has(id)))));
+  assert.equal(classes.entries.find((entry) => entry.id === "cleric").subclassSelectionLevel, 1);
+  assert.equal(classes.entries.find((entry) => entry.id === "druid").subclassSelectionLevel, 2);
+  assert.equal(classes.entries.find((entry) => entry.id === "artificer").subclassSelectionLevel, 3);
+});
+
+test("progressão de classe libera aumento de atributo nos níveis previstos", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const fighter = classes.entries.find((entry) => entry.id === "fighter");
+  const rogue = classes.entries.find((entry) => entry.id === "rogue");
+  assert.deepEqual(fighter.levels.filter((entry) => entry.choices.length).map((entry) => entry.level), [4, 6, 8]);
+  assert.deepEqual(rogue.levels.filter((entry) => entry.choices.length).map((entry) => entry.level), [4, 8, 10]);
 });
 
 
