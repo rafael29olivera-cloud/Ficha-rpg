@@ -51,3 +51,20 @@ O site é estático e usa ES Modules e JSON via `fetch`. Caminhos de arquivos s�
 - `data/rules.json` registra parâmetros globais da edição escolhida.
 
 Os efeitos das características serão aplicados por tipos estruturados e validados; não devem ser executados como código arbitrário vindo do JSON.
+
+
+## Modos de edição e jogo
+
+- O editor cria e altera os dados persistidos do personagem.
+- O modo de jogo seleciona uma ficha salva e atualiza recursos sem reescrever os dados de criação.
+- A lista de personagens oferece ações separadas para editar, jogar ou excluir.
+- O salvamento usa o mesmo registro do personagem para manter PV, dados de vida, espaços de magia e demais recursos durante a sessão.
+
+## Recursos de sessão
+
+- `assets/js/domain/dice.js`: rolagens genéricas, com validação de quantidade e lados.
+- `assets/js/domain/resources.js`: dados de vida, PV, descansos e espaços de magia.
+- Os dados de vida disponíveis seguem o nível do personagem; para multiclasse será necessário guardar pools por classe.
+- Descanso curto recupera espaços quando a configuração da classe declara `recovery: "short"` (como Pacto Mágico do Bruxo).
+- Descanso longo recupera PV, até metade dos dados de vida gastos (mínimo de um) e todos os espaços de magia.
+- O catálogo de magias será conectado ao gasto de espaços depois de cadastrar listas, preparação e regras de conjuração.
