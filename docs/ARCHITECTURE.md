@@ -39,3 +39,15 @@ A implementação inicial usa armazenamento local do navegador. Um futuro backen
 ## Compatibilidade
 
 O site é estático e usa ES Modules e JSON via `fetch`. Caminhos de arquivos são relativos à raiz do site para funcionar também quando publicado sob o caminho do repositório no GitHub Pages.
+
+
+## Motor de atributos e progressão
+
+- `assets/js/domain/abilities.js` centraliza os seis atributos, valida pontuações e calcula modificadores.
+- `assets/js/domain/progression.js` centraliza o bônus de proficiência por nível e resolve características e escolhas liberadas por níveis declarados na classe.
+- `data/features.json` guarda características por identificador, sem duplicá-las dentro da definição da classe.
+- `data/classes.json` define a progressão de cada classe em níveis de 1 a 20, referenciando características e escolhas.
+- `data/subclasses.json` guarda opções de subclasses separadamente.
+- `data/rules.json` registra parâmetros globais da edição escolhida.
+
+Os efeitos das características serão aplicados por tipos estruturados e validados; não devem ser executados como código arbitrário vindo do JSON.
