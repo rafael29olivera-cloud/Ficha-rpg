@@ -94,6 +94,16 @@
             "lore-level-14"
           ]
         }
+      ],
+      "skillChoices": [
+        {
+          "id": "lore-bonus-skills",
+          "name": "Proficiências Adicionais",
+          "level": 3,
+          "count": 3,
+          "options": "all",
+          "label": "Escolha três perícias à sua escolha. São proficiências novas, não Especializações."
+        }
       ]
     },
     {
@@ -121,7 +131,16 @@
             "valor-level-14"
           ]
         }
-      ]
+      ],
+      "bonusProficiencies": {
+        "armor": [
+          "Armaduras médias"
+        ],
+        "shields": true,
+        "weapons": [
+          "Armas marciais"
+        ]
+      }
     },
     {
       "id": "knowledge",
@@ -158,6 +177,97 @@
           "level": 17,
           "featureIds": [
             "knowledge-level-17"
+          ]
+        }
+      ],
+      "skillChoices": [
+        {
+          "id": "knowledge-blessings",
+          "name": "Bênçãos do Conhecimento",
+          "level": 1,
+          "count": 2,
+          "options": [
+            "arcana",
+            "history",
+            "nature",
+            "religion"
+          ],
+          "expertise": true,
+          "label": "Escolha duas perícias entre Arcanismo, História, Natureza e Religião. Você recebe proficiência e dobra o bônus de proficiência nos testes dessas duas perícias."
+        }
+      ],
+      "languageChoices": [
+        {
+          "id": "knowledge-languages",
+          "name": "Bênçãos do Conhecimento",
+          "level": 1,
+          "count": 2,
+          "label": "Escolha dois idiomas adicionais.",
+          "options": [
+            {
+              "id": "common",
+              "name": "Comum"
+            },
+            {
+              "id": "dwarvish",
+              "name": "Anão"
+            },
+            {
+              "id": "elvish",
+              "name": "Élfico"
+            },
+            {
+              "id": "giant",
+              "name": "Gigante"
+            },
+            {
+              "id": "gnomish",
+              "name": "Gnômico"
+            },
+            {
+              "id": "goblin",
+              "name": "Goblin"
+            },
+            {
+              "id": "halfling",
+              "name": "Halfling"
+            },
+            {
+              "id": "orc",
+              "name": "Orc"
+            },
+            {
+              "id": "abyssal",
+              "name": "Abissal"
+            },
+            {
+              "id": "celestial",
+              "name": "Celestial"
+            },
+            {
+              "id": "deep-speech",
+              "name": "Dialeto Subterrâneo"
+            },
+            {
+              "id": "draconic",
+              "name": "Dracônico"
+            },
+            {
+              "id": "infernal",
+              "name": "Infernal"
+            },
+            {
+              "id": "primordial",
+              "name": "Primordial"
+            },
+            {
+              "id": "sylvan",
+              "name": "Silvestre"
+            },
+            {
+              "id": "undercommon",
+              "name": "Subcomum"
+            }
           ]
         }
       ]
@@ -199,7 +309,12 @@
             "life-level-17"
           ]
         }
-      ]
+      ],
+      "bonusProficiencies": {
+        "armor": [
+          "Armaduras pesadas"
+        ]
+      }
     },
     {
       "id": "light",
@@ -277,6 +392,20 @@
             "nature-level-17"
           ]
         }
+      ],
+      "skillChoices": [
+        {
+          "id": "nature-acolyte",
+          "name": "Acólito da Natureza",
+          "level": 1,
+          "count": 1,
+          "options": [
+            "animal-handling",
+            "nature",
+            "survival"
+          ],
+          "label": "Escolha uma perícia entre Adestrar Animais, Natureza e Sobrevivência."
+        }
       ]
     },
     {
@@ -316,7 +445,15 @@
             "tempest-level-17"
           ]
         }
-      ]
+      ],
+      "bonusProficiencies": {
+        "armor": [
+          "Armaduras pesadas"
+        ],
+        "weapons": [
+          "Armas marciais"
+        ]
+      }
     },
     {
       "id": "trickery",
@@ -394,7 +531,15 @@
             "war-level-17"
           ]
         }
-      ]
+      ],
+      "bonusProficiencies": {
+        "armor": [
+          "Armaduras pesadas"
+        ],
+        "weapons": [
+          "Armas marciais"
+        ]
+      }
     },
     {
       "id": "land",
@@ -536,6 +681,85 @@
           "level": 18,
           "featureIds": [
             "battle-master-level-18"
+          ]
+        }
+      ],
+      "toolChoices": [
+        {
+          "id": "battle-master-student-of-war",
+          "name": "Estudante da Guerra",
+          "level": 3,
+          "count": 1,
+          "label": "Escolha um tipo de ferramenta de artesão.",
+          "options": [
+            {
+              "id": "alchemist-supplies",
+              "name": "Suprimentos de alquimista"
+            },
+            {
+              "id": "brewer-supplies",
+              "name": "Suprimentos de cervejeiro"
+            },
+            {
+              "id": "calligrapher-supplies",
+              "name": "Suprimentos de calígrafo"
+            },
+            {
+              "id": "carpenter-tools",
+              "name": "Ferramentas de carpinteiro"
+            },
+            {
+              "id": "cartographer-tools",
+              "name": "Ferramentas de cartógrafo"
+            },
+            {
+              "id": "cobbler-tools",
+              "name": "Ferramentas de sapateiro"
+            },
+            {
+              "id": "cook-utensils",
+              "name": "Utensílios de cozinheiro"
+            },
+            {
+              "id": "glassblower-tools",
+              "name": "Ferramentas de soprador de vidro"
+            },
+            {
+              "id": "jeweler-tools",
+              "name": "Ferramentas de joalheiro"
+            },
+            {
+              "id": "leatherworker-tools",
+              "name": "Ferramentas de curtidor"
+            },
+            {
+              "id": "mason-tools",
+              "name": "Ferramentas de pedreiro"
+            },
+            {
+              "id": "painter-supplies",
+              "name": "Suprimentos de pintor"
+            },
+            {
+              "id": "potter-tools",
+              "name": "Ferramentas de oleiro"
+            },
+            {
+              "id": "smith-tools",
+              "name": "Ferramentas de ferreiro"
+            },
+            {
+              "id": "tinker-tools",
+              "name": "Ferramentas de funileiro"
+            },
+            {
+              "id": "weaver-tools",
+              "name": "Ferramentas de tecelão"
+            },
+            {
+              "id": "woodcarver-tools",
+              "name": "Ferramentas de entalhador"
+            }
           ]
         }
       ]
@@ -995,7 +1219,13 @@
             "assassin-level-17"
           ]
         }
-      ]
+      ],
+      "bonusProficiencies": {
+        "tools": [
+          "Kit de disfarce",
+          "Kit de envenenador"
+        ]
+      }
     },
     {
       "id": "arcane-trickster",
@@ -1577,7 +1807,12 @@
             "alchemist-level-15"
           ]
         }
-      ]
+      ],
+      "bonusProficiencies": {
+        "tools": [
+          "Suprimentos de alquimista (ou outra ferramenta de artesão se já possuir proficiência)"
+        ]
+      }
     },
     {
       "id": "armorer",
@@ -1610,7 +1845,12 @@
             "armorer-level-15"
           ]
         }
-      ]
+      ],
+      "bonusProficiencies": {
+        "armor": [
+          "Armaduras pesadas"
+        ]
+      }
     },
     {
       "id": "artillerist",
@@ -1643,7 +1883,12 @@
             "artillerist-level-15"
           ]
         }
-      ]
+      ],
+      "bonusProficiencies": {
+        "tools": [
+          "Ferramentas de entalhador (ou outra ferramenta de artesão se já possuir proficiência)"
+        ]
+      }
     },
     {
       "id": "battle-smith",
@@ -1676,7 +1921,15 @@
             "battle-smith-level-15"
           ]
         }
-      ]
+      ],
+      "bonusProficiencies": {
+        "weapons": [
+          "Armas marciais"
+        ],
+        "tools": [
+          "Ferramentas de ferreiro (ou outra ferramenta de artesão se já possuir proficiência)"
+        ]
+      }
     }
   ],
   "notes": "44 subclasses cadastradas; marcos de progressão ampliados até o nível 20 conforme a classe.,Características descritas em resumos; escolhas internas complexas ainda serão detalhadas.,Cavaleiro Arcano e Trapaceiro Arcano usam Inteligência para conjuração; Quatro Elementos usa Sabedoria para CD. Cavaleiro Arcano e Trapaceiro Arcano usam progressão de conjuração de um terço e lista-base de mago no primeiro lote; a escolha individual de magias será automatizada depois."
