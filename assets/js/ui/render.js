@@ -16,12 +16,8 @@ export function fillSelect(select, entries, emptyLabel, placeholderLabel = "Sele
 
 function formatAbilitySummary(scores = {}) {
   const labels = [
-    ["strength", "FOR"],
-    ["dexterity", "DES"],
-    ["constitution", "CON"],
-    ["intelligence", "INT"],
-    ["wisdom", "SAB"],
-    ["charisma", "CAR"]
+    ["strength", "FOR"], ["dexterity", "DES"], ["constitution", "CON"],
+    ["intelligence", "INT"], ["wisdom", "SAB"], ["charisma", "CAR"]
   ];
   return labels
     .filter(([id]) => Number.isInteger(scores[id]))
@@ -29,7 +25,7 @@ function formatAbilitySummary(scores = {}) {
     .join(" · ");
 }
 
-export function renderSavedCharacters(container, characters, onDelete) {
+export function renderSavedCharacters(container, characters, onEdit, onPlay, onDelete) {
   container.replaceChildren();
   if (!characters.length) {
     const empty = document.createElement("p");
@@ -42,7 +38,6 @@ export function renderSavedCharacters(container, characters, onDelete) {
   for (const character of characters) {
     const card = document.createElement("article");
     card.className = "saved-card";
-
     const details = document.createElement("div");
     const name = document.createElement("strong");
     name.textContent = character.name;
@@ -53,21 +48,34 @@ export function renderSavedCharacters(container, characters, onDelete) {
     summary.textContent = `Nível ${character.level} · ${ancestry} · ${character.className || "Classe não definida"}`;
     details.append(name, summary);
 
-    const abilitySummaryText = formatAbilitySummary(character.abilityScores);
-    if (abilitySummaryText) {
+    const abilityText = formatAbilitySummary(character.abilityScores);
+    if (abilityText) {
       const abilitySummary = document.createElement("small");
-      abilitySummary.textContent = abilitySummaryText;
+      abilitySummary.textContent = abilityText;
       details.append(abilitySummary);
     }
 
+    const actions = document.createElement("div");
+    actions.className = "saved-actions";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "delete-button";
+    edit.textContent = "Editar";
+    edit.addEventListener("click", () => onEdit(character.id));
+    const play = document.createElement("button");
+    play.type = "button";
+    play.className = "delete-button play-card-button";
+    play.textContent = "Jogar";
+    play.addEventListener("click", () => onPlay(character.id));
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "delete-button";
     remove.textContent = "Excluir";
     remove.setAttribute("aria-label", `Excluir personagem ${character.name}`);
     remove.addEventListener("click", () => onDelete(character.id));
+    actions.append(edit, play, remove);
 
-    card.append(details, remove);
+    card.append(details, actions);
     container.append(card);
   }
 }
