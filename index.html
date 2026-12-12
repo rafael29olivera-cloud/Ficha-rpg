@@ -234,6 +234,22 @@
             <p id="game-rest-result" class="result-line" role="status">O descanso curto permite gastar dados de vida. O descanso longo recupera PV, parte dos dados de vida e espaços de magia.</p>
           </section>
 
+
+          <section class="resource-card" id="game-spellcasting-panel" hidden>
+            <p class="eyebrow">CONJURAÇÃO</p>
+            <p id="game-spellcasting-stats" class="game-muted">Atributo, CD e ataque mágico.</p>
+            <div class="field">
+              <label for="game-spell-select">Magia para lançar</label>
+              <select id="game-spell-select"><option value="">Selecione uma magia</option></select>
+            </div>
+            <div class="field">
+              <label for="game-spell-slot-level">Espaço que será gasto</label>
+              <select id="game-spell-slot-level" disabled><option value="">Selecione uma magia primeiro</option></select>
+            </div>
+            <button class="button button-primary" id="game-spell-cast" type="button" disabled>Lançar magia</button>
+            <p id="game-spell-cast-result" class="result-line" role="status">Selecione uma magia para começar.</p>
+          </section>
+
           <section class="resource-card">
             <p class="eyebrow">ESPAÇOS DE MAGIA</p>
             <div id="game-spell-slots" class="spell-slot-list"></div>
