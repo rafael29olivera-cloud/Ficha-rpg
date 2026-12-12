@@ -4219,7 +4219,7 @@
       "name": "Transe",
       "category": "race",
       "raceId": "elf",
-      "description": "Você não precisa dormir e pode concluir um descanso longo em 4 horas de meditação, permanecendo consciente. Ao concluir o transe, pode receber duas proficiências temporárias em armas ou ferramentas do Player's Handbook até o próximo descanso longo.",
+      "description": "Você não precisa dormir. Em vez disso, medita profundamente por 4 horas por dia, permanecendo semiconsciente. Ao terminar esse transe, recebe os mesmos benefícios que um humano obtém com 8 horas de sono.",
       "source": "SRD 5.1 / Player's Handbook 2014"
     },
     {
@@ -4285,6 +4285,17 @@
           ]
         }
       ]
+    },
+    {
+      "id": "eladrin-trance-mpmm",
+      "name": "Transe",
+      "category": "race",
+      "raceId": "eladrin-mpmm",
+      "description": "Você não precisa dormir e pode concluir um descanso longo em 4 horas de meditação profunda, permanecendo consciente. Ao concluir o Transe, pode receber proficiência em duas armas ou ferramentas à sua escolha do Player's Handbook; essas proficiências duram até o próximo descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "effects": {
+        "temporaryWeaponOrToolProficiencies": 2
+      }
     }
   ],
   "entryFields": {
