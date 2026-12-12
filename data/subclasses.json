@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "catalog": "subclasses",
+  "entries": [],
+  "entryFields": {
+    "id": "Identificador único e estável da subclasse.",
+    "classId": "Identificador da classe à qual pertence.",
+    "name": "Nome da subclasse.",
+    "source": "Livro e referência de origem.",
+    "levels": "Níveis em que a subclasse concede características, referenciadas por IDs em features.json."
+  },
+  "notes": "Subclasses são cadastradas separadamente das classes-base. A seleção deverá respeitar os níveis e as regras específicas da classe."
+}
