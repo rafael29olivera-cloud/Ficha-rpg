@@ -47,6 +47,18 @@ export function getRacialIncreaseTokens(race, subrace) {
         flexible: false
       });
     }
+    for (const [abilityId, amount] of Object.entries(source.abilityPenalties || {})) {
+      if (!ABILITIES.some((ability) => ability.id === abilityId) || !Number.isInteger(amount) || amount >= 0) continue;
+      tokens.push({
+        id: `${source.id}-penalty-${abilityId}`,
+        sourceName: source.name,
+        amount,
+        defaultAbility: abilityId,
+        allowedAbilities: [abilityId],
+        flexible: false,
+        fixedPenalty: true
+      });
+    }
     const choice = source.choiceBonuses;
     if (choice && Number.isInteger(choice.count) && Number.isInteger(choice.amount) && Array.isArray(choice.abilities)) {
       for (let index = 0; index < choice.count; index += 1) {
@@ -69,7 +81,7 @@ export function makeDefaultRacialAllocations(tokens, mode = "fixed") {
   const used = new Set();
   const allocations = {};
   for (const token of tokens) {
-    if (mode === "fixed" && !token.flexible) continue;
+    if (token.fixedPenalty || (mode === "fixed" && !token.flexible)) continue;
     const candidates = mode === "tasha"
       ? ABILITIES.map((ability) => ability.id)
       : token.allowedAbilities;
@@ -92,7 +104,9 @@ export function resolveRacialAbilityBonuses(race, subrace, mode = "fixed", alloc
   const resolved = [];
 
   for (const token of tokens) {
-    const movable = mode === "tasha" || token.flexible;
+    // O modo Tasha substitui o traço original de aumento de atributo, incluindo reduções antigas.
+    if (mode === "tasha" && token.fixedPenalty) continue;
+    const movable = !token.fixedPenalty && (mode === "tasha" || token.flexible);
     const target = movable
       ? (allocations[token.id] || token.defaultAbility || "")
       : token.defaultAbility;
