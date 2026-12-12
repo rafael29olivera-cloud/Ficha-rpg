@@ -1,5 +1,6 @@
 const CATALOG_PATHS = {
   races: "data/races.json",
+  subraces: "data/subraces.json",
   classes: "data/classes.json",
   backgrounds: "data/backgrounds.json"
 };
@@ -17,5 +18,13 @@ export async function loadCatalogs() {
   const entries = await Promise.all(
     Object.entries(CATALOG_PATHS).map(async ([key, path]) => [key, await readCatalog(path)])
   );
-  return Object.fromEntries(entries);
+  const catalogs = Object.fromEntries(entries);
+
+  const raceIds = new Set(catalogs.races.map((race) => race.id));
+  const invalidSubraces = catalogs.subraces.filter((subrace) => !raceIds.has(subrace.raceId));
+  if (invalidSubraces.length) {
+    throw new Error(`Há sub-raças vinculadas a raças inexistentes: ${invalidSubraces.map((item) => item.id).join(", ")}`);
+  }
+
+  return catalogs;
 }
