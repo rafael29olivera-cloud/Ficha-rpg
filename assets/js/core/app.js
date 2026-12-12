@@ -267,7 +267,7 @@ export async function startApp() {
     } else if (!finalValidation.valid) {
       racialBonusSummary.textContent = finalValidation.reason;
       racialBonusSummary.classList.add("error");
-    } else if (pointValidation.valid) {
+    } else {
       racialBonusSummary.classList.remove("error");
     }
     const level = Number(levelInput.value);
@@ -308,7 +308,7 @@ export async function startApp() {
     editingCharacterId = null;
     form.reset();
     levelInput.value = "1";
-    racialModeSelect.value = "fixed";
+    racialModeSelect.value = "tasha";
     racialAllocations = {};
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
     subraceSelect.value = "";
@@ -333,7 +333,8 @@ export async function startApp() {
     updateSubraceOptions();
     subraceSelect.value = character.subraceId || "";
     classSelect.value = character.classId || "";
-    racialModeSelect.value = character.racialMode || "fixed";
+    maxHpInput.value = character.maxHp ?? "";
+    racialModeSelect.value = character.racialMode || "tasha";
     racialAllocations = { ...(character.racialAllocations || {}) };
     currentHpInput.value = character.currentHp ?? "";
     for (const { id: abilityId } of ABILITIES) {
