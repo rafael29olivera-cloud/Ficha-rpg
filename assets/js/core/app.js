@@ -46,6 +46,7 @@ export async function startApp() {
   const skillChoiceList = document.querySelector("#skill-choice-list");
   const skillChoiceSummary = document.querySelector("#skill-choice-summary");
   const expertiseChoiceList = document.querySelector("#expertise-choice-list");
+  const skillBonusList = document.querySelector("#skill-bonus-list");
   const classFeatureChoiceList = document.querySelector("#class-feature-choice-list");
   const subclassField = document.querySelector("#subclass-field");
   const subclassSelect = document.querySelector("#character-subclass");
@@ -117,7 +118,7 @@ export async function startApp() {
 
   const requiredElements = [
     form, nameInput, levelInput, raceSelect, subraceField, subraceSelect, subraceHint,
-    classSelect, backgroundSelect, racialFeaturePanel, racialFeatureList, skillChoiceList, skillChoiceSummary, expertiseChoiceList, classFeatureChoiceList,
+    classSelect, backgroundSelect, racialFeaturePanel, racialFeatureList, skillChoiceList, skillChoiceSummary, expertiseChoiceList, skillBonusList, classFeatureChoiceList,
     subclassField, subclassSelect, subclassHint, progressionPanel, progressionHelp, asiChoiceList, progressionLevels, hitDieDisplay, maxHpInput, currentHpInput, feedback, savedContainer,
     pointRemainingOutput, racialModeSelect, racialChoicesContainer, racialBonusSummary,
     ...Object.values(pointCostOutputs),
@@ -330,6 +331,7 @@ export async function startApp() {
       button.disabled = direction < 0 ? score <= 8 : (score >= 15 || delta > getPointBuyRemaining(baseScores));
     });
     updateAutomaticMaxHp(finalScores);
+    renderSkillBonuses(finalScores);
   }
 
   function updateSubraceOptions() {
@@ -419,6 +421,36 @@ export async function startApp() {
     }
     card.append(grid);
     container.append(card);
+  }
+
+
+  function renderSkillBonuses(finalScores = getFinalAbilityScores()) {
+    skillBonusList.replaceChildren();
+    const proficient = getCharacterSkillProficiencies();
+    const expertise = new Set(Object.values(skillSelections.expertise || {}).flat());
+    const level = Number(levelInput.value);
+    const proficiencyBonus = Number.isInteger(level) && level >= 1 && level <= 20 ? getProficiencyBonus(level) : 0;
+    for (const skill of catalogs.skills) {
+      const score = Number(finalScores[skill.ability]);
+      const abilityModifier = isValidAbilityScore(score) ? getAbilityModifier(score) : 0;
+      const isProficient = proficient.has(skill.id);
+      const isExpert = expertise.has(skill.id);
+      const total = abilityModifier + (isExpert ? proficiencyBonus * 2 : isProficient ? proficiencyBonus : 0);
+      const card = document.createElement("div");
+      card.className = "skill-bonus-card";
+      const name = document.createElement("strong");
+      name.textContent = skill.name;
+      const ability = document.createElement("small");
+      const abilityLabels = { strength: "FOR", dexterity: "DES", constitution: "CON", intelligence: "INT", wisdom: "SAB", charisma: "CAR" };
+      ability.textContent = abilityLabels[skill.ability] || "";
+      const bonus = document.createElement("output");
+      bonus.textContent = formatModifier(total);
+      const status = document.createElement("span");
+      status.textContent = isExpert ? "Especialização" : isProficient ? "Proficiência" : "Sem proficiência";
+      status.className = isExpert ? "skill-status expert" : isProficient ? "skill-status proficient" : "skill-status";
+      card.append(name, ability, bonus, status);
+      skillBonusList.append(card);
+    }
   }
 
   function renderExpertiseChoices(characterClass, level) {
@@ -533,6 +565,7 @@ export async function startApp() {
     ];
     skillChoiceSummary.textContent = lines.join(" · ");
     renderExpertiseChoices(characterClass, level);
+    renderSkillBonuses();
   }
 
   function renderRacialFeatures() {
@@ -754,7 +787,7 @@ export async function startApp() {
 
     const selectedSubclass = options.find((entry) => entry.id === subclassSelect.value) || null;
     progressionPanel.hidden = false;
-    progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}. Armaduras: ${(characterClass.armorProficiencies || []).join(", ") || "nenhuma"}. Armas: ${(characterClass.weaponProficiencies || []).join(", ") || "nenhuma"}. Ferramentas: ${(characterClass.toolProficiencies || []).join(", ") || "nenhuma"}.`;
+    progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}. Testes de resistência: ${(characterClass.savingThrowProficiencies || []).join(" e ") || "não cadastrados"}. Armaduras: ${(characterClass.armorProficiencies || []).join(", ") || "nenhuma"}. Armas: ${(characterClass.weaponProficiencies || []).join(", ") || "nenhuma"}. Ferramentas: ${(characterClass.toolProficiencies || []).join(", ") || "nenhuma"}.`;
 
     const classFeatures = getUnlockedFeatures(characterClass, level, catalogs.features);
     const subclassFeatures = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features);
