@@ -29,6 +29,28 @@ export function getUnlockedFeatures(classEntry, level, featureCatalog) {
   return featureCatalog.filter((feature) => unlockedIds.has(feature.id));
 }
 
+export function getUnlockedSubclassFeatureIds(subclassEntry, level) {
+  if (!subclassEntry || !Array.isArray(subclassEntry.levels)) return [];
+  return subclassEntry.levels
+    .filter((entry) => Number.isInteger(entry.level) && entry.level <= level)
+    .flatMap((entry) => Array.isArray(entry.featureIds) ? entry.featureIds : []);
+}
+
+export function getUnlockedSubclassFeatures(subclassEntry, level, featureCatalog) {
+  const unlockedIds = new Set(getUnlockedSubclassFeatureIds(subclassEntry, level));
+  return featureCatalog.filter((feature) => unlockedIds.has(feature.id));
+}
+
+export function getAvailableClassChoices(classEntry, level) {
+  if (!classEntry || !Array.isArray(classEntry.levels)) return [];
+  return classEntry.levels
+    .filter((entry) => Number.isInteger(entry.level) && entry.level <= level)
+    .flatMap((entry) => (Array.isArray(entry.choices) ? entry.choices.map((choice) => ({
+      ...choice,
+      unlockedAtLevel: entry.level
+    })) : []));
+}
+
 /**
  * Lista escolhas de classe liberadas até o nível atual.
  * A ficha salva as decisões separadamente; esta função só descreve o que já está disponível.
