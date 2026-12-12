@@ -87,6 +87,7 @@ export async function startApp() {
     name: document.querySelector("#game-character-name"),
     summary: document.querySelector("#game-character-summary"),
     skillList: document.querySelector("#game-skill-list"),
+    proficiencySummary: document.querySelector("#game-proficiency-summary"),
     currentHp: document.querySelector("#game-current-hp"),
     maxHp: document.querySelector("#game-max-hp"),
     hpInput: document.querySelector("#game-hp-input"),
@@ -1362,6 +1363,13 @@ export async function startApp() {
 
   function renderCharacterSkillBonuses(character) {
     game.skillList.replaceChildren();
+    const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
+    const characterSubclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId && entry.classId === character.classId);
+    const bonusProficiencies = characterSubclass?.bonusProficiencies || {};
+    const armor = [...(characterClass?.armorProficiencies || []), ...(bonusProficiencies.armor || [])];
+    const weapons = [...(characterClass?.weaponProficiencies || []), ...(bonusProficiencies.weapons || [])];
+    const tools = [...(characterClass?.toolProficiencies || []), ...(bonusProficiencies.tools || [])];
+    if (bonusProficiencies.shields && !armor.some((item) => /escudos?/i.test(item))) armor.push("Escudos");
     const background = catalogs.backgrounds.find((entry) => entry.id === character.backgroundId);
     const race = catalogs.races.find((entry) => entry.id === character.raceId);
     const subrace = catalogs.subraces.find((entry) => entry.id === character.subraceId);
@@ -1385,6 +1393,13 @@ export async function startApp() {
       ...Object.values(character.skillSelections?.expertise || {}).filter(Array.isArray).flat(),
       ...subclassExpertise
     ]);
+    const savingThrows = (characterClass?.savingThrowProficiencyLabels || characterClass?.savingThrowProficiencies || []).join(" e ");
+    game.proficiencySummary.textContent = [
+      `Testes de resistência: ${savingThrows || "não cadastrados"}`,
+      `Armaduras e escudos: ${armor.join(", ") || "nenhum"}`,
+      `Armas: ${weapons.join(", ") || "nenhuma"}`,
+      `Ferramentas: ${tools.join(", ") || "nenhuma"}`
+    ].join(" · ");
     const level = Number(character.level);
     const proficiencyBonus = Number.isInteger(character.proficiencyBonus)
       ? character.proficiencyBonus
