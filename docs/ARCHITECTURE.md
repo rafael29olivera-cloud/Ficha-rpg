@@ -68,3 +68,21 @@ Os efeitos das características serão aplicados por tipos estruturados e valida
 - Descanso curto recupera espaços quando a configuração da classe declara `recovery: "short"` (como Pacto Mágico do Bruxo).
 - Descanso longo recupera PV, até metade dos dados de vida gastos (mínimo de um) e todos os espaços de magia.
 - O catálogo de magias será conectado ao gasto de espaços depois de cadastrar listas, preparação e regras de conjuração.
+
+
+## Compra de atributos e aumentos raciais
+
+- `assets/js/domain/point-buy.js` implementa a compra de pontos de 27 pontos do D&D 5e 2014.
+- Cada atributo começa em 10 por conveniência; o orçamento/custo final é calculado pela tabela oficial para valores-base de 8 a 15.
+- A ficha armazena separadamente `baseAbilityScores` (valores comprados) e `abilityScores` (valores finais depois dos aumentos de raça/sub-raça).
+- O modo `fixed` aplica os aumentos raciais nos atributos indicados pela raça e sub-raça; escolhas raciais existentes, como as do Meio-elfo, aparecem como seleções restritas.
+- O modo `tasha` permite realocar cada aumento de raça ou sub-raça para um atributo escolhido. Cada aumento precisa ir para um atributo diferente, e o atributo final não pode ultrapassar 20.
+- O Humano padrão mantém +1 nos seis atributos, inclusive no modo personalizado.
+- O orçamento, custo por pontuação e limites estão registrados em `data/rules.json`.
+
+## Dado de vida e PV
+
+- O dado de vida não é editável manualmente; vem exclusivamente do campo `hitDie` da classe cadastrada.
+- O editor mostra a classe e seu dado de vida, por exemplo, Bárbaro · d12.
+- PV máximos são recalculados quando classe, nível, Constituição, raça ou sub-raça mudam: dado máximo no 1º nível e média arredondada para cima nos níveis seguintes, sempre somando o modificador atual de Constituição.
+- A ficha guarda PV atuais separados dos PV máximos automáticos.
