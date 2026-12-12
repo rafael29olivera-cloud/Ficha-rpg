@@ -3,16 +3,25 @@
 ## Camadas
 
 ### Interface
-HTML define a estrutura sem conter regras de progressão. CSS controla apresentação e adaptação a telas pequenas.
+HTML define a estrutura da interface. CSS controla apresentação e adaptação a telas pequenas. Campos condicionais são exibidos somente quando os dados exigem aquela escolha.
 
 ### Aplicação
 Os módulos JavaScript coordenam formulário, catálogos, renderização e persistência. A interface não deve conter listas extensas de regras.
 
+### Domínio
+Regras que não dependem da página ficam em módulos próprios, como `assets/js/domain/races.js`. A lógica do domínio deve poder ser testada sem manipular elementos HTML.
+
 ### Dados
 Arquivos JSON guardam conteúdo que pode crescer independentemente do código da interface. Cada entrada deverá ter identificador estável (`id`) e nome legível (`name`).
 
-### Persistência
-A implementação inicial usa armazenamento local do navegador. Um futuro backend poderá substituir ou complementar essa camada sem exigir reconstruir os catálogos.
+## Modelo de raça e sub-raça
+
+- `data/races.json` contém as raças-base.
+- `data/subraces.json` contém sub-raças em entradas independentes, vinculadas por `raceId`.
+- Uma raça sem sub-raças não cria um campo vazio na ficha.
+- Quando a raça possui sub-raças, a interface mostra o seletor correspondente.
+- `subracePolicy` pode ser `required`, `optional` ou `none`. Quando omitida, a escolha é obrigatória se existirem sub-raças vinculadas.
+- A ficha salva tanto o identificador quanto o nome escolhido, preservando a leitura de personagens antigos.
 
 ## Diretrizes para conteúdo de jogo
 
@@ -22,6 +31,10 @@ A implementação inicial usa armazenamento local do navegador. Um futuro backen
 - Distinguir características automáticas de características selecionáveis.
 - Guardar a origem de cada benefício para evitar duplicações e permitir recalcular a ficha.
 - Não declarar uma classe, raça ou progressão completa enquanto faltarem níveis, escolhas ou habilidades previstas pela fonte de regras adotada.
+
+## Persistência
+
+A implementação inicial usa armazenamento local do navegador. Um futuro backend poderá substituir ou complementar essa camada sem exigir reconstruir os catálogos.
 
 ## Compatibilidade
 
