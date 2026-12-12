@@ -458,7 +458,11 @@ export async function startApp() {
         spent: Math.min(previous?.hitDice?.spent || 0, level),
         die: hitDie
       },
-      spellSlots: { max: spellSlotsMax, spent: previous?.spellSlots?.spent || {} },
+      spellSlots: {
+        max: spellSlotsMax,
+        spent: previous?.spellSlots?.spent || {},
+        recovery: characterClass?.spellcasting?.recovery || previous?.spellSlots?.recovery || "long"
+      },
       createdAt: previous?.createdAt || new Date().toISOString(),
       schemaVersion: 4
     };
