@@ -18,15 +18,15 @@ Projeto de ficha de personagem de D&D 5e 2014, desenvolvido como site estático 
 - `data/subraces.json`: sub-raças vinculadas por `raceId`.
 - `data/classes.json`: classes, dados de vida e estrutura de conjuração/progressão.
 - `data/subclasses.json`: subclasses.
-- `data/features.json`: características reutilizáveis.
+- `data/features.json`: características reutilizáveis de classes, subclasses e raças.
+- `data/backgrounds.json`: antecedentes e as duas perícias concedidas por cada um.
+- `data/skills.json`: as 18 perícias e seus atributos associados.
 - `data/spells.json`: catálogo SRD 5.1 com 319 magias, seus vínculos de classe/subclasse e fórmulas de dano/cura.
 - `data/rules.json`: regras gerais da edição.
 
 ## Conteúdo cadastrado
 
-O catálogo inicial inclui as 9 raças, as 9 sub-raças e as 12 classes do SRD 5.1. Esse é apenas o núcleo inicial: opções dos suplementos de 2014 (como Eladrin e outras linhagens, subclasses, características e magias) serão adicionadas em módulos separados e com fonte identificada.
-
-Os nomes, os dados de vida e os ajustes de atributos registrados no catálogo não significam que todas as características raciais e progressões de classe já estejam completas. A implementação completa será construída e testada por etapas.
+O catálogo inclui as raças básicas, opções adicionais de suplementos identificadas pela fonte, 13 classes (incluindo Artífice), subclasses e progressões até o nível 20. As características raciais estão sendo conectadas gradualmente: já estão integrados traços de Elfo, Meio-elfo e Eladrin; as demais raças e sub-raças ainda precisam receber seus efeitos específicos.
 
 ## Criação de atributos e PV
 
@@ -47,6 +47,21 @@ Os nomes, os dados de vida e os ajustes de atributos registrados no catálogo n�
 - O rolador de dados aceita quantidade, tipo de dado e modificador.
 
 O catálogo de magias contém 319 entradas do SRD 5.1 (318 com nome localizado e uma ainda com nome original), com filtros por classe/subclasse, círculo e escola, além de metadados de dano, cura, testes de resistência, alcance, componentes, concentração, ritual e escalonamento. O SRD cobre Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago; ainda não inclui a lista de magias do Artífice nem magias de suplementos como Xanathar e Tasha. O modo de jogo calcula CD e ataque mágico pelo atributo da classe/subclasse, permite escolher o espaço gasto e rola automaticamente os dados estruturados. As magias conhecidas/preparadas individualmente e os efeitos completos de cada magia serão desenvolvidos em etapas próprias.
+
+
+## Perícias, proficiências e escolhas de classe
+
+O catálogo `data/skills.json` contém as 18 perícias da edição. Cada antecedente básico cadastrado concede duas perícias. A classe define quantas perícias adicionais o personagem escolhe: Bárbaro 2, Bardo 3, Clérigo 2, Druida 2, Guerreiro 2, Monge 2, Paladino 2, Patrulheiro 3, Ladino 4, Feiticeiro 2, Bruxo 2, Mago 2 e Artífice 2.
+
+O editor registra as escolhas de classe e raça, evita duplicar proficiências recebidas do antecedente e calcula os bônus de cada perícia com o atributo correspondente. A Especialização do Ladino é escolhida nos níveis 1 e 6; a do Bardo, nos níveis 3 e 10. O Ladino também pode escolher Ferramentas de ladrão para Especialização. Os valores calculados aparecem no modo de jogo.
+
+A ficha exibe as proficiências de armaduras, armas, ferramentas e testes de resistência de cada classe. O antecedente já fornece suas duas perícias, mas ferramentas, idiomas, equipamentos e descrições completas dos benefícios dos antecedentes ainda serão completados.
+
+O Bruxo seleciona sua subclasse (Patrono Sobrenatural) no nível 1 e a Dádiva do Pacto no nível 3: Pacto da Corrente, Pacto da Lâmina ou Pacto do Tomo. As Invocações Místicas continuam como escolha pendente.
+
+O Eladrin apresenta Visão no Escuro, Ancestralidade Feérica, Sentidos Aguçados, Transe e Passo Feérico. A ficha registra o atributo usado na CD das estações e permite escolher a estação a partir do nível 3. A aplicação ainda não executa automaticamente todos os efeitos dessas características durante o combate.
+
+**Talentos:** a escolha de talento nos aumentos de atributo ainda é registrada pelo nome digitado. Não existe, neste momento, um catálogo pesquisável e validado de talentos.
 
 ## Executar e testar
 
@@ -76,8 +91,8 @@ This work includes material taken from the System Reference Document 5.1 ("SRD 5
 
 ## Progressão de classes e subclasses
 
-O catálogo agora contém as 13 classes, incluindo o Artífice, com a progressão do nível 1 ao 10. A escolha de subclasse respeita o nível de cada classe na regra de 2014: nível 1 para Clérigo, Feiticeiro e Bruxo; nível 2 para Druida e Mago; nível 3 para as demais classes.
+O catálogo agora contém as 13 classes, incluindo o Artífice, com a progressão do nível 1 ao 20. A escolha de subclasse respeita o nível de cada classe na regra de 2014: nível 1 para Clérigo, Feiticeiro e Bruxo; nível 2 para Druida e Mago; nível 3 para as demais classes.
 
 As subclasses são mantidas em `data/subclasses.json`, separadas das características em `data/features.json`. O editor mostra as características desbloqueadas até o nível selecionado e registra as escolhas de aumento de atributo ou talento nos níveis apropriados. O aumento de atributo permite +2 em um atributo ou +1 em dois atributos; a escolha de talento registra o nome escolhido.
 
-O catálogo de raças reúne as opções básicas do SRD, 33 opções revisadas de *Monstros do Multiverso* e versões históricas de Volo identificadas separadamente. As características raciais específicas ainda serão integradas como efeitos de ficha em uma etapa dedicada.
+O catálogo de raças reúne as opções básicas do SRD, opções revisadas de *Monstros do Multiverso* e versões históricas de Volo identificadas separadamente. Elfo, Meio-elfo e Eladrin já exibem características raciais na ficha; os outros traços serão conectados por etapas.
