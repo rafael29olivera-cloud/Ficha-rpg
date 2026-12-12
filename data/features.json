@@ -3609,7 +3609,7 @@
       "classId": "bard",
       "subclassId": "lore",
       "level": 14,
-      "description": "Quando falha em um teste de habilidade, pode gastar um uso de Inspiração de Bardo e adicionar o dado de Inspiração ao resultado, podendo transformar a falha em sucesso.",
+      "description": "Quando faz um teste de habilidade, pode gastar um uso de Inspiração de Bardo e adicionar o dado de Inspiração ao resultado. Pode decidir depois de rolar o d20, mas antes de o Mestre anunciar se teve sucesso ou falha.",
       "source": "PHB 2014"
     },
     {
