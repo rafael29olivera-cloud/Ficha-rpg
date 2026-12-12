@@ -12,12 +12,15 @@ Manter interface, lógica e conteúdo separados. Acrescentar regras ou opções 
 - `assets/css/styles.css`: aparência e responsividade.
 - `assets/js/main.js`: ponto de entrada.
 - `assets/js/core/`: carregamento de catálogos, armazenamento e coordenação da aplicação.
-- `assets/js/domain/`: regras de domínio independentes da interface.
+- `assets/js/domain/`: regras de domínio independentes da interface (atributos, raças e progressão).
 - `assets/js/ui/`: funções de renderização da interface.
 - `data/races.json`: raças-base.
 - `data/subraces.json`: sub-raças vinculadas a uma raça por `raceId`.
 - `data/classes.json`: classes e, futuramente, referências à progressão.
 - `data/backgrounds.json`: antecedentes.
+- `data/subclasses.json`: subclasses.
+- `data/features.json`: características reutilizáveis.
+- `data/rules.json`: parâmetros globais das regras.
 
 ## Raças e sub-raças
 
@@ -33,6 +36,10 @@ O projeto usa módulos JavaScript e carrega arquivos JSON por `fetch`. Portanto,
 
 - Publicado: abrir pelo endereço do GitHub Pages.
 - Local: usar um servidor local, como a opção de servidor/preview do editor de código.
+
+## Testes
+
+Execute `npm test` com Node.js 22 ou superior para validar os cálculos de atributos e progressão. O GitHub Actions executa os testes automaticamente em cada envio para a ramificação principal.
 
 ## Salvamento
 
