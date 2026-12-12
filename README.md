@@ -4,7 +4,7 @@ Projeto de ficha de personagem de D&D 5e 2014, desenvolvido como site estático 
 
 ## Modos da ficha
 
-- **Editar personagem:** cria e altera fichas salvas, atributos, raça, sub-raça, classe, dado de vida e PV.
+- **Editar personagem:** cria e altera fichas salvas, compra de atributos, raça, sub-raça, aumentos raciais, classe, dado de vida e PV.
 - **Modo de jogo:** abre um personagem salvo e oferece controle de PV, rolagens, dados de vida, descansos e espaços de magia cadastrados.
 
 ## Estrutura
@@ -27,6 +27,15 @@ Projeto de ficha de personagem de D&D 5e 2014, desenvolvido como site estático 
 O catálogo inicial inclui as 9 raças, as 9 sub-raças e as 12 classes do SRD 5.1. Esse é apenas o núcleo inicial: opções dos suplementos de 2014 (como Eladrin e outras linhagens, subclasses, características e magias) serão adicionadas em módulos separados e com fonte identificada.
 
 Os nomes, os dados de vida e os ajustes de atributos registrados no catálogo não significam que todas as características raciais e progressões de classe já estejam completas. A implementação completa será construída e testada por etapas.
+
+## Criação de atributos e PV
+
+- Compra de pontos oficial: 27 pontos, custos de 8 a 15, começando visualmente com todos os seis atributos em 10.
+- Os aumentos de raça e sub-raça são aplicados depois da compra; o valor final de cada atributo não pode passar de 20.
+- O modo padrão mantém os aumentos definidos na raça/sub-raça; o modo opcional de origem personalizada de Tasha permite redistribuí-los, sem colocar dois aumentos no mesmo atributo.
+- O Humano padrão mantém +1 em cada um dos seis atributos.
+- O dado de vida é definido pela classe e não pode ser selecionado manualmente. Por exemplo, Bárbaro d12; Mago d6.
+- Os PV máximos são calculados automaticamente com o dado da classe e o modificador de Constituição.
 
 ## Recursos de jogo
 
