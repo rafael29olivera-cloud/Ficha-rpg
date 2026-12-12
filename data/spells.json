@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "catalog": "spells",
+  "entries": [],
+  "entryFields": {
+    "id": "Identificador estável da magia.",
+    "name": "Nome da magia.",
+    "level": "Nível da magia; 0 representa truque.",
+    "school": "Escola de magia.",
+    "castingTime": "Tempo de conjuração.",
+    "range": "Alcance.",
+    "components": "Componentes.",
+    "duration": "Duração.",
+    "classes": "Classes que podem aprender ou preparar a magia.",
+    "source": "Livro e referência de origem."
+  },
+  "notes": "O sistema de espaços é separado da lista de magias. Ao conjurar uma magia de nível 1 ou superior, a ficha poderá consumir um espaço selecionado; truques não consomem espaços."
+}
