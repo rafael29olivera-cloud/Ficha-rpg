@@ -2937,7 +2937,32 @@
           "featureIds": [
             "warlock-level-3"
           ],
-          "choices": []
+          "choices": [
+            {
+              "id": "warlock-pact-boon",
+              "type": "feature-choice",
+              "name": "Dádiva do Pacto",
+              "choiceKey": "pactBoon",
+              "required": true,
+              "options": [
+                {
+                  "id": "pact-of-chain",
+                  "name": "Pacto da Corrente",
+                  "description": "Recebe um familiar especial e pode escolher formas mais poderosas para ele."
+                },
+                {
+                  "id": "pact-of-blade",
+                  "name": "Pacto da Lâmina",
+                  "description": "Pode criar uma arma de pacto e usar as regras especiais dessa arma."
+                },
+                {
+                  "id": "pact-of-tome",
+                  "name": "Pacto do Tomo",
+                  "description": "Recebe um Livro das Sombras com três truques adicionais à sua escolha."
+                }
+              ]
+            }
+          ]
         },
         {
           "level": 4,
