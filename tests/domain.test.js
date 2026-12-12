@@ -450,6 +450,9 @@ test("Eladrin e Meio-elfo possuem dados das escolhas e características raciais"
   const feyStep = features.entries.find((entry) => entry.id === "eladrin-fey-step");
   assert.ok(eladrin.featureIds.includes("elf-darkvision"));
   assert.ok(eladrin.featureIds.includes("eladrin-fey-step"));
+  assert.ok(eladrin.featureIds.includes("eladrin-trance-mpmm"));
+  assert.ok(!eladrin.featureIds.includes("elf-trance"));
+  assert.match(features.entries.find((entry) => entry.id === "elf-trance").description, /8 horas de sono/);
   assert.equal(darkvision.effects.darkvision, 60);
   const abilityChoice = feyStep.choices.find((choice) => choice.id === "eladrinFeyStepAbility");
   const seasonChoice = feyStep.choices.find((choice) => choice.id === "eladrinSeason");
