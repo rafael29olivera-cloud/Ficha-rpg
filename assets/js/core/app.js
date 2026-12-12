@@ -633,7 +633,7 @@ export async function startApp() {
         const scores = getFinalAbilityScores();
         const abilityScore = Number(scores[abilityId]);
         const note = document.createElement("small");
-        if (abilityId && isValidAbilityScore(abilityScore)) {
+        if (abilityId && isValidAbilityScore(abilityScore) && Number.isInteger(level) && level >= 1 && level <= 20) {
           const dc = 8 + getProficiencyBonus(level) + getAbilityModifier(abilityScore);
           note.textContent = `CD das estações: ${dc} (8 + bônus de proficiência + modificador de ${abilityId === "intelligence" ? "Inteligência" : abilityId === "wisdom" ? "Sabedoria" : "Carisma"}).`;
         } else {
