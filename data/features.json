@@ -4262,7 +4262,8 @@
               "name": "Verão",
               "description": "Criaturas próximas sofrem dano ígneo igual ao bônus de proficiência."
             }
-          ]
+          ],
+          "availableFromLevel": 3
         }
       ]
     }
