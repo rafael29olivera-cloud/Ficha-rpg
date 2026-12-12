@@ -1149,7 +1149,7 @@
       "classId": "bard",
       "subclassId": "lore",
       "level": 3,
-      "description": "Amplia o repertório de perícias e atrapalha uma jogada inimiga com a Inspiração.",
+      "description": "Ao escolher o Colégio do Conhecimento no 3º nível, você recebe proficiência em três perícias à sua escolha. Também aprende Palavras Cortantes, usando sua reação e um dado de Inspiração de Bardo para reduzir uma jogada de ataque, teste de habilidade ou rolagem de dano de uma criatura que possa ouvir você.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1159,7 +1159,7 @@
       "classId": "bard",
       "subclassId": "lore",
       "level": 6,
-      "description": "Aprende magias de outras listas antes do normal.",
+      "description": "Aprende duas magias de qualquer classe, de círculos para os quais possua espaços ou truques. Elas contam como magias de bardo, mas não contam contra o limite de magias conhecidas.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1169,7 +1169,7 @@
       "classId": "bard",
       "subclassId": "valor",
       "level": 3,
-      "description": "A Inspiração pode fortalecer ataques e defesa dos aliados.",
+      "description": "Recebe proficiência com armaduras médias, escudos e armas marciais. Também aprende Inspiração de Combate, que permite ao aliado usar o dado de Inspiração para aumentar dano de arma ou sua CA contra um ataque.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1189,7 +1189,7 @@
       "classId": "cleric",
       "subclassId": "knowledge",
       "level": 1,
-      "description": "Recebe conhecimentos e proficiências adicionais.",
+      "description": "Aprende dois idiomas à sua escolha e recebe proficiência em duas perícias entre Arcanismo, História, Natureza e Religião. Seu bônus de proficiência é dobrado nos testes de habilidade que usam as duas perícias escolhidas.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1229,7 +1229,7 @@
       "classId": "cleric",
       "subclassId": "life",
       "level": 1,
-      "description": "Aprimora a cura realizada por magias.",
+      "description": "Recebe proficiência com armaduras pesadas. Além disso, suas magias de cura restauram pontos de vida adicionais conforme o círculo da magia.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1309,7 +1309,7 @@
       "classId": "cleric",
       "subclassId": "nature",
       "level": 1,
-      "description": "Recebe proficiência e um truque ligado à natureza.",
+      "description": "Aprende um truque de druida à sua escolha e recebe proficiência em uma perícia entre Adestrar Animais, Natureza e Sobrevivência.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1349,7 +1349,7 @@
       "classId": "cleric",
       "subclassId": "tempest",
       "level": 1,
-      "description": "Recebe proficiências e pode retaliar contra atacantes.",
+      "description": "Recebe proficiência com armaduras pesadas e armas marciais. Também pode usar sua reação para causar dano elétrico ou trovejante a uma criatura que o atinja a curta distância.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1429,7 +1429,7 @@
       "classId": "cleric",
       "subclassId": "war",
       "level": 1,
-      "description": "Recebe proficiências e ataques adicionais com arma.",
+      "description": "Recebe proficiência com armaduras pesadas e armas marciais. Além disso, pode realizar ataques adicionais com arma como ação bônus um número limitado de vezes.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1559,7 +1559,7 @@
       "classId": "fighter",
       "subclassId": "battle-master",
       "level": 3,
-      "description": "Usa dados de superioridade para executar manobras táticas.",
+      "description": "Recebe dados de superioridade e aprende manobras de combate. Também ganha proficiência em um tipo de ferramenta de artesão à sua escolha (Estudante da Guerra).",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1799,7 +1799,7 @@
       "classId": "rogue",
       "subclassId": "assassin",
       "level": 3,
-      "description": "Aprimora disfarces e ataques contra criaturas desprevenidas.",
+      "description": "Recebe proficiência com kit de disfarce e kit de envenenador. Também aprende a explorar a surpresa: possui vantagem contra criaturas que ainda não agiram e acerta criticamente criaturas surpreendidas.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -2333,7 +2333,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 6,
-      "description": "Artífice: Especialização em Ferramentas e mais infusões.",
+      "description": "Seu bônus de proficiência é dobrado em qualquer teste de habilidade que use uma proficiência com ferramenta. Você também aprende duas infusões adicionais.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -3609,7 +3609,7 @@
       "classId": "bard",
       "subclassId": "lore",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Colégio do Conhecimento. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Quando falha em um teste de habilidade, pode gastar um uso de Inspiração de Bardo e adicionar o dado de Inspiração ao resultado, podendo transformar a falha em sucesso.",
       "source": "PHB 2014"
     },
     {
