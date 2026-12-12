@@ -83,7 +83,34 @@
       "abilityBonuses": {
         "constitution": 1
       }
+    },
+    {
+      "id": "aasimar-protector-volo",
+      "raceId": "aasimar-volo",
+      "name": "Protetor",
+      "source": "Guia de Volo para Monstros (2016)",
+      "abilityBonuses": {
+        "wisdom": 1
+      }
+    },
+    {
+      "id": "aasimar-scourge-volo",
+      "raceId": "aasimar-volo",
+      "name": "Flagelo",
+      "source": "Guia de Volo para Monstros (2016)",
+      "abilityBonuses": {
+        "constitution": 1
+      }
+    },
+    {
+      "id": "aasimar-fallen-volo",
+      "raceId": "aasimar-volo",
+      "name": "Caído",
+      "source": "Guia de Volo para Monstros (2016)",
+      "abilityBonuses": {
+        "strength": 1
+      }
     }
   ],
-  "notes": "Sub-raças do SRD 5.1; cada entrada referencia a raça-base pelo campo raceId."
+  "notes": "Sub-raças do SRD 5.1 e variantes de Aasimar da versão original de Volo. Cada entrada referencia a raça-base pelo campo raceId."
 }
