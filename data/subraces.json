@@ -1,13 +1,89 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "catalog": "subraces",
-  "entries": [],
-  "entryFields": {
-    "id": "Identificador único e estável da sub-raça.",
-    "raceId": "Identificador da raça à qual esta sub-raça pertence; deve corresponder a uma entrada em races.json.",
-    "name": "Nome exibido na ficha.",
-    "source": "Livro ou referência de origem do conteúdo.",
-    "traits": "Características próprias da sub-raça, sem repetir características já concedidas pela raça-base."
-  },
-  "notes": "O seletor de sub-raça só aparece quando existem entradas para a raça escolhida. Uma raça sem sub-raças não exibe esse campo."
+  "ruleset": "D&D 5e 2014 — SRD 5.1",
+  "entries": [
+    {
+      "id": "hill-dwarf",
+      "raceId": "dwarf",
+      "name": "Anão da Colina",
+      "source": "SRD 5.1",
+      "abilityBonuses": {
+        "wisdom": 1
+      }
+    },
+    {
+      "id": "mountain-dwarf",
+      "raceId": "dwarf",
+      "name": "Anão da Montanha",
+      "source": "SRD 5.1",
+      "abilityBonuses": {
+        "strength": 2
+      }
+    },
+    {
+      "id": "high-elf",
+      "raceId": "elf",
+      "name": "Elfo Alto",
+      "source": "SRD 5.1",
+      "abilityBonuses": {
+        "intelligence": 1
+      }
+    },
+    {
+      "id": "wood-elf",
+      "raceId": "elf",
+      "name": "Elfo da Floresta",
+      "source": "SRD 5.1",
+      "abilityBonuses": {
+        "wisdom": 1
+      }
+    },
+    {
+      "id": "dark-elf",
+      "raceId": "elf",
+      "name": "Drow (Elfo Negro)",
+      "source": "SRD 5.1",
+      "abilityBonuses": {
+        "charisma": 1
+      }
+    },
+    {
+      "id": "forest-gnome",
+      "raceId": "gnome",
+      "name": "Gnomo da Floresta",
+      "source": "SRD 5.1",
+      "abilityBonuses": {
+        "dexterity": 1
+      }
+    },
+    {
+      "id": "rock-gnome",
+      "raceId": "gnome",
+      "name": "Gnomo das Rochas",
+      "source": "SRD 5.1",
+      "abilityBonuses": {
+        "constitution": 1
+      }
+    },
+    {
+      "id": "lightfoot-halfling",
+      "raceId": "halfling",
+      "name": "Halfling Pés-Leves",
+      "source": "SRD 5.1",
+      "abilityBonuses": {
+        "charisma": 1
+      }
+    },
+    {
+      "id": "stout-halfling",
+      "raceId": "halfling",
+      "name": "Halfling Robusto",
+      "source": "SRD 5.1",
+      "abilityBonuses": {
+        "constitution": 1
+      }
+    }
+  ],
+  "notes": "Sub-raças do SRD 5.1; cada entrada referencia a raça-base pelo campo raceId."
 }
