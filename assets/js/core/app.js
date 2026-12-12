@@ -214,7 +214,7 @@ export async function startApp() {
       return;
     }
 
-    const controls = tokens.filter((token) => mode === "tasha" || token.flexible);
+    const controls = tokens.filter((token) => !token.fixedPenalty && (mode === "tasha" || token.flexible));
     if (controls.length === 0) {
       racialBonusSummary.textContent = "Os bônus fixos desta raça e sub-raça serão somados automaticamente aos atributos comprados.";
       return;
