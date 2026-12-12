@@ -487,7 +487,7 @@ export async function startApp() {
     const hitDice = getHitDiceState(character);
     game.hitDice.textContent = `${hitDice.available} / ${hitDice.total}`;
     game.hitDiceNote.textContent = !hitDice.die
-      ? "Defina o dado de vida na edição ou selecione uma classe cadastrada."
+      ? "O dado de vida será exibido automaticamente quando uma classe com dado cadastrado for selecionada."
       : (!Number.isInteger(character.maxHp)
         ? `Dados d${hitDice.die} definidos. Informe os PV máximos para usar a recuperação.`
         : `Dados de vida d${hitDice.die} disponíveis · ${hitDice.spent} gastos`);
@@ -714,7 +714,7 @@ export async function startApp() {
     const character = findCharacter(selectedCharacterId);
     const message = Number.isInteger(character?.maxHp)
       ? "Descanso longo concluído: PV restaurados, parte dos dados de vida recuperada e espaços de magia renovados."
-      : "Descanso longo concluído: dados de vida e espaços de magia recuperados. Defina os PV máximos para que a ficha possa restaurar os PV automaticamente.";
+      : "Descanso longo concluído: dados de vida e espaços de magia recuperados. Selecione uma classe para calcular os PV automaticamente.";
     updateActiveCharacter((current) => completeLongRest(current), message);
   });
 
