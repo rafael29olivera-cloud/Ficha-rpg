@@ -86,3 +86,15 @@ Os efeitos das características serão aplicados por tipos estruturados e valida
 - O editor mostra a classe e seu dado de vida, por exemplo, Bárbaro · d12.
 - PV máximos são recalculados quando classe, nível, Constituição, raça ou sub-raça mudam: dado máximo no 1º nível e média arredondada para cima nos níveis seguintes, sempre somando o modificador atual de Constituição.
 - A ficha guarda PV atuais separados dos PV máximos automáticos.
+
+
+## Progressão de classe e subclasse
+
+- `data/classes.json` declara os níveis 1–10, os IDs das características e as escolhas de progressão de cada classe.
+- `data/subclasses.json` contém opções filtradas por `classId` e pelo nível de escolha da classe.
+- `data/features.json` mantém as descrições curtas das características, sem acoplar conteúdo aos componentes de interface.
+- O módulo `assets/js/domain/progression.js` resolve as características e escolhas desbloqueadas até o nível atual.
+- A tela de edição registra a subclasse e as escolhas de aumento de atributo/talento. Os aumentos escolhidos são aplicados aos atributos finais e entram no cálculo automático de PV.
+- A compra inicial de atributos usa botões incrementais com base 8–15 e orçamento de 27 pontos. Bônus raciais são aplicados depois; os aumentos de progressão são aplicados depois dos bônus raciais.
+
+O catálogo de raças diferencia as versões de Volo das opções revisadas de *Monstros do Multiverso*. O cadastro das opções não significa que todos os efeitos raciais especiais já estejam automatizados.
