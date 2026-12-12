@@ -767,7 +767,7 @@ export async function startApp() {
           const sides = Number(match[2]);
           const flat = Number(match[3] || 0);
           if (spell.upcast?.type === "damage-dice" || spell.upcast?.type === "healing-dice") {
-            count += Math.max(0, slotLevel - (spell.upcast.startingSlot || spell.level)) * Number(spell.upcast.perLevel || 0);
+            count += Math.floor(Math.max(0, slotLevel - spell.level) / Number(spell.upcast.perLevel || 1));
           } else if (spell.upcast?.type === "character-level-dice") {
             count += (spell.upcast.breakpoints || []).filter((threshold) => character.level >= threshold).length;
           } else if (spell.upcast?.type === "extra-projectile") {
@@ -857,7 +857,6 @@ export async function startApp() {
     updateDerivedStats();
   });
   game.spellSelect.addEventListener("change", updateSpellSlotOptions);
-  game.spellSlotSelect.addEventListener("change", updateSpellSlotOptions);
   game.spellCast.addEventListener("click", castSelectedSpell);
   game.select.addEventListener("change", () => {
     selectedCharacterId = game.select.value || null;
