@@ -11,6 +11,7 @@ import {
 } from "../domain/point-buy.js";
 import { rollDice } from "../domain/dice.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot } from "../domain/resources.js";
+import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans } from "../domain/spells.js";
 
 function createId() {
   return globalThis.crypto?.randomUUID?.() || `character-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -91,7 +92,11 @@ export async function startApp() {
     spellNote: document.querySelector("#game-spell-note"),
     spellcastingPanel: document.querySelector("#game-spellcasting-panel"),
     spellcastingStats: document.querySelector("#game-spellcasting-stats"),
+    spellSearch: document.querySelector("#game-spell-search"),
+    spellLevelFilter: document.querySelector("#game-spell-level-filter"),
+    spellSchoolFilter: document.querySelector("#game-spell-school-filter"),
     spellSelect: document.querySelector("#game-spell-select"),
+    spellDetail: document.querySelector("#game-spell-detail"),
     spellSlotSelect: document.querySelector("#game-spell-slot-level"),
     spellCast: document.querySelector("#game-spell-cast"),
     spellCastResult: document.querySelector("#game-spell-cast-result"),
@@ -124,6 +129,7 @@ export async function startApp() {
   let editingCharacterId = null;
   let racialAllocations = {};
   let advancementChoices = {};
+  let availableSpellsForCharacter = [];
   let selectedCharacterId = null;
 
   function findCharacter(id) {
@@ -669,43 +675,125 @@ export async function startApp() {
   }
 
 
-  function renderSpellCasting(character) {
-    const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
-    const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId);
-    const abilityId = characterClass?.spellcasting?.ability || subclass?.spellcastingAbility || null;
-    const spellList = catalogs.spells.filter((spell) => (spell.classes || []).includes(character.classId) || (["eldritch-knight", "arcane-trickster"].includes(character.subclassId) && (spell.classes || []).includes("wizard")));
+  function renderSpellOptions() {
+    const selected = game.spellSelect.value;
+    const search = game.spellSearch.value.trim().toLocaleLowerCase("pt-BR");
+    const levelFilter = game.spellLevelFilter.value;
+    const schoolFilter = game.spellSchoolFilter.value;
+    const filtered = availableSpellsForCharacter.filter((spell) => {
+      const matchesSearch = !search || spell.name.toLocaleLowerCase("pt-BR").includes(search) || spell.englishName.toLocaleLowerCase("en").includes(search);
+      const matchesLevel = levelFilter === "all" || String(spell.level) === levelFilter;
+      const matchesSchool = schoolFilter === "all" || spell.school === schoolFilter;
+      return matchesSearch && matchesLevel && matchesSchool;
+    });
     game.spellSelect.replaceChildren();
     const placeholder = document.createElement("option");
     placeholder.value = "";
-    placeholder.textContent = spellList.length ? "Selecione uma magia" : "Nenhuma magia cadastrada para esta classe";
+    placeholder.textContent = filtered.length
+      ? filtered.length + " magia(s) — selecione uma"
+      : "Nenhuma magia corresponde aos filtros";
     game.spellSelect.append(placeholder);
-    for (const spell of spellList.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, "pt-BR"))) {
+    for (const spell of filtered.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, "pt-BR"))) {
       const option = document.createElement("option");
       option.value = spell.id;
       option.textContent = (spell.level === 0 ? "Truque" : spell.level + "º círculo") + " · " + spell.name;
       game.spellSelect.append(option);
     }
-    game.spellSelect.disabled = !abilityId || spellList.length === 0;
-    game.spellCast.disabled = true;
-    game.spellSlotSelect.replaceChildren();
-    game.spellSlotSelect.disabled = true;
-    if (!abilityId) {
-      game.spellcastingPanel.hidden = true;
+    game.spellSelect.value = filtered.some((spell) => spell.id === selected) ? selected : "";
+    renderSpellDetails();
+    updateSpellSlotOptions();
+  }
+
+  function renderSpellDetails() {
+    const spell = catalogs.spells.find((entry) => entry.id === game.spellSelect.value);
+    game.spellDetail.replaceChildren();
+    if (!spell) {
+      game.spellDetail.textContent = "Selecione uma magia para consultar seu resumo e seus dados.";
       return;
     }
-    game.spellcastingPanel.hidden = false;
-    const labels = { strength: "Força", dexterity: "Destreza", constitution: "Constituição", intelligence: "Inteligência", wisdom: "Sabedoria", charisma: "Carisma" };
-    const score = Number(character.abilityScores?.[abilityId] || 10);
-    const modifier = getAbilityModifier(score);
-    const proficiency = getProficiencyBonus(character.level);
-    game.spellcastingStats.textContent = labels[abilityId] + " " + score + " (" + formatModifier(modifier) + ") · CD " + (8 + proficiency + modifier) + " · Ataque mágico " + formatModifier(proficiency + modifier);
-    game.spellSelect.dataset.saveDc = String(8 + proficiency + modifier);
-    game.spellSelect.dataset.attackBonus = String(proficiency + modifier);
+    const title = document.createElement("strong");
+    title.textContent = spell.name;
+    const summary = document.createElement("p");
+    summary.textContent = spell.description || "Sem resumo cadastrado.";
+    const metadata = document.createElement("p");
+    metadata.className = "game-muted";
+    const parts = [
+      spell.school,
+      spell.castingTime,
+      spell.range,
+      spell.duration,
+      spell.concentration ? "Concentração" : "",
+      spell.ritual ? "Ritual" : "",
+      (spell.components || []).join(", ")
+    ].filter(Boolean);
+    metadata.textContent = parts.join(" · ");
+    const effects = document.createElement("p");
+    effects.className = "game-muted";
+    const baseDamage = (spell.damageEffects || []).map(effect => effect.formula + " " + effect.type).filter(Boolean);
+    const healing = spell.healing && spell.healing.formula ? "Cura: " + spell.healing.formula : "";
+    effects.textContent = baseDamage.concat(healing).filter(Boolean).join(" · ") || "Sem rolagem de dano ou cura cadastrada.";
+    game.spellDetail.append(title, summary, metadata, effects);
+  }
+
+  function renderSpellCasting(character) {
+    const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
+    const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId);
+    const stats = getSpellcastingStats(character, characterClass, subclass);
+    availableSpellsForCharacter = getSpellsForCharacter(catalogs.spells, character);
+    game.spellcastingPanel.hidden = !stats;
+    game.spellSelect.disabled = !stats || availableSpellsForCharacter.length === 0;
+    game.spellCast.disabled = true;
+    game.spellSlotSelect.disabled = true;
+    if (!stats) {
+      game.spellcastingStats.textContent = "Esta classe não possui atributo de conjuração cadastrado.";
+      availableSpellsForCharacter = [];
+      game.spellDetail.textContent = "A conjuração será exibida quando a classe ou subclasse possuir uma lista cadastrada.";
+      return;
+    }
+
+    game.spellcastingStats.textContent =
+      stats.abilityLabel + " " + stats.score + " (" + stats.modifierLabel + ") · CD " + stats.saveDc + " · Ataque mágico " + stats.attackBonusLabel;
+    game.spellSelect.dataset.saveDc = String(stats.saveDc);
+    game.spellSelect.dataset.attackBonus = String(stats.attackBonus);
+    game.spellSelect.dataset.spellcastingModifier = String(stats.modifier);
+
+    const levels = [...new Set(availableSpellsForCharacter.map(spell => spell.level))].sort((a, b) => a - b);
+    const priorLevel = game.spellLevelFilter.value || "all";
+    game.spellLevelFilter.replaceChildren();
+    const allLevels = document.createElement("option");
+    allLevels.value = "all";
+    allLevels.textContent = "Todos os círculos";
+    game.spellLevelFilter.append(allLevels);
+    for (const level of levels) {
+      const option = document.createElement("option");
+      option.value = String(level);
+      option.textContent = level === 0 ? "Truques" : level + "º círculo";
+      game.spellLevelFilter.append(option);
+    }
+    game.spellLevelFilter.value = levels.includes(Number(priorLevel)) ? priorLevel : "all";
+
+    const schools = [...new Set(availableSpellsForCharacter.map(spell => spell.school).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const priorSchool = game.spellSchoolFilter.value || "all";
+    game.spellSchoolFilter.replaceChildren();
+    const allSchools = document.createElement("option");
+    allSchools.value = "all";
+    allSchools.textContent = "Todas as escolas";
+    game.spellSchoolFilter.append(allSchools);
+    for (const school of schools) {
+      const option = document.createElement("option");
+      option.value = school;
+      option.textContent = school;
+      game.spellSchoolFilter.append(option);
+    }
+    game.spellSchoolFilter.value = schools.includes(priorSchool) ? priorSchool : "all";
+    renderSpellOptions();
   }
 
   function updateSpellSlotOptions() {
     const character = findCharacter(selectedCharacterId);
     const spell = catalogs.spells.find((entry) => entry.id === game.spellSelect.value);
+    const previousLevel = game.spellSlotSelect.value;
     game.spellSlotSelect.replaceChildren();
     game.spellCast.disabled = true;
     if (!character || !spell) {
@@ -715,30 +803,28 @@ export async function startApp() {
     if (spell.level === 0) {
       const option = document.createElement("option");
       option.value = "0";
-      option.textContent = "Truque — sem gastar espaço";
+      option.textContent = "Truque — não gasta espaço";
       game.spellSlotSelect.append(option);
       game.spellSlotSelect.disabled = true;
       game.spellCast.disabled = false;
       return;
     }
-    const slots = character.spellSlots || { max: {}, spent: {} };
-    const available = Object.keys(slots.max || {}).map(Number).filter((level) =>
-      level >= spell.level && Number(slots.max[level] || 0) > Number(slots.spent?.[level] || 0)
-    ).sort((a, b) => a - b);
+    const available = getAvailableSpellSlotLevels(spell, character.spellSlots);
     for (const level of available) {
       const option = document.createElement("option");
       option.value = String(level);
-      option.textContent = "Espaço de " + level + "º círculo · " + (slots.max[level] - (slots.spent?.[level] || 0)) + " disponível(is)";
+      option.textContent = "Espaço de " + level + "º círculo · " + (character.spellSlots.max[level] - (character.spellSlots.spent?.[level] || 0)) + " disponível(is)";
       game.spellSlotSelect.append(option);
     }
-    game.spellSlotSelect.disabled = available.length === 0;
-    game.spellCast.disabled = available.length === 0;
     if (!available.length) {
       const option = document.createElement("option");
       option.value = "";
       option.textContent = "Sem espaços disponíveis para esta magia";
       game.spellSlotSelect.append(option);
     }
+    game.spellSlotSelect.disabled = available.length === 0;
+    game.spellCast.disabled = available.length === 0;
+    game.spellSlotSelect.value = available.includes(Number(previousLevel)) ? previousLevel : String(available[0] || "");
   }
 
   function castSelectedSpell() {
@@ -751,38 +837,39 @@ export async function startApp() {
       return;
     }
     try {
+      const modifier = Number(game.spellSelect.dataset.spellcastingModifier || 0);
       let updated = character;
       if (slotLevel > 0) updated = spendSpellSlot(character, slotLevel);
-      const lines = [spell.name + " lançada" + (slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")];
+      const lines = [
+        spell.name + " lançada" + (slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")
+      ];
+      if (spell.concentration) lines.push("A magia exige concentração.");
       const attackBonus = Number(game.spellSelect.dataset.attackBonus || 0);
       if (spell.attackType) {
         const attack = rollDice({ count: 1, sides: 20, modifier: attackBonus });
-        lines.push("Ataque mágico: d20 " + attack.rolls[0] + " com bônus " + formatModifier(attackBonus) + " = " + attack.total + ".");
+        lines.push("Ataque mágico (" + (spell.attackType === "melee-spell" ? "corpo a corpo" : "à distância") + "): d20 " + attack.rolls[0] + " " + (attackBonus >= 0 ? "+" : "−") + " " + Math.abs(attackBonus) + " = " + attack.total + ".");
       }
-      const effect = spell.damage || spell.healing;
-      if (effect?.formula) {
-        const match = /^(\d+)d(\d+)(?:\s*\+\s*(\d+))?/.exec(effect.formula);
-        if (match) {
-          let count = Number(match[1]);
-          const sides = Number(match[2]);
-          const flat = Number(match[3] || 0);
-          if (spell.upcast?.type === "damage-dice" || spell.upcast?.type === "healing-dice") {
-            count += Math.floor(Math.max(0, slotLevel - spell.level) / Number(spell.upcast.perLevel || 1));
-          } else if (spell.upcast?.type === "character-level-dice") {
-            count += (spell.upcast.breakpoints || []).filter((threshold) => character.level >= threshold).length;
-          } else if (spell.upcast?.type === "extra-projectile") {
-            count = 3 + Math.max(0, slotLevel - spell.level);
-          }
-          const result = rollDice({ count, sides, modifier: flat * count });
-          lines.push((effect.type === "healing" ? "Cura" : "Dano " + effect.type) + ": " + count + "d" + sides + " → [" + result.rolls.join(", ") + "] = " + result.total + ".");
-        } else {
-          lines.push("Efeito: " + effect.formula + ". Aplique os dados conforme a descrição.");
+
+      const plans = getSpellEffectPlans(spell, slotLevel, character.level, modifier);
+      if (plans.length) {
+        for (const plan of plans) {
+          const rolled = plan.dice.map(term => rollDice({ count: term.count, sides: term.sides, modifier: term.modifier }));
+          const total = rolled.reduce((sum, result) => sum + result.total, 0);
+          const rolls = rolled.map(result => result.rolls.join(", ")).join(" | ");
+          const typeLabel = plan.kind === "healing" ? "Cura" : "Dano " + plan.type;
+          lines.push(typeLabel + ": " + plan.formula + " → [" + rolls + "] = " + total + ".");
         }
+      } else {
+        lines.push(spell.description || "Magia sem rolagem automática cadastrada.");
       }
+
       if (spell.savingThrow) {
         const saveLabels = { strength: "Força", dexterity: "Destreza", constitution: "Constituição", intelligence: "Inteligência", wisdom: "Sabedoria", charisma: "Carisma" };
-        lines.push("Resistência do alvo: " + (saveLabels[spell.savingThrow] || spell.savingThrow) + " contra CD " + game.spellSelect.dataset.saveDc + ".");
+        const success = spell.savingThrowSuccess === "half" ? " (metade do dano em sucesso)" :
+          spell.savingThrowSuccess === "none" ? " (nenhum efeito em sucesso)" : "";
+        lines.push("Teste de resistência do alvo: " + (saveLabels[spell.savingThrow] || spell.savingThrow) + " contra CD " + game.spellSelect.dataset.saveDc + success + ".");
       }
+      if (spell.areaOfEffect) lines.push("Área: " + spell.areaOfEffect.type + ", " + spell.areaOfEffect.sizeMeters + " m.");
       if (persistCharacter(updated)) {
         game.spellCastResult.textContent = lines.join(" ");
         game.spellCastResult.className = "result-line";
@@ -856,7 +943,10 @@ export async function startApp() {
     renderRacialBonusControls();
     updateDerivedStats();
   });
-  game.spellSelect.addEventListener("change", updateSpellSlotOptions);
+  game.spellSelect.addEventListener("change", () => { renderSpellDetails(); updateSpellSlotOptions(); });
+  game.spellSearch.addEventListener("input", renderSpellOptions);
+  game.spellLevelFilter.addEventListener("change", renderSpellOptions);
+  game.spellSchoolFilter.addEventListener("change", renderSpellOptions);
   game.spellCast.addEventListener("click", castSelectedSpell);
   game.select.addEventListener("change", () => {
     selectedCharacterId = game.select.value || null;
