@@ -41,16 +41,6 @@ export function getUnlockedSubclassFeatures(subclassEntry, level, featureCatalog
   return featureCatalog.filter((feature) => unlockedIds.has(feature.id));
 }
 
-export function getAvailableClassChoices(classEntry, level) {
-  if (!classEntry || !Array.isArray(classEntry.levels)) return [];
-  return classEntry.levels
-    .filter((entry) => Number.isInteger(entry.level) && entry.level <= level)
-    .flatMap((entry) => (Array.isArray(entry.choices) ? entry.choices.map((choice) => ({
-      ...choice,
-      unlockedAtLevel: entry.level
-    })) : []));
-}
-
 /**
  * Lista escolhas de classe liberadas até o nível atual.
  * A ficha salva as decisões separadamente; esta função só descreve o que já está disponível.
