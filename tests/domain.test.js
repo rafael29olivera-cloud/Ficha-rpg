@@ -237,3 +237,34 @@ test("atributos finais não podem ultrapassar 20", () => {
   assert.deepEqual(validateFinalAbilityScores(scores), { valid: true });
   assert.equal(validateFinalAbilityScores({ ...scores, strength: 21 }).valid, false);
 });
+
+
+test("Monstros do Multiverso aceita +2/+1 ou +1 em três atributos diferentes", () => {
+  const aasimar = {
+    id: "aasimar-mpmm",
+    name: "Aasimar",
+    abilityBonuses: {},
+    choiceBonuses: {
+      count: 3,
+      amount: 1,
+      abilities: ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"],
+      allowOneDuplicate: true
+    }
+  };
+  const result = resolveRacialAbilityBonuses(aasimar, null, "fixed", {
+    "aasimar-mpmm-choice-1": "strength",
+    "aasimar-mpmm-choice-2": "strength",
+    "aasimar-mpmm-choice-3": "dexterity"
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.bonuses.strength, 2);
+  assert.equal(result.bonuses.dexterity, 1);
+
+  const invalid = resolveRacialAbilityBonuses(aasimar, null, "fixed", {
+    "aasimar-mpmm-choice-1": "strength",
+    "aasimar-mpmm-choice-2": "strength",
+    "aasimar-mpmm-choice-3": "strength"
+  });
+  assert.equal(invalid.valid, false);
+  assert.match(invalid.reason, /no máximo dois aumentos/);
+});
