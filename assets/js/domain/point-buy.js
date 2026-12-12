@@ -107,7 +107,10 @@ export function resolveRacialAbilityBonuses(race, subrace, mode = "fixed", alloc
       }
       const currentCount = targetCounts.get(target) || 0;
       if (token.allowOneDuplicate ? currentCount >= 2 : usedTargets.has(target)) {
-        return { valid: false, reason: "Cada aumento racial deve respeitar as opções de distribuição permitidas.", bonuses, tokens };
+        const reason = token.allowOneDuplicate
+          ? "Uma raça de Monstros do Multiverso permite no máximo dois aumentos no mesmo atributo."
+          : "Cada aumento racial deve ser aplicado a um atributo diferente.";
+        return { valid: false, reason, bonuses, tokens };
       }
       targetCounts.set(target, currentCount + 1);
       usedTargets.add(target);
