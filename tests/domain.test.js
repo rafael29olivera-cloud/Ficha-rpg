@@ -104,8 +104,8 @@ import { readFile } from "node:fs/promises";
 
 test("calcula PV máximos com valor médio fixo da classe", () => {
   assert.equal(calculateMaximumHitPoints({ hitDie: 8, level: 1, constitutionModifier: 2 }), 10);
-  assert.equal(calculateMaximumHitPoints({ hitDie: "d8", level: 5, constitutionModifier: 2 }), 35);
-  assert.equal(calculateMaximumHitPoints({ hitDie: 12, level: 3, constitutionModifier: -1 }), 19);
+  assert.equal(calculateMaximumHitPoints({ hitDie: "d8", level: 5, constitutionModifier: 2 }), 38);
+  assert.equal(calculateMaximumHitPoints({ hitDie: 12, level: 3, constitutionModifier: -1 }), 23);
   assert.throws(() => calculateMaximumHitPoints({ hitDie: 4, level: 1, constitutionModifier: 0 }), RangeError);
 });
 
