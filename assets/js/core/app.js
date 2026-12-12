@@ -89,6 +89,12 @@ export async function startApp() {
     restResult: document.querySelector("#game-rest-result"),
     spellSlots: document.querySelector("#game-spell-slots"),
     spellNote: document.querySelector("#game-spell-note"),
+    spellcastingPanel: document.querySelector("#game-spellcasting-panel"),
+    spellcastingStats: document.querySelector("#game-spellcasting-stats"),
+    spellSelect: document.querySelector("#game-spell-select"),
+    spellSlotSelect: document.querySelector("#game-spell-slot-level"),
+    spellCast: document.querySelector("#game-spell-cast"),
+    spellCastResult: document.querySelector("#game-spell-cast-result"),
     editButton: document.querySelector("#game-edit-button"),
     diceCount: document.querySelector("#dice-count"),
     diceSides: document.querySelector("#dice-sides"),
@@ -662,6 +668,131 @@ export async function startApp() {
     }
   }
 
+
+  function renderSpellCasting(character) {
+    const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
+    const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId);
+    const abilityId = characterClass?.spellcasting?.ability || subclass?.spellcastingAbility || null;
+    const spellList = catalogs.spells.filter((spell) => (spell.classes || []).includes(character.classId));
+    game.spellSelect.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = spellList.length ? "Selecione uma magia" : "Nenhuma magia cadastrada para esta classe";
+    game.spellSelect.append(placeholder);
+    for (const spell of spellList.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, "pt-BR"))) {
+      const option = document.createElement("option");
+      option.value = spell.id;
+      option.textContent = (spell.level === 0 ? "Truque" : spell.level + "º círculo") + " · " + spell.name;
+      game.spellSelect.append(option);
+    }
+    game.spellSelect.disabled = !abilityId || spellList.length === 0;
+    game.spellCast.disabled = true;
+    game.spellSlotSelect.replaceChildren();
+    game.spellSlotSelect.disabled = true;
+    if (!abilityId) {
+      game.spellcastingPanel.hidden = true;
+      return;
+    }
+    game.spellcastingPanel.hidden = false;
+    const labels = { strength: "Força", dexterity: "Destreza", constitution: "Constituição", intelligence: "Inteligência", wisdom: "Sabedoria", charisma: "Carisma" };
+    const score = Number(character.abilityScores?.[abilityId] || 10);
+    const modifier = getAbilityModifier(score);
+    const proficiency = getProficiencyBonus(character.level);
+    game.spellcastingStats.textContent = labels[abilityId] + " " + score + " (" + formatModifier(modifier) + ") · CD " + (8 + proficiency + modifier) + " · Ataque mágico " + formatModifier(proficiency + modifier);
+    game.spellSelect.dataset.saveDc = String(8 + proficiency + modifier);
+    game.spellSelect.dataset.attackBonus = String(proficiency + modifier);
+  }
+
+  function updateSpellSlotOptions() {
+    const character = findCharacter(selectedCharacterId);
+    const spell = catalogs.spells.find((entry) => entry.id === game.spellSelect.value);
+    game.spellSlotSelect.replaceChildren();
+    game.spellCast.disabled = true;
+    if (!character || !spell) {
+      game.spellSlotSelect.disabled = true;
+      return;
+    }
+    if (spell.level === 0) {
+      const option = document.createElement("option");
+      option.value = "0";
+      option.textContent = "Truque — sem gastar espaço";
+      game.spellSlotSelect.append(option);
+      game.spellSlotSelect.disabled = true;
+      game.spellCast.disabled = false;
+      return;
+    }
+    const slots = character.spellSlots || { max: {}, spent: {} };
+    const available = Object.keys(slots.max || {}).map(Number).filter((level) =>
+      level >= spell.level && Number(slots.max[level] || 0) > Number(slots.spent?.[level] || 0)
+    ).sort((a, b) => a - b);
+    for (const level of available) {
+      const option = document.createElement("option");
+      option.value = String(level);
+      option.textContent = "Espaço de " + level + "º círculo · " + (slots.max[level] - (slots.spent?.[level] || 0)) + " disponível(is)";
+      game.spellSlotSelect.append(option);
+    }
+    game.spellSlotSelect.disabled = available.length === 0;
+    game.spellCast.disabled = available.length === 0;
+    if (!available.length) {
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = "Sem espaços disponíveis para esta magia";
+      game.spellSlotSelect.append(option);
+    }
+  }
+
+  function castSelectedSpell() {
+    const character = findCharacter(selectedCharacterId);
+    const spell = catalogs.spells.find((entry) => entry.id === game.spellSelect.value);
+    if (!character || !spell) return;
+    const slotLevel = spell.level === 0 ? 0 : Number(game.spellSlotSelect.value);
+    if (spell.level > 0 && (!Number.isInteger(slotLevel) || slotLevel < spell.level)) {
+      game.spellCastResult.textContent = "Escolha um espaço de nível adequado.";
+      return;
+    }
+    try {
+      let updated = character;
+      if (slotLevel > 0) updated = spendSpellSlot(character, slotLevel);
+      const lines = [spell.name + " lançada" + (slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")];
+      const attackBonus = Number(game.spellSelect.dataset.attackBonus || 0);
+      if (spell.attackType) {
+        const attack = rollDice({ count: 1, sides: 20, modifier: attackBonus });
+        lines.push("Ataque mágico: d20 " + attack.rolls[0] + " com bônus " + formatModifier(attackBonus) + " = " + attack.total + ".");
+      }
+      const effect = spell.damage || spell.healing;
+      if (effect?.formula) {
+        const match = /^(\d+)d(\d+)(?:\s*\+\s*(\d+))?/.exec(effect.formula);
+        if (match) {
+          let count = Number(match[1]);
+          const sides = Number(match[2]);
+          const flat = Number(match[3] || 0);
+          if (spell.upcast?.type === "damage-dice" || spell.upcast?.type === "healing-dice") {
+            count += Math.max(0, slotLevel - (spell.upcast.startingSlot || spell.level)) * Number(spell.upcast.perLevel || 0);
+          } else if (spell.upcast?.type === "character-level-dice") {
+            count += (spell.upcast.breakpoints || []).filter((threshold) => character.level >= threshold).length;
+          } else if (spell.upcast?.type === "extra-projectile") {
+            count = 3 + Math.max(0, slotLevel - spell.level);
+          }
+          const result = rollDice({ count, sides, modifier: flat * count });
+          lines.push((effect.type === "healing" ? "Cura" : "Dano " + effect.type) + ": " + count + "d" + sides + " → [" + result.rolls.join(", ") + "] = " + result.total + ".");
+        } else {
+          lines.push("Efeito: " + effect.formula + ". Aplique os dados conforme a descrição.");
+        }
+      }
+      if (spell.savingThrow) {
+        const saveLabels = { strength: "Força", dexterity: "Destreza", constitution: "Constituição", intelligence: "Inteligência", wisdom: "Sabedoria", charisma: "Carisma" };
+        lines.push("Resistência do alvo: " + (saveLabels[spell.savingThrow] || spell.savingThrow) + " contra CD " + game.spellSelect.dataset.saveDc + ".");
+      }
+      if (persistCharacter(updated)) {
+        game.spellCastResult.textContent = lines.join(" ");
+        game.spellCastResult.className = "result-line";
+      }
+    } catch (error) {
+      game.spellCastResult.textContent = error.message || "Não foi possível lançar a magia.";
+      game.spellCastResult.className = "result-line error";
+    }
+  }
+
   function renderGame() {
     const character = findCharacter(selectedCharacterId);
     if (!character) {
@@ -694,6 +825,8 @@ export async function startApp() {
       game.hitDiceCount.value = String(hitDice.available);
     }
     renderSpellSlots(character);
+    renderSpellCasting(character);
+    updateSpellSlotOptions();
   }
 
   editModeButton.addEventListener("click", () => setMode("edit"));
@@ -723,6 +856,9 @@ export async function startApp() {
     renderRacialBonusControls();
     updateDerivedStats();
   });
+  game.spellSelect.addEventListener("change", updateSpellSlotOptions);
+  game.spellSlotSelect.addEventListener("change", updateSpellSlotOptions);
+  game.spellCast.addEventListener("click", castSelectedSpell);
   game.select.addEventListener("change", () => {
     selectedCharacterId = game.select.value || null;
     renderGame();
