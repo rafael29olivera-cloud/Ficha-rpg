@@ -1,6 +1,13 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "catalog": "races",
   "entries": [],
-  "notes": "Catálogo estrutural vazio. Cadastrar raças e suas características em entradas próprias, sem colocar regras na interface."
+  "entryFields": {
+    "id": "Identificador único e estável, usado nas referências internas.",
+    "name": "Nome exibido na ficha.",
+    "source": "Livro ou referência de origem do conteúdo.",
+    "subracePolicy": "required, optional ou none. Se omitido, a sub-raça será obrigatória quando houver opções vinculadas.",
+    "traits": "Lista estruturada de características raciais, a ser detalhada no esquema de conteúdo."
+  },
+  "notes": "Uma raça sem sub-raças não terá entradas vinculadas no catálogo data/subraces.json. Não cadastrar sub-raças diretamente na interface."
 }
