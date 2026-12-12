@@ -105,10 +105,105 @@
             "barbarian-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "barbarian-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "barbarian-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "barbarian-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "barbarian-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "barbarian-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "barbarian-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "barbarian-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "barbarian-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "barbarian-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "barbarian-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": null,
-      "subclassSelectionLevel": 3
+      "subclassSelectionLevel": 3,
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "bard",
@@ -224,14 +319,260 @@
             "bard-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "bard-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "bard-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "bard-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "bard-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "bard-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "bard-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "bard-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "bard-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "bard-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "bard-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": {
         "type": "full-caster",
-        "slotsByCharacterLevel": {},
-        "recovery": "long"
+        "slotsByCharacterLevel": {
+          "1": {
+            "1": 2
+          },
+          "2": {
+            "1": 3
+          },
+          "3": {
+            "1": 4,
+            "2": 2
+          },
+          "4": {
+            "1": 4,
+            "2": 3
+          },
+          "5": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "6": {
+            "1": 4,
+            "2": 3,
+            "3": 3
+          },
+          "7": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 1
+          },
+          "8": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 2
+          },
+          "9": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 1
+          },
+          "10": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2
+          },
+          "11": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "12": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "13": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "14": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "15": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "16": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "17": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "18": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "19": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "20": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 2,
+            "8": 1,
+            "9": 1
+          }
+        },
+        "recovery": "long",
+        "ability": "charisma",
+        "abilityLabel": "Carisma"
       },
-      "subclassSelectionLevel": 3
+      "subclassSelectionLevel": 3,
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "cleric",
@@ -334,14 +675,260 @@
             "cleric-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "cleric-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "cleric-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "cleric-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "cleric-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "cleric-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "cleric-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "cleric-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "cleric-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "cleric-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "cleric-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": {
         "type": "full-caster",
-        "slotsByCharacterLevel": {},
-        "recovery": "long"
+        "slotsByCharacterLevel": {
+          "1": {
+            "1": 2
+          },
+          "2": {
+            "1": 3
+          },
+          "3": {
+            "1": 4,
+            "2": 2
+          },
+          "4": {
+            "1": 4,
+            "2": 3
+          },
+          "5": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "6": {
+            "1": 4,
+            "2": 3,
+            "3": 3
+          },
+          "7": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 1
+          },
+          "8": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 2
+          },
+          "9": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 1
+          },
+          "10": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2
+          },
+          "11": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "12": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "13": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "14": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "15": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "16": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "17": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "18": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "19": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "20": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 2,
+            "8": 1,
+            "9": 1
+          }
+        },
+        "recovery": "long",
+        "ability": "wisdom",
+        "abilityLabel": "Sabedoria"
       },
-      "subclassSelectionLevel": 1
+      "subclassSelectionLevel": 1,
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "druid",
@@ -447,14 +1034,260 @@
             "druid-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "druid-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "druid-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "druid-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "druid-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "druid-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "druid-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "druid-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "druid-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "druid-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "druid-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": {
         "type": "full-caster",
-        "slotsByCharacterLevel": {},
-        "recovery": "long"
+        "slotsByCharacterLevel": {
+          "1": {
+            "1": 2
+          },
+          "2": {
+            "1": 3
+          },
+          "3": {
+            "1": 4,
+            "2": 2
+          },
+          "4": {
+            "1": 4,
+            "2": 3
+          },
+          "5": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "6": {
+            "1": 4,
+            "2": 3,
+            "3": 3
+          },
+          "7": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 1
+          },
+          "8": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 2
+          },
+          "9": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 1
+          },
+          "10": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2
+          },
+          "11": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "12": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "13": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "14": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "15": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "16": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "17": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "18": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "19": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "20": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 2,
+            "8": 1,
+            "9": 1
+          }
+        },
+        "recovery": "long",
+        "ability": "wisdom",
+        "abilityLabel": "Sabedoria"
       },
-      "subclassSelectionLevel": 2
+      "subclassSelectionLevel": 2,
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "fighter",
@@ -566,10 +1399,113 @@
             "fighter-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "fighter-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "fighter-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "fighter-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "fighter-level-14"
+          ],
+          "choices": [
+            {
+              "id": "asi-14",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "fighter-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "fighter-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "fighter-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "fighter-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "fighter-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "fighter-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": null,
-      "subclassSelectionLevel": 3
+      "subclassSelectionLevel": 3,
+      "asiLevels": [
+        4,
+        6,
+        8,
+        12,
+        14,
+        16,
+        19
+      ]
     },
     {
       "id": "monk",
@@ -673,10 +1609,105 @@
             "monk-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "monk-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "monk-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "monk-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "monk-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "monk-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "monk-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "monk-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "monk-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "monk-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "monk-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": null,
-      "subclassSelectionLevel": 3
+      "subclassSelectionLevel": 3,
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "paladin",
@@ -780,14 +1811,210 @@
             "paladin-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "paladin-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "paladin-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "paladin-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "paladin-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "paladin-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "paladin-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "paladin-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "paladin-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "paladin-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "paladin-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": {
         "type": "half-caster",
-        "slotsByCharacterLevel": {},
-        "recovery": "long"
+        "slotsByCharacterLevel": {
+          "1": {},
+          "2": {
+            "1": 2
+          },
+          "3": {
+            "1": 3
+          },
+          "4": {
+            "1": 3
+          },
+          "5": {
+            "1": 4,
+            "2": 2
+          },
+          "6": {
+            "1": 4,
+            "2": 2
+          },
+          "7": {
+            "1": 4,
+            "2": 3
+          },
+          "8": {
+            "1": 4,
+            "2": 3
+          },
+          "9": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "10": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "11": {
+            "1": 4,
+            "2": 3,
+            "3": 3
+          },
+          "12": {
+            "1": 4,
+            "2": 3,
+            "3": 3
+          },
+          "13": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 1
+          },
+          "14": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 1
+          },
+          "15": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 2
+          },
+          "16": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 2
+          },
+          "17": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 1
+          },
+          "18": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 1
+          },
+          "19": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2
+          },
+          "20": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2
+          }
+        },
+        "recovery": "long",
+        "ability": "charisma",
+        "abilityLabel": "Carisma"
       },
-      "subclassSelectionLevel": 3
+      "subclassSelectionLevel": 3,
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "ranger",
@@ -893,14 +2120,210 @@
             "ranger-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "ranger-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "ranger-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "ranger-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "ranger-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "ranger-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "ranger-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "ranger-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "ranger-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "ranger-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "ranger-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": {
         "type": "half-caster",
-        "slotsByCharacterLevel": {},
-        "recovery": "long"
+        "slotsByCharacterLevel": {
+          "1": {},
+          "2": {
+            "1": 2
+          },
+          "3": {
+            "1": 3
+          },
+          "4": {
+            "1": 3
+          },
+          "5": {
+            "1": 4,
+            "2": 2
+          },
+          "6": {
+            "1": 4,
+            "2": 2
+          },
+          "7": {
+            "1": 4,
+            "2": 3
+          },
+          "8": {
+            "1": 4,
+            "2": 3
+          },
+          "9": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "10": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "11": {
+            "1": 4,
+            "2": 3,
+            "3": 3
+          },
+          "12": {
+            "1": 4,
+            "2": 3,
+            "3": 3
+          },
+          "13": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 1
+          },
+          "14": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 1
+          },
+          "15": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 2
+          },
+          "16": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 2
+          },
+          "17": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 1
+          },
+          "18": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 1
+          },
+          "19": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2
+          },
+          "20": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2
+          }
+        },
+        "recovery": "long",
+        "ability": "wisdom",
+        "abilityLabel": "Sabedoria"
       },
-      "subclassSelectionLevel": 3
+      "subclassSelectionLevel": 3,
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "rogue",
@@ -1015,10 +2438,106 @@
               "name": "Aumento no Valor de Habilidade ou Talento"
             }
           ]
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "rogue-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "rogue-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "rogue-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "rogue-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "rogue-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "rogue-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "rogue-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "rogue-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "rogue-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "rogue-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": null,
-      "subclassSelectionLevel": 3
+      "subclassSelectionLevel": 3,
+      "asiLevels": [
+        4,
+        8,
+        10,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "sorcerer",
@@ -1122,14 +2641,260 @@
             "sorcerer-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "sorcerer-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "sorcerer-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "sorcerer-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "sorcerer-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "sorcerer-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "sorcerer-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "sorcerer-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "sorcerer-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "sorcerer-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "sorcerer-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": {
         "type": "full-caster",
-        "slotsByCharacterLevel": {},
-        "recovery": "long"
+        "slotsByCharacterLevel": {
+          "1": {
+            "1": 2
+          },
+          "2": {
+            "1": 3
+          },
+          "3": {
+            "1": 4,
+            "2": 2
+          },
+          "4": {
+            "1": 4,
+            "2": 3
+          },
+          "5": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "6": {
+            "1": 4,
+            "2": 3,
+            "3": 3
+          },
+          "7": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 1
+          },
+          "8": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 2
+          },
+          "9": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 1
+          },
+          "10": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2
+          },
+          "11": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "12": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "13": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "14": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "15": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "16": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "17": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "18": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "19": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "20": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 2,
+            "8": 1,
+            "9": 1
+          }
+        },
+        "recovery": "long",
+        "ability": "charisma",
+        "abilityLabel": "Carisma"
       },
-      "subclassSelectionLevel": 1
+      "subclassSelectionLevel": 1,
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "warlock",
@@ -1234,14 +2999,172 @@
             "warlock-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "warlock-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "warlock-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "warlock-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "warlock-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "warlock-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "warlock-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "warlock-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "warlock-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "warlock-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "warlock-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": {
         "type": "pact-magic",
-        "slotsByCharacterLevel": {},
-        "recovery": "short"
+        "slotsByCharacterLevel": {
+          "1": {
+            "1": 1
+          },
+          "2": {
+            "1": 2
+          },
+          "3": {
+            "2": 2
+          },
+          "4": {
+            "2": 2
+          },
+          "5": {
+            "3": 2
+          },
+          "6": {
+            "3": 2
+          },
+          "7": {
+            "4": 2
+          },
+          "8": {
+            "4": 2
+          },
+          "9": {
+            "5": 2
+          },
+          "10": {
+            "5": 2
+          },
+          "11": {
+            "5": 3
+          },
+          "12": {
+            "5": 3
+          },
+          "13": {
+            "5": 3
+          },
+          "14": {
+            "5": 3
+          },
+          "15": {
+            "5": 3
+          },
+          "16": {
+            "5": 3
+          },
+          "17": {
+            "5": 4
+          },
+          "18": {
+            "5": 4
+          },
+          "19": {
+            "5": 4
+          },
+          "20": {
+            "5": 4
+          }
+        },
+        "recovery": "short",
+        "ability": "charisma",
+        "abilityLabel": "Carisma"
       },
-      "subclassSelectionLevel": 1
+      "subclassSelectionLevel": 1,
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "wizard",
@@ -1345,14 +3268,260 @@
             "wizard-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "wizard-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "wizard-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "wizard-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "wizard-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "wizard-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "wizard-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "wizard-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "wizard-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "wizard-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "wizard-level-20"
+          ],
+          "choices": []
         }
       ],
       "spellcasting": {
         "type": "full-caster",
-        "slotsByCharacterLevel": {},
-        "recovery": "long"
+        "slotsByCharacterLevel": {
+          "1": {
+            "1": 2
+          },
+          "2": {
+            "1": 3
+          },
+          "3": {
+            "1": 4,
+            "2": 2
+          },
+          "4": {
+            "1": 4,
+            "2": 3
+          },
+          "5": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "6": {
+            "1": 4,
+            "2": 3,
+            "3": 3
+          },
+          "7": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 1
+          },
+          "8": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 2
+          },
+          "9": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 1
+          },
+          "10": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2
+          },
+          "11": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "12": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "13": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "14": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "15": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "16": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "17": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "18": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "19": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "20": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 2,
+            "8": 1,
+            "9": 1
+          }
+        },
+        "recovery": "long",
+        "ability": "intelligence",
+        "abilityLabel": "Inteligência"
       },
-      "subclassSelectionLevel": 2
+      "subclassSelectionLevel": 2,
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     },
     {
       "id": "artificer",
@@ -1457,6 +3626,94 @@
             "artificer-level-10"
           ],
           "choices": []
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "artificer-level-11"
+          ],
+          "choices": []
+        },
+        {
+          "level": 12,
+          "featureIds": [
+            "artificer-level-12"
+          ],
+          "choices": [
+            {
+              "id": "asi-12",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 13,
+          "featureIds": [
+            "artificer-level-13"
+          ],
+          "choices": []
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "artificer-level-14"
+          ],
+          "choices": []
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "artificer-level-15"
+          ],
+          "choices": []
+        },
+        {
+          "level": 16,
+          "featureIds": [
+            "artificer-level-16"
+          ],
+          "choices": [
+            {
+              "id": "asi-16",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "artificer-level-17"
+          ],
+          "choices": []
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "artificer-level-18"
+          ],
+          "choices": []
+        },
+        {
+          "level": 19,
+          "featureIds": [
+            "artificer-level-19"
+          ],
+          "choices": [
+            {
+              "id": "asi-19",
+              "type": "ability-score-improvement",
+              "name": "Aumento no Valor de Habilidade ou Talento"
+            }
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "artificer-level-20"
+          ],
+          "choices": []
         }
       ],
       "subclassSelectionLevel": 3,
@@ -1467,44 +3724,167 @@
             "1": 2
           },
           "2": {
-            "1": 2
+            "1": 3
           },
           "3": {
-            "1": 3
+            "1": 4,
+            "2": 2
           },
           "4": {
-            "1": 3
+            "1": 4,
+            "2": 3
           },
           "5": {
             "1": 4,
-            "2": 2
+            "2": 3,
+            "3": 2
           },
           "6": {
             "1": 4,
-            "2": 2
+            "2": 3,
+            "3": 3
           },
           "7": {
             "1": 4,
-            "2": 3
+            "2": 3,
+            "3": 3,
+            "4": 1
           },
           "8": {
             "1": 4,
-            "2": 3
+            "2": 3,
+            "3": 3,
+            "4": 2
           },
           "9": {
             "1": 4,
             "2": 3,
-            "3": 2
+            "3": 3,
+            "4": 3,
+            "5": 1
           },
           "10": {
             "1": 4,
             "2": 3,
-            "3": 2
+            "3": 3,
+            "4": 3,
+            "5": 2
+          },
+          "11": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "12": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1
+          },
+          "13": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "14": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "15": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "16": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1
+          },
+          "17": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "18": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "19": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "20": {
+            "1": 4,
+            "2": 3,
+            "3": 3,
+            "4": 3,
+            "5": 3,
+            "6": 2,
+            "7": 2,
+            "8": 1,
+            "9": 1
           }
         },
-        "recovery": "long"
-      }
+        "recovery": "long",
+        "ability": "intelligence",
+        "abilityLabel": "Inteligência"
+      },
+      "asiLevels": [
+        4,
+        8,
+        12,
+        16,
+        19
+      ]
     }
   ],
-  "notes": "Progressão completa do nível 1 ao 10. Os níveis de escolha de subclasse seguem as regras de 2014 por classe. O Artífice usa a versão de Eberron/Tasha's."
+  "notes": [
+    "Progressão de classe estruturada do nível 1 ao 20 para as 13 classes cadastradas.",
+    "Características em resumos próprios; escolhas internas de subclasses, talentos, magias conhecidas/preparadas e recursos com opções exigem módulos próprios.",
+    "Artífice usa a progressão de Tasha/Eberron; demais classes seguem PHB 2014."
+  ]
 }
