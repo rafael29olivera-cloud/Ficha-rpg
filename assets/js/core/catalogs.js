@@ -46,7 +46,10 @@ export async function loadCatalogs() {
   const invalidSkillReferences = [
     ...catalogs.classes.flatMap((entry) => (entry.skillChoices?.options || []).filter((id) => id !== "all" && !skillIds.has(id))),
     ...catalogs.backgrounds.flatMap((entry) => (entry.skillProficiencies || []).filter((id) => !skillIds.has(id))),
-    ...catalogs.features.flatMap((entry) => (entry.effects?.skillProficiencies || []).filter((id) => !skillIds.has(id)))
+    ...catalogs.features.flatMap((entry) => (entry.effects?.skillProficiencies || []).filter((id) => !skillIds.has(id))),
+    ...catalogs.subclasses.flatMap((entry) => (entry.skillChoices || []).flatMap((choice) =>
+      choice.options === "all" ? [] : (choice.options || []).filter((id) => !skillIds.has(id))
+    ))
   ];
   if (invalidSkillReferences.length) throw new Error(`Há perícias não cadastradas: ${invalidSkillReferences.join(", ")}`);
 
