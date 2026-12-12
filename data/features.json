@@ -4235,35 +4235,54 @@
       "name": "Passo Feérico",
       "category": "race",
       "raceId": "eladrin-mpmm",
-      "description": "Como ação bônus, teleporta-se até 9 metros (30 pés) para um espaço desocupado que possa ver. Pode usar essa característica um número de vezes igual ao bônus de proficiência e recupera todos os usos ao terminar um descanso longo. A partir do 3º nível, o passo recebe um efeito adicional conforme a estação escolhida.",
+      "description": "Como ação bônus, teleporta-se magicamente até 9 metros (30 pés) para um espaço desocupado que possa ver. Pode usar esta característica um número de vezes igual ao bônus de proficiência e recupera todos os usos ao terminar um descanso longo. A partir do 3º nível, o Passo Feérico recebe um efeito adicional conforme sua estação. Ao concluir um Transe, você pode mudar de estação.",
       "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
       "choices": [
         {
+          "id": "eladrinFeyStepAbility",
+          "label": "Atributo usado na CD das estações do Passo Feérico",
+          "availableFromLevel": 1,
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        },
+        {
           "id": "eladrinSeason",
           "label": "Estação Feérica (pode mudar ao concluir um Transe)",
+          "availableFromLevel": 3,
           "options": [
             {
               "id": "autumn",
               "name": "Outono",
-              "description": "Até duas criaturas próximas podem ficar enfeitiçadas."
+              "description": "Logo após se teleportar, até duas criaturas que você veja a até 3 metros devem passar em um teste de resistência de Sabedoria ou ficam enfeitiçadas por 1 minuto; o efeito termina antes se você ou seus aliados causarem dano a elas."
             },
             {
               "id": "winter",
               "name": "Inverno",
-              "description": "Uma criatura próxima pode ficar amedrontada."
+              "description": "Antes de se teleportar, uma criatura que você veja a até 1,5 metro deve passar em um teste de resistência de Sabedoria ou fica amedrontada por você até o fim do seu próximo turno."
             },
             {
               "id": "spring",
               "name": "Primavera",
-              "description": "Pode teleportar uma criatura voluntária em seu lugar."
+              "description": "Ao usar o Passo Feérico, você pode tocar uma criatura voluntária a até 1,5 metro; ela se teleporta em seu lugar para um espaço desocupado que você veja a até 9 metros."
             },
             {
               "id": "summer",
               "name": "Verão",
-              "description": "Criaturas próximas sofrem dano ígneo igual ao bônus de proficiência."
+              "description": "Logo após se teleportar, cada criatura que você escolher e veja a até 1,5 metro sofre dano ígneo igual ao seu bônus de proficiência."
             }
-          ],
-          "availableFromLevel": 3
+          ]
         }
       ]
     }
