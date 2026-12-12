@@ -68,12 +68,34 @@
               <p class="field-hint subrace-hint" id="subrace-hint">As opções de sub-raça dependem da raça escolhida.</p>
             </div>
 
+            <div class="panel subpanel racial-feature-panel" id="racial-feature-panel" hidden>
+              <p class="eyebrow">CARACTERÍSTICAS RACIAIS</p>
+              <h3>Traços da raça</h3>
+              <div id="racial-feature-list" class="feature-choice-list"></div>
+            </div>
+
             <div class="field">
               <label for="character-class">Classe</label>
               <select id="character-class" name="classId">
                 <option value="">Carregando catálogo...</option>
               </select>
             </div>
+
+            <div class="field">
+              <label for="character-background">Antecedente</label>
+              <select id="character-background" name="backgroundId" required>
+                <option value="">Carregando catálogo...</option>
+              </select>
+              <p class="field-hint">O antecedente concede duas perícias. Ferramentas, idiomas, equipamento e benefício narrativo serão adicionados em uma etapa própria.</p>
+            </div>
+
+            <section class="panel subpanel skill-proficiency-panel" id="skill-proficiency-panel">
+              <p class="eyebrow">PERÍCIAS E PROFICIÊNCIAS</p>
+              <h3>Treinamento do personagem</h3>
+              <p id="skill-choice-summary" class="field-hint">Escolha uma classe e um antecedente para configurar suas perícias.</p>
+              <div id="skill-choice-list" class="skill-choice-list"></div>
+              <div id="expertise-choice-list" class="feature-choice-list"></div>
+            </section>
 
             <div class="field" id="subclass-field" hidden>
               <label for="character-subclass">Subclasse</label>
@@ -88,6 +110,7 @@
               <h3>Desbloqueios do personagem</h3>
               <p class="field-hint" id="progression-help">Escolha uma classe para consultar os recursos desbloqueados por nível.</p>
               <div id="asi-choice-list" class="asi-choice-list"></div>
+              <div id="class-feature-choice-list" class="feature-choice-list"></div>
               <div id="progression-levels" class="progression-levels"></div>
             </section>
 
