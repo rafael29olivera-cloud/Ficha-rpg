@@ -1082,7 +1082,9 @@ export async function startApp() {
         ? (maxHp !== null ? Math.min(previous.currentHp, maxHp) : previous.currentHp)
         : maxHp
     );
-    const spellSlotsMax = characterClass?.spellcasting?.slotsByCharacterLevel?.[String(level)] || previous?.spellSlots?.max || {};
+    const spellSlotsMax = characterClass?.spellcasting?.slotsByCharacterLevel?.[String(level)]
+      || selectedSubclass?.spellcasting?.slotsByCharacterLevel?.[String(level)]
+      || previous?.spellSlots?.max || {};
     const character = {
       ...(previous || {}),
       id: previous?.id || createId(),
@@ -1115,7 +1117,7 @@ export async function startApp() {
       spellSlots: {
         max: spellSlotsMax,
         spent: previous?.spellSlots?.spent || {},
-        recovery: characterClass?.spellcasting?.recovery || previous?.spellSlots?.recovery || "long"
+        recovery: characterClass?.spellcasting?.recovery || selectedSubclass?.spellcasting?.recovery || previous?.spellSlots?.recovery || "long"
       },
       createdAt: previous?.createdAt || new Date().toISOString(),
       schemaVersion: 6
