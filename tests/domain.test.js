@@ -135,3 +135,82 @@ test("descanso curto recupera espaços de pacto do Bruxo, mas preserva espaços 
   assert.deepEqual(completeShortRest(warlock).spellSlots.spent, { 1: 0 });
   assert.deepEqual(completeShortRest(wizard).spellSlots.spent, { 1: 2 });
 });
+
+
+import {
+  POINT_BUY_BUDGET, getPointBuyCost, getPointBuyRemaining,
+  validatePointBuyScores, resolveRacialAbilityBonuses,
+  applyRacialAbilityBonuses, validateFinalAbilityScores
+} from "../assets/js/domain/point-buy.js";
+
+test("compra oficial de atributos usa 27 pontos e custos da tabela de 2014", () => {
+  assert.equal(POINT_BUY_BUDGET, 27);
+  assert.equal(getPointBuyCost(8), 0);
+  assert.equal(getPointBuyCost(13), 5);
+  assert.equal(getPointBuyCost(14), 7);
+  assert.equal(getPointBuyCost(15), 9);
+  const tenAll = { strength: 10, dexterity: 10, constitution: 10, intelligence: 10, wisdom: 10, charisma: 10 };
+  assert.equal(getPointBuyRemaining(tenAll), 15);
+  const standardArray = { strength: 15, dexterity: 14, constitution: 13, intelligence: 12, wisdom: 10, charisma: 8 };
+  assert.deepEqual(validatePointBuyScores(standardArray), { valid: true, spent: 27, remaining: 0 });
+  assert.equal(validatePointBuyScores({ ...tenAll, strength: 16 }).valid, false);
+});
+
+test("aplica bônus raciais fixos somando raça e sub-raça", () => {
+  const dwarf = { id: "dwarf", name: "Anão", abilityBonuses: { constitution: 2 } };
+  const hill = { id: "hill-dwarf", name: "Anão da Colina", abilityBonuses: { wisdom: 1 } };
+  const result = resolveRacialAbilityBonuses(dwarf, hill, "fixed", {});
+  assert.equal(result.valid, true);
+  const finalScores = applyRacialAbilityBonuses(
+    { strength: 10, dexterity: 10, constitution: 10, intelligence: 10, wisdom: 10, charisma: 10 },
+    result.bonuses
+  );
+  assert.equal(finalScores.constitution, 12);
+  assert.equal(finalScores.wisdom, 11);
+});
+
+test("regra de origem personalizada redistribui os aumentos para atributos diferentes", () => {
+  const dwarf = { id: "dwarf", name: "Anão", abilityBonuses: { constitution: 2 } };
+  const hill = { id: "hill-dwarf", name: "Anão da Colina", abilityBonuses: { wisdom: 1 } };
+  const result = resolveRacialAbilityBonuses(dwarf, hill, "tasha", {
+    "dwarf-constitution": "strength",
+    "hill-dwarf-wisdom": "charisma"
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.bonuses.strength, 2);
+  assert.equal(result.bonuses.charisma, 1);
+  assert.equal(result.bonuses.constitution, 0);
+  const duplicate = resolveRacialAbilityBonuses(dwarf, hill, "tasha", {
+    "dwarf-constitution": "strength",
+    "hill-dwarf-wisdom": "strength"
+  });
+  assert.equal(duplicate.valid, false);
+  assert.match(duplicate.reason, /atributo diferente/);
+});
+
+test("Humano mantém +1 nos seis atributos", () => {
+  const human = {
+    id: "human",
+    name: "Humano",
+    abilityBonuses: {
+      strength: 1, dexterity: 1, constitution: 1,
+      intelligence: 1, wisdom: 1, charisma: 1
+    }
+  };
+  const result = resolveRacialAbilityBonuses(human, null, "tasha", {
+    "human-strength": "strength",
+    "human-dexterity": "dexterity",
+    "human-constitution": "constitution",
+    "human-intelligence": "intelligence",
+    "human-wisdom": "wisdom",
+    "human-charisma": "charisma"
+  });
+  assert.equal(result.valid, true);
+  for (const value of Object.values(result.bonuses)) assert.equal(value, 1);
+});
+
+test("atributos finais não podem ultrapassar 20", () => {
+  const scores = { strength: 20, dexterity: 10, constitution: 10, intelligence: 10, wisdom: 10, charisma: 10 };
+  assert.deepEqual(validateFinalAbilityScores(scores), { valid: true });
+  assert.equal(validateFinalAbilityScores({ ...scores, strength: 21 }).valid, false);
+});
