@@ -412,7 +412,8 @@ export function sellInventoryItem(character, instanceId, quantity = 1, equipment
   const currentQuantity = Math.max(1, Number(entry.quantity || 1));
   if (quantity > currentQuantity) throw new RangeError("A quantidade vendida supera o que existe no inventário.");
   const item = itemForInventory(entry, equipmentCatalog);
-  const unitPrice = Number(entry.priceGp ?? item?.priceGp ?? 0);
+  const storedPrice = Number(entry.priceGp || 0);
+  const unitPrice = storedPrice > 0 ? storedPrice : Number(item?.priceGp || 0);
   if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
     throw new Error("Este item não tem preço de mercado cadastrado. Defina um valor antes de vendê-lo.");
   }
