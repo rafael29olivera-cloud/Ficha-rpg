@@ -2822,6 +2822,191 @@ export async function startApp() {
       .filter(Boolean);
   }
 
+  function getSelectedClassEquipmentEntry() {
+    const characterClass = getCurrentEditorClass();
+    return catalogs.classEquipment.find((entry) => entry.classId === characterClass?.id) || null;
+  }
+
+  function getClassEquipmentOptionItems(option) {
+    return [...(option?.items || []), ...(option?.extraItems || [])].map((entry) =>
+      typeof entry === "string" ? { itemId: entry, quantity: 1 } : { quantity: 1, ...entry }
+    );
+  }
+
+  function isClassEquipmentOptionAllowed(option, equipmentClass) {
+    const items = getClassEquipmentOptionItems(option);
+    if (option.requiresArmorProficiency) {
+      const armor = items.map((entry) => getEquipmentItem(entry.itemId)).find((item) => item?.category === "armor");
+      if (armor && !isArmorAllowedForClass(equipmentClass, armor)) return false;
+    }
+    if (option.requiresWeaponProficiency) {
+      const weapon = items.map((entry) => getEquipmentItem(entry.itemId)).find((item) => item?.category === "weapon");
+      if (weapon && !isWeaponProficient(equipmentClass, weapon)) return false;
+    }
+    return true;
+  }
+
+  function getClassEquipmentChoiceOptions(choice, equipmentClass) {
+    return (choice.itemIds || [])
+      .map((id) => getEquipmentItem(id))
+      .filter((item) => item && (item.category !== "weapon" || isWeaponProficient(equipmentClass, item)));
+  }
+
+  function renderClassStartingEquipment() {
+    classStartingEquipmentList.replaceChildren();
+    const characterClass = getCurrentEditorClass();
+    const subclass = getSelectedSubclass();
+    const equipmentClass = getEquipmentClassProfile(characterClass, subclass);
+    const entry = getSelectedClassEquipmentEntry();
+    if (!characterClass || !entry) {
+      const note = document.createElement("p");
+      note.className = "empty-state";
+      note.textContent = "Escolha uma classe para ver as opções de equipamento inicial.";
+      classStartingEquipmentList.append(note);
+      return;
+    }
+    const source = document.createElement("p");
+    source.className = "equipment-proficiency-note";
+    source.textContent = entry.source + (characterClass.id === "artificer"
+      ? " · O Artífice usa a lista de equipamento de Tasha's Cauldron of Everything."
+      : " · Escolha uma opção em cada grupo.");
+    classStartingEquipmentList.append(source);
+    for (const group of entry.groups || []) {
+      const selection = classEquipmentSelections[group.id] || { optionId: "", choiceItemIds: [] };
+      const section = document.createElement("div");
+      section.className = "class-equipment-group";
+      const label = document.createElement("label");
+      label.textContent = group.label;
+      label.htmlFor = "class-equipment-" + group.id;
+      const select = document.createElement("select");
+      select.id = "class-equipment-" + group.id;
+      select.dataset.groupId = group.id;
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Escolha uma alternativa";
+      select.append(placeholder);
+      const allowedOptions = (group.options || []).filter((option) => isClassEquipmentOptionAllowed(option, equipmentClass));
+      for (const option of allowedOptions) {
+        const node = document.createElement("option");
+        node.value = option.id;
+        node.textContent = option.label;
+        select.append(node);
+      }
+      select.value = allowedOptions.some((option) => option.id === selection.optionId) ? selection.optionId : "";
+      select.addEventListener("change", () => {
+        classEquipmentSelections[group.id] = { optionId: select.value, choiceItemIds: [] };
+        syncClassStartingEquipmentDraft();
+        renderEquipmentEditor();
+      });
+      section.append(label, select);
+      const selectedOption = allowedOptions.find((option) => option.id === select.value);
+      if (selectedOption?.choices?.length) {
+        selectedOption.choices.forEach((choice, index) => {
+          const choiceLabel = document.createElement("label");
+          choiceLabel.textContent = choice.label || "Escolha um item";
+          choiceLabel.htmlFor = "class-equipment-" + group.id + "-choice-" + index;
+          const choiceSelect = document.createElement("select");
+          choiceSelect.id = choiceLabel.htmlFor;
+          const empty = document.createElement("option");
+          empty.value = "";
+          empty.textContent = "Selecione o item";
+          choiceSelect.append(empty);
+          const available = getClassEquipmentChoiceOptions(choice, equipmentClass);
+          for (const item of available) {
+            const option = document.createElement("option");
+            option.value = item.id;
+            option.textContent = item.name + " · " + formatItemWeight(item.weight);
+            choiceSelect.append(option);
+          }
+          const currentId = selection.choiceItemIds?.[index] || "";
+          choiceSelect.value = available.some((item) => item.id === currentId) ? currentId : "";
+          choiceSelect.disabled = available.length === 0;
+          choiceSelect.addEventListener("change", () => {
+            const nextSelection = { ...classEquipmentSelections[group.id] };
+            const nextChoices = [...(nextSelection.choiceItemIds || [])];
+            nextChoices[index] = choiceSelect.value;
+            nextSelection.choiceItemIds = nextChoices;
+            classEquipmentSelections[group.id] = nextSelection;
+            syncClassStartingEquipmentDraft();
+            renderEquipmentEditor();
+          });
+          section.append(choiceLabel, choiceSelect);
+          if (!available.length) {
+            const warning = document.createElement("small");
+            warning.className = "result-line error";
+            warning.textContent = "Nenhuma arma dessa lista coincide com as proficiências da classe.";
+            section.append(warning);
+          }
+        });
+      }
+      const preview = document.createElement("small");
+      preview.className = "equipment-choice-preview";
+      preview.textContent = selectedOption
+        ? "Selecionado: " + selectedOption.label
+        : "Ainda não escolhido.";
+      section.append(preview);
+      classStartingEquipmentList.append(section);
+    }
+  }
+
+  function isClassEquipmentSelectionComplete(entry) {
+    return (entry?.groups || []).every((group) => {
+      const selection = classEquipmentSelections[group.id];
+      const option = group.options?.find((item) => item.id === selection?.optionId);
+      if (!option) return false;
+      if (!isClassEquipmentOptionAllowed(option, getEquipmentClassProfile(getCurrentEditorClass(), getSelectedSubclass()))) return false;
+      return (option.choices || []).every((choice, index) => {
+        const chosenId = selection.choiceItemIds?.[index];
+        return getClassEquipmentChoiceOptions(choice, getEquipmentClassProfile(getCurrentEditorClass(), getSelectedSubclass()))
+          .some((item) => item.id === chosenId);
+      });
+    });
+  }
+
+  function syncClassStartingEquipmentDraft() {
+    equipmentDraft = equipmentDraft.filter((item) => item.source !== "class-starting");
+    if (equipmentStartMode.value !== "standard") return;
+    const entry = getSelectedClassEquipmentEntry();
+    if (!entry) return;
+    const equipmentClass = getEquipmentClassProfile(getCurrentEditorClass(), getSelectedSubclass());
+    for (const group of entry.groups || []) {
+      const selection = classEquipmentSelections[group.id];
+      const option = group.options?.find((item) => item.id === selection?.optionId);
+      if (!option || !isClassEquipmentOptionAllowed(option, equipmentClass)) continue;
+      const selectedChoices = [];
+      let choicesComplete = true;
+      for (let index = 0; index < (option.choices || []).length; index += 1) {
+        const choice = option.choices[index];
+        const chosenId = selection.choiceItemIds?.[index];
+        const chosenItem = getClassEquipmentChoiceOptions(choice, equipmentClass).find((item) => item.id === chosenId);
+        if (!chosenItem) { choicesComplete = false; break; }
+        selectedChoices.push({ itemId: chosenItem.id, quantity: Number(choice.quantity || 1) });
+      }
+      if (!choicesComplete) continue;
+      const packageItems = [
+        ...getClassEquipmentOptionItems(option),
+        ...(selectedChoices || [])
+      ];
+      for (const entryItem of packageItems) {
+        const item = getEquipmentItem(entryItem.itemId);
+        if (!item) continue;
+        const added = addEquipmentToInventory({ inventory: equipmentDraft }, item, Number(entryItem.quantity || 1));
+        equipmentDraft = added.inventory.map((inventoryEntry, itemIndex) =>
+          itemIndex === added.inventory.length - 1
+            ? { ...inventoryEntry, source: "class-starting", classEquipmentGroup: group.id }
+            : inventoryEntry
+        );
+        if (entryItem.equipped && ["armor", "shield"].includes(item.category)) {
+          const id = equipmentDraft[equipmentDraft.length - 1].instanceId;
+          equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, id, catalogs.equipment).inventory;
+          equipmentDraft = equipmentDraft.map((inventoryEntry) =>
+            inventoryEntry.instanceId === id ? { ...inventoryEntry, source: "class-starting", classEquipmentGroup: group.id } : inventoryEntry
+          );
+        }
+      }
+    }
+  }
+
   function syncBackgroundEquipmentDraft() {
     const background = getSelectedBackground();
     equipmentDraft = equipmentDraft.filter((entry) => entry.source !== "background");
@@ -3045,6 +3230,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       ? "Proficiências de " + characterClass.name + (subclass ? " / " + subclass.name : "") + ": " + ((equipmentClass.armorProficiencies || []).join(", ") || "nenhuma armadura ou escudo") +
         (characterClass.id === "druid" ? ". O Druida não usa armaduras nem escudos de metal." : ".")
       : "Escolha uma classe para ver quais armaduras e escudos pode usar.";
+    renderClassStartingEquipment();
     renderEquipmentOptions();
     renderEquipmentCatalogPicker();
     renderEquipmentContainers();
