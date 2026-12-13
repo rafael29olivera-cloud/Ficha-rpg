@@ -208,12 +208,12 @@ export function getSpellQuickSummary(spell) {
     : spell.damage ? [spell.damage] : [];
 
   for (const effect of damageEffects) {
-    const formula = String(effect.formula || "").replace(/\\bMOD\\b/gi, "mod. de conjuração");
+    const formula = String(effect.formula || "").replaceAll("MOD", "mod. de conjuração");
     if (formula) parts.push(formula + " de dano " + (effect.type || "mágico"));
   }
 
   if (spell.healing?.formula) {
-    const formula = String(spell.healing.formula).replace(/\\bMOD\\b/gi, "mod. de conjuração");
+    const formula = String(spell.healing.formula).replaceAll("MOD", "mod. de conjuração");
     parts.push(formula + " de cura");
   }
 
