@@ -1418,7 +1418,7 @@ test("o grimório de jogo não duplica gerenciamento e mostra magias por círcul
   assert.doesNotMatch(html, /Gerenciar magias|Adicionar ou preparar magias|game-spell-library-list/);
   assert.match(html, /id="game-spellbook-list"/);
   assert.match(html, /id="game-spell-casting-controls"/);
-  assert.match(app, /heading.textContent = spellLevel === 0 ? "✨ Truques" : "Círculo " + spellLevel/);
+  assert.ok(app.includes('heading.textContent = spellLevel === 0 ? "✨ Truques" : "Círculo " + spellLevel'));
   assert.match(app, /schoolEmoji/);
   assert.match(app, /function renderSpellManagement(character)/);
 });
