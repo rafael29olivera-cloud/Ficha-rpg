@@ -1863,8 +1863,321 @@
       "classId": "sorcerer",
       "subclassId": "wild-magic",
       "level": 1,
-      "description": "A magia pode produzir efeitos imprevisíveis; manipula a sorte ocasionalmente.",
-      "source": "Player's Handbook 2014"
+      "description": "Uma vez por turno, após conjurar uma magia de Feiticeiro de 1º círculo ou superior, o Mestre pode pedir um teste de gatilho d20. Em 1, role na tabela d100. Marés do Caos concede vantagem em um ataque, teste de atributo ou resistência; depois de usada, pode ser recuperada após descanso longo ou quando o Mestre provocar um surto após uma magia.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Gatilho do Mestre · rolagem d20 e, em 1, tabela d100",
+      "resource": {
+        "id": "tides-of-chaos",
+        "name": "Marés do Caos",
+        "availableAt": 1,
+        "maximum": 1,
+        "recovery": "long-rest-or-dm-trigger",
+        "activation": "Sem ação · antes de uma rolagem",
+        "notes": "Após usar, recarrega no descanso longo ou quando o Mestre solicitar um Surto de Magia Selvagem após uma magia de 1º círculo ou superior."
+      },
+      "wildMagicTable": [
+        {
+          "min": 1,
+          "max": 2,
+          "name": "01–02",
+          "description": "No início de cada turno durante 1 minuto, role novamente nesta tabela; ignore este mesmo resultado nas novas rolagens."
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "name": "03–04",
+          "description": "Por 1 minuto, você enxerga criaturas invisíveis que estejam em sua linha de visão."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "name": "05–06",
+          "description": "Um modron controlado pelo Mestre aparece perto de você e desaparece após 1 minuto."
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "name": "07–08",
+          "description": "Você conjura Bola de Fogo de 3º círculo centrada em si mesmo."
+        },
+        {
+          "min": 9,
+          "max": 10,
+          "name": "09–10",
+          "description": "Você conjura Mísseis Mágicos usando um espaço de 5º círculo."
+        },
+        {
+          "min": 11,
+          "max": 12,
+          "name": "11–12",
+          "description": "Sua altura muda em 1d10 polegadas; resultado ímpar diminui e par aumenta."
+        },
+        {
+          "min": 13,
+          "max": 14,
+          "name": "13–14",
+          "description": "Você conjura Confusão centrada em si mesmo."
+        },
+        {
+          "min": 15,
+          "max": 16,
+          "name": "15–16",
+          "description": "Durante 1 minuto, recupera 5 PV no início de cada turno."
+        },
+        {
+          "min": 17,
+          "max": 18,
+          "name": "17–18",
+          "description": "Uma barba de penas aparece; quando espirra, as penas explodem e se espalham."
+        },
+        {
+          "min": 19,
+          "max": 20,
+          "name": "19–20",
+          "description": "Você conjura Graxa centrada em si mesmo."
+        },
+        {
+          "min": 21,
+          "max": 22,
+          "name": "21–22",
+          "description": "Criaturas têm desvantagem no próximo teste de resistência contra a próxima magia sua que exija resistência, dentro de 1 minuto."
+        },
+        {
+          "min": 23,
+          "max": 24,
+          "name": "23–24",
+          "description": "Sua pele fica azul até que Remover Maldição encerre o efeito."
+        },
+        {
+          "min": 25,
+          "max": 26,
+          "name": "25–26",
+          "description": "Um olho aparece na testa; por 1 minuto, você tem vantagem em Percepção baseada em visão."
+        },
+        {
+          "min": 27,
+          "max": 28,
+          "name": "27–28",
+          "description": "Por 1 minuto, magias suas com tempo de 1 ação passam a ser conjuradas como ação bônus."
+        },
+        {
+          "min": 29,
+          "max": 30,
+          "name": "29–30",
+          "description": "Você se teleporta até 18 metros para um espaço desocupado visível."
+        },
+        {
+          "min": 31,
+          "max": 32,
+          "name": "31–32",
+          "description": "Você vai para o Plano Astral até o fim do próximo turno e então retorna ao espaço anterior ou ao mais próximo disponível."
+        },
+        {
+          "min": 33,
+          "max": 34,
+          "name": "33–34",
+          "description": "O dano da próxima magia sua que causar dano dentro de 1 minuto é maximizado."
+        },
+        {
+          "min": 35,
+          "max": 36,
+          "name": "35–36",
+          "description": "Sua idade muda em 1d10 anos; resultado ímpar rejuvenesce (mínimo 1 ano) e par envelhece."
+        },
+        {
+          "min": 37,
+          "max": 38,
+          "name": "37–38",
+          "description": "1d6 flumphs controlados pelo Mestre aparecem ao redor, assustados com você, e desaparecem após 1 minuto."
+        },
+        {
+          "min": 39,
+          "max": 40,
+          "name": "39–40",
+          "description": "Você recupera 2d10 PV."
+        },
+        {
+          "min": 41,
+          "max": 42,
+          "name": "41–42",
+          "description": "Você se transforma em uma planta em vaso até o início do próximo turno: fica incapacitado e vulnerável a todo dano."
+        },
+        {
+          "min": 43,
+          "max": 44,
+          "name": "43–44",
+          "description": "Por 1 minuto, pode se teleportar até 6 metros como ação bônus em cada turno."
+        },
+        {
+          "min": 45,
+          "max": 46,
+          "name": "45–46",
+          "description": "Você conjura Levitação sobre si mesmo."
+        },
+        {
+          "min": 47,
+          "max": 48,
+          "name": "47–48",
+          "description": "Um unicórnio controlado pelo Mestre aparece próximo e desaparece após 1 minuto."
+        },
+        {
+          "min": 49,
+          "max": 50,
+          "name": "49–50",
+          "description": "Por 1 minuto, você não consegue falar; bolhas rosadas saem da sua boca quando tenta."
+        },
+        {
+          "min": 51,
+          "max": 52,
+          "name": "51–52",
+          "description": "Um escudo espectral concede +2 CA e imunidade a Mísseis Mágicos por 1 minuto."
+        },
+        {
+          "min": 53,
+          "max": 54,
+          "name": "53–54",
+          "description": "Você não pode ficar intoxicado por álcool durante 5d6 dias."
+        },
+        {
+          "min": 55,
+          "max": 56,
+          "name": "55–56",
+          "description": "Seu cabelo cai e volta a crescer em até 24 horas."
+        },
+        {
+          "min": 57,
+          "max": 58,
+          "name": "57–58",
+          "description": "Por 1 minuto, objetos inflamáveis que você tocar e que não estejam sendo usados ou carregados por alguém pegam fogo."
+        },
+        {
+          "min": 59,
+          "max": 60,
+          "name": "59–60",
+          "description": "Você recupera o espaço de magia gasto de menor círculo."
+        },
+        {
+          "min": 61,
+          "max": 62,
+          "name": "61–62",
+          "description": "Durante 1 minuto, precisa gritar ao falar."
+        },
+        {
+          "min": 63,
+          "max": 64,
+          "name": "63–64",
+          "description": "Você conjura Névoa sobre si mesmo."
+        },
+        {
+          "min": 65,
+          "max": 66,
+          "name": "65–66",
+          "description": "Até três criaturas escolhidas a até 9 metros sofrem 4d10 de dano elétrico."
+        },
+        {
+          "min": 67,
+          "max": 68,
+          "name": "67–68",
+          "description": "Você fica amedrontado pela criatura mais próxima até o fim do próximo turno."
+        },
+        {
+          "min": 69,
+          "max": 70,
+          "name": "69–70",
+          "description": "Criaturas escolhidas a até 9 metros ficam invisíveis por 1 minuto; o efeito termina para cada uma quando ataca ou conjura magia."
+        },
+        {
+          "min": 71,
+          "max": 72,
+          "name": "71–72",
+          "description": "Você recebe resistência a todos os tipos de dano por 1 minuto."
+        },
+        {
+          "min": 73,
+          "max": 74,
+          "name": "73–74",
+          "description": "Uma criatura aleatória a até 18 metros fica envenenada por 1d4 horas."
+        },
+        {
+          "min": 75,
+          "max": 76,
+          "name": "75–76",
+          "description": "Você emite luz forte num raio de 9 metros por 1 minuto; quem termina o turno a até 1,5 metro fica cego até o fim do próximo turno."
+        },
+        {
+          "min": 77,
+          "max": 78,
+          "name": "77–78",
+          "description": "Você conjura Metamorfose sobre si mesmo; se falhar na resistência, vira uma ovelha durante a magia."
+        },
+        {
+          "min": 79,
+          "max": 80,
+          "name": "79–80",
+          "description": "Borboletas ilusórias e pétalas aparecem no ar a até 3 metros por 1 minuto."
+        },
+        {
+          "min": 81,
+          "max": 82,
+          "name": "81–82",
+          "description": "Você pode realizar uma ação adicional imediatamente."
+        },
+        {
+          "min": 83,
+          "max": 84,
+          "name": "83–84",
+          "description": "Cada criatura a até 9 metros sofre 1d10 de dano necrótico; você recupera PV iguais à soma do dano causado."
+        },
+        {
+          "min": 85,
+          "max": 86,
+          "name": "85–86",
+          "description": "Você conjura Imagem Espelhada sobre si mesmo."
+        },
+        {
+          "min": 87,
+          "max": 88,
+          "name": "87–88",
+          "description": "Uma criatura aleatória a até 18 metros recebe o efeito de Voar."
+        },
+        {
+          "min": 89,
+          "max": 90,
+          "name": "89–90",
+          "description": "Você fica invisível e inaudível por 1 minuto; o efeito termina quando ataca ou conjura magia."
+        },
+        {
+          "min": 91,
+          "max": 92,
+          "name": "91–92",
+          "description": "Se morrer no próximo minuto, retorna à vida como se fosse afetado por Reencarnação."
+        },
+        {
+          "min": 93,
+          "max": 94,
+          "name": "93–94",
+          "description": "Seu tamanho aumenta uma categoria por 1 minuto."
+        },
+        {
+          "min": 95,
+          "max": 96,
+          "name": "95–96",
+          "description": "Você e as criaturas a até 9 metros ficam vulneráveis a dano perfurante por 1 minuto."
+        },
+        {
+          "min": 97,
+          "max": 98,
+          "name": "97–98",
+          "description": "Uma música etérea e suave acompanha você por 1 minuto."
+        },
+        {
+          "min": 99,
+          "max": 100,
+          "name": "99–100",
+          "description": "Você recupera todos os Pontos de Feitiçaria gastos."
+        }
+      ]
     },
     {
       "id": "wild-magic-level-6",
@@ -1873,8 +2186,10 @@
       "classId": "sorcerer",
       "subclassId": "wild-magic",
       "level": 6,
-      "description": "Usa magia selvagem para alterar resultados de criaturas próximas.",
-      "source": "Player's Handbook 2014"
+      "description": "Quando outra criatura visível faz ataque, teste de atributo ou resistência, use sua reação e gaste 2 Pontos de Feitiçaria para rolar 1d4 e somar ou subtrair o resultado da jogada, após o d20 e antes dos efeitos.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Reação · custo de 2 Pontos de Feitiçaria"
     },
     {
       "id": "archfey-level-1",
@@ -4090,23 +4405,27 @@
     },
     {
       "id": "wild-magic-level-14",
-      "name": "Dobra da Sorte",
+      "name": "Caos Controlado",
       "category": "subclass",
       "classId": "sorcerer",
       "subclassId": "wild-magic",
       "level": 14,
-      "description": "Dobra da Sorte: gasta 2 pontos de feitiçaria e usa reação para acrescentar 1d4 como bônus ou penalidade ao teste de outra criatura que veja.",
-      "source": "PHB 2014"
+      "description": "Quando rolar na tabela de Surto de Magia Selvagem, role duas vezes e escolha qual dos dois efeitos acontece.",
+      "source": "PHB 2014",
+      "activationType": "passive",
+      "actionType": "Escolha entre dois resultados da tabela"
     },
     {
       "id": "wild-magic-level-18",
-      "name": "Controle do Caos",
+      "name": "Bombardeio de Magia",
       "category": "subclass",
       "classId": "sorcerer",
       "subclassId": "wild-magic",
       "level": 18,
-      "description": "Controle do Caos: tem maior controle sobre Surto de Magia Selvagem e pode recuperar Marés do Caos por meio de um surto, conforme a característica.",
-      "source": "PHB 2014"
+      "description": "Uma vez por turno, quando um dado de dano de uma magia mostra seu valor máximo, escolha um desses dados, role-o novamente e some o novo resultado ao dano.",
+      "source": "PHB 2014",
+      "activationType": "passive",
+      "actionType": "Uma vez por turno · gatilho ao obter valor máximo em dado de dano"
     },
     {
       "id": "archfey-level-14",
@@ -10526,7 +10845,7 @@
       "level": 3,
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "active",
-      "actionType": "Gatilho sem ação adicional",
+      "actionType": "Ao entrar em Fúria · rolagem 1d8",
       "activation": "Gatilho sem ação adicional",
       "usage": "",
       "recovery": "",
@@ -10536,7 +10855,57 @@
         "uses": "Consulte o texto da característica.",
         "recovery": "Sem recuperação limitada própria"
       },
-      "description": "Ao entrar em Fúria, rola manifestação mágica aleatória."
+      "description": "Ao entrar em Fúria, role 1d8 na tabela de Surto Selvagem. Se um efeito exigir resistência, a CD é 8 + bônus de proficiência + modificador de Constituição.",
+      "wildMagicTable": [
+        {
+          "min": 1,
+          "max": 1,
+          "name": "1",
+          "description": "Criaturas escolhidas a até 9 m fazem resistência de Constituição; quem falha sofre 1d12 necrótico. Você ganha PV temporários iguais a 1d12 + seu nível de bárbaro."
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "name": "2",
+          "description": "Teleporta-se até 9 m para um espaço desocupado visível. Até o fim da Fúria, pode repetir esse teleporte como ação bônus em seus turnos."
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "name": "3",
+          "description": "Um espírito surge próximo de criatura escolhida a até 9 m e explode no fim do turno; criaturas próximas fazem resistência de Destreza ou sofrem 1d6 de força. Até o fim da Fúria, pode invocá-lo novamente como ação bônus."
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "name": "4",
+          "description": "Uma arma que você segura causa dano de força e recebe propriedades Leve e Arremesso (6/18 m). Se sair da sua mão, reaparece nela no fim do turno."
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "name": "5",
+          "description": "Até o fim da Fúria, uma criatura que acerte você com ataque sofre 1d6 de dano de força."
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "name": "6",
+          "description": "Até o fim da Fúria, luzes multicoloridas concedem +1 CA a você e a aliados a até 3 m."
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "name": "7",
+          "description": "Flores e vinhas crescem ao redor; o terreno a até 4,5 m de você é terreno difícil para inimigos até a Fúria terminar."
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "name": "8",
+          "description": "Uma criatura escolhida a até 9 m faz resistência de Constituição ou sofre 1d6 radiante e fica cega até o início do seu próximo turno. Até o fim da Fúria, pode repetir o efeito como ação bônus em seus turnos."
+        }
+      ]
     },
     {
       "id": "wild-magic-barbarian-supp-02",
@@ -10545,12 +10914,12 @@
       "classId": "barbarian",
       "subclassId": "wild-magic-barbarian",
       "level": 3,
-      "description": "Ação detecta magia e itens mágicos próximos ou recupera espaço de magia sob condições.",
+      "description": "Como ação, até o fim do seu próximo turno, percebe a localização de magias e itens mágicos a até 18 m que não estejam atrás de cobertura total; ao perceber magia, identifica sua escola.",
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "active",
       "actionType": "Ação",
       "activation": "Ação",
-      "usage": "Usos por descanso longo",
+      "usage": "Usos iguais ao bônus de proficiência",
       "recovery": "long-rest",
       "documentation": {
         "type": "Ativa",
@@ -10559,35 +10928,44 @@
         "recovery": "long-rest"
       },
       "resource": {
-        "id": "wild-magic-barbarian-supp-02-uses",
+        "id": "magic-awareness",
         "name": "Consciência Mágica",
         "availableAt": 3,
-        "maximum": 1,
+        "maximum": "bônus de proficiência",
         "recovery": "long-rest",
         "activation": "Ação",
-        "notes": "Usos por descanso longo"
+        "notes": "Usos iguais ao bônus de proficiência; recupera no descanso longo."
       }
     },
     {
       "id": "wild-magic-barbarian-supp-03",
-      "name": "Magia Reforçada",
+      "name": "Magia Fortalecedora",
       "category": "subclass",
       "classId": "barbarian",
       "subclassId": "wild-magic-barbarian",
       "level": 6,
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "active",
-      "actionType": "Ação bônus",
+      "actionType": "Ação · toque",
       "activation": "Ação bônus",
-      "usage": "",
-      "recovery": "",
+      "usage": "Usos iguais ao bônus de proficiência",
+      "recovery": "long-rest",
       "documentation": {
         "type": "Ativa",
         "trigger": "Ação bônus",
         "uses": "Consulte o texto da característica.",
         "recovery": "Sem recuperação limitada própria"
       },
-      "description": "Ação bônus transfere energia mágica para beneficiar ataque ou teste de aliado."
+      "description": "Como ação, toque uma criatura (incluindo você) e escolha: por 10 minutos ela soma 1d3 a ataques e testes de atributo; ou role 1d3 para restaurar um espaço de magia gasto daquele círculo ou inferior. Uma criatura só recebe a restauração de espaço uma vez por descanso longo.",
+      "resource": {
+        "id": "bolstering-magic",
+        "name": "Magia Fortalecedora",
+        "availableAt": 6,
+        "maximum": "bônus de proficiência",
+        "recovery": "long-rest",
+        "activation": "Ação · toque",
+        "notes": "Usos iguais ao bônus de proficiência; recupera no descanso longo. A restauração de espaço só pode beneficiar a mesma criatura uma vez por descanso longo."
+      }
     },
     {
       "id": "wild-magic-barbarian-supp-04",
@@ -10596,10 +10974,10 @@
       "classId": "barbarian",
       "subclassId": "wild-magic-barbarian",
       "level": 10,
-      "description": "Reação ativa outro efeito de Surto Selvagem ao sofrer dano ou falhar em resistência.",
+      "description": "Enquanto estiver em Fúria, imediatamente após sofrer dano ou falhar em uma resistência, use sua reação para rolar na tabela de Surto Selvagem e produzir o novo efeito, que substitui o efeito atual.",
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "active",
-      "actionType": "Reação",
+      "actionType": "Reação · após sofrer dano ou falhar em resistência durante Fúria",
       "activation": "Reação",
       "usage": "",
       "recovery": "",
@@ -10617,10 +10995,10 @@
       "classId": "barbarian",
       "subclassId": "wild-magic-barbarian",
       "level": 14,
-      "description": "Pode escolher o resultado do Surto Selvagem em vez de depender inteiramente da rolagem.",
+      "description": "Quando rolar na tabela de Surto Selvagem, role duas vezes e escolha o efeito. Se os dois resultados forem iguais, você pode escolher qualquer efeito da tabela.",
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "passive",
-      "actionType": "Benefício contínuo",
+      "actionType": "Ao rolar a tabela d8 · escolhe entre dois; resultados iguais permitem escolher qualquer um.",
       "activation": "Benefício contínuo",
       "usage": "",
       "recovery": "",
