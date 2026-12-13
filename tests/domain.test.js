@@ -597,3 +597,39 @@ test("interface inclui painel de recursos, traços raciais e opção de ritual c
   assert.match(app, /function renderGameRacialFeatures/);
   assert.match(app, /ritual — não gasta espaço/i);
 });
+
+
+test("características de nível alto não usam descrições genéricas sem efeito", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const generic = features.entries.filter((entry) => /recebe a característica de|será detalhada|serão detalhadas/i.test(entry.description || ""));
+  assert.equal(generic.length, 0);
+  const divination = features.entries.find((entry) => entry.id === "divination-level-14");
+  assert.equal(divination.name, "O Terceiro Olho");
+  assert.match(divination.description, /três d20/);
+});
+
+test("escolhas próprias de subclasses são exibidas como opções estruturadas", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const totem = features.entries.find((entry) => entry.id === "totem-warrior-level-14");
+  const hunter = features.entries.find((entry) => entry.id === "hunter-level-11");
+  const hunterDefense = features.entries.find((entry) => entry.id === "hunter-level-15");
+  assert.deepEqual(totem.choices[0].options.map((option) => option.id), ["bear", "eagle", "wolf"]);
+  assert.deepEqual(hunter.choices[0].options.map((option) => option.id), ["volley", "whirlwind"]);
+  assert.deepEqual(hunterDefense.choices[0].options.map((option) => option.id), ["evasion", "standAgainstTide", "uncannyDodge"]);
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /for \(const feature of subclassFeatures\)/);
+  assert.match(app, /incompleteSubclassFeatureChoice/);
+  assert.match(app, /subclassFeatureChoices: \{ \.\.\.subclassFeatureChoices \}/);
+});
+
+test("descrições de magia mostram concentração, ritual, duração e componentes materiais", async () => {
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const concentrationSpell = spells.entries.find((spell) => spell.concentration);
+  const ritualSpell = spells.entries.find((spell) => spell.ritual);
+  const materialSpell = spells.entries.find((spell) => spell.materialRequired);
+  assert.ok(concentrationSpell.concentrationDuration);
+  assert.ok(ritualSpell.ritualCastingTime);
+  assert.ok(materialSpell.materialComponent);
+  assert.equal(typeof materialSpell.materialConsumed, "boolean");
+  assert.equal(spells.entries.find((spell) => spell.id === "simulacrum").castingTime, "12 horas");
+});
