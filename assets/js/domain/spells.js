@@ -112,6 +112,66 @@ export function getSpellEffectPlans(spell, slotLevel, characterLevel, spellcasti
   return plans;
 }
 
+
+
+/**
+ * Calcula os limites da lista de magias para o modo específico da classe.
+ * "known" usa a quantidade da tabela; "prepared" usa modificador + fração do nível;
+ * "spellbook" mantém separadas a capacidade do livro e a lista preparada.
+ */
+export function getSpellSelectionLimits(rule, character) {
+  if (!rule || !character) return { mode: "none", cantrips: 0, spells: 0, prepared: 0, spellbook: 0, available: false };
+  const level = Math.max(1, Math.min(20, Number(character.level || 1)));
+  const readProgression = (table = {}) => {
+    const levels = Object.keys(table).map(Number).filter(value => value <= level).sort((a, b) => b - a);
+    return levels.length ? Number(table[String(levels[0])]) : 0;
+  };
+  const preparedRule = rule.prepared;
+  let prepared = 0;
+  if (preparedRule) {
+    const score = Number(character.abilityScores?.[preparedRule.ability] ?? 10);
+    const modifier = getAbilityModifier(score);
+    const levelFactor = Number(preparedRule.levelMultiplier ?? 1);
+    const levelDivisor = Math.max(1, Number(preparedRule.levelDivisor ?? 1));
+    prepared = Math.max(Number(preparedRule.minimum ?? 1), modifier + Math.floor(level * levelFactor / levelDivisor));
+  }
+  const cantrips = readProgression(rule.cantripsKnownByLevel);
+  const spells = readProgression(rule.spellsKnownByLevel);
+  const spellbook = rule.spellbook
+    ? Number(rule.spellbook.initial || 0) + Math.max(0, level - 1) * Number(rule.spellbook.spellsPerLevel || 0)
+    : 0;
+  return {
+    mode: rule.mode || "none",
+    cantrips,
+    spells,
+    prepared,
+    spellbook,
+    available: level >= Number(rule.availableAt || 1),
+    changeTiming: rule.changeTiming || "",
+    note: rule.note || ""
+  };
+}
+
+export function getCharacterSpellRule(rules, character) {
+  const subclassId = character?.subclassId;
+  const classId = character?.classId;
+  return (rules || []).find(rule =>
+    rule.id === subclassId && rule.type === "subclass"
+  ) || (rules || []).find(rule =>
+    rule.id === classId && rule.type === "class"
+  ) || null;
+}
+
+export function getCharacterSpellSelection(character) {
+  const selection = character?.spellSelection || {};
+  return {
+    cantripIds: Array.isArray(selection.cantripIds) ? selection.cantripIds : [],
+    knownSpellIds: Array.isArray(selection.knownSpellIds) ? selection.knownSpellIds : [],
+    preparedSpellIds: Array.isArray(selection.preparedSpellIds) ? selection.preparedSpellIds : [],
+    spellbookSpellIds: Array.isArray(selection.spellbookSpellIds) ? selection.spellbookSpellIds : []
+  };
+}
+
 export function getSpellcastingSummary(spell) {
   const parts = [spell?.castingTime, spell?.range, spell?.duration].filter(Boolean);
   if (spell?.concentration) parts.push("concentração");
