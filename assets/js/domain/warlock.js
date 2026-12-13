@@ -36,6 +36,7 @@ export function isWarlockInvocationEligible(invocation, context = {}) {
   const knownIds = new Set(context.knownInvocationIds || []);
 
   if (level < Number(prerequisites.minWarlockLevel || invocation.minWarlockLevel || 2)) return false;
+  if (prerequisites.pactBoon && level < 3) return false;
   if (prerequisites.pactBoon && prerequisites.pactBoon !== pactBoon) return false;
   const requiredSpellIds = prerequisites.requiresSpellIds || invocation.requiresSpellIds || [];
   if (requiredSpellIds.some((id) => !spellIds.has(id))) return false;
