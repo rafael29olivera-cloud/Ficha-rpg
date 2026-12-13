@@ -14301,9 +14301,6 @@
         ],
         "requiresSubclassIds": [
           "hexblade"
-        ],
-        "requiresAnyInvocationIds": [
-          "warlock-invocation-sign-of-ill-omen"
         ]
       }
     },
@@ -14327,9 +14324,6 @@
         ],
         "requiresSubclassIds": [
           "hexblade"
-        ],
-        "requiresAnyInvocationIds": [
-          "warlock-invocation-sign-of-ill-omen"
         ]
       }
     },
