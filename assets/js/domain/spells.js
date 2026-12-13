@@ -41,16 +41,23 @@ export function getMaximumAvailableSpellLevel(character) {
   return maximums.length ? Math.max(...maximums) : 0;
 }
 
-export function getSpellsForCharacter(spells, character) {
+export function getSpellsForCharacter(spells, character, subclassEntry = null) {
   const classId = character?.classId;
   const subclassId = character?.subclassId;
   if (!classId) return [];
   const maxSpellLevel = getMaximumAvailableSpellLevel(character);
+  const alwaysPreparedIds = new Set(
+    (subclassEntry?.alwaysPreparedSpells || [])
+      .filter(entry => Number(character.level || 1) >= Number(entry.level || 1))
+      .flatMap(entry => entry.spellIds || [])
+  );
   return (spells || []).filter((spell) => {
     const belongsToClass = (spell.classes || []).includes(classId);
     const belongsToSubclass = subclassId && (spell.subclasses || []).includes(subclassId);
     const usesWizardList = ["eldritch-knight", "arcane-trickster"].includes(subclassId) && (spell.classes || []).includes("wizard");
-    return (belongsToClass || belongsToSubclass || usesWizardList) && (spell.level === 0 || spell.level <= maxSpellLevel);
+    const alwaysPrepared = alwaysPreparedIds.has(spell.id);
+    return (belongsToClass || belongsToSubclass || usesWizardList || alwaysPrepared) &&
+      (spell.level === 0 || spell.level <= maxSpellLevel);
   });
 }
 
