@@ -1781,7 +1781,15 @@ export async function startApp() {
     const rule = getCharacterSpellRule(catalogs.spellcastingRules, character);
     const limits = getSpellSelectionLimits(rule, character);
     const autoPrepared = new Set(getAlwaysPreparedSpellIds(subclass, character.level));
-    const spells = getSpellsForCharacter(catalogs.spells, character, subclass)
+    const eligibleSpells = getSpellsForCharacter(catalogs.spells, character, subclass);
+    const eligibleSpellIds = new Set(eligibleSpells.map((spell) => spell.id));
+    spellSelectionDraft = {
+      cantripIds: (spellSelectionDraft.cantripIds || []).filter((id) => eligibleSpellIds.has(id)),
+      knownSpellIds: (spellSelectionDraft.knownSpellIds || []).filter((id) => eligibleSpellIds.has(id)),
+      preparedSpellIds: (spellSelectionDraft.preparedSpellIds || []).filter((id) => eligibleSpellIds.has(id)),
+      spellbookSpellIds: (spellSelectionDraft.spellbookSpellIds || []).filter((id) => eligibleSpellIds.has(id))
+    };
+    const spells = eligibleSpells
       .filter((spell) => {
         const search = editorSpellSearch.value.trim().toLocaleLowerCase("pt-BR");
         return !search || spell.name.toLocaleLowerCase("pt-BR").includes(search) ||
