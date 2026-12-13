@@ -1035,7 +1035,7 @@ export async function startApp() {
       const title = document.createElement("strong");
       title.textContent = resource.name;
       const details = document.createElement("p");
-      const parts = [getResourceMaximum(resource, level, { level, abilityScores: getFinalAbilityScores() }), getResourceRecovery(resource, level)];
+      const parts = [getResourceMaximum(resource, level, resourceCharacter), getResourceRecovery(resource, level)];
       if (resource.activation) parts.push(resource.activation);
       if (resource.duration) parts.push(resource.duration);
       details.textContent = parts.join(" · ");
@@ -1100,10 +1100,12 @@ export async function startApp() {
   }
 
   function getResourceStateForCharacter(character, definitions = getCharacterResourceDefinitions(character)) {
-    return {
-      ...buildResourceState(character, definitions, character.resourceState || {}),
-      ...(character.resourceState || {})
-    };
+    const validKeys = new Set(definitions.map((definition) => definition.key));
+    const built = buildResourceState(character, definitions, character.resourceState || {});
+    return Object.fromEntries(
+      Object.entries({ ...built, ...(character.resourceState || {}) })
+        .filter(([key]) => validKeys.has(key))
+    );
   }
 
   function resourceRecoveryText(resource) {
@@ -1534,7 +1536,9 @@ export async function startApp() {
 
   function persistCharacter(nextCharacter) {
     const previous = characters;
-    characters = characters.map((character) => character.id === nextCharacter.id ? nextCharacter : character);
+    const definitions = getCharacterResourceDefinitions(nextCharacter);
+    const prepared = { ...nextCharacter, resourceState: getResourceStateForCharacter(nextCharacter, definitions) };
+    characters = characters.map((character) => character.id === prepared.id ? prepared : character);
     if (!saveCharacters(characters)) {
       characters = previous;
       game.restResult.textContent = "Não foi possível salvar a alteração neste aparelho.";
@@ -1550,7 +1554,9 @@ export async function startApp() {
     const character = findCharacter(selectedCharacterId);
     if (!character) return;
     try {
-      const updated = updater(character);
+      const definitions = getCharacterResourceDefinitions(character);
+      const prepared = { ...character, resourceState: getResourceStateForCharacter(character, definitions) };
+      const updated = updater(prepared);
       if (persistCharacter(updated) && successMessage) {
         game.restResult.textContent = successMessage;
         game.restResult.className = "result-line";
@@ -2293,9 +2299,11 @@ export async function startApp() {
         ? (maxHp !== null ? Math.min(previous.currentHp, maxHp) : previous.currentHp)
         : maxHp
     );
-    const spellSlotsMax = characterClass?.spellcasting?.slotsByCharacterLevel?.[String(level)]
-      || selectedSubclass?.spellcasting?.slotsByCharacterLevel?.[String(level)]
-      || previous?.spellSlots?.max || {};
+    const spellSlotsMax = getSpellSlotsForCharacterLevel(characterClass, selectedSubclass, level);
+    const spellSlotsSpent = Object.fromEntries(Object.entries(spellSlotsMax).map(([slotLevel, maximum]) => [
+      slotLevel,
+      Math.min(Number(previous?.spellSlots?.spent?.[slotLevel] || 0), Number(maximum || 0))
+    ]));
     const character = {
       ...(previous || {}),
       id: previous?.id || createId(),
@@ -2332,12 +2340,15 @@ export async function startApp() {
       },
       spellSlots: {
         max: spellSlotsMax,
-        spent: previous?.spellSlots?.spent || {},
+        spent: spellSlotsSpent,
         recovery: characterClass?.spellcasting?.recovery || selectedSubclass?.spellcasting?.recovery || previous?.spellSlots?.recovery || "long"
       },
+      attackProfile: previous?.attackProfile || { name: "Ataque desarmado", ability: "strength", proficient: true, damageFormula: "1 + MOD", damageType: "contundente" },
+      resourceState: {},
       createdAt: previous?.createdAt || new Date().toISOString(),
-      schemaVersion: 8
+      schemaVersion: 9
     };
+    character.resourceState = buildResourceState(character, getCharacterResourceDefinitions(character), previous?.resourceState || {});
 
     const before = characters;
     if (previous) {
