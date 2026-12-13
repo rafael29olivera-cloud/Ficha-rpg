@@ -375,6 +375,7 @@ export async function startApp() {
   let availableSpellsForCharacter = [];
   let spellCatalogForCharacter = [];
   let spellSelectionDraft = { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
+  let backgroundGoldBonus = 0;
   let activeGameTab = "home";
   let activeEditorStep = "identity";
   const editorSteps = [
@@ -2028,6 +2029,7 @@ export async function startApp() {
     equipmentDraft = [];
     classEquipmentSelections = {};
     spellSelectionDraft = { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
+    backgroundGoldBonus = 0;
     editorSpellSearch.value = "";
     equipmentStartMode.value = "standard";
     startingGoldInput.value = "0";
@@ -2067,6 +2069,7 @@ export async function startApp() {
     equipmentDraft = JSON.parse(JSON.stringify(character.inventory || []));
     classEquipmentSelections = JSON.parse(JSON.stringify(character.classEquipmentSelections || {}));
     equipmentStartMode.value = character.equipmentMode || "standard";
+    backgroundGoldBonus = 0;
     if (equipmentStartMode.value === "standard" && !character.backgroundEquipmentGenerated) syncBackgroundEquipmentDraft();
     startingGoldInput.value = String(character.currency?.gp ?? character.gold ?? character.backgroundStartingGold ?? 0);
     skillSelections = {
@@ -3400,7 +3403,7 @@ export async function startApp() {
         throw new Error("Este item mágico não tem preço de mercado cadastrado. Informe um preço em PO no campo de compra ou adicione-o como item personalizado.");
       }
       purchaseCost = itemPrice * quantity;
-      const balance = Math.max(0, Number(startingGoldInput.value || 0));
+      const balance = Math.max(0, Number(startingGoldInput.value || 0) + backgroundGoldBonus);
       if (purchaseCost > balance) throw new Error("O personagem não tem ouro suficiente para comprar este item.");
     }
     const pricedItem = priceOverride === null ? item : { ...item, priceGp: itemPrice };
@@ -3409,8 +3412,11 @@ export async function startApp() {
       index === added.inventory.length - 1 ? { ...entry, source } : entry
     );
     if (purchaseCost > 0) {
-      const balance = Number(startingGoldInput.value || 0);
-      startingGoldInput.value = String(Math.round((balance - purchaseCost) * 100) / 100);
+      const budgetBalance = Math.max(0, Number(startingGoldInput.value || 0));
+      const spentFromBudget = Math.min(budgetBalance, purchaseCost);
+      const spentFromBackground = Math.max(0, purchaseCost - spentFromBudget);
+      startingGoldInput.value = String(Math.round((budgetBalance - spentFromBudget) * 100) / 100);
+      backgroundGoldBonus = Math.max(0, Math.round((backgroundGoldBonus - spentFromBackground) * 100) / 100);
     }
     renderEquipmentEditor();
   }
@@ -3616,9 +3622,12 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     const background = getSelectedBackground();
     if (equipmentStartMode.value === "gold") {
       startingGoldNote.textContent = characterClass
-        ? "Riqueza inicial de " + characterClass.name + ": " + (characterClass.startingWealth || "fórmula não cadastrada") + " PO. Role os dados ou digite o valor."
+        ? "Orçamento do Mestre ou riqueza inicial de " + characterClass.name + ": " + (characterClass.startingWealth || "fórmula não cadastrada") + " PO. " +
+          (backgroundGoldBonus > 0 ? "Bônus de " + (background?.name || "antecedente") + ": " + formatGold(backgroundGoldBonus) + "." : "O bônus monetário do antecedente será somado ao orçamento quando aplicável.") +
+          " Role os dados ou digite o valor."
         : "Escolha uma classe para ver a fórmula de ouro inicial.";
-      backgroundEquipmentSummary.textContent = "Modo de compra: você não recebe o pacote de equipamento do antecedente; escolha seus itens usando o ouro inicial da classe.";
+      backgroundEquipmentSummary.textContent = "Modo de compra: o pacote de equipamento do antecedente não é recebido; o bônus monetário de " +
+        (background?.name || "antecedente") + " (" + Number(background?.startingGold || 0) + " PO) é somado ao orçamento da campanha.";
     } else {
       if (background && startingGoldInput.value === "") startingGoldInput.value = String(background.startingGold || 0);
       startingGoldNote.textContent = "Modo padrão: o ouro vem do antecedente. O pacote da classe é escolhido acima; o pacote do antecedente é adicionado automaticamente.";
@@ -3648,7 +3657,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       abilityScores: getFinalAbilityScores(),
       size: getSelectedRace()?.size || "Médio",
       inventory: equipmentDraft,
-      currency: { gp: Math.max(0, Number(startingGoldInput.value || 0)) }
+      currency: { gp: Math.max(0, Number(startingGoldInput.value || 0) + backgroundGoldBonus) }
     };
     const carried = calculateCarriedWeight(fakeCharacter, catalogs.equipment);
     const capacity = getCarryingCapacity(fakeCharacter);
@@ -3683,6 +3692,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     const result = rollDice({ count, sides, modifier: 0 });
     const total = result.total * multiplier;
     equipmentStartMode.value = "gold";
+    backgroundGoldBonus = editingCharacterId ? 0 : Number(getSelectedBackground()?.startingGold || 0);
     startingGoldInput.value = String(total);
     updateStartingGoldDisplay();
     startingGoldNote.textContent = characterClass.name + ": [" + result.rolls.join(" + ") + "] × " + multiplier + " = " + total + " PO.";
@@ -4013,6 +4023,9 @@ updateActiveCharacter((active) => ({
     renderSkillChoices();
     if (equipmentStartMode.value === "standard") {
       startingGoldInput.value = String(getSelectedBackground()?.startingGold || 0);
+      backgroundGoldBonus = 0;
+    } else {
+      backgroundGoldBonus = editingCharacterId ? 0 : Number(getSelectedBackground()?.startingGold || 0);
     }
     syncBackgroundEquipmentDraft();
     renderEquipmentEditor();
@@ -4023,6 +4036,9 @@ updateActiveCharacter((active) => ({
     renderEquipmentEditor();
   });
   equipmentStartMode.addEventListener("change", () => {
+    backgroundGoldBonus = equipmentStartMode.value === "gold" && !editingCharacterId
+      ? Number(getSelectedBackground()?.startingGold || 0)
+      : 0;
     startingGoldInput.value = equipmentStartMode.value === "standard"
       ? String(getSelectedBackground()?.startingGold || 0)
       : "0";
@@ -4437,7 +4453,7 @@ updateActiveCharacter((active) => ({
       classStartingEquipmentList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    const startingGold = Number(startingGoldInput.value || 0);
+    const startingGold = Number(startingGoldInput.value || 0) + backgroundGoldBonus;
     if (!Number.isFinite(startingGold) || startingGold < 0 || startingGold > 999999) {
       setEditorStep("equipment", false);
       feedback.textContent = "O ouro inicial precisa ser um valor válido entre 0 e 999999 PO.";
@@ -4526,6 +4542,7 @@ updateActiveCharacter((active) => ({
       classEquipmentGenerated: equipmentStartMode.value === "standard" && Boolean(classEquipmentEntry) && isClassEquipmentSelectionComplete(classEquipmentEntry),
       gold: startingGold,
       currency: { cp: previous?.currency?.cp || 0, sp: previous?.currency?.sp || 0, ep: previous?.currency?.ep || 0, gp: startingGold, pp: previous?.currency?.pp || 0 },
+      backgroundStartingGold: Number(background?.startingGold || 0),
       size: race?.size || race?.sizeCategory || "Medium",
       resourceState: {},
       createdAt: previous?.createdAt || new Date().toISOString(),
