@@ -1948,3 +1948,16 @@ test("modo de jogo oferece rolagens de Surto da Magia Selvagem para Feiticeiro e
   assert.match(app,/Entrou em Fúria · rolar Surto \(d8\)/);
   assert.match(app,/Reação Instável · rolar novo d8/);
 });
+
+
+test("Marés do Caos tem um único contador e pode ser restaurada quando o Mestre pede um surto", async () => {
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const wild = subclasses.entries.find((entry) => entry.id === "wild-magic");
+  const surge = features.entries.find((entry) => entry.id === "wild-magic-level-1");
+  assert.equal(wild.resourcePools.filter((resource) => resource.id === "tides-of-chaos").length,1);
+  assert.equal(surge.resource,undefined);
+  assert.match(app,/Restaurar após Surto pedido pelo Mestre/);
+  assert.match(app,/O Mestre solicitou um Surto de Magia Selvagem\. Marés do Caos foi recuperada\./);
+});
