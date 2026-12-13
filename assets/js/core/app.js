@@ -1178,7 +1178,10 @@ export async function startApp() {
         const cost = chosen.reduce((sum, entry) => sum + entry.level * entry.count, 0);
         if (cost <= 0) throw new Error("Escolha pelo menos um espaço para recuperar.");
         if (cost > budget) throw new Error("A soma dos círculos ultrapassa o limite de " + budget + ".");
-        updateActiveCharacter((active) => restoreSpellSlots(active, chosen, budget, resource.id, 5)       }, "Espaços de magia recuperados: " + chosen.filter((x) => x.count > 0).map((x) => x.count + " de " + x.level + "º").join(", ") + ".");
+        updateActiveCharacter(
+          (active) => restoreSpellSlots(active, chosen, budget, resource.id, 5),
+          "Espaços de magia recuperados: " + chosen.filter((x) => x.count > 0).map((x) => x.count + " de " + x.level + "º").join(", ") + "."
+        );
       } catch (error) {
         game.restResult.textContent = error.message || "Não foi possível recuperar os espaços.";
         game.restResult.className = "result-line error";
