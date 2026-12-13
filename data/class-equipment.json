@@ -1,0 +1,1682 @@
+{
+  "schemaVersion": 1,
+  "catalog": "class-starting-equipment",
+  "system": "D&D 5e 2014",
+  "entries": [
+    {
+      "classId": "barbarian",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "barbarian-weapon-1",
+          "label": "Arma marcial principal",
+          "options": [
+            {
+              "id": "greataxe",
+              "label": "Machado grande",
+              "items": [
+                {
+                  "itemId": "greataxe"
+                }
+              ]
+            },
+            {
+              "id": "any-martial-melee",
+              "label": "Qualquer arma marcial corpo a corpo",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha uma arma marcial",
+                  "itemIds": [
+                    "battleaxe",
+                    "flail",
+                    "glaive",
+                    "greataxe",
+                    "greatsword",
+                    "halberd",
+                    "lance",
+                    "longsword",
+                    "maul",
+                    "morningstar",
+                    "pike",
+                    "rapier",
+                    "scimitar",
+                    "shortsword",
+                    "trident",
+                    "war-pick",
+                    "warhammer",
+                    "whip"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "barbarian-weapon-2",
+          "label": "Segunda arma",
+          "options": [
+            {
+              "id": "two-handaxes",
+              "label": "Duas machadinhas",
+              "items": [
+                {
+                  "itemId": "handaxe",
+                  "quantity": 2
+                }
+              ]
+            },
+            {
+              "id": "any-simple",
+              "label": "Qualquer arma simples",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha uma arma simples",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "javelin",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear",
+                    "dart",
+                    "shortbow",
+                    "sling",
+                    "light-crossbow"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "barbarian-pack",
+          "label": "Pacote de aventura",
+          "options": [
+            {
+              "id": "explorers-pack",
+              "label": "Pacote de explorador",
+              "items": [
+                {
+                  "itemId": "explorers-pack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "barbarian-javelins",
+          "label": "Azagaias",
+          "options": [
+            {
+              "id": "four-javelins",
+              "label": "Quatro azagaias",
+              "items": [
+                {
+                  "itemId": "javelin",
+                  "quantity": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "bard",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "bard-weapon",
+          "label": "Arma",
+          "options": [
+            {
+              "id": "rapier",
+              "label": "Rapieira",
+              "items": [
+                {
+                  "itemId": "rapier"
+                }
+              ]
+            },
+            {
+              "id": "longsword",
+              "label": "Espada longa",
+              "items": [
+                {
+                  "itemId": "longsword"
+                }
+              ]
+            },
+            {
+              "id": "simple",
+              "label": "Qualquer arma simples",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha uma arma simples",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "javelin",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear",
+                    "dart",
+                    "shortbow",
+                    "sling",
+                    "light-crossbow"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bard-pack",
+          "label": "Pacote",
+          "options": [
+            {
+              "id": "diplomat",
+              "label": "Pacote de diplomata",
+              "items": [
+                {
+                  "itemId": "diplomats-pack"
+                }
+              ]
+            },
+            {
+              "id": "entertainer",
+              "label": "Pacote de artista",
+              "items": [
+                {
+                  "itemId": "entertainers-pack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bard-instrument",
+          "label": "Instrumento musical",
+          "options": [
+            {
+              "id": "lute",
+              "label": "Alaúde",
+              "items": [
+                {
+                  "itemId": "musical-instrument-lute"
+                }
+              ]
+            },
+            {
+              "id": "any-instrument",
+              "label": "Qualquer instrumento",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha um instrumento",
+                  "itemIds": [
+                    "bagpipes",
+                    "musical-instrument-flute",
+                    "musical-instrument-drum",
+                    "musical-instrument-lute",
+                    "pan-flute",
+                    "shawm"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bard-armor",
+          "label": "Armadura e arma adicional",
+          "options": [
+            {
+              "id": "leather-dagger",
+              "label": "Armadura de couro e adaga",
+              "items": [
+                {
+                  "itemId": "leather-armor",
+                  "equipped": true
+                },
+                {
+                  "itemId": "dagger"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "cleric",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "cleric-weapon",
+          "label": "Arma",
+          "options": [
+            {
+              "id": "mace",
+              "label": "Maça",
+              "items": [
+                {
+                  "itemId": "mace"
+                }
+              ]
+            },
+            {
+              "id": "warhammer",
+              "label": "Martelo de guerra (se proficiente)",
+              "items": [
+                {
+                  "itemId": "warhammer"
+                }
+              ],
+              "requiresWeaponProficiency": true
+            }
+          ]
+        },
+        {
+          "id": "cleric-armor",
+          "label": "Armadura",
+          "options": [
+            {
+              "id": "scale",
+              "label": "Cota de escamas",
+              "items": [
+                {
+                  "itemId": "scale-mail",
+                  "equipped": true
+                }
+              ]
+            },
+            {
+              "id": "leather",
+              "label": "Armadura de couro",
+              "items": [
+                {
+                  "itemId": "leather-armor",
+                  "equipped": true
+                }
+              ]
+            },
+            {
+              "id": "chain",
+              "label": "Cota de malha (se proficiente)",
+              "items": [
+                {
+                  "itemId": "chain-mail",
+                  "equipped": true
+                }
+              ],
+              "requiresArmorProficiency": true
+            }
+          ]
+        },
+        {
+          "id": "cleric-ranged",
+          "label": "Arma à distância ou simples",
+          "options": [
+            {
+              "id": "crossbow",
+              "label": "Besta leve e 20 virotes",
+              "items": [
+                {
+                  "itemId": "light-crossbow"
+                },
+                {
+                  "itemId": "crossbow-bolts-20"
+                }
+              ]
+            },
+            {
+              "id": "simple",
+              "label": "Qualquer arma simples",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha uma arma simples",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "javelin",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear",
+                    "dart",
+                    "shortbow",
+                    "sling",
+                    "light-crossbow"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cleric-pack",
+          "label": "Pacote",
+          "options": [
+            {
+              "id": "priest",
+              "label": "Pacote de sacerdote",
+              "items": [
+                {
+                  "itemId": "priest-pack"
+                }
+              ]
+            },
+            {
+              "id": "explorer",
+              "label": "Pacote de explorador",
+              "items": [
+                {
+                  "itemId": "explorers-pack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cleric-shield",
+          "label": "Escudo e símbolo",
+          "options": [
+            {
+              "id": "shield-holy-symbol",
+              "label": "Escudo e símbolo sagrado",
+              "items": [
+                {
+                  "itemId": "shield",
+                  "equipped": true
+                },
+                {
+                  "itemId": "holy-symbol"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "druid",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "druid-shield-weapon",
+          "label": "Escudo ou arma",
+          "options": [
+            {
+              "id": "wooden-shield",
+              "label": "Escudo de madeira",
+              "items": [
+                {
+                  "itemId": "wooden-shield",
+                  "equipped": true
+                }
+              ]
+            },
+            {
+              "id": "simple",
+              "label": "Qualquer arma simples",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha uma arma simples",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "javelin",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear",
+                    "dart",
+                    "shortbow",
+                    "sling",
+                    "light-crossbow"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "druid-melee",
+          "label": "Arma corpo a corpo",
+          "options": [
+            {
+              "id": "scimitar",
+              "label": "Cimitarra",
+              "items": [
+                {
+                  "itemId": "scimitar"
+                }
+              ]
+            },
+            {
+              "id": "simple-melee",
+              "label": "Qualquer arma simples corpo a corpo",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha uma arma",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "druid-fixed",
+          "label": "Equipamento",
+          "options": [
+            {
+              "id": "leather-pack-focus",
+              "label": "Armadura de couro, pacote de explorador e foco druídico",
+              "items": [
+                {
+                  "itemId": "leather-armor",
+                  "equipped": true
+                },
+                {
+                  "itemId": "explorers-pack"
+                },
+                {
+                  "itemId": "druidic-focus"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "fighter",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "fighter-armor",
+          "label": "Armadura e opção de arco",
+          "options": [
+            {
+              "id": "chain-mail",
+              "label": "Cota de malha",
+              "items": [
+                {
+                  "itemId": "chain-mail",
+                  "equipped": true
+                }
+              ]
+            },
+            {
+              "id": "leather-longbow",
+              "label": "Armadura de couro, arco longo e 20 flechas",
+              "items": [
+                {
+                  "itemId": "leather-armor",
+                  "equipped": true
+                },
+                {
+                  "itemId": "longbow"
+                },
+                {
+                  "itemId": "arrows-20"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fighter-weapons",
+          "label": "Armas",
+          "options": [
+            {
+              "id": "martial-shield",
+              "label": "Uma arma marcial e um escudo",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha a arma marcial",
+                  "itemIds": [
+                    "battleaxe",
+                    "flail",
+                    "glaive",
+                    "greataxe",
+                    "greatsword",
+                    "halberd",
+                    "lance",
+                    "longsword",
+                    "maul",
+                    "morningstar",
+                    "pike",
+                    "rapier",
+                    "scimitar",
+                    "shortsword",
+                    "trident",
+                    "war-pick",
+                    "warhammer",
+                    "whip"
+                  ],
+                  "quantity": 1
+                }
+              ],
+              "extraItems": [
+                {
+                  "itemId": "shield",
+                  "equipped": true
+                }
+              ]
+            },
+            {
+              "id": "two-martial",
+              "label": "Duas armas marciais",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Primeira arma",
+                  "itemIds": [
+                    "battleaxe",
+                    "flail",
+                    "glaive",
+                    "greataxe",
+                    "greatsword",
+                    "halberd",
+                    "lance",
+                    "longsword",
+                    "maul",
+                    "morningstar",
+                    "pike",
+                    "rapier",
+                    "scimitar",
+                    "shortsword",
+                    "trident",
+                    "war-pick",
+                    "warhammer",
+                    "whip"
+                  ],
+                  "quantity": 1
+                },
+                {
+                  "label": "Segunda arma",
+                  "itemIds": [
+                    "battleaxe",
+                    "flail",
+                    "glaive",
+                    "greataxe",
+                    "greatsword",
+                    "halberd",
+                    "lance",
+                    "longsword",
+                    "maul",
+                    "morningstar",
+                    "pike",
+                    "rapier",
+                    "scimitar",
+                    "shortsword",
+                    "trident",
+                    "war-pick",
+                    "warhammer",
+                    "whip"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fighter-ranged",
+          "label": "Arma adicional",
+          "options": [
+            {
+              "id": "crossbow",
+              "label": "Besta leve e 20 virotes",
+              "items": [
+                {
+                  "itemId": "light-crossbow"
+                },
+                {
+                  "itemId": "crossbow-bolts-20"
+                }
+              ]
+            },
+            {
+              "id": "handaxes",
+              "label": "Duas machadinhas",
+              "items": [
+                {
+                  "itemId": "handaxe",
+                  "quantity": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fighter-pack",
+          "label": "Pacote",
+          "options": [
+            {
+              "id": "dungeoneer",
+              "label": "Pacote de explorador de masmorras",
+              "items": [
+                {
+                  "itemId": "dungeoneers-pack"
+                }
+              ]
+            },
+            {
+              "id": "explorer",
+              "label": "Pacote de explorador",
+              "items": [
+                {
+                  "itemId": "explorers-pack"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "monk",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "monk-weapon",
+          "label": "Arma",
+          "options": [
+            {
+              "id": "shortsword",
+              "label": "Espada curta",
+              "items": [
+                {
+                  "itemId": "shortsword"
+                }
+              ]
+            },
+            {
+              "id": "simple",
+              "label": "Qualquer arma simples",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha uma arma simples",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "javelin",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear",
+                    "dart",
+                    "shortbow",
+                    "sling",
+                    "light-crossbow"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "monk-pack",
+          "label": "Pacote",
+          "options": [
+            {
+              "id": "dungeoneer",
+              "label": "Pacote de explorador de masmorras",
+              "items": [
+                {
+                  "itemId": "dungeoneers-pack"
+                }
+              ]
+            },
+            {
+              "id": "explorer",
+              "label": "Pacote de explorador",
+              "items": [
+                {
+                  "itemId": "explorers-pack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "monk-darts",
+          "label": "Dardos",
+          "options": [
+            {
+              "id": "darts",
+              "label": "Dez dardos",
+              "items": [
+                {
+                  "itemId": "dart",
+                  "quantity": 10
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "paladin",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "paladin-weapons",
+          "label": "Armas",
+          "options": [
+            {
+              "id": "martial-shield",
+              "label": "Uma arma marcial e um escudo",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha a arma marcial",
+                  "itemIds": [
+                    "battleaxe",
+                    "flail",
+                    "glaive",
+                    "greataxe",
+                    "greatsword",
+                    "halberd",
+                    "lance",
+                    "longsword",
+                    "maul",
+                    "morningstar",
+                    "pike",
+                    "rapier",
+                    "scimitar",
+                    "shortsword",
+                    "trident",
+                    "war-pick",
+                    "warhammer",
+                    "whip"
+                  ],
+                  "quantity": 1
+                }
+              ],
+              "extraItems": [
+                {
+                  "itemId": "shield",
+                  "equipped": true
+                }
+              ]
+            },
+            {
+              "id": "two-martial",
+              "label": "Duas armas marciais",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Primeira arma",
+                  "itemIds": [
+                    "battleaxe",
+                    "flail",
+                    "glaive",
+                    "greataxe",
+                    "greatsword",
+                    "halberd",
+                    "lance",
+                    "longsword",
+                    "maul",
+                    "morningstar",
+                    "pike",
+                    "rapier",
+                    "scimitar",
+                    "shortsword",
+                    "trident",
+                    "war-pick",
+                    "warhammer",
+                    "whip"
+                  ],
+                  "quantity": 1
+                },
+                {
+                  "label": "Segunda arma",
+                  "itemIds": [
+                    "battleaxe",
+                    "flail",
+                    "glaive",
+                    "greataxe",
+                    "greatsword",
+                    "halberd",
+                    "lance",
+                    "longsword",
+                    "maul",
+                    "morningstar",
+                    "pike",
+                    "rapier",
+                    "scimitar",
+                    "shortsword",
+                    "trident",
+                    "war-pick",
+                    "warhammer",
+                    "whip"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "paladin-javelins",
+          "label": "Arma adicional",
+          "options": [
+            {
+              "id": "javelins",
+              "label": "Cinco azagaias",
+              "items": [
+                {
+                  "itemId": "javelin",
+                  "quantity": 5
+                }
+              ]
+            },
+            {
+              "id": "simple-melee",
+              "label": "Qualquer arma simples corpo a corpo",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha uma arma",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "paladin-pack",
+          "label": "Pacote",
+          "options": [
+            {
+              "id": "priest",
+              "label": "Pacote de sacerdote",
+              "items": [
+                {
+                  "itemId": "priest-pack"
+                }
+              ]
+            },
+            {
+              "id": "explorer",
+              "label": "Pacote de explorador",
+              "items": [
+                {
+                  "itemId": "explorers-pack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "paladin-fixed",
+          "label": "Armadura e símbolo",
+          "options": [
+            {
+              "id": "chain-holy-symbol",
+              "label": "Cota de malha e símbolo sagrado",
+              "items": [
+                {
+                  "itemId": "chain-mail",
+                  "equipped": true
+                },
+                {
+                  "itemId": "holy-symbol"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "ranger",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "ranger-armor",
+          "label": "Armadura",
+          "options": [
+            {
+              "id": "scale",
+              "label": "Cota de escamas",
+              "items": [
+                {
+                  "itemId": "scale-mail",
+                  "equipped": true
+                }
+              ]
+            },
+            {
+              "id": "leather",
+              "label": "Armadura de couro",
+              "items": [
+                {
+                  "itemId": "leather-armor",
+                  "equipped": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ranger-melee",
+          "label": "Armas corpo a corpo",
+          "options": [
+            {
+              "id": "shortswords",
+              "label": "Duas espadas curtas",
+              "items": [
+                {
+                  "itemId": "shortsword",
+                  "quantity": 2
+                }
+              ]
+            },
+            {
+              "id": "two-simple-melee",
+              "label": "Duas armas simples corpo a corpo",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Primeira arma",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear"
+                  ],
+                  "quantity": 1
+                },
+                {
+                  "label": "Segunda arma",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ranger-pack",
+          "label": "Pacote",
+          "options": [
+            {
+              "id": "dungeoneer",
+              "label": "Pacote de explorador de masmorras",
+              "items": [
+                {
+                  "itemId": "dungeoneers-pack"
+                }
+              ]
+            },
+            {
+              "id": "explorer",
+              "label": "Pacote de explorador",
+              "items": [
+                {
+                  "itemId": "explorers-pack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ranger-bow",
+          "label": "Arco e munição",
+          "options": [
+            {
+              "id": "longbow",
+              "label": "Arco longo e 20 flechas",
+              "items": [
+                {
+                  "itemId": "longbow"
+                },
+                {
+                  "itemId": "arrows-20"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "rogue",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "rogue-weapon",
+          "label": "Arma",
+          "options": [
+            {
+              "id": "rapier",
+              "label": "Rapieira",
+              "items": [
+                {
+                  "itemId": "rapier"
+                }
+              ]
+            },
+            {
+              "id": "shortsword",
+              "label": "Espada curta",
+              "items": [
+                {
+                  "itemId": "shortsword"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rogue-ranged",
+          "label": "Arma à distância ou curta",
+          "options": [
+            {
+              "id": "shortbow",
+              "label": "Arco curto e 20 flechas",
+              "items": [
+                {
+                  "itemId": "shortbow"
+                },
+                {
+                  "itemId": "arrows-20"
+                }
+              ]
+            },
+            {
+              "id": "shortsword",
+              "label": "Espada curta",
+              "items": [
+                {
+                  "itemId": "shortsword"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rogue-pack",
+          "label": "Pacote",
+          "options": [
+            {
+              "id": "burglar",
+              "label": "Pacote de arrombador",
+              "items": [
+                {
+                  "itemId": "burglar-pack"
+                }
+              ]
+            },
+            {
+              "id": "dungeoneer",
+              "label": "Pacote de explorador de masmorras",
+              "items": [
+                {
+                  "itemId": "dungeoneers-pack"
+                }
+              ]
+            },
+            {
+              "id": "explorer",
+              "label": "Pacote de explorador",
+              "items": [
+                {
+                  "itemId": "explorers-pack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rogue-fixed",
+          "label": "Armadura, adagas e ferramentas",
+          "options": [
+            {
+              "id": "leather-daggers-tools",
+              "label": "Armadura de couro, duas adagas e ferramentas de ladrão",
+              "items": [
+                {
+                  "itemId": "leather-armor",
+                  "equipped": true
+                },
+                {
+                  "itemId": "dagger",
+                  "quantity": 2
+                },
+                {
+                  "itemId": "thieves-tools"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "sorcerer",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "sorcerer-weapon",
+          "label": "Arma",
+          "options": [
+            {
+              "id": "crossbow",
+              "label": "Besta leve e 20 virotes",
+              "items": [
+                {
+                  "itemId": "light-crossbow"
+                },
+                {
+                  "itemId": "crossbow-bolts-20"
+                }
+              ]
+            },
+            {
+              "id": "simple",
+              "label": "Qualquer arma simples",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha uma arma simples",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "javelin",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear",
+                    "dart",
+                    "shortbow",
+                    "sling",
+                    "light-crossbow"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sorcerer-focus",
+          "label": "Foco",
+          "options": [
+            {
+              "id": "component-pouch",
+              "label": "Bolsa de componentes",
+              "items": [
+                {
+                  "itemId": "component-pouch"
+                }
+              ]
+            },
+            {
+              "id": "arcane-focus",
+              "label": "Foco arcano",
+              "items": [
+                {
+                  "itemId": "arcane-focus"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sorcerer-pack",
+          "label": "Pacote",
+          "options": [
+            {
+              "id": "dungeoneer",
+              "label": "Pacote de explorador de masmorras",
+              "items": [
+                {
+                  "itemId": "dungeoneers-pack"
+                }
+              ]
+            },
+            {
+              "id": "explorer",
+              "label": "Pacote de explorador",
+              "items": [
+                {
+                  "itemId": "explorers-pack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sorcerer-daggers",
+          "label": "Adagas",
+          "options": [
+            {
+              "id": "two-daggers",
+              "label": "Duas adagas",
+              "items": [
+                {
+                  "itemId": "dagger",
+                  "quantity": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "warlock",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "warlock-weapon",
+          "label": "Arma",
+          "options": [
+            {
+              "id": "crossbow",
+              "label": "Besta leve e 20 virotes",
+              "items": [
+                {
+                  "itemId": "light-crossbow"
+                },
+                {
+                  "itemId": "crossbow-bolts-20"
+                }
+              ]
+            },
+            {
+              "id": "simple",
+              "label": "Qualquer arma simples",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Escolha uma arma simples",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "javelin",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear",
+                    "dart",
+                    "shortbow",
+                    "sling",
+                    "light-crossbow"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "warlock-focus",
+          "label": "Foco",
+          "options": [
+            {
+              "id": "component-pouch",
+              "label": "Bolsa de componentes",
+              "items": [
+                {
+                  "itemId": "component-pouch"
+                }
+              ]
+            },
+            {
+              "id": "arcane-focus",
+              "label": "Foco arcano",
+              "items": [
+                {
+                  "itemId": "arcane-focus"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "warlock-pack",
+          "label": "Pacote",
+          "options": [
+            {
+              "id": "scholar",
+              "label": "Pacote de estudioso",
+              "items": [
+                {
+                  "itemId": "scholars-pack"
+                }
+              ]
+            },
+            {
+              "id": "dungeoneer",
+              "label": "Pacote de explorador de masmorras",
+              "items": [
+                {
+                  "itemId": "dungeoneers-pack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "warlock-fixed",
+          "label": "Armadura e armas",
+          "options": [
+            {
+              "id": "leather-weapon-daggers",
+              "label": "Armadura de couro, uma arma simples e duas adagas",
+              "items": [
+                {
+                  "itemId": "leather-armor",
+                  "equipped": true
+                }
+              ],
+              "extraItems": [
+                {
+                  "itemId": "dagger",
+                  "quantity": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "wizard",
+      "source": "Player's Handbook 2014",
+      "groups": [
+        {
+          "id": "wizard-weapon",
+          "label": "Arma",
+          "options": [
+            {
+              "id": "quarterstaff",
+              "label": "Bordão",
+              "items": [
+                {
+                  "itemId": "quarterstaff"
+                }
+              ]
+            },
+            {
+              "id": "dagger",
+              "label": "Adaga",
+              "items": [
+                {
+                  "itemId": "dagger"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wizard-focus",
+          "label": "Foco",
+          "options": [
+            {
+              "id": "component-pouch",
+              "label": "Bolsa de componentes",
+              "items": [
+                {
+                  "itemId": "component-pouch"
+                }
+              ]
+            },
+            {
+              "id": "arcane-focus",
+              "label": "Foco arcano",
+              "items": [
+                {
+                  "itemId": "arcane-focus"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wizard-pack",
+          "label": "Pacote",
+          "options": [
+            {
+              "id": "scholar",
+              "label": "Pacote de estudioso",
+              "items": [
+                {
+                  "itemId": "scholars-pack"
+                }
+              ]
+            },
+            {
+              "id": "explorer",
+              "label": "Pacote de explorador",
+              "items": [
+                {
+                  "itemId": "explorers-pack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wizard-spellbook",
+          "label": "Livro de magias",
+          "options": [
+            {
+              "id": "spellbook",
+              "label": "Livro de magias",
+              "items": [
+                {
+                  "itemId": "spellbook"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "classId": "artificer",
+      "source": "Tasha's Cauldron of Everything 2020",
+      "groups": [
+        {
+          "id": "artificer-weapons",
+          "label": "Duas armas simples",
+          "options": [
+            {
+              "id": "two-simple",
+              "label": "Escolha duas armas simples",
+              "items": [],
+              "choices": [
+                {
+                  "label": "Primeira arma",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "javelin",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear",
+                    "dart",
+                    "shortbow",
+                    "sling",
+                    "light-crossbow"
+                  ],
+                  "quantity": 1
+                },
+                {
+                  "label": "Segunda arma",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "javelin",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear",
+                    "dart",
+                    "shortbow",
+                    "sling",
+                    "light-crossbow"
+                  ],
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "artificer-crossbow",
+          "label": "Besta e virotes",
+          "options": [
+            {
+              "id": "crossbow",
+              "label": "Besta leve e 20 virotes",
+              "items": [
+                {
+                  "itemId": "light-crossbow"
+                },
+                {
+                  "itemId": "crossbow-bolts-20"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "artificer-armor",
+          "label": "Armadura",
+          "options": [
+            {
+              "id": "studded",
+              "label": "Armadura de couro batido",
+              "items": [
+                {
+                  "itemId": "studded-leather-armor",
+                  "equipped": true
+                }
+              ]
+            },
+            {
+              "id": "scale",
+              "label": "Cota de escamas",
+              "items": [
+                {
+                  "itemId": "scale-mail",
+                  "equipped": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "artificer-tools-pack",
+          "label": "Ferramentas e pacote",
+          "options": [
+            {
+              "id": "tools-pack",
+              "label": "Ferramentas de ladrão e pacote de explorador de masmorras",
+              "items": [
+                {
+                  "itemId": "thieves-tools"
+                },
+                {
+                  "itemId": "dungeoneers-pack"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
