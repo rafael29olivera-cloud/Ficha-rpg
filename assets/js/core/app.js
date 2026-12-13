@@ -15,6 +15,8 @@ import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spen
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
 import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../domain/warlock.js";
+import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
+import { rollWildMagicD20, rollWildMagicTable } from "../domain/wild-magic.js";
 
 const CLASS_PRESENTATION = {
   barbarian: { emoji: "🪓", description: "Entra em fúria para resistir a golpes e desferir ataques poderosos." },
@@ -1361,6 +1363,93 @@ export async function startApp() {
             select.value = savedIds[index] || "";
           });
           refreshOptions();
+        }
+      }
+    }
+    if (characterClass?.id === "sorcerer") {
+      const milestones = getMetamagicMilestones(characterClass, level);
+      for (const milestone of milestones) {
+        const unlockedLevel = milestone.unlockedAtLevel;
+        const saved = advancementChoices[unlockedLevel] || {};
+        const savedIds = Array.isArray(saved.metamagicIds) ? [...saved.metamagicIds] : [];
+        const priorIds = getKnownMetamagicIds(advancementChoices, unlockedLevel);
+        const card = document.createElement("article");
+        card.className = "feature-choice-card metamagic-choice-card";
+        const title = document.createElement("h4");
+        title.textContent = "Nível " + unlockedLevel + " · Metamagia";
+        const note = document.createElement("p");
+        note.className = "field-hint";
+        card.append(title, note);
+        const selects = [];
+        const details = [];
+        const refresh = () => {
+          const currentIds = selects.map(select => select.value).filter(Boolean);
+          selects.forEach((select,index) => {
+            const current = select.value;
+            const taken = [...priorIds,...currentIds.filter((id,pos)=>pos!==index)];
+            select.replaceChildren();
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = "Selecione uma opção de Metamagia";
+            select.append(placeholder);
+            for (const optionData of milestone.options || []) {
+              if (taken.includes(optionData.id)) continue;
+              const option = document.createElement("option");
+              option.value = optionData.id;
+              option.textContent = optionData.name + " · " +
+                (typeof optionData.cost === "number" ? optionData.cost + " PF" : optionData.cost) +
+                (optionData.source?.startsWith("Tasha") ? " · Tasha" : "");
+              select.append(option);
+            }
+            const selected = (milestone.options || []).find(option => option.id === current);
+            if (selected && ![...select.options].some(option => option.value === current)) {
+              const option = document.createElement("option");
+              option.value = selected.id;
+              option.textContent = selected.name + " · já selecionada";
+              option.disabled = true;
+              select.append(option);
+            }
+            select.value = current && [...select.options].some(option=>option.value===current) ? current : "";
+            const data = (milestone.options || []).find(option=>option.id===select.value);
+            details[index].textContent = data
+              ? data.description + " · Custo: " + (typeof data.cost==="number" ? data.cost+" Pontos de Feitiçaria" : data.cost) +
+                (data.canCombine ? " · Pode ser combinada com outra Metamagia." : "") +
+                " · Fonte: " + data.source
+              : "Escolha uma opção para consultar seu efeito e custo.";
+          });
+          const chosen = selects.filter(select=>select.value).length;
+          note.textContent = "Escolha " + milestone.count + " opção(ões) nova(s) · " + chosen + "/" + milestone.count +
+            " escolhida(s). Não é possível escolher a mesma Metamagia duas vezes.";
+        };
+        for(let index=0;index<milestone.count;index++){
+          const field=document.createElement("div");
+          field.className="field metamagic-choice-slot";
+          const label=document.createElement("label");
+          label.textContent="Metamagia "+(index+1);
+          const select=document.createElement("select");
+          select.required=true;
+          const detail=document.createElement("p");
+          detail.className="field-hint";
+          selects.push(select);details.push(detail);
+          select.addEventListener("change",()=>{
+            const ids=selects.map(item=>item.value).filter(Boolean);
+            if(new Set(ids).size!==ids.length){
+              select.value="";
+              refresh();
+              return;
+            }
+            const current=advancementChoices[unlockedLevel]||{};
+            advancementChoices[unlockedLevel]={...current,metamagicIds:ids};
+            refresh();
+          });
+          field.append(label,select,detail);
+          card.append(field);
+        }
+        classFeatureChoiceList.append(card);
+        refresh();
+        if(savedIds.length){
+          selects.forEach((select,index)=>select.value=savedIds[index]||"");
+          refresh();
         }
       }
     }
@@ -3203,6 +3292,54 @@ export async function startApp() {
       card.append(title, description);
       game.featureList.append(card);
     }
+    if (characterClass?.id === "sorcerer") {
+      const selectedIds = character.metamagicIds || getKnownMetamagicIds(character.advancementChoices || {});
+      const availableOptions = getMetamagicMilestones(characterClass, level).flatMap(milestone => milestone.options || []);
+      for (const id of selectedIds) {
+        const optionData = availableOptions.find(option => option.id === id);
+        if (!optionData) continue;
+        const card = document.createElement("article");
+        card.className = "resource-rule-card feature-library-card metamagic-game-card";
+        const title = document.createElement("strong");
+        title.textContent = "Metamagia · " + optionData.name;
+        const description = document.createElement("p");
+        description.textContent = optionData.description;
+        const cost = document.createElement("small");
+        cost.className = "resource-rule-note";
+        cost.textContent = "Custo: " + (typeof optionData.cost === "number" ? optionData.cost + " Ponto(s) de Feitiçaria" : optionData.cost);
+        card.append(title,description,cost);
+        const button = document.createElement("button");
+        button.type="button";
+        button.className="button button-secondary";
+        const isTwinned = optionData.id === "twinned-spell";
+        let costInput = null;
+        if(isTwinned){
+          costInput=document.createElement("input");
+          costInput.type="number";costInput.min="1";costInput.max="9";costInput.value="1";
+          costInput.setAttribute("aria-label","Custo em Pontos de Feitiçaria, conforme o círculo da magia");
+          card.append(costInput);
+        }
+        const updateButton=()=>{
+          const amount=isTwinned?Number(costInput.value):Number(optionData.cost);
+          button.textContent=Number.isInteger(amount)&&amount>0?"Usar Metamagia · gastar "+amount+" PF":"Informe o custo";
+          button.disabled=!Number.isInteger(amount)||amount<1||amount>Number(character.level||1);
+        };
+        if(costInput)costInput.addEventListener("input",updateButton);
+        updateButton();
+        button.addEventListener("click",()=>{
+          const amount=isTwinned?Number(costInput.value):Number(optionData.cost);
+          if(!Number.isInteger(amount)||amount<1) return;
+          updateActiveCharacter(prepared=>{
+            const definitions=getCharacterResourceDefinitions(prepared);
+            const resource=definitions.find(item=>item.resource.id==="sorcery-points");
+            if(!resource)throw new Error("Pontos de Feitiçaria não encontrados.");
+            return spendResource(prepared,resource.key,amount,definitions);
+          },"Metamagia "+optionData.name+" ativada; "+amount+" ponto(s) de feitiçaria gasto(s). Aplique o efeito à magia que está conjurando.");
+        });
+        card.append(button);
+        game.featureList.append(card);
+      }
+    }
   }
 
   function renderGameRacialFeatures(character) {
@@ -4812,6 +4949,10 @@ updateActiveCharacter((active) => ({
         })
       : { valid: true, errors: [] };
     const incompleteInvocationChoice = invocationValidation.valid ? null : invocationValidation.errors[0];
+    const metamagicValidation = characterClass?.id === "sorcerer"
+      ? validateMetamagicSelections(characterClass, level, advancementChoices)
+      : { valid:true, errors:[] };
+    const incompleteMetamagicChoice = metamagicValidation.valid ? null : metamagicValidation.errors[0];
     const incompleteSubclassFeatureChoice = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features)
       .flatMap((feature) => (feature.choices || []).map((choice) => ({ feature, choice })))
       .find(({ feature, choice }) => (choice.availableFromLevel || choice.level || feature.level || 1) <= level && choice.required !== false && !subclassFeatureChoices[feature.id + ":" + choice.id]);
@@ -4926,6 +5067,17 @@ updateActiveCharacter((active) => ({
       feedback.textContent = `Escolha uma opção para ${incompleteClassChoice.name} (nível ${incompleteClassChoice.unlockedAtLevel}).`;
       feedback.className = "feedback error";
       classFeatureChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteMetamagicChoice) {
+      setEditorStep("class", false);
+      feedback.textContent = incompleteMetamagicChoice.type === "count"
+        ? "No nível " + incompleteMetamagicChoice.level + ", escolha exatamente " + incompleteMetamagicChoice.expected + " opção(ões) de Metamagia."
+        : incompleteMetamagicChoice.type === "duplicate"
+          ? "Cada opção de Metamagia só pode ser escolhida uma vez."
+          : "Uma opção de Metamagia selecionada não existe no catálogo.";
+      feedback.className = "feedback error";
+      classFeatureChoiceList.scrollIntoView({ behavior:"smooth", block:"center" });
       return;
     }
     if (incompleteInvocationChoice) {
@@ -5068,6 +5220,10 @@ updateActiveCharacter((active) => ({
       invocationIds: characterClass?.id === "warlock"
         ? getWarlockInvocationMilestones(characterClass, level)
           .flatMap((milestone) => advancementChoices[milestone.unlockedAtLevel]?.invocationIds || [])
+        : [],
+      metamagicIds: characterClass?.id === "sorcerer"
+        ? getMetamagicMilestones(characterClass, level)
+          .flatMap((milestone) => advancementChoices[milestone.unlockedAtLevel]?.metamagicIds || [])
         : [],
       subclassFeatureChoices: { ...subclassFeatureChoices },
       backgroundId: background?.id || "",
