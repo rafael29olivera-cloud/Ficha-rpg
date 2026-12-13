@@ -147,6 +147,7 @@ export async function startApp() {
   let editingCharacterId = null;
   let racialAllocations = {};
   let advancementChoices = {};
+  let subclassFeatureChoices = {};
   let skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
   let raceFeatureChoices = {};
   let availableSpellsForCharacter = [];
@@ -766,16 +767,14 @@ export async function startApp() {
 
   function renderClassFeatureChoices(characterClass, level) {
     classFeatureChoiceList.replaceChildren();
-    const choices = getAvailableClassChoices(characterClass, level)
-      .filter((choice) => choice.type === "feature-choice");
-    for (const choice of choices) {
+    const classChoices = getAvailableClassChoices(characterClass, level).filter((choice) => choice.type === "feature-choice");
+    for (const choice of classChoices) {
       const unlockedLevel = choice.unlockedAtLevel;
       const saved = advancementChoices[unlockedLevel] || {};
-      const selections = saved.featureChoices || {};
       const card = document.createElement("article");
       card.className = "feature-choice-card";
       const title = document.createElement("h4");
-      title.textContent = `Nível ${unlockedLevel} · ${choice.name}`;
+      title.textContent = "Nível " + unlockedLevel + " · " + choice.name;
       const field = document.createElement("div");
       field.className = "field";
       const label = document.createElement("label");
@@ -785,34 +784,78 @@ export async function startApp() {
       placeholder.value = "";
       placeholder.textContent = "Selecione uma opção";
       select.append(placeholder);
-      for (const optionEntry of choice.options || []) {
+      for (const item of choice.options || []) {
         const option = document.createElement("option");
-        option.value = optionEntry.id;
-        option.textContent = optionEntry.name;
+        option.value = item.id;
+        option.textContent = item.name;
         select.append(option);
       }
-      select.value = selections[choice.id] || "";
+      select.value = saved.featureChoices?.[choice.id] || "";
       select.required = choice.required !== false;
-      select.addEventListener("change", () => {
-        const current = advancementChoices[unlockedLevel] || {};
-        advancementChoices[unlockedLevel] = {
-          ...current,
-          featureChoices: { ...(current.featureChoices || {}), [choice.id]: select.value }
-        };
-        const selectedOption = (choice.options || []).find((option) => option.id === select.value);
-        description.textContent = selectedOption?.description || "Escolha a opção que seu personagem recebeu nesta característica.";
-      });
-      field.append(label, select);
-      card.append(title, field);
       const description = document.createElement("p");
       description.className = "field-hint";
-      const selectedOption = (choice.options || []).find((option) => option.id === select.value);
-      description.textContent = selectedOption?.description || "Escolha a opção que seu personagem recebeu nesta característica.";
-      card.append(description);
+      const updateDescription = () => {
+        const selected = (choice.options || []).find((item) => item.id === select.value);
+        description.textContent = selected?.description || "Escolha a opção que seu personagem recebeu nesta característica.";
+      };
+      select.addEventListener("change", () => {
+        const current = advancementChoices[unlockedLevel] || {};
+        advancementChoices[unlockedLevel] = { ...current, featureChoices: { ...(current.featureChoices || {}), [choice.id]: select.value } };
+        updateDescription();
+      });
+      field.append(label, select);
+      card.append(title, field, description);
+      updateDescription();
       classFeatureChoiceList.append(card);
     }
+    const selectedSubclass = catalogs.subclasses.find((entry) => entry.id === subclassSelect.value && entry.classId === characterClass?.id);
+    const subclassFeatures = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features);
+    for (const feature of subclassFeatures) {
+      for (const choice of feature.choices || []) {
+        const unlockLevel = choice.availableFromLevel || choice.level || feature.level || 1;
+        if (unlockLevel > level) continue;
+        const key = feature.id + ":" + choice.id;
+        const card = document.createElement("article");
+        card.className = "feature-choice-card";
+        const title = document.createElement("h4");
+        title.textContent = "Nível " + feature.level + " · " + feature.name;
+        const detail = document.createElement("p");
+        detail.className = "field-hint";
+        detail.textContent = feature.description || "";
+        const field = document.createElement("div");
+        field.className = "field";
+        const label = document.createElement("label");
+        label.textContent = choice.label || choice.name || "Escolha uma opção";
+        const select = document.createElement("select");
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Selecione uma opção";
+        select.append(placeholder);
+        for (const item of choice.options || []) {
+          const option = document.createElement("option");
+          option.value = item.id;
+          option.textContent = item.name;
+          select.append(option);
+        }
+        select.value = subclassFeatureChoices[key] || "";
+        select.required = choice.required !== false;
+        const selectedDetail = document.createElement("p");
+        selectedDetail.className = "field-hint";
+        const updateSelectedDetail = () => {
+          const selected = (choice.options || []).find((item) => item.id === select.value);
+          selectedDetail.textContent = selected?.description || "Selecione a opção recebida nesta característica.";
+        };
+        select.addEventListener("change", () => {
+          subclassFeatureChoices[key] = select.value;
+          updateSelectedDetail();
+        });
+        field.append(label, select);
+        card.append(title, detail, field, selectedDetail);
+        updateSelectedDetail();
+        classFeatureChoiceList.append(card);
+      }
+    }
   }
-
   function renderASIChoices(characterClass, level) {
     asiChoiceList.replaceChildren();
     const choices = getAvailableClassChoices(characterClass, level)
@@ -1090,6 +1133,7 @@ export async function startApp() {
     racialModeSelect.value = "tasha";
     racialAllocations = {};
     advancementChoices = {};
+    subclassFeatureChoices = {};
     skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
     raceFeatureChoices = {};
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
@@ -1129,6 +1173,7 @@ export async function startApp() {
       subclassTools: JSON.parse(JSON.stringify(character.skillSelections?.subclassTools || {}))
     };
     raceFeatureChoices = { ...(character.raceFeatureChoices || {}) };
+    subclassFeatureChoices = { ...(character.subclassFeatureChoices || {}) };
     advancementChoices = JSON.parse(JSON.stringify(character.advancementChoices || {}));
     subclassSelect.value = "";
     renderClassProgression(false);
@@ -1691,6 +1736,7 @@ export async function startApp() {
   classSelect.addEventListener("change", () => {
     subclassSelect.value = "";
     advancementChoices = {};
+    subclassFeatureChoices = {};
     skillSelections.classSkills = [];
     skillSelections.expertise = {};
     skillSelections.subclassSkills = {};
@@ -1794,6 +1840,9 @@ export async function startApp() {
     const incompleteClassChoice = getAvailableClassChoices(characterClass, level).find((choice) =>
       choice.type === "feature-choice" && choice.required !== false && !advancementChoices[choice.unlockedAtLevel]?.featureChoices?.[choice.id]
     );
+    const incompleteSubclassFeatureChoice = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features)
+      .flatMap((feature) => (feature.choices || []).map((choice) => ({ feature, choice })))
+      .find(({ feature, choice }) => (choice.availableFromLevel || choice.level || feature.level || 1) <= level && choice.required !== false && !subclassFeatureChoices[feature.id + ":" + choice.id]);
     const incompleteExpertise = (characterClass?.expertiseChoices || []).find((milestone) =>
       milestone.level <= level && (skillSelections.expertise?.[milestone.id] || []).length !== milestone.count
     );
@@ -1899,6 +1948,12 @@ export async function startApp() {
       racialFeaturePanel.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+    if (incompleteSubclassFeatureChoice) {
+      feedback.textContent = "Complete a escolha da característica " + incompleteSubclassFeatureChoice.feature.name + " antes de salvar.";
+      feedback.className = "feedback error";
+      classFeatureChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     if (incompleteASI) {
       feedback.textContent = `Complete a escolha de aumento de atributo ou talento liberada no nível ${incompleteASI.unlockedAtLevel}.`;
       feedback.className = "feedback error";
@@ -1968,6 +2023,7 @@ export async function startApp() {
       raceId: race?.id || "",
       raceName: race?.name || "",
       raceFeatureChoices: { ...raceFeatureChoices },
+      subclassFeatureChoices: { ...subclassFeatureChoices },
       backgroundId: background?.id || "",
       backgroundName: background?.name || "",
       skillSelections: JSON.parse(JSON.stringify(skillSelections)),
