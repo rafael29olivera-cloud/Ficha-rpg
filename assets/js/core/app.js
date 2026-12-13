@@ -1843,9 +1843,9 @@ export async function startApp() {
 
   function renderCharacterSkillBonuses(character) {
     game.skillList.replaceChildren();
-    const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
-    const characterSubclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId && entry.classId === character.classId);
-    const bonusProficiencies = characterSubclass?.bonusProficiencies || {};
+    const characterClass = getSelectedCharacterClass(character);
+    const subclass = getSelectedCharacterSubclass(character);
+    const bonusProficiencies = subclass?.bonusProficiencies || {};
     const armor = [...(characterClass?.armorProficiencies || []), ...(bonusProficiencies.armor || [])];
     const weapons = [...(characterClass?.weaponProficiencies || []), ...(bonusProficiencies.weapons || [])];
     const tools = [...(characterClass?.toolProficiencies || []), ...(bonusProficiencies.tools || [])];
@@ -1857,7 +1857,6 @@ export async function startApp() {
     const racialSkills = catalogs.features
       .filter((feature) => featureIds.has(feature.id))
       .flatMap((feature) => feature.effects?.skillProficiencies || []);
-    const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId && entry.classId === character.classId);
     const subclassSkillChoices = (subclass?.skillChoices || []).filter((choice) => (choice.level || 1) <= Number(character.level));
     const subclassSkills = subclassSkillChoices.flatMap((choice) => character.skillSelections?.subclassSkills?.[choice.id] || []);
     const proficient = new Set([
@@ -1875,10 +1874,10 @@ export async function startApp() {
     ]);
     const savingThrows = (characterClass?.savingThrowProficiencyLabels || characterClass?.savingThrowProficiencies || []).join(" e ");
     game.proficiencySummary.textContent = [
-      `Testes de resistência: ${savingThrows || "não cadastrados"}`,
-      `Armaduras e escudos: ${armor.join(", ") || "nenhum"}`,
-      `Armas: ${weapons.join(", ") || "nenhuma"}`,
-      `Ferramentas: ${tools.join(", ") || "nenhuma"}`
+      "Testes de resistência: " + (savingThrows || "não cadastrados"),
+      "Armaduras e escudos: " + (armor.join(", ") || "nenhum"),
+      "Armas: " + (weapons.join(", ") || "nenhuma"),
+      "Ferramentas: " + (tools.join(", ") || "nenhuma")
     ].join(" · ");
     const level = Number(character.level);
     const proficiencyBonus = Number.isInteger(character.proficiencyBonus)
@@ -1891,8 +1890,10 @@ export async function startApp() {
       const isProficient = proficient.has(skill.id);
       const isExpert = expertise.has(skill.id);
       const total = abilityModifier + (isExpert ? proficiencyBonus * 2 : isProficient ? proficiencyBonus : 0);
-      const card = document.createElement("div");
-      card.className = "skill-bonus-card";
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "skill-bonus-card skill-roll-button";
+      card.title = "Rolar teste de " + skill.name;
       const name = document.createElement("strong");
       name.textContent = skill.name;
       const ability = document.createElement("small");
@@ -1904,10 +1905,22 @@ export async function startApp() {
       status.textContent = isExpert ? "Especialização" : isProficient ? "Proficiência" : "Sem proficiência";
       status.className = isExpert ? "skill-status expert" : isProficient ? "skill-status proficient" : "skill-status";
       card.append(name, ability, bonus, status);
+      card.addEventListener("click", () => {
+        const dc = getCheckDC();
+        if (Number.isNaN(dc)) {
+          game.checkResult.textContent = "Informe uma CD inteira entre 0 e 100 ou deixe o campo vazio.";
+          game.checkResult.className = "result-line error";
+          return;
+        }
+        const result = rollD20Test({ modifier: total, mode: getRollMode(), dc });
+        game.checkResult.textContent = formatTestResult("Teste de " + skill.name, result) +
+          (isExpert ? " (Especialização)" : isProficient ? " (Proficiência)" : "");
+        game.checkResult.className = "result-line";
+        game.diceResult.textContent = game.checkResult.textContent;
+      });
       game.skillList.append(card);
     }
   }
-
 
   function renderGameRacialFeatures(character) {
     game.racialFeatureList.replaceChildren();
@@ -1979,10 +1992,9 @@ export async function startApp() {
     const backgroundSummary = character.backgroundName ? ` · ${character.backgroundName}` : "";
     game.summary.textContent = `Nível ${character.level} · ${ancestry} · ${classSummary}${backgroundSummary}`;
     renderCharacterSkillBonuses(character);
+    renderAbilityTestControls(character);
     renderGameRacialFeatures(character);
-    const gameClass = catalogs.classes.find(entry => entry.id === character.classId);
-    const gameSubclass = catalogs.subclasses.find(entry => entry.id === character.subclassId && entry.classId === character.classId);
-    renderResourcePoolSummary(game.resourceList, gameClass, gameSubclass, Number(character.level), character);
+    renderResourceTracker(character);
     game.currentHp.textContent = Number.isInteger(character.currentHp) ? String(character.currentHp) : "—";
     game.maxHp.textContent = Number.isInteger(character.maxHp) ? String(character.maxHp) : "PV máx. não definido";
     game.hpInput.value = Number.isInteger(character.currentHp) ? String(character.currentHp) : "";
