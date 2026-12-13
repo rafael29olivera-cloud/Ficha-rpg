@@ -289,6 +289,29 @@
                     </select>
                   </div>
                   <div class="field">
+                    <label for="custom-equipment-slot">Espaço de equipamento</label>
+                    <select id="custom-equipment-slot">
+                      <option value="">Não equipável</option>
+                      <option value="weapon">Arma</option>
+                      <option value="cloak">Capa</option>
+                      <option value="ring">Anel</option>
+                      <option value="amulet">Amuleto</option>
+                      <option value="head">Cabeça</option>
+                      <option value="hands">Mãos</option>
+                      <option value="feet">Pés</option>
+                      <option value="belt">Cintura</option>
+                      <option value="body">Corpo</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="custom-equipment-ac-bonus">Bônus de CA (opcional)</label>
+                    <input id="custom-equipment-ac-bonus" type="number" min="0" max="10" value="0">
+                  </div>
+                  <label class="ritual-toggle">
+                    <input id="custom-equipment-attunement" type="checkbox">
+                    <span>Exige sintonização</span>
+                  </label>
+                  <div class="field">
                     <label for="custom-equipment-weight">Peso (lb)</label>
                     <input id="custom-equipment-weight" type="number" min="0" max="9999" step="0.1" value="0">
                   </div>
