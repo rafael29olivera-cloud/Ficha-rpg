@@ -50,26 +50,50 @@ export function getCarryingCapacity(character) {
 }
 
 export function getContainerLoad(inventoryEntry, inventory = [], catalog = []) {
-  const contents = (inventory || []).filter((entry) => entry.containerId === inventoryEntry?.instanceId);
-  const weight = contents.reduce((sum, entry) =>
-    sum + Math.max(0, Number(entry.weight || itemForInventory(entry, catalog)?.weight || 0)) * Math.max(0, Number(entry.quantity || 1)), 0
-  );
-  const volume = contents.reduce((sum, entry) =>
-    sum + Math.max(0, Number(entry.volumeFt3 || itemForInventory(entry, catalog)?.volumeFt3 || 0)) * Math.max(0, Number(entry.quantity || 1)), 0
-  );
-  return { weight, volume, itemCount: contents.reduce((sum, entry) => sum + Math.max(0, Number(entry.quantity || 1)), 0) };
+  const getNested = (parentId, ancestry = new Set()) => {
+    if (ancestry.has(parentId)) return { weight: 0, volume: 0, itemCount: 0 };
+    const nextAncestry = new Set(ancestry);
+    nextAncestry.add(parentId);
+    const contents = inventory.filter((entry) => entry.containerId === parentId);
+    return contents.reduce((total, entry) => {
+      const item = itemForInventory(entry, catalog);
+      const quantity = Math.max(0, Number(entry.quantity || 1));
+      const ownWeight = Math.max(0, Number(entry.weight ?? item?.weight ?? 0)) * quantity;
+      const ownVolume = Math.max(0, Number(entry.volumeFt3 ?? item?.volumeFt3 ?? 0)) * quantity;
+      const nested = (entry.containerCapacityLb || item?.containerCapacityLb) &&
+        (entry.containerWeightMode || item?.containerWeightMode) !== "fixed"
+        ? getNested(entry.instanceId, nextAncestry)
+        : { weight: 0, volume: 0, itemCount: 0 };
+      return {
+        weight: total.weight + ownWeight + nested.weight,
+        volume: total.volume + ownVolume + nested.volume,
+        itemCount: total.itemCount + quantity + nested.itemCount
+      };
+    }, { weight: 0, volume: 0, itemCount: 0 });
+  };
+  return getNested(inventoryEntry?.instanceId);
 }
 
 export function calculateCarriedWeight(character, catalog = []) {
   const inventory = character?.inventory || [];
-  const fixedContainers = new Set(inventory
+  const fixedContainerIds = new Set(inventory
     .filter((entry) => {
       const item = itemForInventory(entry, catalog);
       return item?.containerWeightMode === "fixed" || entry.containerWeightMode === "fixed";
     })
     .map((entry) => entry.instanceId));
+  const isInsideFixedContainer = (entry) => {
+    let parentId = entry.containerId;
+    const visited = new Set();
+    while (parentId && !visited.has(parentId)) {
+      if (fixedContainerIds.has(parentId)) return true;
+      visited.add(parentId);
+      parentId = inventory.find((candidate) => candidate.instanceId === parentId)?.containerId || null;
+    }
+    return false;
+  };
   const itemWeight = inventory.reduce((sum, entry) => {
-    if (entry.containerId && fixedContainers.has(entry.containerId)) return sum;
+    if (isInsideFixedContainer(entry)) return sum;
     const item = itemForInventory(entry, catalog);
     const weight = Math.max(0, Number(entry.weight ?? item?.weight ?? 0));
     const quantity = Math.max(0, Number(entry.quantity || 1));
@@ -205,16 +229,19 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999) throw new RangeError("A quantidade deve ser um inteiro entre 1 e 999.");
   const inventory = [...(character.inventory || [])];
   const instanceId = "item-" + Math.random().toString(36).slice(2, 11);
-  if (containerId) {
-    const container = inventory.find((entry) => entry.instanceId === containerId);
-    if (!container) throw new Error("O recipiente selecionado não existe no inventário.");
-    const capacity = Number(container.containerCapacityLb || itemForInventory(container)?.containerCapacityLb || 0);
-    const currentLoad = getContainerLoad(container, inventory, []);
-    const addedWeight = Number(item.weight || 0) * quantity;
-    if (capacity > 0 && currentLoad.weight + addedWeight > capacity) {
-      throw new Error("Esse recipiente não comporta esse peso.");
+  if (containerId && !inventory.some((entry) => entry.instanceId === containerId)) {
+    throw new Error("O recipiente selecionado não existe no inventário.");
+  }
+  if (containerId && item.containerWeightMode === "fixed") {
+    let parentId = containerId;
+    while (parentId) {
+      const parent = inventory.find((entry) => entry.instanceId === parentId);
+      const parentItem = itemForInventory(parent, []);
+      if (parentItem?.containerWeightMode === "fixed") {
+        throw new Error("Não é possível colocar uma Bolsa de Armazenamento dentro de outra dimensão extradimensional.");
+      }
+      parentId = parent?.containerId || null;
     }
-    if (item.containerCapacityLb) throw new Error("Não é possível colocar um recipiente dentro de outro recipiente.");
   }
   inventory.push({
     instanceId,
@@ -248,6 +275,21 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
     damage: item.damage || "",
     damageType: item.damageType || ""
   });
+  if (containerId) {
+    let parentId = containerId;
+    const visited = new Set();
+    while (parentId && !visited.has(parentId)) {
+      visited.add(parentId);
+      const parent = inventory.find((entry) => entry.instanceId === parentId);
+      const parentItem = itemForInventory(parent, []);
+      const capacity = Number(parent?.containerCapacityLb || parentItem?.containerCapacityLb || 0);
+      const volumeCapacity = Number(parent?.containerCapacityCuFt || parentItem?.containerCapacityCuFt || 0);
+      const load = getContainerLoad(parent, inventory, []);
+      if (capacity > 0 && load.weight > capacity) throw new Error("Esse recipiente não comporta esse peso.");
+      if (volumeCapacity > 0 && load.volume > volumeCapacity) throw new Error("Esse recipiente não comporta esse volume.");
+      parentId = parent?.containerId || null;
+    }
+  }
   return { ...character, inventory };
 }
 
