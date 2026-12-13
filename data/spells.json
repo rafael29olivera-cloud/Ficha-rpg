@@ -13505,7 +13505,8 @@
         "ranger"
       ],
       "subclasses": [
-        "lore"
+        "lore",
+        "totem-warrior"
       ],
       "castingTime": "1 ação",
       "range": "Pessoal",
