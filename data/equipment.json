@@ -1332,6 +1332,327 @@
       "priceGp": 0.1,
       "rarity": "mundane",
       "source": "D&D 5e 2014"
+    },
+    {
+      "id": "dart",
+      "name": "Dardo",
+      "category": "weapon",
+      "weaponGroup": "simple",
+      "weight": 0.25,
+      "priceGp": 0.05,
+      "damage": "1d4",
+      "damageType": "perfurante",
+      "properties": [
+        "acuidade",
+        "arremesso"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "sickle",
+      "name": "Foice",
+      "category": "weapon",
+      "weaponGroup": "simple",
+      "weight": 2,
+      "priceGp": 1,
+      "damage": "1d4",
+      "damageType": "cortante",
+      "properties": [
+        "leve"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "spear",
+      "name": "Lança",
+      "category": "weapon",
+      "weaponGroup": "simple",
+      "weight": 3,
+      "priceGp": 1,
+      "damage": "1d6",
+      "damageType": "perfurante",
+      "properties": [
+        "arremesso",
+        "versátil"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "light-hammer",
+      "name": "Martelo leve",
+      "category": "weapon",
+      "weaponGroup": "simple",
+      "weight": 2,
+      "priceGp": 2,
+      "damage": "1d4",
+      "damageType": "contundente",
+      "properties": [
+        "leve",
+        "arremesso"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "greatclub",
+      "name": "Clava grande",
+      "category": "weapon",
+      "weaponGroup": "simple",
+      "weight": 10,
+      "priceGp": 0.2,
+      "damage": "1d8",
+      "damageType": "contundente",
+      "properties": [
+        "duas mãos"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "sling",
+      "name": "Funda",
+      "category": "weapon",
+      "weaponGroup": "simple",
+      "weight": 0,
+      "priceGp": 0.1,
+      "damage": "1d4",
+      "damageType": "contundente",
+      "properties": [
+        "munição"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "hand-crossbow",
+      "name": "Besta de mão",
+      "category": "weapon",
+      "weaponGroup": "simple",
+      "weight": 3,
+      "priceGp": 75,
+      "damage": "1d6",
+      "damageType": "perfurante",
+      "properties": [
+        "munição",
+        "leve",
+        "recarga"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "scimitar",
+      "name": "Cimitarra",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 3,
+      "priceGp": 25,
+      "damage": "1d6",
+      "damageType": "cortante",
+      "properties": [
+        "acuidade",
+        "leve"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "battleaxe",
+      "name": "Machado de batalha",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 4,
+      "priceGp": 10,
+      "damage": "1d8",
+      "damageType": "cortante",
+      "properties": [
+        "versátil"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "flail",
+      "name": "Mangual",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 2,
+      "priceGp": 10,
+      "damage": "1d8",
+      "damageType": "contundente",
+      "properties": [],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "glaive",
+      "name": "Glaive",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 6,
+      "priceGp": 20,
+      "damage": "1d10",
+      "damageType": "cortante",
+      "properties": [
+        "pesada",
+        "alcance",
+        "duas mãos"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "greatsword",
+      "name": "Espada grande",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 6,
+      "priceGp": 50,
+      "damage": "2d6",
+      "damageType": "cortante",
+      "properties": [
+        "pesada",
+        "duas mãos"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "halberd",
+      "name": "Alabarda",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 6,
+      "priceGp": 20,
+      "damage": "1d10",
+      "damageType": "cortante",
+      "properties": [
+        "pesada",
+        "alcance",
+        "duas mãos"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "lance",
+      "name": "Lança de cavalaria",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 6,
+      "priceGp": 10,
+      "damage": "1d12",
+      "damageType": "perfurante",
+      "properties": [
+        "alcance",
+        "especial"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "maul",
+      "name": "Malho",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 10,
+      "priceGp": 10,
+      "damage": "2d6",
+      "damageType": "contundente",
+      "properties": [
+        "pesada",
+        "duas mãos"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "morningstar",
+      "name": "Estrela da manhã",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 4,
+      "priceGp": 15,
+      "damage": "1d8",
+      "damageType": "perfurante",
+      "properties": [],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "pike",
+      "name": "Pique",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 18,
+      "priceGp": 5,
+      "damage": "1d10",
+      "damageType": "perfurante",
+      "properties": [
+        "pesada",
+        "alcance",
+        "duas mãos"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "trident",
+      "name": "Tridente",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 4,
+      "priceGp": 5,
+      "damage": "1d6",
+      "damageType": "perfurante",
+      "properties": [
+        "arremesso",
+        "versátil"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "war-pick",
+      "name": "Picareta de guerra",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 2,
+      "priceGp": 5,
+      "damage": "1d8",
+      "damageType": "perfurante",
+      "properties": [],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "whip",
+      "name": "Chicote",
+      "category": "weapon",
+      "weaponGroup": "martial",
+      "weight": 3,
+      "priceGp": 2,
+      "damage": "1d4",
+      "damageType": "cortante",
+      "properties": [
+        "acuidade",
+        "alcance"
+      ],
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "entertainers-pack",
+      "name": "Pacote de artista",
+      "category": "pack",
+      "weight": 39,
+      "priceGp": 40,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "description": "Mochila, colchonete, duas roupas para apresentação, cinco velas, cinco dias de rações, odre e kit de disfarce."
     }
   ]
 }
