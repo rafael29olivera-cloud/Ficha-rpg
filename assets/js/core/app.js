@@ -12,7 +12,7 @@ import {
 import { rollDice } from "../domain/dice.js";
 import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
-import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection } from "../domain/spells.js";
+import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory } from "../domain/equipment.js";
 
 function createId() {
@@ -104,6 +104,11 @@ export async function startApp() {
   const addCustomEquipmentButton = document.querySelector("#add-custom-equipment");
   const equipmentDraftSummary = document.querySelector("#equipment-draft-summary");
   const equipmentDraftList = document.querySelector("#equipment-draft-list");
+  const equipmentPreviewACValue = document.querySelector("#equipment-preview-ac");
+  const equipmentPreviewACFormula = document.querySelector("#equipment-preview-ac-formula");
+  const equipmentPreviewACWarnings = document.querySelector("#equipment-preview-ac-warnings");
+  const equipmentPreviewWeight = document.querySelector("#equipment-preview-weight");
+  const equipmentPreviewCapacity = document.querySelector("#equipment-preview-capacity");
 
   const abilityInputs = Object.fromEntries(ABILITIES.map(({ id }) => [id, document.querySelector(`#ability-${id}`)]));
   const modifierOutputs = Object.fromEntries(ABILITIES.map(({ id }) => [id, document.querySelector(`#modifier-${id}`)]));
@@ -174,6 +179,7 @@ export async function startApp() {
     spellcastingStats: document.querySelector("#game-spellcasting-stats"),
     spellSelectionSummary: document.querySelector("#game-spell-selection-summary"),
     spellLibrarySearch: document.querySelector("#game-spell-library-search"),
+    spellLibraryLevelFilter: document.querySelector("#game-spell-library-level-filter"),
     spellLibraryList: document.querySelector("#game-spell-library-list"),
     spellbookList: document.querySelector("#game-spellbook-list"),
     quickDice: document.querySelector("#game-quick-dice"),
@@ -204,6 +210,19 @@ export async function startApp() {
 
   const gameTabButtons = [...document.querySelectorAll("[data-game-tab]")];
   const gameTabPanels = [...document.querySelectorAll("[data-game-panel]")];
+  const spellViewButtons = [...document.querySelectorAll("[data-spell-view]")];
+  const spellViewPanels = [...document.querySelectorAll("[data-spell-view-panel]")];
+  let activeSpellView = "manage";
+
+  function setSpellView(view) {
+    activeSpellView = view === "cast" ? "cast" : "manage";
+    for (const panel of spellViewPanels) panel.hidden = panel.dataset.spellViewPanel !== activeSpellView;
+    for (const button of spellViewButtons) {
+      const selected = button.dataset.spellView === activeSpellView;
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    }
+  }
 
   function setGameTab(tab) {
     activeGameTab = tab;
@@ -228,7 +247,8 @@ export async function startApp() {
     backgroundEquipmentSummary, classStartingEquipmentList, startingArmorSelect, startingShieldSelect, addStartingArmorButton, addStartingShieldButton,
     equipmentCategoryFilter, equipmentRarityFilter, equipmentSearch, equipmentItemSelect, equipmentItemQuantity, equipmentItemPriceOverride,
     equipmentContainerSelect, addEquipmentButton, customEquipmentName, customEquipmentRarity, customEquipmentWeight, customEquipmentVolume,
-    customEquipmentSlot, customEquipmentACBonus, customEquipmentAttunement, customEquipmentPrice, addCustomEquipmentButton, equipmentDraftSummary, equipmentDraftList
+    customEquipmentSlot, customEquipmentACBonus, customEquipmentAttunement, customEquipmentPrice, addCustomEquipmentButton, equipmentDraftSummary, equipmentDraftList,
+    equipmentPreviewACValue, equipmentPreviewACFormula, equipmentPreviewACWarnings, equipmentPreviewWeight, equipmentPreviewCapacity
   ];
   if (requiredElements.some((element) => !element)) {
     throw new Error("A estrutura HTML da ficha está incompleta.");
@@ -1848,66 +1868,106 @@ export async function startApp() {
     const spell = catalogs.spells.find((entry) => entry.id === game.spellSelect.value);
     game.spellDetail.replaceChildren();
     const character = findCharacter(selectedCharacterId);
-    game.spellRitual.checked = false;
     game.spellRitual.disabled = true;
     if (!spell) {
       game.spellTargetControls.hidden = true;
-      game.spellDetail.textContent = "Selecione uma magia para consultar seu resumo e seus dados.";
+      game.spellDetail.textContent = "Selecione uma magia para consultar o efeito, alcance, duração e escalonamento.";
       return;
     }
+
     game.spellTargetControls.hidden = !spell.attackType && !spell.savingThrow;
     const acField = game.spellTargetAC.closest(".field");
     const saveField = game.spellSaveOutcome.closest(".field");
     if (acField) acField.hidden = !spell.attackType;
     if (saveField) saveField.hidden = !spell.savingThrow;
-    game.spellTargetAC.value = "";
-    game.spellSaveOutcome.value = "fail";
+
     const title = document.createElement("strong");
     title.textContent = spell.name;
     const summary = document.createElement("p");
-    summary.textContent = spell.description || "Sem resumo cadastrado.";
+    summary.textContent = spell.description || "Sem descrição cadastrada.";
+
     const metadata = document.createElement("p");
     metadata.className = "game-muted";
     const durationText = spell.concentration
       ? "Concentração: " + (spell.concentrationDuration || spell.duration)
       : "Duração: " + spell.duration;
-    const parts = [
+    metadata.textContent = [
       spell.school,
       "Conjuração: " + spell.castingTime,
       "Alcance: " + spell.range,
       durationText,
       (spell.components || []).length ? "Componentes: " + spell.components.join(", ") : ""
-    ].filter(Boolean);
-    metadata.textContent = parts.join(" · ");
+    ].filter(Boolean).join(" · ");
+
+    const ritualAccess = getSpellRitualAccess(spell, character);
+    game.spellRitual.disabled = !ritualAccess.allowed || spell.level === 0;
+    const ritualSlot = game.spellRitual.checked && ritualAccess.allowed;
+    const chosenSlot = Number(game.spellSlotSelect.value);
+    const slotLevel = spell.level === 0 ? 0 : ritualSlot
+      ? spell.level
+      : (Number.isInteger(chosenSlot) && chosenSlot >= spell.level ? chosenSlot : spell.level);
+    const modifier = Number(game.spellSelect.dataset.spellcastingModifier || 0);
+    const plans = getSpellEffectPlans(spell, slotLevel, Number(character?.level || 1), modifier);
     const effects = document.createElement("p");
-    effects.className = "game-muted";
-    const baseDamage = (spell.damageEffects || []).map(effect => effect.formula + " " + effect.type).filter(Boolean);
-    const healing = spell.healing && spell.healing.formula ? "Cura: " + spell.healing.formula : "";
-    const material = spell.materialComponent
-      ? "Material: " + spell.materialComponent +
+    effects.className = "spell-detail-effects";
+    effects.textContent = plans.length
+      ? plans.map((plan) => (plan.kind === "healing" ? "Cura" : "Dano " + plan.type) + ": " +
+          plan.formula.replace(/\\bMOD\\b/gi, "mod. de conjuração")).join(" · ") +
+        (spell.level > 0 ? " · Lançada no " + slotLevel + "º círculo" : " · Truque")
+      : "Sem fórmula automática de dano ou cura cadastrada; consulte a descrição para resolver o efeito.";
+
+    const resolution = document.createElement("p");
+    resolution.className = "game-muted";
+    const resolutionParts = [];
+    if (spell.attackType) {
+      resolutionParts.push("Ataque mágico " +
+        (spell.attackType === "melee-spell" ? "corpo a corpo" : "à distância") +
+        ": d20 + " + (game.spellSelect.dataset.attackBonus || "bônus mágico") + " contra a CA do alvo.");
+    }
+    if (spell.savingThrow) {
+      const saveLabels = { strength: "Força", dexterity: "Destreza", constitution: "Constituição", intelligence: "Inteligência", wisdom: "Sabedoria", charisma: "Carisma" };
+      const outcome = spell.savingThrowSuccess === "half"
+        ? "metade do dano se passar"
+        : spell.savingThrowSuccess === "none"
+          ? "nenhum efeito se passar"
+          : "resolução especial conforme a descrição";
+      resolutionParts.push("Resistência de " + (saveLabels[spell.savingThrow] || spell.savingThrow) +
+        " contra CD " + (game.spellSelect.dataset.saveDc || "de magia") + " (" + outcome + ").");
+    }
+    if (spell.areaOfEffect?.sizeMeters) {
+      const area = { sphere: "esfera", cone: "cone", cube: "cubo", line: "linha", cylinder: "cilindro" }[spell.areaOfEffect.type] || spell.areaOfEffect.type || "área";
+      resolutionParts.push("Área: " + area + " de " + spell.areaOfEffect.sizeMeters + " m.");
+    }
+    resolution.textContent = resolutionParts.join(" ");
+
+    const material = document.createElement("p");
+    material.className = "game-muted";
+    material.textContent = spell.materialComponent
+      ? "Componente material: " + spell.materialComponent +
         (spell.materialCostGp !== null ? " (valor indicado: " + spell.materialCostGp + " PO)" : "") +
         (spell.materialConsumed ? " — consumido ao conjurar" : "")
       : "";
-    effects.textContent = baseDamage.concat(healing, material).filter(Boolean).join(" · ") || "Sem rolagem de dano ou cura cadastrada.";
 
     const ritualInfo = document.createElement("p");
     ritualInfo.className = "game-muted";
     if (spell.ritual) {
-      const access = getSpellRitualAccess(spell, character);
-      ritualInfo.textContent = access.allowed
-        ? "Ritual disponível: +10 minutos ao tempo normal e não gasta espaço. " + access.reason
-        : "Tem a etiqueta Ritual, mas não está liberada como ritual para esta classe/subclasse. " + access.reason;
-      game.spellRitual.disabled = !access.allowed || spell.level === 0;
+      ritualInfo.textContent = ritualAccess.allowed
+        ? "Ritual disponível: acrescenta 10 minutos e não gasta espaço. " + ritualAccess.reason
+        : "Tem a etiqueta Ritual, mas não está liberada para esta classe/subclasse. " + ritualAccess.reason;
     } else {
       ritualInfo.textContent = "Esta magia não possui a etiqueta Ritual.";
     }
+
     const concentrationHelp = document.createElement("p");
     concentrationHelp.className = "game-muted";
     concentrationHelp.textContent = spell.concentration
-      ? "Concentração: não é possível manter duas magias de concentração ao mesmo tempo; sofrer dano pode exigir teste de Constituição (CD 10 ou metade do dano, o que for maior)."
+      ? "Concentração: só é possível manter uma magia de concentração por vez. Ao sofrer dano, faça resistência de Constituição com CD 10 ou metade do dano, o que for maior."
       : "Não exige concentração depois de concluída.";
 
-    game.spellDetail.append(title, summary, metadata, effects, ritualInfo, concentrationHelp);
+    game.spellDetail.append(title, summary, metadata, effects);
+    if (resolution.textContent) game.spellDetail.append(resolution);
+    if (material.textContent) game.spellDetail.append(material);
+    game.spellDetail.append(ritualInfo, concentrationHelp);
   }
 
   function getAlwaysPreparedSpellIds(subclass, level) {
@@ -1936,9 +1996,13 @@ export async function startApp() {
     const limits = getSpellSelectionLimits(rule, character);
     const autoPrepared = new Set(getAlwaysPreparedSpellIds(subclass, character.level));
     const search = game.spellLibrarySearch.value.trim().toLocaleLowerCase("pt-BR");
+    const libraryLevel = game.spellLibraryLevelFilter.value || "all";
     const visible = spellCatalogForCharacter
-      .filter(spell => !search || spell.name.toLocaleLowerCase("pt-BR").includes(search) ||
-        String(spell.englishName || "").toLocaleLowerCase("en").includes(search))
+      .filter(spell =>
+        (libraryLevel === "all" || String(spell.level) === libraryLevel) &&
+        (!search || spell.name.toLocaleLowerCase("pt-BR").includes(search) ||
+          String(spell.englishName || "").toLocaleLowerCase("en").includes(search))
+      )
       .sort((a,b) => a.level - b.level || a.name.localeCompare(b.name, "pt-BR"));
 
     const preparedCount = selection.preparedSpellIds.filter(id => !autoPrepared.has(id)).length;
@@ -1970,7 +2034,13 @@ export async function startApp() {
       const heading = document.createElement("h4");
       heading.textContent = group.title;
       section.append(heading);
-      for (const id of group.ids) {
+      const orderedIds = [...group.ids].sort((left, right) => {
+        const leftSpell = catalogs.spells.find(entry => entry.id === left);
+        const rightSpell = catalogs.spells.find(entry => entry.id === right);
+        return Number(leftSpell?.level || 0) - Number(rightSpell?.level || 0) ||
+          String(leftSpell?.name || left).localeCompare(String(rightSpell?.name || right), "pt-BR");
+      });
+      for (const id of orderedIds) {
         const spell = spellCatalogForCharacter.find(entry => entry.id === id) || catalogs.spells.find(entry => entry.id === id);
         if (!spell) continue;
         const row = document.createElement("div");
@@ -1980,7 +2050,10 @@ export async function startApp() {
         const subtitle = document.createElement("small");
         subtitle.textContent = spell.level === 0 ? "Truque" : spell.level + "º círculo · " + spell.school;
         const copy = document.createElement("div");
-        copy.append(title, subtitle);
+        const quickSummary = document.createElement("small");
+        quickSummary.className = "spell-library-summary";
+        quickSummary.textContent = getSpellQuickSummary(spell);
+        copy.append(title, subtitle, quickSummary);
         row.append(copy);
         const actions = document.createElement("div");
         actions.className = "spellbook-row-actions";
@@ -1998,6 +2071,7 @@ export async function startApp() {
           castButton.className = "delete-button";
           castButton.textContent = "Conjurar";
           castButton.addEventListener("click", () => {
+            setSpellView("cast");
             game.spellSearch.value = "";
             game.spellLevelFilter.value = "all";
             game.spellSchoolFilter.value = "all";
@@ -2111,6 +2185,10 @@ export async function startApp() {
           addButton("Remover do livro", false, () => persistSpellSelection(character, { ...selection, spellbookSpellIds: selection.spellbookSpellIds.filter(id => id !== spell.id) }));
         }
       }
+      const quickSummary = document.createElement("small");
+      quickSummary.className = "spell-library-summary";
+      quickSummary.textContent = getSpellQuickSummary(spell);
+      info.append(title, details, quickSummary);
       row.append(info, actions);
       game.spellLibraryList.append(row);
     }
@@ -2216,6 +2294,7 @@ export async function startApp() {
     game.spellCast.disabled = true;
     if (!character || !spell) {
       game.spellSlotSelect.disabled = true;
+      renderSpellDetails();
       return;
     }
     const ritualAccess = getSpellRitualAccess(spell, character);
@@ -2227,6 +2306,7 @@ export async function startApp() {
       game.spellSlotSelect.append(option);
       game.spellSlotSelect.disabled = true;
       game.spellCast.disabled = false;
+      renderSpellDetails();
       return;
     }
     if (spell.level === 0) {
@@ -2236,6 +2316,7 @@ export async function startApp() {
       game.spellSlotSelect.append(option);
       game.spellSlotSelect.disabled = true;
       game.spellCast.disabled = false;
+      renderSpellDetails();
       return;
     }
     const available = getAvailableSpellSlotLevels(spell, character.spellSlots);
@@ -2254,6 +2335,7 @@ export async function startApp() {
     game.spellSlotSelect.disabled = available.length === 0;
     game.spellCast.disabled = available.length === 0;
     game.spellSlotSelect.value = available.includes(Number(previousLevel)) ? previousLevel : String(available[0] || "");
+    renderSpellDetails();
   }
 
   function castSelectedSpell() {
@@ -3154,7 +3236,8 @@ export async function startApp() {
         load.className = "equipment-container-load";
         load.textContent = "Conteúdo: " + formatItemWeight(usage.weight) + " / " + usage.maxWeight + " lb · volume conhecido: " +
           usage.volume.toFixed(1).replace(/\.0$/, "") + " / " + usage.maxVolume + " pés³" +
-          (usage.volume === 0 ? " (volumes não cadastrados não são somados)" : "");
+          (usage.volume === 0 ? " (volumes não cadastrados não são somados)" : "") +
+          (entry.itemId === "bag-of-holding" ? " · a bolsa pesa 15 lb; o conteúdo não aumenta a carga do personagem" : "");
         details.append(load);
       }
       row.append(details);
@@ -3256,11 +3339,15 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     const carried = calculateCarriedWeight(fakeCharacter, catalogs.equipment);
     const capacity = getCarryingCapacity(fakeCharacter);
     const ac = calculateArmorClass(fakeCharacter, catalogs.equipment, equipmentClass);
+    equipmentPreviewACValue.textContent = String(ac.value);
+    equipmentPreviewACFormula.textContent = ac.formula;
+    equipmentPreviewACWarnings.textContent = ac.warnings.join(" ") || "Nenhuma penalidade de armadura ou escudo.";
+    equipmentPreviewACWarnings.className = ac.warnings.length ? "result-line error" : "result-line";
+    equipmentPreviewWeight.textContent = formatItemWeight(carried);
+    equipmentPreviewCapacity.textContent = formatItemWeight(capacity);
     equipmentDraftSummary.textContent =
-      "CA prevista: " + ac.value + " (" + ac.formula + ") · Peso carregado: " +
-      formatItemWeight(carried) + " / " + formatItemWeight(capacity) + " · " +
-      "Pacotes da classe e antecedente: " + (equipmentStartMode.value === "standard" ? "incluídos conforme as escolhas" : "substituídos pelo ouro inicial");
-    if (ac.warnings.length) equipmentDraftSummary.textContent += " · " + ac.warnings.join(" ");
+      "Pacotes da classe e antecedente: " + (equipmentStartMode.value === "standard" ? "incluídos conforme as escolhas" : "substituídos pelo ouro inicial") +
+      " · Peso das moedas incluído (50 moedas = 1 lb).";
   }
 
   function rollClassStartingGold() {
@@ -3330,7 +3417,8 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
         const load = document.createElement("small");
         load.className = "equipment-container-load";
         load.textContent = "Conteúdo: " + formatItemWeight(usage.weight) + " / " + usage.maxWeight + " lb · volume conhecido: " +
-          usage.volume.toFixed(1).replace(/\.0$/, "") + " / " + usage.maxVolume + " pés³";
+          usage.volume.toFixed(1).replace(/\.0$/, "") + " / " + usage.maxVolume + " pés³" +
+          (entry.itemId === "bag-of-holding" ? " · a bolsa pesa 15 lb; o conteúdo não aumenta a carga do personagem" : "");
         details.append(load);
       }
       row.append(details);
@@ -3434,6 +3522,7 @@ updateActiveCharacter((active) => ({
     updateSpellSlotOptions();
     renderGameEquipment(character);
     setGameTab(activeGameTab);
+    setSpellView(activeSpellView);
   }
 
   editModeButton.addEventListener("click", () => setMode("edit"));
@@ -3612,6 +3701,9 @@ updateActiveCharacter((active) => ({
   for (const button of gameTabButtons) {
     button.addEventListener("click", () => setGameTab(button.dataset.gameTab));
   }
+  for (const button of spellViewButtons) {
+    button.addEventListener("click", () => setSpellView(button.dataset.spellView));
+  }
   game.quickDice.addEventListener("click", () => {
     setGameTab("combat");
     document.querySelector("#game-dice-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3620,7 +3712,16 @@ updateActiveCharacter((active) => ({
     const character = findCharacter(selectedCharacterId);
     if (character) renderSpellManagement(character);
   });
-  game.spellSelect.addEventListener("change", () => { renderSpellDetails(); updateSpellSlotOptions(); });
+  game.spellLibraryLevelFilter.addEventListener("change", () => {
+    const character = findCharacter(selectedCharacterId);
+    if (character) renderSpellManagement(character);
+  });
+  game.spellSelect.addEventListener("change", () => {
+    game.spellRitual.checked = false;
+    renderSpellDetails();
+    updateSpellSlotOptions();
+  });
+  game.spellSlotSelect.addEventListener("change", renderSpellDetails);
   game.spellRitual.addEventListener("change", updateSpellSlotOptions);
   game.spellSearch.addEventListener("input", renderSpellOptions);
   game.spellLevelFilter.addEventListener("change", renderSpellOptions);
