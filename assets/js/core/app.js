@@ -15,6 +15,22 @@ import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spen
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory } from "../domain/equipment.js";
 
+const CLASS_PRESENTATION = {
+  barbarian: { emoji: "🪓", description: "Entra em fúria para resistir a golpes e desferir ataques poderosos." },
+  bard: { emoji: "🎶", description: "Usa música, palavras e magia para inspirar aliados e confundir adversários." },
+  cleric: { emoji: "✨", description: "Canaliza poder divino para curar, proteger e enfrentar ameaças." },
+  druid: { emoji: "🌿", description: "Invoca forças naturais, controla elementos e pode assumir formas animais." },
+  fighter: { emoji: "⚔️", description: "Domina armas e armaduras, com técnicas para vários estilos de combate." },
+  monk: { emoji: "🥋", description: "Combate com agilidade, disciplina e energia interior." },
+  paladin: { emoji: "🛡️", description: "Une combate, juramentos e magia sagrada para proteger e punir." },
+  ranger: { emoji: "🏹", description: "Explora, rastreia e luta combinando armas e magia da natureza." },
+  rogue: { emoji: "🗡️", description: "Usa furtividade, habilidade e precisão para atacar no momento certo." },
+  sorcerer: { emoji: "🔮", description: "Tem magia inata e aprende a moldar esse poder em efeitos arcanos." },
+  warlock: { emoji: "🕯️", description: "Recebe poderes por meio de um pacto com uma entidade sobrenatural." },
+  wizard: { emoji: "📖", description: "Estuda magia e prepara feitiços registrados em seu grimório." },
+  artificer: { emoji: "⚙️", description: "Combina engenho, ferramentas e magia para criar soluções e itens especiais." }
+};
+
 function createId() {
   return globalThis.crypto?.randomUUID?.() || `character-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
@@ -42,6 +58,7 @@ export async function startApp() {
   const subraceSelect = document.querySelector("#character-subrace");
   const subraceHint = document.querySelector("#subrace-hint");
   const classSelect = document.querySelector("#character-class");
+  const classChoiceList = document.querySelector("#class-choice-list");
   const classResourceSummary = document.querySelector("#class-resource-summary");
   const backgroundSelect = document.querySelector("#character-background");
   const racialFeaturePanel = document.querySelector("#racial-feature-panel");
@@ -303,7 +320,7 @@ export async function startApp() {
 
   const requiredElements = [
     form, nameInput, levelInput, raceSelect, subraceField, subraceSelect, subraceHint,
-    classSelect, backgroundSelect, classResourceSummary, racialFeaturePanel, racialFeatureList, skillChoiceList, skillChoiceSummary, expertiseChoiceList, subclassLanguageChoiceList, subclassToolChoiceList, skillBonusList, classFeatureChoiceList,
+    classSelect, classChoiceList, backgroundSelect, classResourceSummary, racialFeaturePanel, racialFeatureList, skillChoiceList, skillChoiceSummary, expertiseChoiceList, subclassLanguageChoiceList, subclassToolChoiceList, skillBonusList, classFeatureChoiceList,
     subclassField, subclassSelect, subclassHint, progressionPanel, progressionHelp, asiChoiceList, progressionLevels, hitDieDisplay, maxHpInput, currentHpInput, feedback, savedContainer,
     pointRemainingOutput, racialModeSelect, racialChoicesContainer, racialBonusSummary,
     ...Object.values(pointCostOutputs),
@@ -329,6 +346,7 @@ export async function startApp() {
   fillSelect(raceSelect, catalogs.races, "Catálogo de raças ainda não preenchido");
   fillSelect(classSelect, catalogs.classes, "Catálogo de classes ainda não preenchido");
   fillSelect(backgroundSelect, catalogs.backgrounds, "Catálogo de antecedentes ainda não preenchido", "Escolha um antecedente");
+  renderClassChoices();
 
   let characters = loadCharacters();
   let editingCharacterId = null;
@@ -543,6 +561,59 @@ export async function startApp() {
     });
     updateAutomaticMaxHp(finalScores);
     renderSkillBonuses(finalScores);
+  }
+
+  function updateClassChoiceSelection() {
+    for (const button of classChoiceList.querySelectorAll("[data-class-id]")) {
+      const selected = button.dataset.classId === classSelect.value;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    }
+  }
+
+  function renderClassChoices() {
+    classChoiceList.replaceChildren();
+    for (const characterClass of catalogs.classes) {
+      const presentation = CLASS_PRESENTATION[characterClass.id] || {
+        emoji: "✨",
+        description: "Escolha esta classe e descubra suas características durante a criação."
+      };
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "class-choice-card";
+      button.dataset.classId = characterClass.id;
+      button.setAttribute("aria-pressed", "false");
+
+      const icon = document.createElement("span");
+      icon.className = "class-choice-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = presentation.emoji;
+
+      const copy = document.createElement("span");
+      copy.className = "class-choice-copy";
+      const title = document.createElement("strong");
+      title.textContent = characterClass.name;
+      const description = document.createElement("small");
+      description.textContent = presentation.description;
+      copy.append(title, description);
+
+      const check = document.createElement("span");
+      check.className = "class-choice-check";
+      check.setAttribute("aria-hidden", "true");
+      check.textContent = "✓";
+
+      button.append(icon, copy, check);
+      button.addEventListener("click", () => {
+        if (classSelect.value !== characterClass.id) {
+          classSelect.value = characterClass.id;
+          classSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        } else {
+          updateClassChoiceSelection();
+        }
+      });
+      classChoiceList.append(button);
+    }
+    updateClassChoiceSelection();
   }
 
   function updateSubraceOptions() {
@@ -1709,6 +1780,7 @@ export async function startApp() {
     editingCharacterId = null;
     setEditorStep("identity", false);
     form.reset();
+    updateClassChoiceSelection();
     levelInput.value = "1";
     racialModeSelect.value = "tasha";
     racialAllocations = {};
@@ -1749,6 +1821,7 @@ export async function startApp() {
     updateSubraceOptions();
     subraceSelect.value = character.subraceId || "";
     classSelect.value = character.classId || "";
+    updateClassChoiceSelection();
     backgroundSelect.value = character.backgroundId || "";
     equipmentDraft = JSON.parse(JSON.stringify(character.inventory || []));
     classEquipmentSelections = JSON.parse(JSON.stringify(character.classEquipmentSelections || {}));
@@ -3611,6 +3684,7 @@ updateActiveCharacter((active) => ({
   playModeButton.addEventListener("click", () => setMode("play"));
   cancelEditButton.addEventListener("click", resetEditor);
   classSelect.addEventListener("change", () => {
+    updateClassChoiceSelection();
     subclassSelect.value = "";
     advancementChoices = {};
     subclassFeatureChoices = {};
