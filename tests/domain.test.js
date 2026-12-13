@@ -5,7 +5,7 @@ import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula } from "
 import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, restoreSpellSlots, getHitDiceState, rollHitDice, spendSpellSlot, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../assets/js/domain/spells.js";
-import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem } from "../assets/js/domain/equipment.js";
+import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeInventoryQuantity, sellInventoryItem } from "../assets/js/domain/equipment.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
   const cases = [[1, -5], [8, -1], [10, 0], [11, 0], [12, 1], [14, 2], [20, 5], [30, 10]];
@@ -1335,4 +1335,61 @@ test("os catálogos usam a raiz do projeto, não a URL da página aberta", async
   const source = await readFile(new URL("../assets/js/core/catalogs.js", import.meta.url), "utf8");
   assert.match(source, /new URL\("\.\.\/\.\.\/\.\.\/", import\.meta\.url\)/);
   assert.match(source, /new URL\(path, CATALOG_BASE_URL\)/);
+});
+
+
+test("vender itens credita metade do preço de referência e reduz apenas a quantidade vendida", () => {
+  const character = {
+    gold: 20,
+    currency: { gp: 20, sp: 3 },
+    inventory: [{
+      instanceId: "potion-stack",
+      itemId: "healing-potion",
+      name: "Poção de Cura",
+      category: "consumable",
+      quantity: 2,
+      priceGp: 50,
+      weight: 0.5
+    }]
+  };
+  const sale = sellInventoryItem(character, "potion-stack", 1, [], 0.5);
+  assert.equal(sale.proceeds, 25);
+  assert.equal(sale.character.currency.gp, 45);
+  assert.equal(sale.character.currency.sp, 3);
+  assert.equal(sale.character.inventory[0].quantity, 1);
+  assert.throws(() => sellInventoryItem(character, "potion-stack", 3, [], 0.5), /supera/);
+  assert.throws(() => sellInventoryItem(character, "potion-stack", 1, [], 1.5), /percentual/);
+});
+
+test("itens sem preço e recipientes com conteúdo não podem ser vendidos", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const bag = catalog.entries.find((item) => item.id === "bag-of-holding");
+  const character = addEquipmentToInventory({ currency: { gp: 0 }, inventory: [] }, bag);
+  const bagId = character.inventory[0].instanceId;
+  const withContents = addEquipmentToInventory(character, catalog.entries.find((item) => item.id === "dagger"), 1, bagId);
+  assert.throws(() => sellInventoryItem(withContents, bagId, 1, catalog.entries), /Esvazie o recipiente/);
+  const artifact = addEquipmentToInventory({ currency: { gp: 0 }, inventory: [] }, catalog.entries.find((item) => item.id === "blackrazor"));
+  assert.throws(() => sellInventoryItem(artifact, artifact.inventory[0].instanceId, 1, catalog.entries), /não tem preço/);
+});
+
+test("remover uma unidade de consumível preserva o restante da pilha e suas propriedades", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const potion = catalog.entries.find((item) => item.id === "healing-potion");
+  const character = addEquipmentToInventory({ inventory: [] }, potion, 3);
+  const updated = removeInventoryQuantity(character, character.inventory[0].instanceId, 1);
+  assert.equal(updated.inventory[0].quantity, 2);
+  assert.deepEqual(updated.inventory[0].healingDice, { count: 2, sides: 4, modifier: 2 });
+  const emptied = removeInventoryQuantity(updated, updated.inventory[0].instanceId, 2);
+  assert.equal(emptied.inventory.length, 0);
+});
+
+test("catálogo registra poções de cura oficiais e valores de referência por raridade", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const prices = Object.fromEntries(catalog.entries.map((item) => [item.id, item.priceGp]));
+  assert.equal(prices["healing-potion"], 50);
+  assert.equal(prices["greater-healing-potion"], 300.5);
+  assert.equal(prices["superior-healing-potion"], 2750.5);
+  assert.equal(prices["supreme-healing-potion"], 27500.5);
+  assert.equal(prices["bag-of-holding"], 300.5);
+  assert.equal(prices["blackrazor"], 0, "artefatos continuam com preço definido pelo Mestre");
 });
