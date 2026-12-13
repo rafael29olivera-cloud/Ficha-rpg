@@ -33,7 +33,7 @@ A área de jogo exibe cada Metamagia escolhida e permite gastar os Pontos de Fei
 
 ### Surto de Magia Selvagem e Marés do Caos
 
-Uma vez por turno, após conjurar uma magia de Feiticeiro de 1º círculo ou superior, o Mestre pode pedir um teste de gatilho d20. Em 1, role na tabela d100. Marés do Caos concede vantagem em um ataque, teste de atributo ou resistência; depois de usada, pode ser recuperada após descanso longo ou quando o Mestre provocar um surto após uma magia. Se a tabela fizer você conjurar uma magia, ela não pode ser afetada por Metamagia e não exige concentração, mesmo que normalmente exigisse.
+Imediatamente após conjurar uma magia de Feiticeiro de 1º círculo ou superior, o Mestre pode pedir um teste de gatilho d20. Em 1, role na tabela d100. Marés do Caos concede vantagem em um ataque, teste de atributo ou resistência; depois de usada, pode ser recuperada após descanso longo ou quando o Mestre provocar um surto após uma magia. Se a tabela fizer você conjurar uma magia, ela não pode ser afetada por Metamagia e não exige concentração, mesmo que normalmente exigisse.
 
 A ficha disponibiliza um botão de rolagem do teste de gatilho d20 e outro para a tabela d100. O gatilho de Surto em 1 depende de o Mestre solicitar a rolagem após conjuração de magia elegível.
 
