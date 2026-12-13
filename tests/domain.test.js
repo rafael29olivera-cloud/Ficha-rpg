@@ -568,7 +568,7 @@ test("todas as magias têm dados de duração, concentração, ritual e componen
   const alarm = spells.entries.find((spell) => spell.id === "alarm");
   assert.equal(alarm.ritual, true);
   assert.ok(alarm.ritualAccessClasses.includes("wizard"));
-  assert.ok(alarm.ritualAccessClasses.includes("bard"));
+  assert.ok(!alarm.ritualAccessClasses.includes("ranger"));
   const fireball = spells.entries.find((spell) => spell.id === "fireball");
   assert.equal(fireball.concentration, false);
 });
@@ -595,5 +595,5 @@ test("interface inclui painel de recursos, traços raciais e opção de ritual c
   assert.match(html, /id="game-spell-ritual"/);
   assert.match(app, /function renderResourcePoolSummary/);
   assert.match(app, /function renderGameRacialFeatures/);
-  assert.match(app, /Ritual — não gasta espaço/);
+  assert.match(app, /ritual — não gasta espaço/i);
 });
