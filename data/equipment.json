@@ -1,0 +1,1169 @@
+{
+  "schemaVersion": 1,
+  "catalog": "equipment",
+  "system": "D&D 5e 2014",
+  "entries": [
+    {
+      "id": "padded-armor",
+      "name": "Armadura acolchoada",
+      "category": "armor",
+      "weight": 8,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "light",
+      "acBase": 11,
+      "dexterityCap": null,
+      "stealthDisadvantage": true,
+      "material": "cloth"
+    },
+    {
+      "id": "leather-armor",
+      "name": "Armadura de couro",
+      "category": "armor",
+      "weight": 10,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "light",
+      "acBase": 11,
+      "dexterityCap": null,
+      "material": "leather"
+    },
+    {
+      "id": "studded-leather-armor",
+      "name": "Armadura de couro batido",
+      "category": "armor",
+      "weight": 13,
+      "priceGp": 45,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "light",
+      "acBase": 12,
+      "dexterityCap": null,
+      "material": "leather"
+    },
+    {
+      "id": "hide-armor",
+      "name": "Armadura de peles",
+      "category": "armor",
+      "weight": 12,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "medium",
+      "acBase": 12,
+      "dexterityCap": 2,
+      "material": "leather"
+    },
+    {
+      "id": "chain-shirt",
+      "name": "Camisa de malha",
+      "category": "armor",
+      "weight": 20,
+      "priceGp": 50,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "medium",
+      "acBase": 13,
+      "dexterityCap": 2,
+      "material": "metal"
+    },
+    {
+      "id": "scale-mail",
+      "name": "Cota de escamas",
+      "category": "armor",
+      "weight": 45,
+      "priceGp": 50,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "medium",
+      "acBase": 14,
+      "dexterityCap": 2,
+      "stealthDisadvantage": true,
+      "material": "metal"
+    },
+    {
+      "id": "breastplate",
+      "name": "Peitoral",
+      "category": "armor",
+      "weight": 20,
+      "priceGp": 400,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "medium",
+      "acBase": 14,
+      "dexterityCap": 2,
+      "material": "metal"
+    },
+    {
+      "id": "half-plate",
+      "name": "Meia-armadura",
+      "category": "armor",
+      "weight": 40,
+      "priceGp": 750,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "medium",
+      "acBase": 15,
+      "dexterityCap": 2,
+      "stealthDisadvantage": true,
+      "material": "metal"
+    },
+    {
+      "id": "ring-mail",
+      "name": "Cota de anéis",
+      "category": "armor",
+      "weight": 40,
+      "priceGp": 30,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "heavy",
+      "acBase": 14,
+      "dexterityCap": 0,
+      "stealthDisadvantage": true,
+      "material": "metal"
+    },
+    {
+      "id": "chain-mail",
+      "name": "Cota de malha",
+      "category": "armor",
+      "weight": 55,
+      "priceGp": 75,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "heavy",
+      "acBase": 16,
+      "dexterityCap": 0,
+      "strengthRequirement": 13,
+      "stealthDisadvantage": true,
+      "material": "metal"
+    },
+    {
+      "id": "splint-armor",
+      "name": "Armadura de talas",
+      "category": "armor",
+      "weight": 60,
+      "priceGp": 200,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "heavy",
+      "acBase": 17,
+      "dexterityCap": 0,
+      "strengthRequirement": 15,
+      "stealthDisadvantage": true,
+      "material": "metal"
+    },
+    {
+      "id": "plate-armor",
+      "name": "Armadura de placas",
+      "category": "armor",
+      "weight": 65,
+      "priceGp": 1500,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "armorCategory": "heavy",
+      "acBase": 18,
+      "dexterityCap": 0,
+      "strengthRequirement": 15,
+      "stealthDisadvantage": true,
+      "material": "metal"
+    },
+    {
+      "id": "shield",
+      "name": "Escudo",
+      "category": "shield",
+      "weight": 6,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "acBonus": 2,
+      "material": "metal"
+    },
+    {
+      "id": "wooden-shield",
+      "name": "Escudo de madeira",
+      "category": "shield",
+      "weight": 6,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "acBonus": 2,
+      "material": "wood"
+    },
+    {
+      "id": "dagger",
+      "name": "Adaga",
+      "category": "weapon",
+      "weight": 1,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "simple",
+      "damage": "1d4",
+      "damageType": "perfurante",
+      "properties": [
+        "acuidade",
+        "leve",
+        "arremesso"
+      ]
+    },
+    {
+      "id": "shortsword",
+      "name": "Espada curta",
+      "category": "weapon",
+      "weight": 2,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "martial",
+      "damage": "1d6",
+      "damageType": "perfurante",
+      "properties": [
+        "acuidade",
+        "leve"
+      ]
+    },
+    {
+      "id": "longsword",
+      "name": "Espada longa",
+      "category": "weapon",
+      "weight": 3,
+      "priceGp": 15,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "martial",
+      "damage": "1d8",
+      "damageType": "cortante",
+      "properties": [
+        "versátil"
+      ]
+    },
+    {
+      "id": "rapier",
+      "name": "Rapieira",
+      "category": "weapon",
+      "weight": 2,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "martial",
+      "damage": "1d8",
+      "damageType": "perfurante",
+      "properties": [
+        "acuidade"
+      ]
+    },
+    {
+      "id": "mace",
+      "name": "Maça",
+      "category": "weapon",
+      "weight": 4,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "simple",
+      "damage": "1d6",
+      "damageType": "contundente"
+    },
+    {
+      "id": "warhammer",
+      "name": "Martelo de guerra",
+      "category": "weapon",
+      "weight": 2,
+      "priceGp": 15,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "martial",
+      "damage": "1d8",
+      "damageType": "contundente",
+      "properties": [
+        "versátil"
+      ]
+    },
+    {
+      "id": "quarterstaff",
+      "name": "Bordão",
+      "category": "weapon",
+      "weight": 4,
+      "priceGp": 0.2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "simple",
+      "damage": "1d6",
+      "damageType": "contundente",
+      "properties": [
+        "versátil"
+      ]
+    },
+    {
+      "id": "greataxe",
+      "name": "Machado grande",
+      "category": "weapon",
+      "weight": 7,
+      "priceGp": 30,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "martial",
+      "damage": "1d12",
+      "damageType": "cortante",
+      "properties": [
+        "pesada",
+        "duas mãos"
+      ]
+    },
+    {
+      "id": "handaxe",
+      "name": "Machadinha",
+      "category": "weapon",
+      "weight": 2,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "simple",
+      "damage": "1d6",
+      "damageType": "cortante",
+      "properties": [
+        "leve",
+        "arremesso"
+      ]
+    },
+    {
+      "id": "javelin",
+      "name": "Azagaia",
+      "category": "weapon",
+      "weight": 2,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "simple",
+      "damage": "1d6",
+      "damageType": "perfurante",
+      "properties": [
+        "arremesso"
+      ]
+    },
+    {
+      "id": "shortbow",
+      "name": "Arco curto",
+      "category": "weapon",
+      "weight": 2,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "simple",
+      "damage": "1d6",
+      "damageType": "perfurante",
+      "properties": [
+        "munição",
+        "duas mãos"
+      ]
+    },
+    {
+      "id": "longbow",
+      "name": "Arco longo",
+      "category": "weapon",
+      "weight": 2,
+      "priceGp": 50,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "martial",
+      "damage": "1d8",
+      "damageType": "perfurante",
+      "properties": [
+        "munição",
+        "pesada",
+        "duas mãos"
+      ]
+    },
+    {
+      "id": "light-crossbow",
+      "name": "Besta leve",
+      "category": "weapon",
+      "weight": 5,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "simple",
+      "damage": "1d8",
+      "damageType": "perfurante",
+      "properties": [
+        "munição",
+        "recarga",
+        "duas mãos"
+      ]
+    },
+    {
+      "id": "crossbow-bolts-20",
+      "name": "20 virotes de besta",
+      "category": "adventuring",
+      "weight": 1.5,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "arrows-20",
+      "name": "20 flechas",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "explorers-pack",
+      "name": "Pacote de explorador",
+      "category": "pack",
+      "weight": 59,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "dungeoneers-pack",
+      "name": "Pacote de explorador de masmorras",
+      "category": "pack",
+      "weight": 61.5,
+      "priceGp": 12,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "priest-pack",
+      "name": "Pacote de sacerdote",
+      "category": "pack",
+      "weight": 24,
+      "priceGp": 19,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "scholars-pack",
+      "name": "Pacote de estudioso",
+      "category": "pack",
+      "weight": 10,
+      "priceGp": 40,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "burglar-pack",
+      "name": "Pacote de arrombador",
+      "category": "pack",
+      "weight": 47.5,
+      "priceGp": 16,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "diplomats-pack",
+      "name": "Pacote de diplomata",
+      "category": "pack",
+      "weight": 46,
+      "priceGp": 39,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "backpack",
+      "name": "Mochila",
+      "category": "container",
+      "weight": 5,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "containerCapacityLb": 30,
+      "containerCapacityCuFt": 1
+    },
+    {
+      "id": "bag-of-holding",
+      "name": "Bolsa de Armazenamento",
+      "category": "magic-item",
+      "weight": 15,
+      "priceGp": 0,
+      "rarity": "uncommon",
+      "source": "D&D 5e 2014",
+      "containerCapacityLb": 500,
+      "containerCapacityCuFt": 64,
+      "containerWeightMode": "fixed",
+      "attunement": false,
+      "magic": true,
+      "description": "A bolsa pesa 15 lb independentemente do conteúdo. Capacidade máxima de 500 lb e 64 pés cúbicos. Retirar um item exige uma ação."
+    },
+    {
+      "id": "common-clothes",
+      "name": "Roupas comuns",
+      "category": "clothing",
+      "weight": 3,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "fine-clothes",
+      "name": "Roupas finas",
+      "category": "clothing",
+      "weight": 6,
+      "priceGp": 15,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "travelers-clothes",
+      "name": "Roupas de viajante",
+      "category": "clothing",
+      "weight": 4,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "belt-pouch",
+      "name": "Bolsa de cinto",
+      "category": "container",
+      "weight": 1,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "containerCapacityLb": 10,
+      "containerCapacityCuFt": 0.1
+    },
+    {
+      "id": "incense-5",
+      "name": "Cinco varetas de incenso",
+      "category": "adventuring",
+      "weight": 0.5,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "prayer-book",
+      "name": "Livro de orações",
+      "category": "adventuring",
+      "weight": 5,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "vestments",
+      "name": "Vestes cerimoniais",
+      "category": "clothing",
+      "weight": 4,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "disguise-kit",
+      "name": "Kit de disfarce",
+      "category": "tool",
+      "weight": 3,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "forgery-kit",
+      "name": "Kit de falsificação",
+      "category": "tool",
+      "weight": 5,
+      "priceGp": 15,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "gaming-set-chess",
+      "name": "Conjunto de jogo: xadrez dracônico",
+      "category": "gaming",
+      "weight": 0.5,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "gaming-set-cards",
+      "name": "Baralho",
+      "category": "gaming",
+      "weight": 0,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "musical-instrument-lute",
+      "name": "Alaúde",
+      "category": "instrument",
+      "weight": 2,
+      "priceGp": 35,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "musical-instrument-flute",
+      "name": "Flauta",
+      "category": "instrument",
+      "weight": 1,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "musical-instrument-drum",
+      "name": "Tambor",
+      "category": "instrument",
+      "weight": 3,
+      "priceGp": 6,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "artisan-tools",
+      "name": "Ferramentas de artesão (tipo à escolha)",
+      "category": "tool",
+      "weight": 6,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "shovel",
+      "name": "Pá",
+      "category": "adventuring",
+      "weight": 5,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "iron-pot",
+      "name": "Panela de ferro",
+      "category": "adventuring",
+      "weight": 10,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "scroll-case",
+      "name": "Estojo para pergaminhos",
+      "category": "container",
+      "weight": 1,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "containerCapacityLb": 3,
+      "containerCapacityCuFt": 0.1
+    },
+    {
+      "id": "blanket",
+      "name": "Cobertor",
+      "category": "adventuring",
+      "weight": 3,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "herbalism-kit",
+      "name": "Kit de herbalismo",
+      "category": "tool",
+      "weight": 3,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "signet-ring",
+      "name": "Anel de sinete",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "scroll-pedigree",
+      "name": "Pergaminho de linhagem",
+      "category": "adventuring",
+      "weight": 0.1,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "staff",
+      "name": "Cajado",
+      "category": "weapon",
+      "weight": 4,
+      "priceGp": 0.2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "simple",
+      "damage": "1d6",
+      "damageType": "contundente"
+    },
+    {
+      "id": "hunting-trap",
+      "name": "Armadilha de caça",
+      "category": "adventuring",
+      "weight": 25,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "ink-bottle",
+      "name": "Frasco de tinta",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "quill",
+      "name": "Pena de escrever",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0.02,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "small-knife",
+      "name": "Faca pequena",
+      "category": "weapon",
+      "weight": 1,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "simple",
+      "damage": "1d4",
+      "damageType": "perfurante"
+    },
+    {
+      "id": "letter-introduction",
+      "name": "Carta de apresentação da guilda",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "lucky-charm",
+      "name": "Amuleto de sorte",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "soldiers-insignia",
+      "name": "Insígnia de patente militar",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "hunting-trophy",
+      "name": "Troféu de caça",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "city-map",
+      "name": "Mapa da cidade",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "pet-mouse",
+      "name": "Camundongo de estimação e gaiola",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "admirer-favor",
+      "name": "Lembrança de admirador",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "alms-box",
+      "name": "Caixa de esmolas",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "censer",
+      "name": "Incensário",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "book-lore",
+      "name": "Livro de conhecimento",
+      "category": "adventuring",
+      "weight": 5,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "incense-2",
+      "name": "Duas varetas de incenso",
+      "category": "adventuring",
+      "weight": 0.2,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "candles-10",
+      "name": "Dez velas",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 0.1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "candles-5",
+      "name": "Cinco velas",
+      "category": "adventuring",
+      "weight": 0.5,
+      "priceGp": 0.05,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "rations-10",
+      "name": "Dez dias de rações",
+      "category": "adventuring",
+      "weight": 20,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "rations-5",
+      "name": "Cinco dias de rações",
+      "category": "adventuring",
+      "weight": 10,
+      "priceGp": 2.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "rations-2",
+      "name": "Dois dias de rações",
+      "category": "adventuring",
+      "weight": 4,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "waterskin",
+      "name": "Odre",
+      "category": "adventuring",
+      "weight": 5,
+      "priceGp": 0.2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "tinderbox",
+      "name": "Caixa de fogo",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "torch-10",
+      "name": "Dez tochas",
+      "category": "adventuring",
+      "weight": 10,
+      "priceGp": 0.1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "hempen-rope-50",
+      "name": "Corda de cânhamo (15 m)",
+      "category": "adventuring",
+      "weight": 10,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "silk-rope-50",
+      "name": "Corda de seda (15 m)",
+      "category": "adventuring",
+      "weight": 5,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "crowbar",
+      "name": "Pé de cabra",
+      "category": "adventuring",
+      "weight": 5,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "hammer",
+      "name": "Martelo",
+      "category": "adventuring",
+      "weight": 3,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "pitons-10",
+      "name": "Dez pitões",
+      "category": "adventuring",
+      "weight": 2.5,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "hooded-lantern",
+      "name": "Lanterna furta-fogo",
+      "category": "adventuring",
+      "weight": 2,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "oil-flask-2",
+      "name": "Dois frascos de óleo",
+      "category": "adventuring",
+      "weight": 2,
+      "priceGp": 0.2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "ball-bearings-1000",
+      "name": "Mil esferas de metal",
+      "category": "adventuring",
+      "weight": 2,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "string-10ft",
+      "name": "Barbante (3 m)",
+      "category": "adventuring",
+      "weight": 0.1,
+      "priceGp": 0.1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "bell",
+      "name": "Sino",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "chest",
+      "name": "Baú",
+      "category": "container",
+      "weight": 25,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "containerCapacityLb": 100,
+      "containerCapacityCuFt": 12
+    },
+    {
+      "id": "lamp",
+      "name": "Lâmpada",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "paper-5",
+      "name": "Cinco folhas de papel",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "perfume",
+      "name": "Frasco de perfume",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "sealing-wax",
+      "name": "Cera para lacre",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "soap",
+      "name": "Sabão",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0.02,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "spellbook",
+      "name": "Livro de magias",
+      "category": "adventuring",
+      "weight": 3,
+      "priceGp": 50,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "component-pouch",
+      "name": "Bolsa de componentes",
+      "category": "container",
+      "weight": 2,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "containerCapacityLb": 5,
+      "containerCapacityCuFt": 0.2
+    },
+    {
+      "id": "arcane-focus",
+      "name": "Foco arcano",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "druidic-focus",
+      "name": "Foco druídico",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "holy-symbol",
+      "name": "Símbolo sagrado",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "thieves-tools",
+      "name": "Ferramentas de ladrão",
+      "category": "tool",
+      "weight": 1,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "bedroll",
+      "name": "Colchonete",
+      "category": "adventuring",
+      "weight": 7,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "mess-kit",
+      "name": "Kit de refeição",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 0.2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "ink-pen",
+      "name": "Caneta de tinta",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0.02,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "parchment-10",
+      "name": "Dez folhas de pergaminho",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "club",
+      "name": "Clava",
+      "category": "weapon",
+      "weight": 2,
+      "priceGp": 0.1,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014",
+      "weaponGroup": "simple",
+      "damage": "1d4",
+      "damageType": "contundente"
+    }
+  ]
+}
