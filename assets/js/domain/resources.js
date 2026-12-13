@@ -163,6 +163,8 @@ export function completeLongRest(character, now = Date.now()) {
     resourceState,
     concentration: null,
     deathSaves: { successes: 0, failures: 0, stable: false, dead: false },
+    recoveryActionsUsed: [],
+    lastShortRestAt: null,
     lastLongRestAt: new Date(now).toISOString()
   };
 }
