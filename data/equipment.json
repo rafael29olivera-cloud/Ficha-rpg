@@ -237,7 +237,8 @@
       "damageType": "cortante",
       "properties": [
         "versátil"
-      ]
+      ],
+      "versatileDamage": "1d10"
     },
     {
       "id": "rapier",
@@ -279,7 +280,8 @@
       "damageType": "contundente",
       "properties": [
         "versátil"
-      ]
+      ],
+      "versatileDamage": "1d10"
     },
     {
       "id": "quarterstaff",
@@ -294,7 +296,8 @@
       "damageType": "contundente",
       "properties": [
         "versátil"
-      ]
+      ],
+      "versatileDamage": "1d8"
     },
     {
       "id": "greataxe",
@@ -1378,7 +1381,8 @@
         "versátil"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "versatileDamage": "1d8"
     },
     {
       "id": "light-hammer",
@@ -1472,7 +1476,8 @@
         "versátil"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "versatileDamage": "1d10"
     },
     {
       "id": "flail",
@@ -1613,7 +1618,8 @@
         "versátil"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "versatileDamage": "1d8"
     },
     {
       "id": "war-pick",
@@ -2423,6 +2429,20 @@
       "rarity": "mundane",
       "source": "Player's Handbook 2014",
       "description": "Instrumento musical de cordas friccionadas."
+    },
+    {
+      "id": "mana-potion",
+      "name": "Poção de Mana",
+      "category": "consumable",
+      "weight": 0.5,
+      "priceGp": 0,
+      "rarity": "custom",
+      "source": "Item personalizado · campanha",
+      "magic": true,
+      "consumable": true,
+      "consumableEffect": "mana",
+      "emoji": "🔷",
+      "description": "Poção para recuperar energia mágica. Quantidade recuperada, recurso afetado (espaços de magia ou pontos de classe), limite de uso e preço devem ser definidos pelo Mestre para esta campanha."
     }
   ]
 }
