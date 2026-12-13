@@ -1402,5 +1402,5 @@
       ]
     }
   ],
-  "notes": "As entradas MPMM usam três aumentos flexíveis de +1 (compatíveis com +2 em um atributo e +1 em outro, ou +1 em três atributos diferentes). As opções de Volo são versões originais separadas. A ficha registra a escolha racial; características específicas de cada raça serão estruturadas em etapa própria. Características raciais do Elfo, Meio-elfo e Eladrin foram vinculadas ao catálogo de características; outras raças serão detalhadas em etapas próprias."
+  "notes": "54 opções de raça cadastradas: 53 possuem características vinculadas, incluindo as raças básicas do SRD, opções de Volo e versões de Monstros do Multiverso. Humano básico não tem traço especial separado: seus aumentos flexíveis de +1 nos seis atributos já estão em abilityBonuses. Versões antigas e revisadas permanecem separadas."
 }
