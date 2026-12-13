@@ -269,6 +269,120 @@
           </section>
 
           <section class="resource-card rest-card">
+            <p class="eyebrow">TESTES DE ATRIBUTO E RESISTÊNCIAS</p>
+            <div class="field-row mechanics-settings">
+              <div class="field">
+                <label for="game-roll-mode">Modo de rolagem</label>
+                <select id="game-roll-mode">
+                  <option value="normal">Normal</option>
+                  <option value="advantage">Vantagem</option>
+                  <option value="disadvantage">Desvantagem</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="game-test-dc">CD do teste (opcional)</label>
+                <input id="game-test-dc" type="number" min="0" max="100" placeholder="Ex.: 15">
+              </div>
+            </div>
+            <div id="game-ability-test-list" class="ability-test-grid"></div>
+            <p class="game-muted">Toque no teste de atributo, teste de resistência ou iniciativa. A ficha calcula o modificador e soma proficiência quando você tem treinamento naquela resistência.</p>
+            <p id="game-check-result" class="result-line" role="status"></p>
+          </section>
+
+          <section class="resource-card rest-card">
+            <p class="eyebrow">ATAQUE E DANO</p>
+            <div class="attack-editor-grid">
+              <div class="field">
+                <label for="game-attack-name">Nome do ataque</label>
+                <input id="game-attack-name" type="text" value="Ataque desarmado">
+              </div>
+              <div class="field">
+                <label for="game-attack-ability">Atributo do ataque</label>
+                <select id="game-attack-ability">
+                  <option value="strength">Força</option>
+                  <option value="dexterity">Destreza</option>
+                  <option value="intelligence">Inteligência</option>
+                  <option value="wisdom">Sabedoria</option>
+                  <option value="charisma">Carisma</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="game-attack-ac">CA do alvo (opcional)</label>
+                <input id="game-attack-ac" type="number" min="0" max="100" placeholder="Ex.: 15">
+              </div>
+              <div class="field">
+                <label for="game-attack-damage">Fórmula de dano</label>
+                <input id="game-attack-damage" type="text" value="1 + MOD" placeholder="Ex.: 1d8 + MOD">
+              </div>
+              <div class="field">
+                <label for="game-attack-damage-type">Tipo de dano</label>
+                <select id="game-attack-damage-type">
+                  <option value="contundente">Contundente</option>
+                  <option value="cortante">Cortante</option>
+                  <option value="perfurante">Perfurante</option>
+                  <option value="ácido">Ácido</option>
+                  <option value="frio">Frio</option>
+                  <option value="fogo">Fogo</option>
+                  <option value="elétrico">Elétrico</option>
+                  <option value="necrótico">Necrótico</option>
+                  <option value="radiante">Radiante</option>
+                  <option value="veneno">Veneno</option>
+                  <option value="psíquico">Psíquico</option>
+                  <option value="trovejante">Trovejante</option>
+                  <option value="força">Força</option>
+                </select>
+              </div>
+              <label class="ritual-toggle attack-proficiency-toggle">
+                <input id="game-attack-proficient" type="checkbox" checked>
+                <span>Somar bônus de proficiência à jogada de ataque</span>
+              </label>
+            </div>
+            <div class="rest-actions">
+              <button class="button button-primary" id="game-attack-roll" type="button">Rolar ataque</button>
+              <button class="button button-secondary" id="game-damage-roll" type="button" disabled>Rolar dano</button>
+            </div>
+            <p id="game-attack-result" class="result-line" role="status"></p>
+            <p class="game-muted">Este é o motor genérico. Depois, armas e equipamentos poderão preencher automaticamente esses campos.</p>
+          </section>
+
+          <section class="resource-card rest-card">
+            <p class="eyebrow">DANO RECEBIDO E CONCENTRAÇÃO</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="game-damage-taken">Dano recebido</label>
+                <input id="game-damage-taken" type="number" min="0" max="9999" value="0">
+              </div>
+              <div class="field">
+                <label for="game-damage-type">Tipo de dano</label>
+                <select id="game-damage-type">
+                  <option value="não especificado">Não especificado</option>
+                  <option value="contundente">Contundente</option>
+                  <option value="cortante">Cortante</option>
+                  <option value="perfurante">Perfurante</option>
+                  <option value="ácido">Ácido</option>
+                  <option value="frio">Frio</option>
+                  <option value="fogo">Fogo</option>
+                  <option value="elétrico">Elétrico</option>
+                  <option value="necrótico">Necrótico</option>
+                  <option value="radiante">Radiante</option>
+                  <option value="veneno">Veneno</option>
+                  <option value="psíquico">Psíquico</option>
+                  <option value="trovejante">Trovejante</option>
+                  <option value="força">Força</option>
+                </select>
+              </div>
+            </div>
+            <div class="rest-actions">
+              <button class="button button-primary" id="game-apply-damage" type="button">Aplicar dano aos meus PV</button>
+              <button class="button button-secondary" id="game-end-concentration" type="button" disabled>Encerrar concentração</button>
+              <button class="button button-secondary" id="game-death-save" type="button" disabled>Rolar salvamento contra morte</button>
+            </div>
+            <p id="game-concentration-status" class="game-muted">Nenhuma magia exige concentração no momento.</p>
+            <p id="game-damage-result" class="result-line" role="status"></p>
+            <p id="game-death-save-status" class="result-line" role="status"></p>
+          </section>
+
+          <section class="resource-card rest-card">
             <p class="eyebrow">DESCANSOS</p>
             <div class="rest-actions">
               <button class="button button-secondary" id="game-short-rest" type="button">Concluir descanso curto</button>
@@ -301,6 +415,19 @@
             </div>
             <div id="game-spell-detail" class="spell-detail-card">Selecione uma magia para consultar seu resumo e seus dados.</div>
             <label class="ritual-toggle"><input id="game-spell-ritual" type="checkbox" disabled> <span>Lançar como ritual (10 minutos adicionais, sem gastar espaço de magia)</span></label>
+            <div id="game-spell-target-controls" class="spell-filter-grid" hidden>
+              <div class="field">
+                <label for="game-spell-target-ac">CA do alvo (magia com ataque)</label>
+                <input id="game-spell-target-ac" type="number" min="0" max="100" placeholder="Informe a CA">
+              </div>
+              <div class="field">
+                <label for="game-spell-save-outcome">Resultado da resistência do alvo</label>
+                <select id="game-spell-save-outcome">
+                  <option value="fail">Falhou na resistência</option>
+                  <option value="success">Passou na resistência</option>
+                </select>
+              </div>
+            </div>
             <div class="field">
               <label for="game-spell-slot-level">Espaço que será gasto</label>
               <select id="game-spell-slot-level" disabled><option value="">Selecione uma magia primeiro</option></select>
