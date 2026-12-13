@@ -339,3 +339,136 @@ input::placeholder { color: #737f94; }
 .slot-recovery-controls { display:grid; gap:8px; margin-top:10px; }
 .slot-recovery-choice { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.78rem; color:var(--muted); }
 .slot-recovery-choice input { width:76px; min-height:34px; margin:0; }
+
+
+/* Navegação compacta do modo de jogo */
+.game-tab-panel[hidden] { display:none !important; }
+#game-dashboard { padding-bottom: 112px; }
+.game-bottom-nav {
+  position:fixed;
+  left:50%;
+  bottom:max(10px, env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  z-index:50;
+  width:min(500px, calc(100vw - 24px));
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;
+  padding:7px;
+  border:1px solid rgba(226,190,139,.24);
+  border-radius:18px;
+  background:rgba(18,22,32,.94);
+  box-shadow:0 14px 40px rgba(0,0,0,.42);
+  backdrop-filter:blur(18px);
+}
+.game-nav-button {
+  min-width:0;
+  min-height:54px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  border:1px solid transparent;
+  border-radius:12px;
+  background:transparent;
+  color:#9ba6b9;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.game-nav-button span { font-size:1.14rem; line-height:1.1; }
+.game-nav-button small { font-size:.68rem; font-weight:750; letter-spacing:.01em; }
+.game-nav-button.is-active {
+  border-color:rgba(224,189,137,.26);
+  background:linear-gradient(145deg,rgba(196,154,98,.22),rgba(196,154,98,.07));
+  color:var(--accent-light);
+}
+.game-nav-button:active { transform:scale(.96); }
+.game-quick-dice {
+  position:fixed;
+  right:max(14px,calc((100vw - 1160px)/2));
+  bottom:94px;
+  z-index:51;
+  width:54px;
+  height:54px;
+  border:1px solid rgba(255,228,189,.44);
+  border-radius:16px;
+  background:linear-gradient(145deg,#e0bd89,#b9874e);
+  color:#21180f;
+  box-shadow:0 10px 25px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.42);
+  font-family:Georgia,serif;
+  font-size:1.12rem;
+  font-weight:900;
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.game-quick-dice:hover { transform:translateY(-3px) rotate(-4deg); box-shadow:0 14px 30px rgba(0,0,0,.42); }
+.game-tab-panel { display:grid; gap:14px; }
+.game-tab-panel > .game-grid { margin-bottom:0; }
+.game-character-heading { align-items:center; }
+
+.spell-selection-summary {
+  margin:10px 0 14px;
+  padding:12px 14px;
+  border:1px solid rgba(196,154,98,.24);
+  border-radius:12px;
+  background:linear-gradient(120deg,rgba(196,154,98,.11),rgba(255,255,255,.015));
+  color:#e6d6c1;
+  font-size:.8rem;
+  line-height:1.55;
+}
+.spellbook-list,.spell-library-list { display:grid; gap:8px; margin:12px 0; }
+.spellbook-group { display:grid; gap:7px; padding:12px; border:1px solid var(--border); border-radius:13px; background:rgba(8,12,20,.28); }
+.spellbook-group h4 { margin:0 0 2px; color:var(--accent-light); font-size:.81rem; letter-spacing:.03em; }
+.spellbook-row,.spell-library-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+  padding:10px 11px;
+  border:1px solid rgba(134,151,178,.15);
+  border-radius:10px;
+  background:rgba(255,255,255,.025);
+}
+.spellbook-row strong,.spell-library-row strong { display:block; color:#edf0f6; font-size:.81rem; }
+.spellbook-row small,.spell-library-row small { display:block; margin-top:3px; color:var(--muted); font-size:.68rem; line-height:1.35; }
+.spellbook-row > div,.spell-library-row > div:first-child { min-width:0; }
+.spell-library-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+.spell-library-actions .delete-button,.spellbook-row .delete-button { flex:0 0 auto; min-height:34px; padding:7px 10px; font-size:.7rem; }
+.spell-library-actions button:disabled { opacity:.42; cursor:not-allowed; }
+.spellbook-status {
+  flex:0 0 auto;
+  padding:5px 7px;
+  border:1px solid rgba(196,154,98,.28);
+  border-radius:7px;
+  color:var(--accent-light);
+  font-size:.65rem;
+  font-weight:750;
+}
+.spell-cast-divider { margin:22px 0 12px; padding-top:15px; border-top:1px solid var(--border); }
+.spell-cast-divider h3 { margin:0 0 5px; font-family:Georgia,serif; font-size:1.18rem; font-weight:500; }
+.spell-cast-divider p { margin:0; }
+.feature-library-card { padding:13px 14px; }
+.feature-library-card strong { margin-bottom:6px; }
+#game-dice-card .dice-result { margin-bottom:0; }
+
+@media (min-width:900px) {
+  .game-bottom-nav { bottom:16px; }
+  .game-quick-dice { bottom:100px; }
+  .game-tab-panel[data-game-panel="home"] .game-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:560px) {
+  #game-dashboard { padding-bottom:105px; }
+  .game-character-heading { align-items:flex-start; flex-direction:column; }
+  .game-character-heading .button { width:100%; }
+  .game-grid { grid-template-columns:1fr; }
+  .game-bottom-nav { width:calc(100vw - 18px); bottom:max(7px,env(safe-area-inset-bottom)); padding:6px; border-radius:16px; }
+  .game-nav-button { min-height:51px; }
+  .game-nav-button span { font-size:1.02rem; }
+  .game-nav-button small { font-size:.63rem; }
+  .game-quick-dice { right:13px; bottom:86px; width:50px; height:50px; border-radius:15px; }
+  .spellbook-row,.spell-library-row { align-items:flex-start; }
+  .spell-library-actions { align-items:flex-end; flex-direction:column; }
+  .spellbook-status { white-space:nowrap; }
+}
