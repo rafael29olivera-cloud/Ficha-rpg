@@ -53,10 +53,12 @@ export function isWeaponProficient(classEntry, item) {
     "warhammer": "martelo de guerra"
   };
   const itemName = normalize(item.name);
-  const singularItemName = itemName.split(" ").map((word) => word.endsWith("s") ? word.slice(0, -1) : word).join(" ");
+  const singularize = (value) => value.split(" ").map((word) => word.endsWith("s") ? word.slice(0, -1) : word).join(" ");
+  const singularItemName = singularize(itemName);
   const translated = aliases[normalize(item.id)] || "";
   return proficiencies.some((value) =>
-    value.includes(itemName) || value.includes(singularItemName) || (translated && value.includes(translated))
+    value.includes(itemName) || singularize(value).includes(itemName) ||
+    value.includes(singularItemName) || (translated && value.includes(translated))
   );
 }
 
