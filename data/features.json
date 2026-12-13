@@ -4305,12 +4305,12 @@
       "name": "Passo Feérico",
       "category": "race",
       "raceId": "eladrin-mpmm",
-      "description": "Como ação bônus, teleporta-se magicamente até 9 metros (30 pés) para um espaço desocupado que possa ver. Pode usar esta característica um número de vezes igual ao bônus de proficiência e recupera todos os usos ao terminar um descanso longo. A partir do 3º nível, o Passo Feérico recebe um efeito adicional conforme sua estação. Ao concluir um Transe, você pode mudar de estação.",
+      "description": "Como ação bônus, teleporta-se magicamente até 9 metros (30 pés) para um espaço desocupado que possa ver. Pode usar esta característica um número de vezes igual ao bônus de proficiência e recupera todos os usos ao terminar um descanso longo. A partir do 3º nível, o Passo Feérico recebe um efeito adicional conforme sua estação. Você escolhe sua estação ao criar o personagem e pode mudá-la ao concluir um Transe. O efeito adicional da estação no Passo Feérico começa no 3º nível.",
       "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
       "choices": [
         {
           "id": "eladrinFeyStepAbility",
-          "label": "Atributo usado na CD das estações do Passo Feérico",
+          "label": "Atributo que define a CD do Passo Feérico (escolhido ao criar a raça)",
           "availableFromLevel": 1,
           "options": [
             {
@@ -4329,8 +4329,8 @@
         },
         {
           "id": "eladrinSeason",
-          "label": "Estação Feérica (pode mudar ao concluir um Transe)",
-          "availableFromLevel": 3,
+          "label": "Estação atual (pode mudar ao concluir um Transe)",
+          "availableFromLevel": 1,
           "options": [
             {
               "id": "autumn",
@@ -5999,4 +5999,4 @@
     "Recursos limitados registram usos, nível de liberação, recuperação e, quando aplicável, custo, duração e CD. A interface exibe os metadados, mas nem todos os recursos têm contador interativo de gasto.",
     "Características vinculadas às 53 raças com traços e às 12 sub-raças; o Humano básico usa aumentos de atributo e idioma em vez de featureId."
   ]
-}
+}\n
