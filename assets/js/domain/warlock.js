@@ -44,10 +44,12 @@ export function isWarlockInvocationEligible(invocation, context = {}) {
 
   const spellAlternatives = prerequisites.requiresAnySpellIds || invocation.requiresAnySpellIds || [];
   const subclassAlternatives = prerequisites.requiresSubclassIds || invocation.requiresSubclassIds || [];
-  if (spellAlternatives.length || subclassAlternatives.length) {
+  const invocationAlternatives = prerequisites.requiresAnyInvocationIds || invocation.requiresAnyInvocationIds || [];
+  if (spellAlternatives.length || subclassAlternatives.length || invocationAlternatives.length) {
     const hasSpellAlternative = spellAlternatives.some((id) => spellIds.has(id));
     const hasSubclassAlternative = subclassAlternatives.some((id) => subclassIds.has(id));
-    if (!hasSpellAlternative && !hasSubclassAlternative) return false;
+    const hasInvocationAlternative = invocationAlternatives.some((id) => knownIds.has(id));
+    if (!hasSpellAlternative && !hasSubclassAlternative && !hasInvocationAlternative) return false;
   }
   return true;
 }
