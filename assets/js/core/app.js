@@ -1616,6 +1616,7 @@ export async function startApp() {
     skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
     raceFeatureChoices = {};
     equipmentDraft = [];
+    classEquipmentSelections = {};
     equipmentStartMode.value = "standard";
     startingGoldInput.value = "0";
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
@@ -1648,6 +1649,7 @@ export async function startApp() {
     classSelect.value = character.classId || "";
     backgroundSelect.value = character.backgroundId || "";
     equipmentDraft = JSON.parse(JSON.stringify(character.inventory || []));
+    classEquipmentSelections = JSON.parse(JSON.stringify(character.classEquipmentSelections || {}));
     equipmentStartMode.value = character.equipmentMode || "standard";
     if (equipmentStartMode.value === "standard" && !character.backgroundEquipmentGenerated) syncBackgroundEquipmentDraft();
     startingGoldInput.value = String(character.currency?.gp ?? character.gold ?? character.backgroundStartingGold ?? 0);
@@ -2810,10 +2812,11 @@ export async function startApp() {
     if (!characterClass) return null;
     const bonus = subclass?.bonusProficiencies || {};
     const armorProficiencies = [...(characterClass.armorProficiencies || []), ...(bonus.armor || [])];
+    const weaponProficiencies = [...(characterClass.weaponProficiencies || []), ...(bonus.weapons || [])];
     if (bonus.shields && !armorProficiencies.some((value) => /escudo/i.test(value))) {
       armorProficiencies.push("Escudos");
     }
-    return { ...characterClass, armorProficiencies };
+    return { ...characterClass, armorProficiencies, weaponProficiencies };
   }
 
   function getBackgroundStartingItems(background) {
@@ -3185,7 +3188,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       remove.className = "delete-button";
       remove.textContent = "Remover";
       remove.addEventListener("click", () => {
-        if (equipmentStartMode.value === "gold" && entry.source !== "background") {
+        if (equipmentStartMode.value === "gold" && !["background", "class-starting"].includes(entry.source)) {
           const itemPrice = Number(entry.priceGp || getEquipmentItem(entry.itemId)?.priceGp || 0);
           startingGoldInput.value = String(Math.round((Number(startingGoldInput.value || 0) + itemPrice * Number(entry.quantity || 1)) * 100) / 100);
         }
@@ -3214,7 +3217,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       backgroundEquipmentSummary.textContent = "Modo de compra: você não recebe o pacote de equipamento do antecedente; escolha seus itens usando o ouro inicial da classe.";
     } else {
       if (background && startingGoldInput.value === "") startingGoldInput.value = String(background.startingGold || 0);
-      startingGoldNote.textContent = "Modo padrão: o ouro mostrado vem do antecedente. O pacote de itens do antecedente será adicionado ao salvar.";
+      startingGoldNote.textContent = "Modo padrão: o ouro vem do antecedente. Os pacotes da classe e do antecedente serão adicionados após concluir as escolhas.";
       const items = getBackgroundStartingItems(background);
       backgroundEquipmentSummary.textContent = background
         ? "Pacote de " + background.name + ": " + items.map((item) => item.name).join(", ") + ". Inclui " + Number(background.startingGold || 0) + " PO."
@@ -3249,7 +3252,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     equipmentDraftSummary.textContent =
       "CA prevista: " + ac.value + " (" + ac.formula + ") · Peso carregado: " +
       formatItemWeight(carried) + " / " + formatItemWeight(capacity) + " · " +
-      "Itens do antecedente: " + (equipmentStartMode.value === "standard" ? "incluídos ao salvar" : "não incluídos no modo de compra");
+      "Pacotes da classe e antecedente: " + (equipmentStartMode.value === "standard" ? "incluídos conforme as escolhas" : "substituídos pelo ouro inicial");
     if (ac.warnings.length) equipmentDraftSummary.textContent += " · " + ac.warnings.join(" ");
   }
 
@@ -3438,16 +3441,20 @@ updateActiveCharacter((active) => ({
     skillSelections.subclassSkills = {};
     skillSelections.subclassLanguages = {};
     skillSelections.subclassTools = {};
+    classEquipmentSelections = {};
     renderClassProgression(false);
     updateHitDieFromClass();
     renderSkillChoices();
     updateDerivedStats();
+    syncClassStartingEquipmentDraft();
+    syncBackgroundEquipmentDraft();
     renderEquipmentEditor();
   });
   subclassSelect.addEventListener("change", () => {
     renderClassProgression(true);
     renderSkillChoices();
     updateDerivedStats();
+    syncClassStartingEquipmentDraft();
     renderEquipmentEditor();
   });
   raceSelect.addEventListener("change", () => {
@@ -3485,6 +3492,7 @@ updateActiveCharacter((active) => ({
     startingGoldInput.value = equipmentStartMode.value === "standard"
       ? String(getSelectedBackground()?.startingGold || 0)
       : "0";
+    syncClassStartingEquipmentDraft();
     syncBackgroundEquipmentDraft();
     renderEquipmentEditor();
   });
@@ -3834,7 +3842,7 @@ updateActiveCharacter((active) => ({
       return;
     }
     const inventory = equipmentDraft.filter((entry) =>
-      equipmentStartMode.value === "standard" || entry.source !== "background"
+      equipmentStartMode.value === "standard" || !["background", "class-starting"].includes(entry.source)
     );
     const classHitDie = parseDie(characterClass?.hitDie);
     const maxHp = classHitDie
@@ -3910,6 +3918,8 @@ updateActiveCharacter((active) => ({
       inventory,
       equipmentMode: equipmentStartMode.value,
       backgroundEquipmentGenerated: equipmentStartMode.value === "standard",
+      classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections)),
+      classEquipmentGenerated: equipmentStartMode.value === "standard" && isClassEquipmentSelectionComplete(getSelectedClassEquipmentEntry()),
       gold: startingGold,
       currency: { cp: previous?.currency?.cp || 0, sp: previous?.currency?.sp || 0, ep: previous?.currency?.ep || 0, gp: startingGold, pp: previous?.currency?.pp || 0 },
       size: race?.size || race?.sizeCategory || "Medium",
