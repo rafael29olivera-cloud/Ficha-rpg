@@ -1329,3 +1329,10 @@ test("as classes são apresentadas em cartões selecionáveis com emoji e descri
     assert.match(app, new RegExp(entry.id + ': \\{ emoji:'));
   }
 });
+
+
+test("os catálogos usam a raiz do projeto, não a URL da página aberta", async () => {
+  const source = await readFile(new URL("../assets/js/core/catalogs.js", import.meta.url), "utf8");
+  assert.match(source, /new URL\("\.\.\/\.\.\/\.\.\/", import\.meta\.url\)/);
+  assert.match(source, /new URL\(path, CATALOG_BASE_URL\)/);
+});
