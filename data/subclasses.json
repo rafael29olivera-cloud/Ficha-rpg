@@ -2432,7 +2432,8 @@
           "unit": "dados d6",
           "recovery": "long-rest",
           "activation": "Ação bônus",
-          "notes": "A reserva contém 1 + nível de Bruxo dados d6. Em cada uso, gaste até o máximo entre 1 e seu modificador de Carisma."
+          "notes": "A reserva contém 1 + nível de Bruxo dados d6. Em cada uso, gaste até o máximo entre 1 e seu modificador de Carisma.",
+          "maximum": "1 + nível de Bruxo (dados d6)"
         },
         {
           "id": "searing-vengeance",
