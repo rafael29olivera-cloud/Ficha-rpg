@@ -1901,6 +1901,7 @@ test("Feiticeiro da Magia Selvagem tem tabela d100, gatilho d20, Marés do Caos 
   assert.equal(surge.wildMagicRules.spellEffectsRequireConcentration,false);
   assert.match(surge.description,/não pode ser afetada por Metamagia/);
   assert.match(surge.description,/não exige concentração/);
+  assert.doesNotMatch(surge.description,/uma vez por turno, após conjurar/i);
   const wild=subclasses.entries.find(x=>x.id==="wild-magic");
   const byLevel=new Map(wild.levels.map(group=>[group.level,group.featureIds]));
   assert.ok(byLevel.get(14).includes("wild-magic-level-14"));
