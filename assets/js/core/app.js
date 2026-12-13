@@ -3370,6 +3370,12 @@ export async function startApp() {
           (selected.description ? " — " + selected.description : "");
         card.append(selectedLine);
       }
+      if (feature.wildMagicRules) {
+        const wildRule = document.createElement("small");
+        wildRule.className = "resource-rule-note";
+        wildRule.textContent = "Magias geradas pelo surto: não recebem Metamagia e não exigem concentração; duração normal da magia.";
+        card.append(wildRule);
+      }
       if (feature.source) {
         const source = document.createElement("small");
         source.className = "resource-rule-note";
