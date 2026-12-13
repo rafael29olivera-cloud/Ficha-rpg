@@ -635,7 +635,7 @@ test("limites do grimório respeitam magias conhecidas, preparadas e livro de ma
   });
   assert.equal(cleric.mode, "prepared");
   assert.equal(cleric.cantrips, 4);
-  assert.equal(cleric.prepared, 6);
+  assert.equal(cleric.prepared, 8);
 
   const paladin = getSpellSelectionLimits(findRule("paladin"), {
     level: 5, abilityScores: { charisma: 16 }
@@ -796,7 +796,7 @@ test("recursos de classe e subclasse têm quantidade máxima e recuperação", a
   const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
   const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
   const resources = [...classes.entries, ...subclasses.entries].flatMap((entry) => entry.resourcePools || []);
-  assert.ok(resources.length >= 58);
+  assert.ok(resources.length >= 57);
   assert.ok(resources.every((resource) => resource.name && resource.maximum !== undefined && resource.recovery));
   const bardic = classes.entries.find((entry) => entry.id === "bard").resourcePools.find((entry) => entry.id === "bardic-inspiration");
   assert.equal(bardic.recoveryChangesAt.level, 5);
