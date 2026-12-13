@@ -237,12 +237,13 @@
                   <label for="equipment-start-mode">Método de equipamento inicial</label>
                   <select id="equipment-start-mode">
                     <option value="standard">Pacotes da classe + antecedente + itens escolhidos</option>
-                    <option value="gold">Rolar ouro inicial e comprar equipamentos</option>
+                    <option value="gold">Ouro inicial / orçamento da campanha e compras</option>
                   </select>
                 </div>
                 <div class="field">
                   <label for="character-starting-gold">Ouro inicial (PO)</label>
-                  <input id="character-starting-gold" type="number" min="0" max="999999" value="0">
+                  <input id="character-starting-gold" type="number" min="0" max="999999" step="0.01" value="0">
+                  <p class="field-hint">Você pode digitar o orçamento definido pelo Mestre, por exemplo 200 PO ou 2.000 PO, ou rolar a riqueza inicial da classe.</p>
                 </div>
               </div>
               <div class="equipment-gold-actions">
@@ -288,6 +289,7 @@
                     <option value="gaming">Jogos</option>
                     <option value="instrument">Instrumentos musicais</option>
                     <option value="adventuring">Equipamento de aventura</option>
+                    <option value="consumable">Consumíveis e poções</option>
                     <option value="clothing">Roupas</option>
                     <option value="magic-item">Itens mágicos</option>
                   </select>
@@ -558,6 +560,51 @@
                 <span>Usar regra opcional de sobrecarga (5× / 10× Força)</span>
               </label>
             </section>
+            <section class="resource-card game-wallet-card">
+              <div class="game-section-heading">
+                <div><p class="eyebrow">CARTEIRA</p><h3>Ouro disponível</h3></div>
+                <strong id="game-gold-balance" class="game-gold-balance">0 PO</strong>
+              </div>
+              <div class="game-wallet-actions">
+                <div class="field">
+                  <label for="game-gold-reward">Ouro recebido como recompensa ou saque (PO)</label>
+                  <input id="game-gold-reward" type="number" min="0.01" max="999999" step="0.01" placeholder="Ex.: 25">
+                </div>
+                <button class="button button-secondary" id="game-gold-add" type="button">Registrar ouro recebido</button>
+              </div>
+              <div class="field game-sale-rate-field">
+                <label for="game-sale-rate">Valor de venda de itens (% do preço de referência)</label>
+                <input id="game-sale-rate" type="number" min="0" max="100" step="5" value="50">
+                <p class="field-hint">Padrão de campanha: 50%. O Mestre pode ajustar conforme o comprador, estado do item e negociação.</p>
+              </div>
+              <p id="game-shop-result" class="result-line" role="status" aria-live="polite"></p>
+            </section>
+            <details class="game-disclosure game-shop-disclosure">
+              <summary>Mercado e compras</summary>
+              <div class="disclosure-content">
+                <div class="field">
+                  <label for="game-shop-search">Buscar no catálogo</label>
+                  <input id="game-shop-search" type="search" placeholder="Poção, espada, armadura, mochila...">
+                </div>
+                <div class="field">
+                  <label for="game-shop-item-select">Item disponível</label>
+                  <select id="game-shop-item-select"><option value="">Carregando catálogo...</option></select>
+                </div>
+                <div class="equipment-add-row game-shop-buy-row">
+                  <div class="field">
+                    <label for="game-shop-quantity">Quantidade</label>
+                    <input id="game-shop-quantity" type="number" min="1" max="999" value="1">
+                  </div>
+                  <div class="field">
+                    <label for="game-shop-price-override">Preço por unidade (PO, opcional)</label>
+                    <input id="game-shop-price-override" type="number" min="0.01" max="999999" step="0.01" placeholder="Usar preço de referência">
+                  </div>
+                  <button class="button button-primary" id="game-shop-buy" type="button">Comprar</button>
+                </div>
+                <p id="game-shop-summary" class="spell-selection-summary">Escolha um item para calcular a compra.</p>
+                <p class="field-hint">Itens mágicos sem preço cadastrado podem receber um valor negociado pelo Mestre no campo de preço. A compra desconta o ouro e coloca o item no inventário.</p>
+              </div>
+            </details>
             <details class="game-disclosure">
               <summary>Mochila e inventário</summary>
               <div class="disclosure-content"><div id="game-inventory-list" class="equipment-inventory-list"></div></div>
