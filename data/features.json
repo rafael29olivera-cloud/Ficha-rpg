@@ -5983,6 +5983,246 @@
           ]
         }
       ]
+    },
+    {
+      "id": "celestial-level-1",
+      "name": "Luz Curativa e Lista Expandida",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "celestial",
+      "level": 1,
+      "description": "Recebe uma reserva de dados d6 para curar criaturas à distância como ação bônus. A lista expandida do patrono acrescenta magias às opções do Bruxo.",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "id": "celestial-level-6",
+      "name": "Alma Radiante",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "celestial",
+      "level": 6,
+      "description": "Recebe resistência a dano radiante e pode acrescentar dano radiante a uma magia ou ataque quando conjura ou acerta um ataque.",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "id": "celestial-level-10",
+      "name": "Resistência Celestial",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "celestial",
+      "level": 10,
+      "description": "Após um descanso curto ou longo, você e aliados escolhidos recebem pontos de vida temporários.",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "id": "celestial-level-14",
+      "name": "Vingança Ardente",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "celestial",
+      "level": 14,
+      "description": "Quando seria reduzido a 0 pontos de vida, pode recuperar-se, irradiar energia e reagir contra inimigos próximos uma vez por descanso longo.",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "id": "hexblade-level-1",
+      "name": "Maldição da Lâmina Maldita e Guerreiro Hex",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "hexblade",
+      "level": 1,
+      "description": "Amaldiçoa um alvo para aumentar o dano e a chance de crítico. Também recebe treinamento marcial e pode usar Carisma com a arma vinculada conforme as regras da subclasse.",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "id": "hexblade-level-6",
+      "name": "Espectro Amaldiçoado",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "hexblade",
+      "level": 6,
+      "description": "Pode prender a essência de um humanoide derrotado e convocá-la como espectro até o próximo descanso longo.",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "id": "hexblade-level-10",
+      "name": "Armadura de Hexes",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "hexblade",
+      "level": 10,
+      "description": "Quando o alvo da sua Maldição acerta você, pode tentar fazer o ataque errar por meio de uma reação.",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "id": "hexblade-level-14",
+      "name": "Mestre dos Hexes",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "hexblade",
+      "level": 14,
+      "description": "Ao derrotar o alvo da Maldição, pode transferi-la para outra criatura sem gastar um novo uso.",
+      "source": "Xanathar's Guide to Everything"
+    },
+    {
+      "id": "genie-level-1",
+      "name": "Recipiente do Gênio e Dádiva Elemental",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "genie",
+      "level": 1,
+      "description": "Recebe um recipiente mágico ligado ao patrono e escolhe a linhagem: dao, djinni, efreeti ou marid. A escolha define o tipo de dano e parte das magias expandidas.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "genie-level-6",
+      "name": "Dádiva Elemental",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "genie",
+      "level": 6,
+      "description": "Recebe resistência ao tipo de dano da sua linhagem e pode obter deslocamento de voo temporário.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "genie-level-10",
+      "name": "Santuário do Recipiente",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "genie",
+      "level": 10,
+      "description": "Pode levar aliados para dentro do recipiente e obter benefícios adicionais ao concluir um descanso curto ali.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "genie-level-14",
+      "name": "Desejo Limitado",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "genie",
+      "level": 14,
+      "description": "Pode pedir ao patrono a reprodução limitada de uma magia de 6º círculo ou inferior, respeitando as restrições e o intervalo de recarga da característica.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "fathomless-level-1",
+      "name": "Tentáculo das Profundezas e Dádiva do Mar",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "fathomless",
+      "level": 1,
+      "description": "Invoca um tentáculo espectral que ataca e reduz o deslocamento de um inimigo. Também recebe deslocamento de natação e respiração subaquática.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "fathomless-level-6",
+      "name": "Alma Oceânica e Guardião da Espiral",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "fathomless",
+      "level": 6,
+      "description": "Adapta-se às profundezas e pode reduzir dano recebido por você ou um aliado próximo usando o tentáculo.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "fathomless-level-10",
+      "name": "Tentáculos Graspadores",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "fathomless",
+      "level": 10,
+      "description": "Aprimora o controle do tentáculo e recebe resistência a dano de frio, além de acesso ampliado à magia de tentáculos negros.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "fathomless-level-14",
+      "name": "Mergulho Insondável",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "fathomless",
+      "level": 14,
+      "description": "Pode transportar você e aliados entre corpos d'água por meio de um portal aquático, respeitando o alcance da característica.",
+      "source": "Tasha's Cauldron of Everything"
+    },
+    {
+      "id": "undead-level-1",
+      "name": "Forma do Pavor",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "undead",
+      "level": 1,
+      "description": "Assume uma forma sobrenatural por tempo limitado, ganha pontos de vida temporários e pode causar medo com seus ataques.",
+      "source": "Van Richten's Guide to Ravenloft"
+    },
+    {
+      "id": "undead-level-6",
+      "name": "Toque do Túmulo",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "undead",
+      "level": 6,
+      "description": "Altera parte do dano de suas magias para necrótico e deixa de precisar de necessidades físicas comuns enquanto está transformado.",
+      "source": "Van Richten's Guide to Ravenloft"
+    },
+    {
+      "id": "undead-level-10",
+      "name": "Carapaça Necrótica",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "undead",
+      "level": 10,
+      "description": "Recebe resistência a dano necrótico e pode evitar a morte uma vez por descanso longo, liberando energia necrótica ao fazê-lo.",
+      "source": "Van Richten's Guide to Ravenloft"
+    },
+    {
+      "id": "undead-level-14",
+      "name": "Projeção Espiritual",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "undead",
+      "level": 14,
+      "description": "Projeta seu espírito para fora do corpo e obtém benefícios de movimento e resistência enquanto mantém a conexão.",
+      "source": "Van Richten's Guide to Ravenloft"
+    },
+    {
+      "id": "undying-level-1",
+      "name": "Entre os Mortos",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "undying",
+      "level": 1,
+      "description": "Aprende Poupar os Moribundos e recebe proteção especial contra mortos-vivos que tentem atacar você.",
+      "source": "Sword Coast Adventurer's Guide"
+    },
+    {
+      "id": "undying-level-6",
+      "name": "Desafiar a Morte",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "undying",
+      "level": 6,
+      "description": "Pode recuperar pontos de vida quando obtém sucesso em um teste contra a morte ou estabiliza uma criatura com Poupar os Moribundos.",
+      "source": "Sword Coast Adventurer's Guide"
+    },
+    {
+      "id": "undying-level-10",
+      "name": "Natureza Imortal",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "undying",
+      "level": 10,
+      "description": "Seu corpo exige menos necessidades fisiológicas e você envelhece muito lentamente.",
+      "source": "Sword Coast Adventurer's Guide"
+    },
+    {
+      "id": "undying-level-14",
+      "name": "Vida Indestrutível",
+      "category": "subclass",
+      "classId": "warlock",
+      "subclassId": "undying",
+      "level": 14,
+      "description": "Pode recuperar pontos de vida rapidamente e recompor partes do corpo, uma vez por descanso curto ou longo.",
+      "source": "Sword Coast Adventurer's Guide"
     }
   ],
   "entryFields": {
