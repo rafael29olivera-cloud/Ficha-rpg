@@ -122,6 +122,8 @@ export async function startApp() {
   const equipmentCategoryFilter = document.querySelector("#equipment-category-filter");
   const equipmentRarityFilter = document.querySelector("#equipment-rarity-filter");
   const equipmentSearch = document.querySelector("#equipment-search");
+  const equipmentOnlyProficient = document.querySelector("#equipment-only-proficient");
+  const equipmentItemPreview = document.querySelector("#equipment-item-preview");
   const equipmentItemSelect = document.querySelector("#equipment-item-select");
   const equipmentItemQuantity = document.querySelector("#equipment-item-quantity");
   const equipmentItemPriceOverride = document.querySelector("#equipment-item-price-override");
@@ -241,6 +243,10 @@ export async function startApp() {
     inventoryList: document.querySelector("#game-inventory-list"),
     goldBalance: document.querySelector("#game-gold-balance"),
     shopSearch: document.querySelector("#game-shop-search"),
+    shopCategory: document.querySelector("#game-shop-category"),
+    shopRarity: document.querySelector("#game-shop-rarity"),
+    shopUsableOnly: document.querySelector("#game-shop-usable-only"),
+    shopItemPreview: document.querySelector("#game-shop-item-preview"),
     shopItemSelect: document.querySelector("#game-shop-item-select"),
     shopQuantity: document.querySelector("#game-shop-quantity"),
     shopPriceOverride: document.querySelector("#game-shop-price-override"),
@@ -3750,8 +3756,8 @@ export async function startApp() {
     const itemPrice = priceOverride === null ? Number(item.priceGp || 0) : Number(priceOverride);
     let purchaseCost = 0;
     if (equipmentStartMode.value === "gold" && source === "player") {
-      if (item.magic && itemPrice <= 0) {
-        throw new Error("Este item mágico não tem preço de mercado cadastrado. Informe um preço em PO no campo de compra ou adicione-o como item personalizado.");
+      if (itemPrice <= 0) {
+        throw new Error("Este item não tem preço de compra cadastrado. Informe um preço em PO no campo de compra antes de adicioná-lo ao inventário.");
       }
       purchaseCost = itemPrice * quantity;
       const balance = Math.max(0, Number(startingGoldInput.value || 0) + backgroundGoldBonus);
@@ -3770,6 +3776,65 @@ export async function startApp() {
       backgroundGoldBonus = Math.max(0, Math.round((backgroundGoldBonus - spentFromBackground) * 100) / 100);
     }
     renderEquipmentEditor();
+  }
+
+  function getEquipmentProficiencyStatus(item, equipmentClass) {
+    if (!item || !equipmentClass) return { applies:false, proficient:null, allowed:true, label:"Escolha uma classe" };
+    if (["armor", "shield"].includes(item.category)) {
+      const proficient = isArmorProficient(equipmentClass, item);
+      const allowed = isArmorAllowedForClass(equipmentClass, item);
+      if (!proficient) return { applies:true, proficient:false, allowed:false, label:"Sem proficiência" };
+      if (!allowed && equipmentClass.id === "druid" && item.material === "metal") {
+        return { applies:true, proficient:true, allowed:false, label:"Druida · material metálico" };
+      }
+      return { applies:true, proficient:true, allowed:true, label:"Proficiente" };
+    }
+    if (item.category === "weapon") {
+      const proficient = isWeaponProficient(equipmentClass, item);
+      return { applies:true, proficient, allowed:proficient, label:proficient ? "Proficiente" : "Sem proficiência" };
+    }
+    return { applies:false, proficient:null, allowed:true, label:"Sem requisito de proficiência de classe" };
+  }
+
+  function renderEquipmentItemPreview(container, item, equipmentClass) {
+    container.replaceChildren();
+    if (!item) {
+      container.textContent = "Selecione um item para ver descrição, preço, peso, CA e proficiência.";
+      return;
+    }
+    const title = document.createElement("strong");
+    title.textContent = item.name;
+    const tags = document.createElement("div");
+    tags.className = "equipment-preview-tags";
+    const addTag = (label, warning = false) => {
+      const tag = document.createElement("span");
+      tag.className = "equipment-preview-tag" + (warning ? " warning" : "");
+      tag.textContent = label;
+      tags.append(tag);
+    };
+    addTag(formatGold(item.priceGp || 0) + " · " + formatItemWeight(item.weight || 0));
+    addTag(formatRarity(item.rarity));
+    const status = getEquipmentProficiencyStatus(item, equipmentClass);
+    if (status.applies) addTag(status.label, !status.allowed);
+    if (item.category === "armor") {
+      addTag("CA " + (item.dexterityCap === 0 ? item.acBase : item.acBase + " + DES" + (Number.isFinite(item.dexterityCap) ? " (máx. +" + item.dexterityCap + ")" : "")));
+      if (item.strengthRequirement) addTag("Força mínima " + item.strengthRequirement, true);
+      if (item.stealthDisadvantage) addTag("Desvantagem em Furtividade", true);
+    }
+    if (item.category === "shield") addTag("+" + Number(item.acBonus || 2) + " CA");
+    if (item.category === "weapon" && item.damage) addTag(item.damage + " " + (item.damageType || ""));
+    const description = document.createElement("p");
+    description.className = "field-hint";
+    description.textContent = item.description || "Sem descrição adicional cadastrada.";
+    container.append(title, tags, description);
+    if (status.applies && !status.allowed) {
+      const warning = document.createElement("p");
+      warning.className = "result-line error";
+      warning.textContent = status.label === "Sem proficiência"
+        ? "Você pode comprar e carregar o item, mas não é proficiente. A ficha mostra as penalidades de uso; sem proficiência em armadura ou escudo, também não pode conjurar magias."
+        : "A regra tradicional do Druida impede o uso de armaduras e escudos metálicos.";
+      container.append(warning);
+    }
   }
 
   function renderEquipmentOptions() {
@@ -3806,12 +3871,15 @@ export async function startApp() {
     const rarity = equipmentRarityFilter.value;
     const search = equipmentSearch.value.trim().toLocaleLowerCase("pt-BR");
     const current = equipmentItemSelect.value;
+    const equipmentClass = getEquipmentClassProfile(getCurrentEditorClass(), getSelectedSubclass());
     const visible = catalogs.equipment
-      .filter((item) =>
-        (category === "all" || item.category === category) &&
-        (rarity === "all" || item.rarity === rarity) &&
-        (!search || item.name.toLocaleLowerCase("pt-BR").includes(search))
-      )
+      .filter((item) => {
+        const status = getEquipmentProficiencyStatus(item, equipmentClass);
+        return (category === "all" || item.category === category) &&
+          (rarity === "all" || item.rarity === rarity) &&
+          (!search || item.name.toLocaleLowerCase("pt-BR").includes(search)) &&
+          (!equipmentOnlyProficient.checked || !status.applies || status.allowed);
+      })
       .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
     equipmentItemSelect.replaceChildren();
     const placeholder = document.createElement("option");
@@ -3821,10 +3889,13 @@ export async function startApp() {
     for (const item of visible) {
       const option = document.createElement("option");
       option.value = item.id;
-      option.textContent = item.name + " · " + formatGold(item.priceGp) + " · " + formatItemWeight(item.weight) + " · " + formatRarity(item.rarity);
+      const status = getEquipmentProficiencyStatus(item, equipmentClass);
+      option.textContent = item.name + " · " + formatGold(item.priceGp) + " · " + formatItemWeight(item.weight) + " · " + formatRarity(item.rarity) +
+        (status.applies ? (status.allowed ? " · ✓ proficiente" : " · ⚠ " + status.label) : "");
       equipmentItemSelect.append(option);
     }
     if (visible.some((item) => item.id === current)) equipmentItemSelect.value = current;
+    renderEquipmentItemPreview(equipmentItemPreview, catalogs.equipment.find((item) => item.id === equipmentItemSelect.value), equipmentClass);
   }
 
   function renderEquipmentContainers() {
@@ -4003,6 +4074,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     const equipmentClass = getEquipmentClassProfile(characterClass, subclass);
     classArmorProficiency.textContent = characterClass
       ? "Proficiências de " + characterClass.name + (subclass ? " / " + subclass.name : "") + ": " + ((equipmentClass.armorProficiencies || []).join(", ") || "nenhuma armadura ou escudo") +
+        ". Armas: " + ((equipmentClass.weaponProficiencies || []).join(", ") || "nenhuma proficiência com armas") +
         (characterClass.id === "druid" ? ". O Druida não usa armaduras nem escudos de metal." : ".")
       : "Escolha uma classe para ver quais armaduras e escudos pode usar.";
     renderClassStartingEquipment();
