@@ -2103,8 +2103,29 @@ export async function startApp() {
         card.append(line);
       } else {
         for (const feature of features) {
-          const line = document.createElement("span");
-          line.textContent = `${feature.name} — ${feature.description}`;
+          const line = document.createElement("div");
+          line.className = "progression-feature-line";
+          const heading = document.createElement("strong");
+          heading.textContent = feature.name;
+          const category = document.createElement("small");
+          category.className = "feature-activation-label " + (feature.activationType || "passive");
+          category.textContent = feature.activationType === "active" ? "ATIVA" :
+            feature.activationType === "choice" ? "ESCOLHA" : "PASSIVA";
+          const description = document.createElement("span");
+          description.textContent = feature.description || "Característica sem descrição.";
+          line.append(heading, category, description);
+          if (feature.actionType) {
+            const action = document.createElement("small");
+            action.className = "feature-activation-detail";
+            action.textContent = "Ativação: " + feature.actionType;
+            line.append(action);
+          }
+          if (feature.usage || feature.recovery) {
+            const usage = document.createElement("small");
+            usage.className = "feature-activation-detail";
+            usage.textContent = [feature.usage, feature.recovery ? "Recuperação: " + feature.recovery : ""].filter(Boolean).join(" · ");
+            line.append(usage);
+          }
           card.append(line);
         }
       }
@@ -2984,9 +3005,25 @@ export async function startApp() {
       card.className = "resource-rule-card feature-library-card";
       const title = document.createElement("strong");
       title.textContent = "Nível " + (feature.level || 1) + " · " + feature.name;
+      const activation = document.createElement("span");
+      activation.className = "feature-activation-label " + (feature.activationType || "passive");
+      activation.textContent = feature.activationType === "active" ? "ATIVA" :
+        feature.activationType === "choice" ? "ESCOLHA" : "PASSIVA";
       const description = document.createElement("p");
       description.textContent = feature.description || "Característica cadastrada sem descrição detalhada.";
-      card.append(title, description);
+      card.append(title, activation, description);
+      if (feature.actionType) {
+        const action = document.createElement("small");
+        action.className = "resource-rule-note";
+        action.textContent = "Ativação: " + feature.actionType;
+        card.append(action);
+      }
+      if (feature.usage || feature.recovery) {
+        const usage = document.createElement("small");
+        usage.className = "resource-rule-note";
+        usage.textContent = [feature.usage, feature.recovery ? "Recuperação: " + feature.recovery : ""].filter(Boolean).join(" · ");
+        card.append(usage);
+      }
       for (const choice of feature.choices || []) {
         const selectedId = character.subclassFeatureChoices?.[feature.id + ":" + choice.id];
         const selected = (choice.options || []).find((option) => option.id === selectedId);
