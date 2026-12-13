@@ -1747,7 +1747,6 @@ export async function startApp() {
     if (!stats) {
       editorSpellSelectionPanel.hidden = true;
       editorSpellSelectionSummary.textContent = "Esta classe/subclasse não possui seleção de magias.";
-      spellSelectionDraft = { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
       return;
     }
 
@@ -2482,6 +2481,10 @@ export async function startApp() {
     ]);
     availableSpellsForCharacter = spellCatalogForCharacter.filter(spell => castableIds.has(spell.id));
     game.spellcastingPanel.hidden = !stats && !game.magicFeatureList.children.length;
+    const spellSearchField = document.querySelector("#game-spell-search-field");
+    const spellCastingControls = document.querySelector("#game-spell-casting-controls");
+    if (spellSearchField) spellSearchField.hidden = !stats;
+    if (spellCastingControls) spellCastingControls.hidden = !stats;
     game.spellSelect.disabled = !stats || availableSpellsForCharacter.length === 0;
     game.spellCast.disabled = true;
     game.spellSlotSelect.disabled = true;
