@@ -1143,15 +1143,21 @@ export async function startApp() {
       title.textContent = resource.name || definition.name || resource.id;
       const details = document.createElement("p");
       const maximum = resolveResourceMaximum(resource, character);
+      const sharedId = resource.recovery?.startsWith("shared:") ? resource.recovery.slice("shared:".length) :
+        resource.recovery === "rage-use" ? "rage" : "";
+      const sharedDefinition = sharedId
+        ? definitions.find((entry) => entry.kind === "class" && entry.resource.id === sharedId)
+        : null;
+      const sharedState = sharedDefinition ? state[sharedDefinition.key] : null;
       const current = state[key];
       if (maximum === null) {
         details.textContent = "À vontade · " + resourceRecoveryText(resource);
       } else if (current) {
         details.textContent = current.remaining + " / " + current.maximum + " disponíveis · " + current.spent + " gastos · " + resourceRecoveryText(resource);
-      } else if (resource.recovery?.startsWith("shared:")) {
-        details.textContent = resourceRecoveryText(resource) + " · " + (resource.cost || "");
-      } else if (resource.recovery === "rage-use" || resource.recovery === "spell-slots") {
-        details.textContent = (resource.maximum || "Recurso vinculado") + " · " + resourceRecoveryText(resource) + (resource.cost ? " · " + resource.cost : "");
+      } else if (sharedState) {
+        details.textContent = sharedState.remaining + " / " + sharedState.maximum + " do recurso compartilhado · " + resourceRecoveryText(resource);
+      } else if (resource.recovery === "spell-slots") {
+        details.textContent = (resource.maximum || "Recurso vinculado") + " · " + resourceRecoveryText(resource);
       } else {
         details.textContent = (maximum || "Uso variável") + " · " + resourceRecoveryText(resource);
       }
@@ -1163,29 +1169,31 @@ export async function startApp() {
         note.textContent = noteParts.join(" · ");
         card.append(note);
       }
-      if (current && current.maximum > 0) {
+      const spendKey = current ? key : sharedState ? sharedDefinition.key : null;
+      const spendPool = current || sharedState;
+      if (spendKey && spendPool && spendPool.maximum > 0) {
         const controls = document.createElement("div");
         controls.className = "resource-spend-controls";
         const amount = document.createElement("input");
         amount.type = "number";
         amount.min = "1";
-        amount.max = String(current.remaining);
+        amount.max = String(spendPool.remaining);
         amount.value = "1";
-        amount.setAttribute("aria-label", "Quantidade a gastar de " + current.name);
-        amount.disabled = current.remaining <= 0;
+        amount.setAttribute("aria-label", "Quantidade a gastar de " + (spendPool.name || resource.name));
+        amount.disabled = spendPool.remaining <= 0;
         const spend = document.createElement("button");
         spend.type = "button";
         spend.className = "delete-button";
-        spend.textContent = "Gastar";
-        spend.disabled = current.remaining <= 0;
+        spend.textContent = sharedState ? "Gastar recurso compartilhado" : "Gastar";
+        spend.disabled = spendPool.remaining <= 0;
         spend.addEventListener("click", () => {
           try {
             const count = Number(amount.value);
             updateActiveCharacter((active) => {
               const freshDefinitions = getCharacterResourceDefinitions(active);
               const prepared = { ...active, resourceState: getResourceStateForCharacter(active, freshDefinitions) };
-              return spendResource(prepared, key, count, freshDefinitions);
-            }, current.name + ": " + count + " gasto(s).");
+              return spendResource(prepared, spendKey, count, freshDefinitions);
+            }, (spendPool.name || resource.name) + ": " + count + " gasto(s).");
           } catch (error) {
             game.restResult.textContent = error.message || "Não foi possível gastar este recurso.";
             game.restResult.className = "result-line error";
