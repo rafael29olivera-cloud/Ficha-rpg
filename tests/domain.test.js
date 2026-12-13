@@ -1496,3 +1496,15 @@ test("descanso dos novos patronos do Bruxo respeita os gatilhos de cada caracter
   assert.equal(undead.resourcePools.find((resource) => resource.id === "form-of-dread").recovery, "long-rest");
   assert.equal(genie.resourcePools.find((resource) => resource.id === "elemental-gift").recovery, "long-rest");
 });
+
+
+test("Celestial patron grants two bonus cantrips without consuming the Warlock's cantrip choices", async () => {
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const celestial = subclasses.entries.find((entry) => entry.id === "celestial");
+  assert.deepEqual(celestial.bonusCantripIds, ["light","sacred-flame"]);
+  const character = { classId:"warlock", subclassId:"celestial", level:1, spellSlots:{max:{1:1},spent:{}} };
+  const available = getSpellsForCharacter(spells.entries, character, celestial);
+  assert.ok(available.some((spell) => spell.id === "light"));
+  assert.ok(available.some((spell) => spell.id === "sacred-flame"));
+});
