@@ -96,3 +96,12 @@ O catálogo agora contém as 13 classes, incluindo o Artífice, com a progressã
 As subclasses são mantidas em `data/subclasses.json`, separadas das características em `data/features.json`. O editor mostra as características desbloqueadas até o nível selecionado e registra as escolhas de aumento de atributo ou talento nos níveis apropriados. O aumento de atributo permite +2 em um atributo ou +1 em dois atributos; a escolha de talento registra o nome escolhido.
 
 O catálogo de raças reúne as opções básicas do SRD, opções revisadas de *Monstros do Multiverso* e versões históricas de Volo identificadas separadamente. Elfo, Meio-elfo e Eladrin já exibem características raciais na ficha; os outros traços serão conectados por etapas.
+## Auditoria de recursos, rituais e características
+
+Os catálogos de classes e subclasses agora declaram recursos limitados com seus usos por nível, gatilho, duração e recuperação. O editor e o modo de jogo exibem essas regras em painéis separados. Os recursos raciais que têm usos limitados também aparecem junto dos traços raciais.
+
+O catálogo de magias registra duração, concentração, ritual, tempo de conjuração, alcance, componentes, materiais, custo em PO e indicação de consumo do componente. Para magias rituais, a ficha distingue classes com Ritual Casting e permissões especiais de subclasse; o modo de jogo oferece lançamento ritual sem gastar espaço quando a classe/subclasse permite. A seleção individual de magias conhecidas/preparadas e a checagem automática do livro de magias do Mago ainda precisam ser implementadas.
+
+A escolha de características de subclasse é interativa para as opções cadastradas no catálogo, incluindo Sintonia Totêmica do Guerreiro Totêmico e escolhas do Caçador. Outras escolhas internas ainda precisam ser estruturadas.
+
+A cobertura racial também está em andamento: as características básicas de nove raças e as características específicas das doze sub-raças cadastradas estão vinculadas. As opções de raça de Monstros do Multiverso e Volo que ainda não têm featureIds exigem uma revisão individual; o catálogo não deve ser considerado completo nessa área.
