@@ -371,14 +371,20 @@
                   <option value="força">Força</option>
                 </select>
               </div>
+              <div class="field">
+                <label for="game-healing-amount">Cura rolada a aplicar</label>
+                <input id="game-healing-amount" type="number" min="0" max="9999" placeholder="Resultado da rolagem">
+              </div>
             </div>
             <div class="rest-actions">
               <button class="button button-primary" id="game-apply-damage" type="button">Aplicar dano aos meus PV</button>
+              <button class="button button-secondary" id="game-apply-healing" type="button">Aplicar cura aos meus PV</button>
               <button class="button button-secondary" id="game-end-concentration" type="button" disabled>Encerrar concentração</button>
               <button class="button button-secondary" id="game-death-save" type="button" disabled>Rolar salvamento contra morte</button>
             </div>
             <p id="game-concentration-status" class="game-muted">Nenhuma magia exige concentração no momento.</p>
             <p id="game-damage-result" class="result-line" role="status"></p>
+            <p id="game-healing-result" class="result-line" role="status"></p>
             <p id="game-death-save-status" class="result-line" role="status"></p>
           </section>
 
