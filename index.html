@@ -854,7 +854,7 @@
             <p id="game-spellcasting-stats" class="game-muted">Atributo, CD e ataque mágico.</p>
                         <p class="spell-section-intro">Suas magias ficam organizadas por círculo. Selecione uma delas para consultar os efeitos e conjurar. Para adicionar ou trocar magias, volte à edição do personagem.</p>
             <p id="game-spell-selection-summary" class="spell-selection-summary">As magias escolhidas na edição aparecerão aqui.</p>
-            <div class="field">
+            <div class="field" id="game-spell-search-field">
               <label for="game-spell-search">Buscar nas suas magias</label>
               <input id="game-spell-search" type="search" placeholder="Digite o nome de uma magia">
             </div>
@@ -863,9 +863,14 @@
               <h4>✨ Habilidades mágicas e poderes ativos</h4>
               <div id="game-magic-feature-list" class="magic-feature-list"></div>
             </section>
+            <section id="game-spell-casting-controls">
             <div class="spell-cast-divider" id="game-spell-cast-panel">
               <h3>Conjurar magia</h3>
               <p class="game-muted">Selecione uma magia na lista acima para consultar o efeito e realizar a conjuração.</p>
+            </div>
+            <div hidden aria-hidden="true">
+              <select id="game-spell-level-filter"><option value="all">Todos os círculos</option></select>
+              <select id="game-spell-school-filter"><option value="all">Todas as escolas</option></select>
             </div>
             <select id="game-spell-select" hidden aria-hidden="true"><option value="">Selecione uma magia</option></select>
             <div id="game-spell-detail" class="spell-detail-card">Selecione uma magia para consultar o efeito, alcance, duração e escalonamento.</div>
@@ -889,6 +894,7 @@
             </div>
             <button class="button button-primary" id="game-spell-cast" type="button" disabled>Rolar e conjurar</button>
             <p id="game-spell-cast-result" class="result-line" role="status">Selecione uma magia para começar.</p>
+            </section>
           </section>
           </section>
           <nav class="game-bottom-nav" aria-label="Atalhos do modo de jogo">
