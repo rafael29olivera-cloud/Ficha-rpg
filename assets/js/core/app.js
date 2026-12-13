@@ -1357,7 +1357,7 @@ export async function startApp() {
       const items = [...(feature.resources || []), ...(feature.resource ? [feature.resource] : [])];
       for (const resource of items) {
         const ownerKey = kind === "racial" ? "race:" + feature.id : kind + ":" + feature.id;
-        add(ownerKey + ":" + resource.id, resource, owner || feature.name, kind);
+        add(ownerKey + ":" + resource.id, { ...resource, featureDescription: feature.description || "" }, owner || feature.name, kind);
       }
     }
     return definitions;
@@ -1471,7 +1471,7 @@ export async function startApp() {
     }
     for (const definition of pools) {
       const { key, resource } = definition;
-      const featureText = [definition.owner, resource.name, resource.effect, resource.notes].filter(Boolean).join(" ");
+      const featureText = [definition.owner, resource.name, resource.effect, resource.notes, resource.featureDescription].filter(Boolean).join(" ");
       const isActiveMagic = Boolean(resource.activation) && (
         definition.kind === "racial" || resource.magic === true ||
         /magia|mágic|arcano|arcana|divino|divina|radiante|necrótico|feitiç|celestial|sagrado|channel divinity/i.test(featureText)
@@ -1504,7 +1504,15 @@ export async function startApp() {
         details.textContent = maximum + " uso(s) · " + resourceRecoveryText(resource, level);
       }
       card.append(title, details);
-      const noteParts = [resource.activation, resource.duration, resource.saveDC ? "CD: " + resource.saveDC : "", resource.cost, resource.effect, resource.notes].filter(Boolean);
+      const noteParts = [
+        isActiveMagic ? resource.featureDescription : "",
+        resource.activation,
+        resource.duration,
+        resource.saveDC ? "CD: " + resource.saveDC : "",
+        resource.cost,
+        resource.effect,
+        resource.notes
+      ].filter(Boolean);
       if (noteParts.length) {
         const note = document.createElement("p");
         note.className = "resource-rule-note";
