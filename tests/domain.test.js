@@ -820,6 +820,75 @@ test("classes e antecedentes recebem tabelas de ouro e pacotes iniciais cadastra
   }
 });
 
+test("itens mágicos de proteção só concedem bônus de CA quando equipados e sintonizados", async () => {
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const fighter = classes.entries.find((entry) => entry.id === "fighter");
+  const inventory = [
+    { instanceId: "armor", itemId: "chain-mail", equipped: true },
+    { instanceId: "shield", itemId: "wooden-shield", equipped: true },
+    { instanceId: "cloak", itemId: "cloak-of-protection", equipped: true, attuned: false },
+    { instanceId: "ring", itemId: "ring-of-protection", equipped: true, attuned: true }
+  ];
+  const character = {
+    classId: "fighter",
+    abilityScores: { strength: 16, dexterity: 14 },
+    inventory
+  };
+  const oneAttuned = calculateArmorClass(character, equipment.entries, fighter);
+  assert.equal(oneAttuned.value, 19);
+  const bothAttuned = calculateArmorClass({
+    ...character,
+    inventory: inventory.map((entry) => entry.instanceId === "cloak" ? { ...entry, attuned: true } : entry)
+  }, equipment.entries, fighter);
+  assert.equal(bothAttuned.value, 20);
+});
+
+test("mochilas aninhadas dentro da Bolsa de Armazenamento contam para a bolsa, mas não para o peso carregado", async () => {
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const character = {
+    abilityScores: { strength: 10 },
+    inventory: [
+      { instanceId: "bag", itemId: "bag-of-holding", weight: 15, containerWeightMode: "fixed", containerCapacityLb: 500, containerCapacityCuFt: 64 },
+      { instanceId: "backpack", itemId: "backpack", weight: 5, containerCapacityLb: 30, containerCapacityCuFt: 1, containerId: "bag" },
+      { instanceId: "rations", itemId: "rations-10", weight: 20, containerId: "backpack" },
+      { instanceId: "sword", itemId: "longsword", weight: 3 }
+    ]
+  };
+  assert.equal(calculateCarriedWeight(character, equipment.entries), 18);
+  const usage = getBagOfHoldingUsage(character.inventory[0], character.inventory, equipment.entries);
+  assert.equal(usage.weight, 25);
+  assert.equal(usage.itemCount, 2);
+});
+
+test("a Bolsa de Armazenamento respeita o limite de volume quando os itens informam seu volume", () => {
+  const bag = {
+    instanceId: "bag", itemId: "bag-of-holding", name: "Bolsa de Armazenamento",
+    containerCapacityLb: 500, containerCapacityCuFt: 64, containerWeightMode: "fixed"
+  };
+  const character = {
+    inventory: [
+      bag,
+      { instanceId: "large-volume", itemId: "custom-box", name: "Caixa grande", weight: 1, volumeFt3: 63, containerId: "bag" }
+    ]
+  };
+  assert.throws(() => addEquipmentToInventory(character, {
+    id: "large-volume-item", name: "Objeto volumoso", category: "adventuring", weight: 1, volumeFt3: 2
+  }, 1, "bag"), /volume/);
+});
+
+test("itens de tamanho grande aumentam a capacidade de carga; armaduras pesadas ignoram modificador negativo de Destreza", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const fighter = classes.entries.find((entry) => entry.id === "fighter");
+  assert.equal(getCarryingCapacity({ size: "Grande", abilityScores: { strength: 10 } }), 300);
+  const heavy = calculateArmorClass({
+    abilityScores: { dexterity: 8 },
+    inventory: [{ instanceId: "plate", itemId: "plate-armor", equipped: true }]
+  }, equipment.entries, fighter);
+  assert.equal(heavy.value, 18);
+});
+
 test("características de nível alto não usam descrições genéricas sem efeito", async () => {
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
   const generic = features.entries.filter((entry) => /recebe a característica de|será detalhada|serão detalhadas/i.test(entry.description || ""));
