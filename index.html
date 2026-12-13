@@ -180,6 +180,19 @@
               <h3>Armaduras, armas, itens e ouro</h3>
               <p class="field-hint">A lista de armaduras e escudos será filtrada pelas proficiências da sua classe. O antecedente concede seu pacote de equipamento automaticamente no modo padrão.</p>
               <p id="class-armor-proficiency" class="equipment-proficiency-note">Escolha uma classe para ver quais armaduras e escudos pode usar.</p>
+              <div class="equipment-preview-grid">
+                <article class="equipment-preview-card">
+                  <p class="eyebrow">CA PREVISTA</p>
+                  <div class="equipment-preview-number"><output id="equipment-preview-ac">10</output><span>CA</span></div>
+                  <p id="equipment-preview-ac-formula" class="game-muted">10 + Destreza</p>
+                  <p id="equipment-preview-ac-warnings" class="result-line"></p>
+                </article>
+                <article class="equipment-preview-card">
+                  <p class="eyebrow">CARGA DO PERSONAGEM</p>
+                  <div class="equipment-preview-number"><output id="equipment-preview-weight">0 lb</output><span>/</span><output id="equipment-preview-capacity">150 lb</output></div>
+                  <p class="game-muted">Capacidade normal: 15 × Força, ajustada pelo tamanho.</p>
+                </article>
+              </div>
               <section class="class-starting-equipment">
                 <div>
                   <p class="eyebrow">PACOTE DA CLASSE</p>
@@ -427,16 +440,17 @@
               <button class="button button-primary" id="game-hit-dice-roll" type="button">Rolar dados de vida</button>
               <p id="game-hit-dice-result" class="result-line" role="status"></p>
             </section>
+            <section class="resource-card game-ac-card">
+              <p class="eyebrow">CLASSE DE ARMADURA</p>
+              <div class="hp-readout"><output id="game-ac-value">10</output><span>CA</span></div>
+              <p id="game-ac-formula" class="game-muted">10 + modificador de Destreza</p>
+              <p id="game-ac-warnings" class="result-line"></p>
+              <p class="game-muted">Atualizada automaticamente conforme armadura, escudo, atributos e itens equipados.</p>
+            </section>
           </div>
           </section>
 
           <section class="game-tab-panel" data-game-panel="equipment" hidden>
-            <section class="resource-card">
-              <p class="eyebrow">DEFESA E ARMADURA</p>
-              <div class="hp-readout"><output id="game-ac-value">10</output><span>CA</span></div>
-              <p id="game-ac-formula" class="game-muted">10 + modificador de Destreza</p>
-              <p id="game-ac-warnings" class="result-line"></p>
-            </section>
             <section class="resource-card">
               <p class="eyebrow">CAPACIDADE DE CARGA</p>
               <div class="hp-readout"><output id="game-carried-weight">0</output><span>/</span><output id="game-carry-capacity">150</output><span>lb</span></div>
@@ -629,64 +643,95 @@
           </section>
 
           <section class="resource-card" id="game-spellcasting-panel" hidden>
-            <p class="eyebrow">MINHAS MAGIAS</p>
-            <h3>Magias que o personagem possui</h3>
+            <p class="eyebrow">GRIMÓRIO</p>
+            <h3>Suas magias</h3>
             <p id="game-spellcasting-stats" class="game-muted">Atributo, CD e ataque mágico.</p>
-            <p id="game-spell-selection-summary" class="spell-selection-summary">Os limites de magias serão calculados pela classe e nível.</p>
-            <div id="game-spellbook-list" class="spellbook-list"></div>
-            <details class="spell-library-disclosure">
-              <summary>Magias disponíveis para adicionar ao grimório</summary>
-              <div class="field">
-                <label for="game-spell-library-search">Buscar entre as magias disponíveis para sua classe</label>
-                <input id="game-spell-library-search" type="search" placeholder="Buscar magia pelo nome">
+            <nav class="spell-view-tabs" aria-label="Seções do grimório">
+              <button class="spell-view-tab is-active" type="button" data-spell-view="manage" aria-pressed="true">Gerenciar magias</button>
+              <button class="spell-view-tab" type="button" data-spell-view="cast" aria-pressed="false">Conjurar magia</button>
+            </nav>
+
+            <section class="spell-subview" data-spell-view-panel="manage">
+              <p class="spell-section-intro">Aqui ficam as magias que você já adicionou, aprendeu ou preparou. A lista abaixo mostra as outras opções liberadas para sua classe.</p>
+              <p id="game-spell-selection-summary" class="spell-selection-summary">Os limites de magias serão calculados pela classe e nível.</p>
+              <h4 class="spell-section-heading">Magias do seu grimório</h4>
+              <div id="game-spellbook-list" class="spellbook-list"></div>
+
+              <details class="spell-library-disclosure" open>
+                <summary>Adicionar ou preparar magias</summary>
+                <div class="spell-library-controls">
+                  <div class="field">
+                    <label for="game-spell-library-search">Buscar magia disponível para sua classe</label>
+                    <input id="game-spell-library-search" type="search" placeholder="Ex.: Bola de Fogo, Curar Ferimentos...">
+                  </div>
+                  <div class="field">
+                    <label for="game-spell-library-level-filter">Filtrar por círculo</label>
+                    <select id="game-spell-library-level-filter">
+                      <option value="all">Todos os círculos</option>
+                      <option value="0">Truques</option>
+                      <option value="1">1º círculo</option>
+                      <option value="2">2º círculo</option>
+                      <option value="3">3º círculo</option>
+                      <option value="4">4º círculo</option>
+                      <option value="5">5º círculo</option>
+                      <option value="6">6º círculo</option>
+                      <option value="7">7º círculo</option>
+                      <option value="8">8º círculo</option>
+                      <option value="9">9º círculo</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="field-hint">Cada opção mostra o efeito principal e a fórmula inicial. O limite depende da classe, do nível e do tipo de conjuração.</p>
+                <div id="game-spell-library-list" class="spell-library-list"></div>
+              </details>
+            </section>
+
+            <section class="spell-subview" data-spell-view-panel="cast" hidden>
+              <div class="spell-cast-divider" id="game-spell-cast-panel">
+                <h3>Conjurar uma magia</h3>
+                <p class="game-muted">Aqui aparecem somente truques e magias que você conhece, preparou, tem sempre preparadas ou pode conjurar como ritual.</p>
               </div>
-              <div id="game-spell-library-list" class="spell-library-list"></div>
-            </details>
-            <div class="spell-cast-divider" id="game-spell-cast-panel">
-              <h3>Conjurar uma magia</h3>
-              <p class="game-muted">Somente magias conhecidas, preparadas, sempre preparadas ou rituais válidos aparecem para conjuração.</p>
-            </div>
-            <div class="spell-filter-grid">
-              <div class="field">
-                <label for="game-spell-search">Buscar magia no grimório</label>
-                <input id="game-spell-search" type="search" placeholder="Nome em português ou inglês">
+              <div class="spell-filter-grid">
+                <div class="field">
+                  <label for="game-spell-search">Buscar nas suas magias</label>
+                  <input id="game-spell-search" type="search" placeholder="Nome em português ou inglês">
+                </div>
+                <div class="field">
+                  <label for="game-spell-level-filter">Círculo</label>
+                  <select id="game-spell-level-filter"><option value="all">Todos os círculos</option></select>
+                </div>
+                <div class="field">
+                  <label for="game-spell-school-filter">Escola</label>
+                  <select id="game-spell-school-filter"><option value="all">Todas as escolas</option></select>
+                </div>
               </div>
               <div class="field">
-                <label for="game-spell-level-filter">Círculo</label>
-                <select id="game-spell-level-filter"><option value="all">Todos os círculos</option></select>
+                <label for="game-spell-select">Magia para conjurar</label>
+                <select id="game-spell-select"><option value="">Selecione uma magia</option></select>
+              </div>
+              <div id="game-spell-detail" class="spell-detail-card">Selecione uma magia para consultar o efeito, alcance, duração e escalonamento.</div>
+              <label class="ritual-toggle"><input id="game-spell-ritual" type="checkbox" disabled> <span>Lançar como ritual (10 minutos adicionais, sem gastar espaço de magia)</span></label>
+              <div id="game-spell-target-controls" class="spell-filter-grid" hidden>
+                <div class="field">
+                  <label for="game-spell-target-ac">CA do alvo (magia com ataque)</label>
+                  <input id="game-spell-target-ac" type="number" min="0" max="100" placeholder="Informe a CA">
+                </div>
+                <div class="field">
+                  <label for="game-spell-save-outcome">Resultado da resistência do alvo</label>
+                  <select id="game-spell-save-outcome">
+                    <option value="fail">Falhou na resistência</option>
+                    <option value="success">Passou na resistência</option>
+                  </select>
+                </div>
               </div>
               <div class="field">
-                <label for="game-spell-school-filter">Escola</label>
-                <select id="game-spell-school-filter"><option value="all">Todas as escolas</option></select>
+                <label for="game-spell-slot-level">Espaço gasto (círculo maior aumenta o efeito quando aplicável)</label>
+                <select id="game-spell-slot-level" disabled><option value="">Selecione uma magia primeiro</option></select>
               </div>
-            </div>
-            <div class="field">
-              <label for="game-spell-select">Magia para conjurar</label>
-              <select id="game-spell-select"><option value="">Selecione uma magia</option></select>
-            </div>
-            <div id="game-spell-detail" class="spell-detail-card">Selecione uma magia para consultar seu resumo e seus dados.</div>
-            <label class="ritual-toggle"><input id="game-spell-ritual" type="checkbox" disabled> <span>Lançar como ritual (10 minutos adicionais, sem gastar espaço de magia)</span></label>
-            <div id="game-spell-target-controls" class="spell-filter-grid" hidden>
-              <div class="field">
-                <label for="game-spell-target-ac">CA do alvo (magia com ataque)</label>
-                <input id="game-spell-target-ac" type="number" min="0" max="100" placeholder="Informe a CA">
-              </div>
-              <div class="field">
-                <label for="game-spell-save-outcome">Resultado da resistência do alvo</label>
-                <select id="game-spell-save-outcome">
-                  <option value="fail">Falhou na resistência</option>
-                  <option value="success">Passou na resistência</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="game-spell-slot-level">Espaço que será gasto</label>
-              <select id="game-spell-slot-level" disabled><option value="">Selecione uma magia primeiro</option></select>
-            </div>
-            <button class="button button-primary" id="game-spell-cast" type="button" disabled>Lançar magia</button>
-            <p id="game-spell-cast-result" class="result-line" role="status">Selecione uma magia para começar.</p>
+              <button class="button button-primary" id="game-spell-cast" type="button" disabled>Rolar e conjurar</button>
+              <p id="game-spell-cast-result" class="result-line" role="status">Selecione uma magia para começar.</p>
+            </section>
           </section>
-        </section>
           <section class="game-tab-panel" data-game-panel="combat" hidden>
           <section class="resource-card" id="game-dice-card">
             <p class="eyebrow">ROLADOR DE DADOS</p>
