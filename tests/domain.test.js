@@ -403,7 +403,7 @@ test("Cavaleiro Arcano e Trapaceiro Arcano usam magias de mago e slots de conjur
 
 test("nomes do catálogo indicam corretamente traduções que ainda não foram revisadas", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 318);
+  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 319);
   assert.equal(catalog.entries.find((spell) => spell.id === "clone").localized, false);
 });
 
