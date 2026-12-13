@@ -1127,6 +1127,86 @@ export async function startApp() {
     return labels[recovery] || recovery || "Recuperação não cadastrada";
   }
 
+  function appendSpellSlotRecoveryControls(card, resource, character) {
+    if (!["arcane-recovery", "natural-recovery"].includes(resource.id)) return;
+    const level = Number(character.level || 1);
+    const budget = Math.ceil(level / 2);
+    const used = (character.recoveryActionsUsed || []).includes(resource.id);
+    const slots = character.spellSlots || { max: {}, spent: {} };
+    const eligible = Object.entries(slots.spent || {})
+      .map(([slotLevel, spent]) => ({ slotLevel: Number(slotLevel), spent: Number(spent || 0) }))
+      .filter((entry) => entry.slotLevel >= 1 && entry.slotLevel <= 5 && entry.spent > 0)
+      .sort((a, b) => a.slotLevel - b.slotLevel);
+    const controls = document.createElement("div");
+    controls.className = "slot-recovery-controls";
+    const note = document.createElement("p");
+    note.className = "resource-rule-note";
+    note.textContent = (resource.id === "arcane-recovery" ? "Recuperação Arcana" : "Recuperação Natural") +
+      ": escolha espaços gastos cuja soma de círculos não ultrapasse " + budget + ". Não recupera espaços de 6º círculo ou superiores. Use após um descanso curto; uma vez por descanso longo.";
+    controls.append(note);
+    const inputs = [];
+    for (const entry of eligible) {
+      const label = document.createElement("label");
+      label.className = "slot-recovery-choice";
+      const text = document.createElement("span");
+      text.textContent = entry.slotLevel + "º círculo · " + entry.spent + " gasto(s)";
+      const input = document.createElement("input");
+      input.type = "number";
+      input.min = "0";
+      input.max = String(entry.spent);
+      input.value = "0";
+      input.dataset.level = String(entry.slotLevel);
+      input.setAttribute("aria-label", "Recuperar espaços de " + entry.slotLevel + "º círculo");
+      label.append(text, input);
+      controls.append(label);
+      inputs.push(input);
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "delete-button";
+    button.textContent = used ? "Já usado neste descanso longo" : "Recuperar espaços escolhidos";
+    button.disabled = used || !character.lastShortRestAt || eligible.length === 0;
+    button.addEventListener("click", () => {
+      try {
+        const chosen = inputs.map((input) => ({
+          level: Number(input.dataset.level),
+          count: Number(input.value)
+        }));
+        if (chosen.some((entry) => !Number.isInteger(entry.count) || entry.count < 0)) {
+          throw new Error("Informe quantidades inteiras não negativas.");
+        }
+        const cost = chosen.reduce((sum, entry) => sum + entry.level * entry.count, 0);
+        if (cost <= 0) throw new Error("Escolha pelo menos um espaço para recuperar.");
+        if (cost > budget) throw new Error("A soma dos círculos ultrapassa o limite de " + budget + ".");
+        updateActiveCharacter((active) => {
+          if (!active.lastShortRestAt) throw new Error("Conclua um descanso curto antes de usar esta característica.");
+          if ((active.recoveryActionsUsed || []).includes(resource.id)) {
+            throw new Error("Esta recuperação já foi usada desde o último descanso longo.");
+          }
+          const activeSlots = active.spellSlots || { max: {}, spent: {} };
+          const spent = { ...(activeSlots.spent || {}) };
+          for (const entry of chosen) {
+            const current = Number(spent[entry.level] || 0);
+            if (entry.level >= 6 || entry.count > current) {
+              throw new Error("A quantidade selecionada não está mais disponível.");
+            }
+            spent[entry.level] = current - entry.count;
+          }
+          return {
+            ...active,
+            spellSlots: { ...activeSlots, spent },
+            recoveryActionsUsed: [...(active.recoveryActionsUsed || []), resource.id]
+          };
+        }, "Espaços de magia recuperados: " + chosen.filter((x) => x.count > 0).map((x) => x.count + " de " + x.level + "º").join(", ") + ".");
+      } catch (error) {
+        game.restResult.textContent = error.message || "Não foi possível recuperar os espaços.";
+        game.restResult.className = "result-line error";
+      }
+    });
+    controls.append(button);
+    card.append(controls);
+  }
+
   function renderResourceTracker(character) {
     game.resourceList.replaceChildren();
     const definitions = getCharacterResourceDefinitions(character);
@@ -1176,6 +1256,7 @@ export async function startApp() {
         note.textContent = noteParts.join(" · ");
         card.append(note);
       }
+      appendSpellSlotRecoveryControls(card, resource, character);
       const spendKey = current ? key : sharedState ? sharedDefinition.key : null;
       const spendPool = current || sharedState;
       if (spendKey && spendPool && spendPool.maximum > 0) {
