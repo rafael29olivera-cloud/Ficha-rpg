@@ -5663,7 +5663,12 @@
           "activation": "Ação bônus",
           "effect": "Salta distância baseada no bônus de proficiência sem provocar ataques de oportunidade."
         }
-      ]
+      ],
+      "effects": {
+        "skillProficiencies": [
+          "perception"
+        ]
+      }
     },
     {
       "id": "hobgoblin-mpmm-traits",
@@ -5804,7 +5809,13 @@
       "category": "race",
       "raceId": "satyr-mpmm",
       "description": "Você é Feérico e tem Resistência à Magia (vantagem em testes de resistência contra magia). Saltos Alegres adiciona 1d8 à distância de saltos longos e altos. Festeiro concede proficiência em Atuação, Persuasão e um instrumento musical.",
-      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "effects": {
+        "skillProficiencies": [
+          "performance",
+          "persuasion"
+        ]
+      }
     },
     {
       "id": "sea-elf-mpmm-traits",
