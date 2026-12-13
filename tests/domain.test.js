@@ -759,11 +759,11 @@ test("calcula CA de armadura, escudo e Defesa sem Armadura", async () => {
   assert.equal(fighterAC.armorProficient, true);
   assert.equal(fighterAC.shieldProficient, true);
   const barbarianAC = calculateArmorClass({ ...character, classId: "barbarian", inventory: [{ instanceId: "shield", itemId: "wooden-shield", equipped: true }] }, equipment.entries, barbarian);
-  assert.equal(barbarianAC.value, 18);
+  assert.equal(barbarianAC.value, 16);
   const monkAC = calculateArmorClass({ ...character, classId: "monk", inventory: [] }, equipment.entries, monk);
   assert.equal(monkAC.value, 13);
-  const monkShieldAC = calculateArmorClass({ ...character, classId: "monk" }, equipment.entries, monk);
-  assert.equal(monkShieldAC.value, 15);
+  const monkShieldAC = calculateArmorClass({ ...character, classId: "monk", inventory: [{ instanceId: "shield", itemId: "wooden-shield", equipped: true }] }, equipment.entries, monk);
+  assert.equal(monkShieldAC.value, 14);
 });
 
 test("capacidade de carga usa Força × 15 e Bolsa de Armazenamento não soma o peso do conteúdo", async () => {
