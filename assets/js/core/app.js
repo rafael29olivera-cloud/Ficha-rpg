@@ -1268,12 +1268,18 @@ export async function startApp() {
         amount.max = String(spendPool.remaining);
         amount.value = "1";
         amount.setAttribute("aria-label", "Quantidade a gastar de " + (spendPool.name || resource.name));
-        amount.disabled = spendPool.remaining <= 0;
+        const shortRestOnly = resource.recovery === "short-rest-once-per-long-rest";
+        const alreadyUsedSinceLongRest = (character.recoveryActionsUsed || []).includes(resource.id);
+        const blockedUntilShortRest = shortRestOnly && !character.lastShortRestAt;
+        const actionUnavailable = shortRestOnly && alreadyUsedSinceLongRest;
+        amount.disabled = spendPool.remaining <= 0 || blockedUntilShortRest || actionUnavailable;
         const spend = document.createElement("button");
         spend.type = "button";
         spend.className = "delete-button";
-        spend.textContent = sharedState ? "Gastar recurso compartilhado" : "Gastar";
-        spend.disabled = spendPool.remaining <= 0;
+        spend.textContent = shortRestOnly
+          ? (actionUnavailable ? "Já usado neste descanso longo" : "Usar após descanso curto")
+          : sharedState ? "Gastar recurso compartilhado" : "Gastar";
+        spend.disabled = spendPool.remaining <= 0 || blockedUntilShortRest || actionUnavailable;
         spend.addEventListener("click", () => {
           try {
             const count = Number(amount.value);
@@ -1289,6 +1295,23 @@ export async function startApp() {
               } else if (resource.id === "lay-on-hands") {
                 updated = applyHealingToCharacter(updated, count);
                 extraResult = "Imposição das Mãos: " + count + " PV restaurados.";
+              } else if (resource.id === "sorcerous-restoration") {
+                if (!active.lastShortRestAt) throw new Error("Conclua um descanso curto antes de usar Restauração Mística.");
+                if ((active.recoveryActionsUsed || []).includes(resource.id)) throw new Error("Restauração Mística já foi usada desde o último descanso longo.");
+                const sorceryDefinition = freshDefinitions.find((entry) => entry.resource.id === "sorcery-points");
+                const points = sorceryDefinition ? updated.resourceState[sorceryDefinition.key] : null;
+                if (!points) throw new Error("Pontos de Feitiçaria não estão disponíveis.");
+                const restored = Math.min(4, points.spent);
+                if (restored <= 0) throw new Error("Você não tem pontos de feitiçaria gastos para recuperar.");
+                updated = {
+                  ...updated,
+                  resourceState: {
+                    ...updated.resourceState,
+                    [sorceryDefinition.key]: { ...points, spent: points.spent - restored, remaining: points.maximum - (points.spent - restored) }
+                  },
+                  recoveryActionsUsed: [...(active.recoveryActionsUsed || []), resource.id]
+                };
+                extraResult = "Restauração Mística: recuperou " + restored + " pontos de feitiçaria (até 4).";
               }
               return updated;
             }, (spendPool.name || resource.name) + ": " + count + " gasto(s).");
