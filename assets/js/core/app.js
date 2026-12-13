@@ -13,7 +13,7 @@ import { rollDice } from "../domain/dice.js";
 import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
-import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory } from "../domain/equipment.js";
+import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
 
 const CLASS_PRESENTATION = {
   barbarian: { emoji: "🪓", description: "Entra em fúria para resistir a golpes e desferir ataques poderosos." },
@@ -235,7 +235,18 @@ export async function startApp() {
     carryCapacity: document.querySelector("#game-carry-capacity"),
     carryStatus: document.querySelector("#game-carry-status"),
     encumbranceToggle: document.querySelector("#game-encumbrance-toggle"),
-    inventoryList: document.querySelector("#game-inventory-list")
+    inventoryList: document.querySelector("#game-inventory-list"),
+    goldBalance: document.querySelector("#game-gold-balance"),
+    shopSearch: document.querySelector("#game-shop-search"),
+    shopItemSelect: document.querySelector("#game-shop-item-select"),
+    shopQuantity: document.querySelector("#game-shop-quantity"),
+    shopPriceOverride: document.querySelector("#game-shop-price-override"),
+    shopBuy: document.querySelector("#game-shop-buy"),
+    shopSummary: document.querySelector("#game-shop-summary"),
+    goldReward: document.querySelector("#game-gold-reward"),
+    goldAdd: document.querySelector("#game-gold-add"),
+    saleRate: document.querySelector("#game-sale-rate"),
+    shopResult: document.querySelector("#game-shop-result")
   };
 
   const gameTabButtons = [...document.querySelectorAll("[data-game-tab]")];
@@ -1065,7 +1076,7 @@ export async function startApp() {
       for (const item of choice.options || []) {
         const option = document.createElement("option");
         option.value = item.id;
-        option.textContent = item.name;
+        option.textContent = item.name + " · " + formatGold(item.priceGp);
         select.append(option);
       }
       select.value = saved.featureChoices?.[choice.id] || "";
@@ -3027,6 +3038,10 @@ export async function startApp() {
     return Number.isInteger(weight) ? weight + " lb" : weight.toFixed(1).replace(".", ",") + " lb";
   }
 
+  function formatGold(value) {
+    return new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 }).format(Number(value || 0)) + " PO";
+  }
+
   function formatRarity(rarity) {
     const labels = {
       mundane: "Não mágico",
@@ -3341,7 +3356,7 @@ export async function startApp() {
     for (const item of visible) {
       const option = document.createElement("option");
       option.value = item.id;
-      option.textContent = item.name + " · " + formatItemWeight(item.weight) + " · " + formatRarity(item.rarity);
+      option.textContent = item.name + " · " + formatGold(item.priceGp) + " · " + formatItemWeight(item.weight) + " · " + formatRarity(item.rarity);
       equipmentItemSelect.append(option);
     }
     if (visible.some((item) => item.id === current)) equipmentItemSelect.value = current;
@@ -3414,6 +3429,41 @@ export async function startApp() {
           renderEquipmentEditor();
         });
         actions.append(toggle);
+      }
+      if (entry.consumableEffect === "healing" && entry.healingDice) {
+        const useButton = document.createElement("button");
+        useButton.type = "button";
+        useButton.className = "delete-button";
+        useButton.textContent = "Usar poção";
+        useButton.disabled = Number(character.currentHp || 0) >= Number(character.maxHp || 0);
+        useButton.title = useButton.disabled ? "Os pontos de vida já estão completos." : "Consumir uma unidade e aplicar a cura automaticamente.";
+        useButton.addEventListener("click", () => useHealingPotion(entry));
+        actions.append(useButton);
+      }
+      const unitPrice = Number(entry.priceGp ?? item.priceGp ?? 0);
+      const saleRate = Math.max(0, Math.min(100, Number(game.saleRate.value || 50))) / 100;
+      if (unitPrice > 0) {
+        const sellButton = document.createElement("button");
+        sellButton.type = "button";
+        sellButton.className = "delete-button";
+        sellButton.textContent = "Vender 1 · " + formatGold(Math.round(unitPrice * saleRate * 100) / 100);
+        sellButton.addEventListener("click", () => {
+          const active = findCharacter(selectedCharacterId);
+          if (!active) return;
+          try {
+            const sale = sellInventoryItem(active, entry.instanceId, 1, catalogs.equipment,
+              Math.max(0, Math.min(100, Number(game.saleRate.value || 50))) / 100);
+            if (persistCharacter(sale.character)) {
+              game.shopResult.textContent = "Vendido: " + entry.name + " por " + formatGold(sale.proceeds) +
+                ". Saldo: " + formatGold(sale.character.currency.gp) + ".";
+              game.shopResult.className = "result-line";
+            }
+          } catch (error) {
+            game.shopResult.textContent = error.message || "Não foi possível vender este item.";
+            game.shopResult.className = "result-line error";
+          }
+        });
+        actions.append(sellButton);
       }
       if (item.attunement || entry.attunementRequired) {
         const attune = document.createElement("button");
@@ -3530,6 +3580,125 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     renderEquipmentEditor();
   }
 
+  function renderGameShopPicker(character) {
+    const search = game.shopSearch.value.trim().toLocaleLowerCase("pt-BR");
+    const current = game.shopItemSelect.value;
+    const items = catalogs.equipment
+      .filter((item) => !search || item.name.toLocaleLowerCase("pt-BR").includes(search))
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    game.shopItemSelect.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = items.length ? "Selecione um item para comprar" : "Nenhum item encontrado";
+    game.shopItemSelect.append(placeholder);
+    for (const item of items) {
+      const option = document.createElement("option");
+      option.value = item.id;
+      option.textContent = item.name + " · " + (Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "preço a definir pelo Mestre");
+      game.shopItemSelect.append(option);
+    }
+    if (items.some((item) => item.id === current)) game.shopItemSelect.value = current;
+    updateGameShopSummary(character);
+  }
+
+  function updateGameShopSummary(character = findCharacter(selectedCharacterId)) {
+    const item = getEquipmentItem(game.shopItemSelect.value);
+    const quantity = Number(game.shopQuantity.value || 1);
+    const enteredPrice = game.shopPriceOverride.value.trim();
+    const price = enteredPrice === "" ? Number(item?.priceGp || 0) : Number(enteredPrice);
+    const balance = Number(character?.currency?.gp ?? character?.gold ?? 0);
+    if (!item) {
+      game.shopSummary.textContent = "Escolha um item para consultar o preço e o total da compra.";
+      return;
+    }
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999 || !Number.isFinite(price) || price <= 0) {
+      game.shopSummary.textContent = "Informe uma quantidade e um preço válidos para calcular a compra.";
+      return;
+    }
+    const total = Math.round(price * quantity * 100) / 100;
+    game.shopSummary.textContent = "Preço unitário: " + formatGold(price) + " · Total: " + formatGold(total) +
+      " · Saldo: " + formatGold(balance) + " · " + (total <= balance ? "Compra dentro do orçamento." : "Ouro insuficiente.");
+  }
+
+  function buyGameItem() {
+    const character = findCharacter(selectedCharacterId);
+    const item = getEquipmentItem(game.shopItemSelect.value);
+    const quantity = Number(game.shopQuantity.value);
+    const enteredPrice = game.shopPriceOverride.value.trim();
+    const unitPrice = enteredPrice === "" ? Number(item?.priceGp || 0) : Number(enteredPrice);
+    if (!character || !item) {
+      game.shopResult.textContent = "Selecione um item para comprar.";
+      game.shopResult.className = "result-line error";
+      return;
+    }
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999 ||
+        !Number.isFinite(unitPrice) || unitPrice <= 0) {
+      game.shopResult.textContent = "Informe uma quantidade e um preço unitário válidos em PO.";
+      game.shopResult.className = "result-line error";
+      return;
+    }
+    const balance = Number(character.currency?.gp ?? character.gold ?? 0);
+    const total = Math.round(unitPrice * quantity * 100) / 100;
+    if (total > balance) {
+      game.shopResult.textContent = "Ouro insuficiente. Faltam " + formatGold(total - balance) + ".";
+      game.shopResult.className = "result-line error";
+      return;
+    }
+    try {
+      const added = addEquipmentToInventory(character, { ...item, priceGp: unitPrice }, quantity);
+      const currency = { ...(character.currency || {}), gp: Math.round((balance - total) * 100) / 100 };
+      const updated = { ...added, currency, gold: currency.gp };
+      if (persistCharacter(updated)) {
+        game.shopResult.textContent = quantity + " × " + item.name + " comprado(s) por " + formatGold(total) +
+          ". Saldo restante: " + formatGold(currency.gp) + ".";
+        game.shopResult.className = "result-line";
+        game.shopPriceOverride.value = "";
+        updateGameShopSummary(updated);
+      }
+    } catch (error) {
+      game.shopResult.textContent = error.message || "Não foi possível concluir a compra.";
+      game.shopResult.className = "result-line error";
+    }
+  }
+
+  function addEarnedGold() {
+    const character = findCharacter(selectedCharacterId);
+    const amount = Number(game.goldReward.value);
+    if (!character || !Number.isFinite(amount) || amount <= 0 || amount > 999999) {
+      game.shopResult.textContent = "Informe uma quantidade positiva e válida de PO recebidos.";
+      game.shopResult.className = "result-line error";
+      return;
+    }
+    const currency = { ...(character.currency || {}) };
+    const balance = Number(currency.gp ?? character.gold ?? 0);
+    currency.gp = Math.round((balance + amount) * 100) / 100;
+    if (persistCharacter({ ...character, currency, gold: currency.gp })) {
+      game.shopResult.textContent = "Recebidos " + formatGold(amount) + ". Novo saldo: " + formatGold(currency.gp) + ".";
+      game.shopResult.className = "result-line";
+      game.goldReward.value = "";
+    }
+  }
+
+  function useHealingPotion(entry) {
+    const character = findCharacter(selectedCharacterId);
+    const currentEntry = character?.inventory?.find((item) => item.instanceId === entry.instanceId);
+    const dice = currentEntry?.healingDice || getEquipmentItem(entry.itemId)?.healingDice;
+    if (!character || !currentEntry || !dice) return;
+    try {
+      const roll = rollDice(dice);
+      const healed = applyHealingToCharacter(character, roll.total);
+      const reduced = removeInventoryQuantity(healed, entry.instanceId, 1);
+      if (persistCharacter(reduced)) {
+        game.shopResult.textContent = currentEntry.name + " usada: [" + roll.rolls.join(" + ") + "] + " +
+          Number(dice.modifier || 0) + " = " + roll.total + " de cura. PV: " + reduced.currentHp + "/" + reduced.maxHp + ".";
+        game.shopResult.className = "result-line";
+      }
+    } catch (error) {
+      game.shopResult.textContent = error.message || "Não foi possível usar esta poção.";
+      game.shopResult.className = "result-line error";
+    }
+  }
+
   function renderGameEquipment(character) {
     const characterClass = getSelectedCharacterClass(character);
     const subclass = getSelectedCharacterSubclass(character);
@@ -3550,6 +3719,8 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     game.carryCapacity.textContent = capacity.toFixed(1).replace(/\.0$/, "");
     game.carryStatus.textContent = encumbrance.message + " Peso das moedas incluído (50 moedas = 1 lb).";
     game.encumbranceToggle.checked = useVariantEncumbrance;
+    game.goldBalance.textContent = formatGold(character.currency?.gp ?? character.gold ?? 0);
+    renderGameShopPicker(character);
     game.inventoryList.replaceChildren();
     for (const entry of character.inventory || []) {
       const row = document.createElement("article");
@@ -3850,6 +4021,19 @@ updateActiveCharacter((active) => ({
   });
   game.encumbranceToggle.addEventListener("change", () => {
     useVariantEncumbrance = game.encumbranceToggle.checked;
+    const character = findCharacter(selectedCharacterId);
+    if (character) renderGameEquipment(character);
+  });
+  game.shopSearch.addEventListener("input", () => {
+    const character = findCharacter(selectedCharacterId);
+    if (character) renderGameShopPicker(character);
+  });
+  for (const control of [game.shopItemSelect, game.shopQuantity, game.shopPriceOverride]) {
+    control.addEventListener(control === game.shopItemSelect ? "change" : "input", () => updateGameShopSummary());
+  }
+  game.shopBuy.addEventListener("click", buyGameItem);
+  game.goldAdd.addEventListener("click", addEarnedGold);
+  game.saleRate.addEventListener("change", () => {
     const character = findCharacter(selectedCharacterId);
     if (character) renderGameEquipment(character);
   });
