@@ -1712,7 +1712,8 @@
       "properties": [],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "weaponFamily": "other"
     },
     {
       "id": "whip",
