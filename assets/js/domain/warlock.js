@@ -1,0 +1,91 @@
+const INVOCATION_MILESTONES = [
+  { level: 2, count: 2 },
+  { level: 5, count: 1 },
+  { level: 7, count: 1 },
+  { level: 9, count: 1 },
+  { level: 12, count: 1 },
+  { level: 15, count: 1 },
+  { level: 18, count: 1 }
+];
+
+export function getWarlockInvocationMilestones(classEntry, level = 20) {
+  if (classEntry?.id !== "warlock" || !Array.isArray(classEntry.levels)) return [];
+  return classEntry.levels
+    .filter((entry) => entry.level <= level)
+    .flatMap((entry) => (entry.choices || [])
+      .filter((choice) => choice.type === "invocation-choice")
+      .map((choice) => ({ ...choice, unlockedAtLevel: entry.level })));
+}
+
+export function getKnownWarlockInvocationIds(advancementChoices = {}, exceptLevel = null) {
+  const result = [];
+  for (const [level, choice] of Object.entries(advancementChoices || {})) {
+    if (exceptLevel !== null && Number(level) === Number(exceptLevel)) continue;
+    result.push(...(Array.isArray(choice?.invocationIds) ? choice.invocationIds : []));
+  }
+  return result;
+}
+
+export function isWarlockInvocationEligible(invocation, context = {}) {
+  if (!invocation || invocation.featureType !== "warlock-invocation") return false;
+  const prerequisites = invocation.prerequisites || {};
+  const level = Number(context.warlockLevel || 1);
+  const pactBoon = context.pactBoon || "";
+  const spellIds = new Set(context.selectedSpellIds || []);
+  const subclassIds = new Set(context.subclassIds || []);
+  const knownIds = new Set(context.knownInvocationIds || []);
+
+  if (level < Number(prerequisites.minWarlockLevel || invocation.minWarlockLevel || 2)) return false;
+  if (prerequisites.pactBoon && prerequisites.pactBoon !== pactBoon) return false;
+  if ((prerequisites.requiresSpellIds || []).some((id) => !spellIds.has(id))) return false;
+  if ((prerequisites.requiresInvocationIds || []).some((id) => !knownIds.has(id))) return false;
+
+  const spellAlternatives = prerequisites.requiresAnySpellIds || [];
+  const subclassAlternatives = prerequisites.requiresSubclassIds || [];
+  if (spellAlternatives.length || subclassAlternatives.length) {
+    const hasSpellAlternative = spellAlternatives.some((id) => spellIds.has(id));
+    const hasSubclassAlternative = subclassAlternatives.some((id) => subclassIds.has(id));
+    if (!hasSpellAlternative && !hasSubclassAlternative) return false;
+  }
+  return true;
+}
+
+export function validateWarlockInvocationSelections(classEntry, level, advancementChoices, invocationCatalog, context = {}) {
+  const milestones = getWarlockInvocationMilestones(classEntry, level);
+  const seen = new Set();
+  const errors = [];
+  for (const milestone of milestones) {
+    const chosen = Array.isArray(advancementChoices?.[milestone.unlockedAtLevel]?.invocationIds)
+      ? advancementChoices[milestone.unlockedAtLevel].invocationIds
+      : [];
+    if (chosen.length !== Number(milestone.count || 0)) {
+      errors.push({
+        level: milestone.unlockedAtLevel,
+        type: "count",
+        expected: Number(milestone.count || 0),
+        actual: chosen.length
+      });
+      continue;
+    }
+    for (const id of chosen) {
+      if (seen.has(id)) {
+        errors.push({ level: milestone.unlockedAtLevel, type: "duplicate", id });
+        continue;
+      }
+      const invocation = invocationCatalog.find((entry) => entry.id === id);
+      const eligible = isWarlockInvocationEligible(invocation, {
+        ...context,
+        warlockLevel: milestone.unlockedAtLevel,
+        knownInvocationIds: [...seen]
+      });
+      if (!eligible) {
+        errors.push({ level: milestone.unlockedAtLevel, type: "prerequisite", id });
+        continue;
+      }
+      seen.add(id);
+    }
+  }
+  return { valid: errors.length === 0, errors, selectedIds: [...seen] };
+}
+
+export { INVOCATION_MILESTONES };
