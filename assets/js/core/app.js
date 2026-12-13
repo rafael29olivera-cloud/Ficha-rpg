@@ -3621,13 +3621,21 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     const characterClass = getCurrentEditorClass();
     const background = getSelectedBackground();
     if (equipmentStartMode.value === "gold") {
-      startingGoldNote.textContent = characterClass
-        ? "Orçamento do Mestre ou riqueza inicial de " + characterClass.name + ": " + (characterClass.startingWealth || "fórmula não cadastrada") + " PO. " +
-          (backgroundGoldBonus > 0 ? "Bônus de " + (background?.name || "antecedente") + ": " + formatGold(backgroundGoldBonus) + "." : "O bônus monetário do antecedente será somado ao orçamento quando aplicável.") +
-          " Role os dados ou digite o valor."
-        : "Escolha uma classe para ver a fórmula de ouro inicial.";
-      backgroundEquipmentSummary.textContent = "Modo de compra: o pacote de equipamento do antecedente não é recebido; o bônus monetário de " +
-        (background?.name || "antecedente") + " (" + Number(background?.startingGold || 0) + " PO) é somado ao orçamento da campanha.";
+      if (editingCharacterId) {
+        startingGoldNote.textContent = "Saldo atual da ficha: " + formatGold(startingGoldInput.value) + ". O bônus inicial do antecedente já está incorporado e não será aplicado novamente.";
+      } else {
+        const campaignBudget = Math.max(0, Number(startingGoldInput.value || 0));
+        startingGoldNote.textContent = characterClass
+          ? "Orçamento do Mestre / ouro rolado: " + formatGold(campaignBudget) +
+            " + bônus do antecedente " + formatGold(backgroundGoldBonus) +
+            " = " + formatGold(campaignBudget + backgroundGoldBonus) + " disponíveis. Fórmula da classe: " +
+            (characterClass.startingWealth || "não cadastrada") + "."
+          : "Escolha uma classe para ver a fórmula de ouro inicial.";
+      }
+      backgroundEquipmentSummary.textContent = editingCharacterId
+        ? "Modo de compra: o saldo salvo foi preservado. O bônus de antecedente não será duplicado."
+        : "Modo de compra: o pacote de equipamento do antecedente não é recebido; o bônus monetário de " +
+          (background?.name || "antecedente") + " (" + Number(background?.startingGold || 0) + " PO) é somado ao orçamento da campanha.";
     } else {
       if (background && startingGoldInput.value === "") startingGoldInput.value = String(background.startingGold || 0);
       startingGoldNote.textContent = "Modo padrão: o ouro vem do antecedente. O pacote da classe é escolhido acima; o pacote do antecedente é adicionado automaticamente.";
@@ -3670,6 +3678,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     equipmentPreviewCapacity.textContent = formatItemWeight(capacity);
     equipmentDraftSummary.textContent =
       "Pacotes da classe e antecedente: " + (equipmentStartMode.value === "standard" ? "incluídos conforme as escolhas" : "substituídos pelo ouro inicial") +
+      " · Ouro disponível: " + formatGold(Math.max(0, Number(startingGoldInput.value || 0) + backgroundGoldBonus)) +
       " · Peso das moedas incluído (50 moedas = 1 lb).";
   }
 
