@@ -1,8 +1,8 @@
 {
   "schemaVersion": 3,
-  "catalog": "Magias SRD 5.1 — índice expandido de D&D 5e 2014",
+  "catalog": "Magias D&D 5e 2014 — 319 entradas SRD 5.1 + Sentido Bestial (PHB 2014)",
   "ruleset": "D&D 5e 2014",
-  "total": 319,
+  "total": 320,
   "classes": [
     "bard",
     "cleric",
@@ -16,7 +16,7 @@
   "levels": {
     "0": 24,
     "1": 49,
-    "2": 54,
+    "2": 55,
     "3": 42,
     "4": 31,
     "5": 37,
@@ -16615,7 +16615,8 @@
     "Nomes foram traduzidos para português quando há uma forma localizada cadastrada; onde não há tradução no catálogo, o nome original é mantido e marcado como não localizado.",
     "O SRD 5.1 contém listas para Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago. A lista do Artífice e magias de suplementos (por exemplo, Xanathar e Tasha) será adicionada separadamente com a fonte identificada.",
     "Componentes materiais foram detalhados com descrição de referência, valor em PO quando indicado e indicação se o componente é consumido. A descrição material original pode permanecer em inglês quando não há tradução revisada.",
-    "Tempo de conjuração, alcance e duração foram normalizados para português e unidades métricas no catálogo; componentes materiais permanecem com a nota de referência da fonte quando não há tradução revisada."
+    "Tempo de conjuração, alcance e duração foram normalizados para português e unidades métricas no catálogo; componentes materiais permanecem com a nota de referência da fonte quando não há tradução revisada.",
+    "Sentido Bestial foi incluída como magia adicional do Player's Handbook 2014 porque é concedida como ritual pelo Buscador Espiritual do Guerreiro Totêmico; por isso, o catálogo contém 319 magias SRD 5.1 mais uma magia adicional."
   ],
   "license": "SRD 5.1 — Creative Commons Attribution 4.0 International (CC-BY-4.0)"
 }
