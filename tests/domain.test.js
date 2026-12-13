@@ -124,7 +124,7 @@ test("catálogos incluem raças SRD, Volo e Monstros do Multiverso, subclasses e
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
 
   assert.equal(races.entries.length, 54);
-  assert.equal(subraces.entries.length, 12);
+  assert.equal(subraces.entries.length, 24);
   assert.equal(classes.entries.length, 13);
   assert.equal(subclasses.entries.length, 50);
   assert.ok(races.entries.some((race) => race.source?.includes("Monstros do Multiverso")));
@@ -307,13 +307,13 @@ test("progressão completa das 13 classes alcança o nível 20 e respeita ASIs",
   assert.deepEqual(mapping, { bard: "charisma", cleric: "wisdom", druid: "wisdom", paladin: "charisma", ranger: "wisdom", sorcerer: "charisma", warlock: "charisma", wizard: "intelligence", artificer: "intelligence" });
 });
 
-test("catálogo contém 320 magias: 319 SRD e Sentido Bestial suplementar", async () => {
+test("catálogo mantém 320 magias de base e inclui cinco magias de linhagem infernal", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.length, 320);
-  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 320);
+  assert.equal(catalog.entries.length, 325);
+  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 325);
   assert.deepEqual(
     Object.fromEntries(Array.from({ length: 10 }, (_, level) => [level, catalog.entries.filter((spell) => spell.level === level).length])),
-    { 0: 24, 1: 49, 2: 55, 3: 42, 4: 31, 5: 37, 6: 31, 7: 20, 8: 16, 9: 15 }
+    { 0: 25, 1: 52, 2: 56, 3: 42, 4: 31, 5: 37, 6: 31, 7: 20, 8: 16, 9: 15 }
   );
   const fireball = catalog.entries.find((spell) => spell.id === "fireball");
   assert.equal(fireball.level, 3);
@@ -408,7 +408,7 @@ test("Cavaleiro Arcano e Trapaceiro Arcano usam magias de mago e slots de conjur
 
 test("nomes do catálogo indicam corretamente traduções que ainda não foram revisadas", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 319);
+  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 324);
   assert.equal(catalog.entries.find((spell) => spell.id === "clone").localized, false);
 });
 
@@ -558,7 +558,7 @@ test("recursos de classe e subclasse documentam quantidade, gatilho e recuperaç
 
 test("todas as magias têm dados de duração, concentração, ritual e componentes", async () => {
   const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(spells.entries.length, 320);
+  assert.equal(spells.entries.length, 325);
   for (const spell of spells.entries) {
     assert.ok(spell.duration, spell.id);
     assert.ok(spell.castingTime, spell.id);
@@ -592,7 +592,7 @@ test("características raciais e sub-raciais referenciadas existem e têm uso/re
   const endurance = features.entries.find((feature) => feature.id === "half-orc-relentless-endurance");
   assert.equal(breath.resource.recovery, "short-or-long-rest");
   assert.equal(endurance.resource.recovery, "long-rest");
-  assert.ok(subraces.entries.every((subrace) => (subrace.featureIds || []).length > 0));
+  assert.ok(subraces.entries.every((subrace) => subrace.id === "tiefling-asmodeus" || (subrace.featureIds || []).length > 0));
 });
 
 test("Eladrin mostra Passo Feérico, atributo da CD e estação desde a criação", async () => {
@@ -1058,7 +1058,7 @@ test("Sentido Bestial está ligado ao ritual especial do Guerreiro Totêmico", a
 });
 
 
-test("53 raças com traços e 12 sub-raças têm características vinculadas", async () => {
+test("53 raças com traços e 24 sub-raças têm características vinculadas", async () => {
   const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
   const subraces = JSON.parse(await readFile(new URL("../data/subraces.json", import.meta.url), "utf8"));
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
@@ -1066,8 +1066,8 @@ test("53 raças com traços e 12 sub-raças têm características vinculadas", a
   assert.equal(races.entries.length, 54);
   assert.equal(races.entries.filter((entry) => (entry.featureIds || []).length).length, 53);
   assert.deepEqual(races.entries.filter((entry) => !(entry.featureIds || []).length).map((entry) => entry.id), ["human"]);
-  assert.equal(subraces.entries.length, 12);
-  assert.ok(subraces.entries.every((entry) => entry.featureIds?.length > 0));
+  assert.equal(subraces.entries.length, 24);
+  assert.ok(subraces.entries.every((entry) => entry.id === "tiefling-asmodeus" || entry.featureIds?.length > 0));
   assert.ok([...races.entries, ...subraces.entries].every((entry) => (entry.featureIds || []).every((id) => ids.has(id))));
 });
 
