@@ -325,6 +325,10 @@
                   <input id="equipment-search" type="search" placeholder="Armadura, mochila, espada...">
                 </div>
               </div>
+              <label class="ritual-toggle equipment-usable-filter">
+                <input id="equipment-only-proficient" type="checkbox">
+                <span>Mostrar somente armas, armaduras e escudos que minha classe sabe usar</span>
+              </label>
               <div class="equipment-add-row">
                 <div class="field">
                   <label for="equipment-item-select">Item do catálogo</label>
@@ -344,6 +348,9 @@
                 </div>
                 <button class="button button-primary" id="add-equipment-item" type="button">Adicionar item</button>
               </div>
+              <article id="equipment-item-preview" class="equipment-item-preview">
+                Selecione um item para ver descrição, preço, peso, CA e proficiência.
+              </article>
                 </div>
               </details>
               <details class="editor-disclosure">
@@ -594,14 +601,54 @@
             <details class="game-disclosure game-shop-disclosure">
               <summary>Mercado e compras</summary>
               <div class="disclosure-content">
-                <div class="field">
-                  <label for="game-shop-search">Buscar no catálogo</label>
-                  <input id="game-shop-search" type="search" placeholder="Poção, espada, armadura, mochila...">
+                <div class="equipment-catalog-filters game-shop-filters">
+                  <div class="field">
+                    <label for="game-shop-category">Categoria</label>
+                    <select id="game-shop-category">
+                      <option value="all">Todas as categorias</option>
+                      <option value="armor">Armaduras</option>
+                      <option value="shield">Escudos</option>
+                      <option value="weapon">Armas</option>
+                      <option value="consumable">Poções e consumíveis</option>
+                      <option value="pack">Mochilas e pacotes</option>
+                      <option value="container">Bolsas e recipientes</option>
+                      <option value="adventuring">Equipamento de aventura</option>
+                      <option value="tool">Ferramentas</option>
+                      <option value="instrument">Instrumentos musicais</option>
+                      <option value="gaming">Jogos</option>
+                      <option value="clothing">Roupas</option>
+                      <option value="magic-item">Itens mágicos</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="game-shop-rarity">Raridade</label>
+                    <select id="game-shop-rarity">
+                      <option value="all">Todas as raridades</option>
+                      <option value="mundane">Comum (não mágico)</option>
+                      <option value="common">Comum (mágico)</option>
+                      <option value="uncommon">Incomum</option>
+                      <option value="rare">Raro</option>
+                      <option value="very-rare">Muito raro</option>
+                      <option value="legendary">Lendário</option>
+                      <option value="artifact">Artefato</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="game-shop-search">Buscar item</label>
+                    <input id="game-shop-search" type="search" placeholder="Poção, espada, armadura, mochila...">
+                  </div>
                 </div>
+                <label class="ritual-toggle equipment-usable-filter">
+                  <input id="game-shop-usable-only" type="checkbox">
+                  <span>Mostrar apenas equipamentos que meu personagem sabe usar</span>
+                </label>
                 <div class="field">
                   <label for="game-shop-item-select">Item disponível</label>
                   <select id="game-shop-item-select"><option value="">Carregando catálogo...</option></select>
                 </div>
+                <article id="game-shop-item-preview" class="equipment-item-preview">
+                  Selecione um item para ver preço, peso, descrição e proficiência.
+                </article>
                 <div class="equipment-add-row game-shop-buy-row">
                   <div class="field">
                     <label for="game-shop-quantity">Quantidade</label>
