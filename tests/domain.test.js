@@ -769,7 +769,7 @@ test("descanso curto recupera recursos curtos e espaços do Bruxo, mas preserva 
 
 test("descanso longo recupera PV, metade dos dados de vida, espaços e recursos", () => {
   const character = {
-    currentHp: 3, maxHp: 20, level: 6,
+    currentHp: 3, maxHp: 20, temporaryHp: 4, level: 6,
     lastShortRestAt: "2026-01-02T10:00:00.000Z",
     recoveryActionsUsed: ["arcane-recovery", "natural-recovery"],
     hitDice: { total: 6, spent: 4, die: 10 },
@@ -782,6 +782,7 @@ test("descanso longo recupera PV, metade dos dados de vida, espaços e recursos"
   };
   const rested = completeLongRest(character, 100000000);
   assert.equal(rested.currentHp, 20);
+  assert.equal(rested.temporaryHp, 0);
   assert.equal(rested.hitDice.spent, 1);
   assert.equal(rested.spellSlots.spent[1], 0);
   assert.equal(rested.spellSlots.spent[2], 0);
@@ -793,9 +794,12 @@ test("descanso longo recupera PV, metade dos dados de vida, espaços e recursos"
   assert.throws(() => completeLongRest({ ...character, lastLongRestAt: new Date(99900000).toISOString() }, 100000000), /24 horas/);
 });
 
-test("aplicar dano e cura atualiza PV sem ultrapassar o máximo", () => {
-  const damaged = applyDamageToCharacter({ currentHp: 15, maxHp: 20 }, 7, "fogo");
-  assert.equal(damaged.currentHp, 8);
+test("dano consome PV temporários antes dos PV normais e cura respeita o máximo", () => {
+  const damaged = applyDamageToCharacter({ currentHp: 15, maxHp: 20, temporaryHp: 5 }, 7, "fogo");
+  assert.equal(damaged.temporaryHp, 0);
+  assert.equal(damaged.damageAbsorbedByTemporaryHp, 5);
+  assert.equal(damaged.hitPointDamage, 2);
+  assert.equal(damaged.currentHp, 13);
   assert.equal(damaged.lastDamageType, "fogo");
   const healed = applyHealingToCharacter(damaged, 30);
   assert.equal(healed.currentHp, 20);
