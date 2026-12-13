@@ -34,7 +34,8 @@ export function validatePointBuyScores(scores, budget = POINT_BUY_BUDGET) {
 
 export function getRacialIncreaseTokens(race, subrace) {
   const tokens = [];
-  for (const source of [race, subrace]) {
+  const sources = subrace?.replacesRaceAbilityBonuses ? [subrace] : [race, subrace];
+  for (const source of sources) {
     if (!source) continue;
     for (const [abilityId, amount] of Object.entries(source.abilityBonuses || {})) {
       if (!ABILITIES.some((ability) => ability.id === abilityId) || !Number.isInteger(amount) || amount <= 0) continue;
@@ -65,8 +66,8 @@ export function getRacialIncreaseTokens(race, subrace) {
         tokens.push({
           id: `${source.id}-choice-${index + 1}`,
           sourceName: source.name,
-          amount: choice.amount,
-          defaultAbility: choice.abilities[index] || choice.abilities[0],
+          amount: Array.isArray(choice.amounts) ? Number(choice.amounts[index] ?? choice.amount) : choice.amount,
+          defaultAbility: choice.defaults?.[index] || choice.abilities[index] || choice.abilities[0],
           allowedAbilities: choice.abilities.filter((id) => ABILITIES.some((ability) => ability.id === id)),
           flexible: true,
           allowOneDuplicate: Boolean(choice.allowOneDuplicate)
