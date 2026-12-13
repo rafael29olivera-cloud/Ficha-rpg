@@ -304,11 +304,11 @@ test("progressão completa das 13 classes alcança o nível 20 e respeita ASIs",
 
 test("catálogo expandido contém 319 magias SRD distribuídas do truque ao 9º círculo", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.length, 319);
+  assert.equal(catalog.entries.length, 320);
   assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 319);
   assert.deepEqual(
     Object.fromEntries(Array.from({ length: 10 }, (_, level) => [level, catalog.entries.filter((spell) => spell.level === level).length])),
-    { 0: 24, 1: 49, 2: 54, 3: 42, 4: 31, 5: 37, 6: 31, 7: 20, 8: 16, 9: 15 }
+    { 0: 24, 1: 49, 2: 55, 3: 42, 4: 31, 5: 37, 6: 31, 7: 20, 8: 16, 9: 15 }
   );
   const fireball = catalog.entries.find((spell) => spell.id === "fireball");
   assert.equal(fireball.level, 3);
@@ -550,7 +550,7 @@ test("recursos de classe e subclasse documentam quantidade, gatilho e recuperaç
 
 test("todas as magias têm dados de duração, concentração, ritual e componentes", async () => {
   const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(spells.entries.length, 319);
+  assert.equal(spells.entries.length, 320);
   for (const spell of spells.entries) {
     assert.ok(spell.duration, spell.id);
     assert.ok(spell.castingTime, spell.id);
@@ -632,4 +632,18 @@ test("descrições de magia mostram concentração, ritual, duração e componen
   assert.ok(materialSpell.materialComponent);
   assert.equal(typeof materialSpell.materialConsumed, "boolean");
   assert.equal(spells.entries.find((spell) => spell.id === "simulacrum").castingTime, "12 horas");
+});
+
+
+test("Sentido Bestial está ligado ao ritual especial do Guerreiro Totêmico", async () => {
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const beastSense = spells.entries.find((spell) => spell.id === "beast-sense");
+  const totem = subclasses.entries.find((entry) => entry.id === "totem-warrior");
+  assert.equal(beastSense.ritual, true);
+  assert.equal(beastSense.concentration, true);
+  assert.ok(beastSense.ritualAccessSubclasses.includes("totem-warrior"));
+  assert.ok(totem.ritualCasting.spells.includes("beast-sense"));
+  assert.equal(beastSense.ritualConsumesSlot, false);
+  assert.equal(beastSense.concentrationDuration, "Até 1 hora");
 });
