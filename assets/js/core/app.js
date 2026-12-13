@@ -4091,7 +4091,7 @@ export async function startApp() {
 
   function getWeaponHandling(item) {
     if (!item || item.category !== "weapon") return "";
-    if (item.handedness === "two-handed") return "Exige duas mãos para realizar ataques.";
+    if (item.handedness === "two-handed") return "Exige duas mãos para atacar.";
     if (item.handedness === "versatile" || item.versatileDamage) return "Pode ser usada com uma mão (" + item.damage + ") ou duas mãos (" + (item.versatileDamage || "dano versátil não cadastrado") + ").";
     return "Pode ser usada com uma mão.";
   }
@@ -4534,7 +4534,9 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       acuidade:"Acuidade",leve:"Leve",arremesso:"Arremesso",municao:"Munição",recarga:"Recarga",
       pesada:"Pesada",alcance:"Alcance","duas maos":"Duas mãos",versatil:"Versátil",especial:"Especial"
     };
-    const key = String(property || "").toLocaleLowerCase("pt-BR");
+    const key = String(property || "").toLocaleLowerCase("pt-BR")
+      .replaceAll("ã","a").replaceAll("á","a").replaceAll("é","e")
+      .replaceAll("í","i").replaceAll("ó","o").replaceAll("ú","u").replaceAll("ç","c");
     return labels[key] || property;
   }
 
