@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
 import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula } from "../assets/js/domain/combat.js";
-import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
+import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel } from "../assets/js/domain/spells.js";
 
@@ -45,7 +45,6 @@ test("libera características e escolhas apenas até o nível alcançado", () =>
 });
 
 import { rollDice } from "../assets/js/domain/dice.js";
-import { completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot } from "../assets/js/domain/resources.js";
 
 test("rolador valida quantidade e dados e retorna resultados consistentes", () => {
   const result = rollDice({ count: 4, sides: 6, modifier: 2 });
@@ -713,7 +712,7 @@ test("ataque natural 1 erra, 20 é crítico e dano crítico dobra apenas os dado
   const attack = rollAttack({ attackBonus: 5, targetAC: 12, mode: "normal" });
   assert.ok(attack.rolls.length === 1);
   assert.ok(attack.total >= 6 && attack.total <= 25);
-  assert.equal(attack.hit, attack.natural === 1 ? false : attack.critical ? null : attack.total >= 12);
+  assert.equal(attack.hit, attack.natural === 1 ? false : attack.critical ? true : attack.total >= 12);
 });
 
 test("fórmula de dano aceita dano desarmado fixo, dados e modificador", () => {
