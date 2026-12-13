@@ -302,10 +302,10 @@ test("progressão completa das 13 classes alcança o nível 20 e respeita ASIs",
   assert.deepEqual(mapping, { bard: "charisma", cleric: "wisdom", druid: "wisdom", paladin: "charisma", ranger: "wisdom", sorcerer: "charisma", warlock: "charisma", wizard: "intelligence", artificer: "intelligence" });
 });
 
-test("catálogo expandido contém 319 magias SRD distribuídas do truque ao 9º círculo", async () => {
+test("catálogo contém 320 magias: 319 SRD e Sentido Bestial suplementar", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
   assert.equal(catalog.entries.length, 320);
-  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 319);
+  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 320);
   assert.deepEqual(
     Object.fromEntries(Array.from({ length: 10 }, (_, level) => [level, catalog.entries.filter((spell) => spell.level === level).length])),
     { 0: 24, 1: 49, 2: 55, 3: 42, 4: 31, 5: 37, 6: 31, 7: 20, 8: 16, 9: 15 }
@@ -318,7 +318,8 @@ test("catálogo expandido contém 319 magias SRD distribuídas do truque ao 9º 
   assert.equal(fireball.damage.bySlotLevel["9"], "14d6");
   assert.ok(fireball.classes.includes("wizard"));
   assert.ok(fireball.classes.includes("sorcerer"));
-  assert.equal(catalog.license, "SRD 5.1 — Creative Commons Attribution 4.0 International (CC-BY-4.0)");
+  assert.match(catalog.license, /SRD 5.1.*CC-BY-4.0/);
+  assert.equal(catalog.sources.find((source) => source.name === "Player\u0027s Handbook 2014").count, 1);
 });
 
 
@@ -646,4 +647,42 @@ test("Sentido Bestial está ligado ao ritual especial do Guerreiro Totêmico", a
   assert.ok(totem.ritualCasting.spells.includes("beast-sense"));
   assert.equal(beastSense.ritualConsumesSlot, false);
   assert.equal(beastSense.concentrationDuration, "Até 1 hora");
+});
+
+
+test("53 raças com traços e 12 sub-raças têm características vinculadas", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const subraces = JSON.parse(await readFile(new URL("../data/subraces.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const ids = new Set(features.entries.map((entry) => entry.id));
+  assert.equal(races.entries.length, 54);
+  assert.equal(races.entries.filter((entry) => (entry.featureIds || []).length).length, 53);
+  assert.deepEqual(races.entries.filter((entry) => !(entry.featureIds || []).length).map((entry) => entry.id), ["human"]);
+  assert.equal(subraces.entries.length, 12);
+  assert.ok(subraces.entries.every((entry) => entry.featureIds?.length > 0));
+  assert.ok([...races.entries, ...subraces.entries].every((entry) => (entry.featureIds || []).every((id) => ids.has(id))));
+});
+
+test("recursos raciais mostram usos e recuperação estruturados", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const resources = features.entries.flatMap((entry) => [...(entry.resource ? [entry.resource] : []), ...(entry.resources || [])]);
+  assert.ok(resources.length >= 50);
+  assert.ok(resources.every((resource) => resource.name && resource.maximum !== undefined && resource.recovery));
+  const breath = resources.find((resource) => resource.id === "breath-weapon");
+  assert.equal(breath.recovery, "short-or-long-rest");
+  const feyStep = resources.find((resource) => resource.id === "fey-step");
+  assert.equal(feyStep.maximum, "Bônus de proficiência");
+  assert.equal(feyStep.recovery, "long-rest");
+});
+
+test("recursos de classe e subclasse têm quantidade máxima e recuperação", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const resources = [...classes.entries, ...subclasses.entries].flatMap((entry) => entry.resourcePools || []);
+  assert.ok(resources.length >= 58);
+  assert.ok(resources.every((resource) => resource.name && resource.maximum !== undefined && resource.recovery));
+  const bardic = classes.entries.find((entry) => entry.id === "bard").resourcePools.find((entry) => entry.id === "bardic-inspiration");
+  assert.equal(bardic.recoveryChangesAt.level, 5);
+  const pactMagic = classes.entries.find((entry) => entry.id === "warlock").resourcePools.find((entry) => entry.id === "pact-magic-slots");
+  assert.equal(pactMagic.recovery, "short-or-long-rest");
 });
