@@ -44,7 +44,7 @@ export function resolveResourceMaximum(resource, character) {
   const level = Number(character?.level || 1);
   const proficiency = Number(character?.proficiencyBonus || 2);
   if (resource?.availableAt && level < resource.availableAt) return 0;
-  if (resource?.recovery === "none" || String(resource?.maximum || "").toLocaleLowerCase("pt-BR").includes("à vontade")) return null;
+  if (resource?.recovery === "none" || /à vontade|ilimitado/i.test(String(resource?.maximum || ""))) return null;
   if (Array.isArray(resource?.maximumByLevel)) {
     const entry = resource.maximumByLevel.find((item) => level >= item.from && (item.to === undefined || level <= item.to));
     return entry ? Math.max(0, Number(entry.factor) * level) : 0;
@@ -82,7 +82,7 @@ export function buildResourceState(character, definitions = [], previousState = 
         String(resource.recovery).startsWith("shared:") || resource.recovery === "rage-use" ||
         resource.recovery === "spell-slots") continue;
     const maximum = resolveResourceMaximum(resource, character);
-    if (maximum === null || maximum <= 0) continue;
+    if (maximum === null || maximum === undefined || maximum <= 0) continue;
     const effectiveRecovery = resource.recoveryChangesAt && level >= resource.recoveryChangesAt.level
       ? resource.recoveryChangesAt.recovery
       : resource.recovery;
