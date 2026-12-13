@@ -472,3 +472,29 @@ input::placeholder { color: #737f94; }
   .spell-library-actions { align-items:flex-end; flex-direction:column; }
   .spellbook-status { white-space:nowrap; }
 }
+
+
+.spell-library-disclosure {
+  margin:12px 0 4px;
+  padding:12px;
+  border:1px solid rgba(196,154,98,.25);
+  border-radius:13px;
+  background:rgba(196,154,98,.045);
+}
+.spell-library-disclosure > summary {
+  color:var(--accent-light);
+  font-size:.84rem;
+  font-weight:800;
+  cursor:pointer;
+  list-style:none;
+}
+.spell-library-disclosure > summary::-webkit-details-marker { display:none; }
+.spell-library-disclosure > summary::after {
+  content:"+";
+  float:right;
+  font-size:1.1rem;
+  line-height:1;
+}
+.spell-library-disclosure[open] > summary::after { content:"−"; }
+.spell-library-disclosure[open] > summary { padding-bottom:10px; border-bottom:1px solid var(--border); }
+.spell-library-disclosure .field { margin:12px 0 8px; }
