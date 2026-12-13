@@ -123,21 +123,28 @@ export function getEncumbrance(character, carriedWeight, variantRule = false) {
 export function calculateArmorClass(character, equipment = [], classEntry = null) {
   const inventory = character?.inventory || [];
   const catalogById = new Map((equipment || []).map((item) => [item.id, item]));
+  const resolve = (entry) => catalogById.get(entry.itemId) || entry.snapshot || entry;
   const equipped = inventory.filter((entry) => entry.equipped);
-  const armorEntry = equipped.find((entry) => (catalogById.get(entry.itemId)?.category || entry.category) === "armor");
-  const shieldEntry = equipped.find((entry) => (catalogById.get(entry.itemId)?.category || entry.category) === "shield");
-  const armor = armorEntry ? (catalogById.get(armorEntry.itemId) || armorEntry.snapshot || armorEntry) : null;
-  const shield = shieldEntry ? (catalogById.get(shieldEntry.itemId) || shieldEntry.snapshot || shieldEntry) : null;
+  const armorEntry = equipped.find((entry) => resolve(entry).category === "armor");
+  const shieldEntry = equipped.find((entry) => resolve(entry).category === "shield");
+  const armor = armorEntry ? resolve(armorEntry) : null;
+  const shield = shieldEntry ? resolve(shieldEntry) : null;
   const dexterity = Math.floor((Number(character?.abilityScores?.dexterity ?? 10) - 10) / 2);
   const constitution = Math.floor((Number(character?.abilityScores?.constitution ?? 10) - 10) / 2);
   const wisdom = Math.floor((Number(character?.abilityScores?.wisdom ?? 10) - 10) / 2);
+  const acMagicItems = equipped
+    .map((entry) => resolve(entry))
+    .filter((item) => item.category === "magic-item" && Number(item.acBonus || 0) > 0 &&
+      (!item.attunement || inventory.find(entry => entry.itemId === item.id)?.attuned === true))
+    .reduce((sum, item) => sum + Number(item.acBonus || 0), 0);
+  const magicArmorBonus = Number(armor?.magicAcBonus || 0);
   let base = 10 + dexterity;
   let formula = "10 + Destreza";
   if (armor) {
     const dexterityBonus = armor.dexterityCap === null || armor.dexterityCap === undefined
       ? dexterity
       : Math.min(dexterity, Number(armor.dexterityCap));
-    base = Number(armor.acBase || 10) + dexterityBonus + Number(armor.magicAcBonus || 0);
+    base = Number(armor.acBase || 10) + dexterityBonus + magicArmorBonus;
     formula = armor.dexterityCap === 0 ? String(armor.acBase) :
       String(armor.acBase) + " + Destreza" + (Number.isFinite(armor.dexterityCap) ? " (máx. +" + armor.dexterityCap + ")" : "");
   } else if (classEntry?.id === "barbarian") {
@@ -152,9 +159,15 @@ export function calculateArmorClass(character, equipment = [], classEntry = null
   const shieldProficient = !shield || isArmorProficient(classEntry, shield);
   const strengthRequirementMet = !armor?.strengthRequirement ||
     Number(character?.abilityScores?.strength || 10) >= Number(armor.strengthRequirement);
+  const bonuses = shieldBonus + magicArmorBonus + acMagicItems;
+  const bonusLabels = [
+    shield ? shieldBonus + " do escudo" : "",
+    magicArmorBonus ? magicArmorBonus + " da armadura mágica" : "",
+    acMagicItems ? acMagicItems + " de itens mágicos equipados" : ""
+  ].filter(Boolean);
   return {
-    value: Math.max(0, base + shieldBonus),
-    formula: formula + (shield ? " + " + shieldBonus + " do escudo" : ""),
+    value: Math.max(0, base + shieldBonus + acMagicItems),
+    formula: formula + (bonusLabels.length ? " + " + bonusLabels.join(" + ") : ""),
     armorName: armor?.name || "Sem armadura",
     shieldName: shield?.name || "Sem escudo",
     armorProficient,
@@ -165,6 +178,8 @@ export function calculateArmorClass(character, equipment = [], classEntry = null
     warnings: [
       !armorProficient ? "Sem proficiência nesta armadura: desvantagem em testes, resistências e ataques de Força/Destreza e não pode conjurar magias." : "",
       !shieldProficient ? "Sem proficiência com escudos: desvantagem em testes, resistências e ataques de Força/Destreza e não pode conjurar magias." : "",
+      classEntry?.id === "druid" && armor?.material === "metal" ? "O Druida não usa armaduras de metal." : "",
+      classEntry?.id === "druid" && shield?.material === "metal" ? "O Druida não usa escudos de metal." : "",
       !strengthRequirementMet ? "Força insuficiente: deslocamento reduzido em 3 m." : "",
       armor?.stealthDisadvantage ? "Esta armadura impõe desvantagem em Furtividade." : ""
     ].filter(Boolean)
@@ -217,28 +232,59 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
     armorCategory: item.armorCategory || "",
     acBase: item.acBase,
     dexterityCap: item.dexterityCap,
-    acBonus: item.acBonus,
+    acBonus: Number(item.acBonus || 0),
     material: item.material || "",
     strengthRequirement: item.strengthRequirement || 0,
     stealthDisadvantage: Boolean(item.stealthDisadvantage),
     magicAcBonus: Number(item.magicAcBonus || 0),
-    priceGp: Number(item.priceGp || 0)
+    priceGp: Number(item.priceGp || 0),
+    equipmentSlot: item.equipmentSlot || "",
+    attunementRequired: Boolean(item.attunement),
+    attuned: Boolean(item.attunement),
+    magic: Boolean(item.magic),
+    description: item.description || "",
+    weaponGroup: item.weaponGroup || "",
+    damage: item.damage || "",
+    damageType: item.damageType || ""
   });
   return { ...character, inventory };
 }
 
 export function equipInventoryItem(character, instanceId, equipmentCatalog = []) {
-  const target = (character.inventory || []).find((entry) => entry.instanceId === instanceId);
-  const targetItem = itemForInventory(target, equipmentCatalog);
-  if (!target || !["armor", "shield"].includes(targetItem?.category)) {
-    throw new Error("Somente armaduras e escudos podem ser equipados neste controle.");
+  const inventory = [...(character.inventory || [])];
+  const target = inventory.find((entry) => entry.instanceId === instanceId);
+  const item = itemForInventory(target, equipmentCatalog);
+  if (!target || !item) throw new Error("O item não foi encontrado no inventário.");
+  const category = item.category;
+  const canEquip = ["armor", "shield", "weapon"].includes(category) ||
+    (category === "magic-item" && Boolean(item.equipmentSlot));
+  if (!canEquip) throw new Error("Este item não possui um espaço de equipamento.");
+  if (["armor", "shield"].includes(category)) {
+    return {
+      ...character,
+      inventory: inventory.map((entry) => {
+        const other = itemForInventory(entry, equipmentCatalog);
+        if (other?.category !== category) return entry;
+        return { ...entry, equipped: entry.instanceId === instanceId };
+      })
+    };
   }
-  const inventory = (character.inventory || []).map((entry) => {
-    const item = itemForInventory(entry, equipmentCatalog);
-    if (item?.category !== targetItem.category) return entry;
-    return { ...entry, equipped: entry.instanceId === instanceId };
-  });
-  return { ...character, inventory };
+  if (item.equipmentSlot) {
+    return {
+      ...character,
+      inventory: inventory.map((entry) => {
+        const other = itemForInventory(entry, equipmentCatalog);
+        if (other?.equipmentSlot !== item.equipmentSlot) return entry;
+        return { ...entry, equipped: entry.instanceId === instanceId };
+      })
+    };
+  }
+  return {
+    ...character,
+    inventory: inventory.map((entry) =>
+      entry.instanceId === instanceId ? { ...entry, equipped: true } : entry
+    )
+  };
 }
 
 export function removeEquipmentFromInventory(character, instanceId) {
