@@ -2046,6 +2046,8 @@ test("loja tem preços em PO para itens oficiais e identifica a poção de mana 
   assert.match(mana.source,/personalizado/i);
   assert.equal(mana.consumableEffect,"mana");
   assert.match(mana.description,/definidos pelo Mestre/i);
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app,/Preço a combinar/);
 });
 
 test("compra da loja calcula total em PO, impede saldo negativo e grava o inventário", async () => {
