@@ -1199,7 +1199,7 @@
       "classId": "cleric",
       "subclassId": "knowledge",
       "level": 2,
-      "description": "Canaliza Divindade para obter proficiência temporária.",
+      "description": "Como ação, escolha uma perícia ou uma ferramenta. Durante 10 minutos, você ganha proficiência com a opção escolhida. Essa característica consome um uso de Canalizar Divindade do Clérigo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1209,7 +1209,7 @@
       "classId": "cleric",
       "subclassId": "knowledge",
       "level": 6,
-      "description": "Usa Canalizar Divindade para sondar pensamentos e influenciar.",
+      "description": "Como ação, escolha uma criatura que você possa ver a até 18 metros. Ela deve realizar um teste de resistência de Sabedoria contra a CD de suas magias de Clérigo. Se falhar, você pode ler seus pensamentos superficiais por 1 minuto enquanto ela permanecer a até 18 metros. Durante esse minuto, você pode usar sua ação para encerrar o efeito e conjurar Sugestão nessa criatura sem gastar espaço de magia; ela falha automaticamente no teste de resistência contra Sugestão. Se a criatura passar no teste inicial, você não pode usar Ler Pensamentos nela novamente até terminar um descanso longo. A ativação consome um uso de Canalizar Divindade.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -3654,7 +3654,7 @@
       "classId": "cleric",
       "subclassId": "knowledge",
       "level": 17,
-      "description": "Visões do Passado: medita para receber visões espirituais sobre um objeto tocado ou sobre acontecimentos ocorridos em uma área.",
+      "description": "Você pode meditar por pelo menos 1 minuto para receber visões nebulosas sobre o passado de um objeto que esteja segurando ou dos acontecimentos recentes em seus arredores. A meditação exige concentração e pode durar até um número de minutos igual ao seu valor de Sabedoria. Ao usar esta característica, você não pode usá-la novamente até concluir um descanso curto ou longo. Ao tocar um objeto, você vê pistas sobre seu proprietário anterior, como ele o adquiriu e perdeu e o acontecimento significativo mais recente envolvendo ambos. Em uma área de até 15 metros cúbicos, você pode observar um acontecimento significativo por minuto de meditação, retrocedendo até um número de dias igual à sua Sabedoria.",
       "source": "PHB 2014"
     },
     {
