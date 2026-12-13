@@ -353,7 +353,8 @@
             "scrying"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "life",
