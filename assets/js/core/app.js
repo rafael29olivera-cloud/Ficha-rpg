@@ -3269,7 +3269,7 @@ export async function startApp() {
           });
           resultPanel.replaceChildren();
           if (rolled.results.length === 1) {
-            showEffect(rolled.selected,rolled.rolls[0].roll,"Surto");
+            showEffect(rolled.selected,rolled.rolls[0],"Surto");
             return;
           }
           const heading = document.createElement("strong");
