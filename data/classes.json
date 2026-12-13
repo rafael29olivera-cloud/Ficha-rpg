@@ -3344,9 +3344,9 @@
           "id": "sorcerous-restoration",
           "name": "Restauração Mística",
           "availableAt": 20,
-          "maximum": 4,
+          "maximum": 1,
           "recovery": "short-rest-once-per-long-rest",
-          "notes": "Recupera 4 pontos de feitiçaria ao terminar um descanso curto; depois, precisa concluir um descanso longo antes de usar novamente."
+          "notes": "Uma vez por descanso longo, ao terminar um descanso curto, recupera até 4 pontos de feitiçaria."
         }
       ]
     },
