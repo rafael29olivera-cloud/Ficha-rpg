@@ -6,7 +6,8 @@ const CATALOG_PATHS = {
   features: "data/features.json",
   backgrounds: "data/backgrounds.json",
   skills: "data/skills.json",
-  spells: "data/spells.json"
+  spells: "data/spells.json",
+  spellcastingRules: "data/spellcasting-rules.json"
 };
 
 async function readCatalog(path) {
