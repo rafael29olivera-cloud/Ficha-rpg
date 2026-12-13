@@ -662,12 +662,60 @@ export async function startApp() {
     return catalogs.backgrounds.find((entry) => entry.id === backgroundSelect.value) || null;
   }
 
+  function getRacialFeatureIds(race, subrace) {
+    const replaced = new Set(subrace?.replacesRaceFeatureIds || []);
+    return [
+      ...(race?.featureIds || []).filter((id) => !replaced.has(id)),
+      ...(subrace?.featureIds || [])
+    ];
+  }
+
   function getSelectedRaceFeatures() {
-    const ids = new Set([
-      ...(getSelectedRace()?.featureIds || []),
-      ...(getSelectedSubrace()?.featureIds || [])
-    ]);
+    const ids = new Set(getRacialFeatureIds(getSelectedRace(), getSelectedSubrace()));
     return catalogs.features.filter((feature) => ids.has(feature.id));
+  }
+
+  function getSelectedRacialSpellIds() {
+    return [...new Set(getSelectedRaceFeatures().flatMap((feature) => feature.spellIds || []))];
+  }
+
+  function getSelectedRacialSpellcastingAbility() {
+    const feature = getSelectedRaceFeatures().find((entry) =>
+      entry.spellcastingAbility || entry.spellcastingAbilityChoiceId ||
+      [...(entry.resources || []), ...(entry.resource ? [entry.resource] : [])].some((resource) => resource.spellcastingAbility)
+    );
+    if (!feature) return "charisma";
+    if (feature.spellcastingAbilityChoiceId) {
+      return raceFeatureChoices[feature.spellcastingAbilityChoiceId] || "charisma";
+    }
+    return feature.spellcastingAbility ||
+      [...(feature.resources || []), ...(feature.resource ? [feature.resource] : [])].find((resource) => resource.spellcastingAbility)?.spellcastingAbility ||
+      "charisma";
+  }
+
+  function getCharacterRacialSpellResource(character, spellId) {
+    const definitions = getCharacterResourceDefinitions(character);
+    const definition = definitions.find((entry) => entry.kind === "racial" && entry.resource?.spellId === spellId);
+    if (!definition) return null;
+    const state = getResourceStateForCharacter(character, definitions)[definition.key];
+    return state ? { ...definition, state, definitions } : null;
+  }
+
+  function getRacialSpellcastingStats(character) {
+    const ability = character.racialSpellcastingAbility || "charisma";
+    const score = Number(character.abilityScores?.[ability] || 10);
+    const modifier = getAbilityModifier(score);
+    const proficiency = Number(character.proficiencyBonus || getProficiencyBonus(character.level || 1));
+    return {
+      ability,
+      abilityLabel: ({ intelligence:"Inteligência", wisdom:"Sabedoria", charisma:"Carisma" })[ability] || "Carisma",
+      score,
+      modifier,
+      modifierLabel: formatModifier(modifier),
+      saveDc: 8 + proficiency + modifier,
+      attackBonus: proficiency + modifier,
+      attackBonusLabel: formatModifier(proficiency + modifier)
+    };
   }
 
   function getAutomaticSkillProficiencies() {
@@ -1348,7 +1396,7 @@ export async function startApp() {
     const subclassFeatureIds = new Set(getUnlockedSubclassFeatures(subclass, Number(character.level), catalogs.features).map((entry) => entry.id));
     const race = catalogs.races.find((entry) => entry.id === character.raceId);
     const subrace = catalogs.subraces.find((entry) => entry.id === character.subraceId);
-    const racialFeatureIds = new Set([...(race?.featureIds || []), ...(subrace?.featureIds || [])]);
+    const racialFeatureIds = new Set(getRacialFeatureIds(race, subrace));
     for (const feature of catalogs.features) {
       const isClass = classFeatureIds.has(feature.id);
       const isSubclass = subclassFeatureIds.has(feature.id);
@@ -1762,6 +1810,8 @@ export async function startApp() {
         level,
         abilityScores,
         subclassFeatureChoices: { ...subclassFeatureChoices },
+        racialSpellIds: getSelectedRacialSpellIds(),
+        racialSpellcastingAbility: getSelectedRacialSpellcastingAbility(),
         spellSlots: { max: getSpellSlotsForCharacterLevel(characterClass, subclass, level), spent: {} }
       }
     };
@@ -1780,7 +1830,8 @@ export async function startApp() {
     editorSpellSelectionPanel.hidden = false;
     const rule = getCharacterSpellRule(catalogs.spellcastingRules, character);
     const limits = getSpellSelectionLimits(rule, character);
-    const autoPrepared = new Set(getAlwaysPreparedSpellIds(subclass, character.level));
+    const racialSpellIds = new Set(character.racialSpellIds || []);
+    const autoPrepared = new Set([...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds]);
     const bonusCantrips = new Set(subclass?.bonusCantripIds || []);
     const eligibleSpells = getSpellsForCharacter(catalogs.spells, character, subclass);
     const eligibleSpellIds = new Set(eligibleSpells.map((spell) => spell.id));
@@ -1881,7 +1932,7 @@ export async function startApp() {
         if (always) {
           const badge = document.createElement("span");
           badge.className = "spellbook-status";
-          badge.textContent = "Sempre preparada";
+          badge.textContent = racialSpellIds.has(spell.id) ? "Magia racial · automática" : "Sempre preparada";
           actions.append(badge);
         } else if (bonusCantrips.has(spell.id)) {
           const badge = document.createElement("span");
@@ -2090,7 +2141,7 @@ export async function startApp() {
     levelInput.value = String(character.level || 1);
     raceSelect.value = character.raceId || "";
     updateSubraceOptions();
-    subraceSelect.value = character.subraceId || "";
+    subraceSelect.value = character.subraceId || (character.raceId === "tiefling" ? "tiefling-asmodeus" : "");
     classSelect.value = character.classId || "";
     spellSelectionDraft = getCharacterSpellSelection(character);
     editorSpellSearch.value = "";
@@ -2422,7 +2473,8 @@ export async function startApp() {
     const subclass = catalogs.subclasses.find(entry => entry.id === character.subclassId);
     const rule = getCharacterSpellRule(catalogs.spellcastingRules, character);
     const limits = getSpellSelectionLimits(rule, character);
-    const autoPrepared = new Set(getAlwaysPreparedSpellIds(subclass, character.level));
+    const racialSpellIds = new Set(character.racialSpellIds || []);
+    const autoPrepared = new Set([...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds]);
     const preparedCount = selection.preparedSpellIds.filter(id => !autoPrepared.has(id)).length;
     const preparedSummary = limits.mode === "spellbook"
       ? "Grimório: " + selection.spellbookSpellIds.length + "/" + limits.spellbook + " · Preparadas: " + preparedCount + "/" + limits.prepared
@@ -2485,6 +2537,18 @@ export async function startApp() {
         choose.addEventListener("click", () => {
           game.spellSelect.value = spell.id;
           game.spellRitual.checked = false;
+          const activeCharacter = findCharacter(selectedCharacterId);
+          const isRacial = Boolean(activeCharacter?.racialSpellIds?.includes(spell.id));
+          const activeStats = isRacial
+            ? getRacialSpellcastingStats(activeCharacter)
+            : getSpellcastingStats(activeCharacter,
+                catalogs.classes.find((entry) => entry.id === activeCharacter?.classId),
+                catalogs.subclasses.find((entry) => entry.id === activeCharacter?.subclassId));
+          if (activeStats) {
+            game.spellSelect.dataset.saveDc = String(activeStats.saveDc);
+            game.spellSelect.dataset.attackBonus = String(activeStats.attackBonus);
+            game.spellSelect.dataset.spellcastingModifier = String(activeStats.modifier);
+          }
           renderSpellDetails();
           updateSpellSlotOptions();
           document.querySelector("#game-spell-cast-panel")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2508,10 +2572,12 @@ export async function startApp() {
   function renderSpellCasting(character) {
     const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
     const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId);
-    const stats = getSpellcastingStats(character, characterClass, subclass);
+    const classStats = getSpellcastingStats(character, characterClass, subclass);
+    const racialSpellIds = new Set(character.racialSpellIds || []);
+    const stats = classStats || (racialSpellIds.size ? getRacialSpellcastingStats(character) : null);
     spellCatalogForCharacter = stats ? getSpellsForCharacter(catalogs.spells, character, subclass) : [];
     const selection = getCharacterSpellSelection(character);
-    const alwaysPrepared = getAlwaysPreparedSpellIds(subclass, character.level);
+    const alwaysPrepared = [...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds];
     const bonusCantrips = subclass?.bonusCantripIds || [];
     const classRule = characterClass?.spellcasting?.ritualCasting;
     const spellRule = getCharacterSpellRule(catalogs.spellcastingRules, character);
@@ -2555,8 +2621,8 @@ export async function startApp() {
     game.spellSelect.dataset.saveDc = String(stats.saveDc);
     game.spellSelect.dataset.attackBonus = String(stats.attackBonus);
     game.spellSelect.dataset.spellcastingModifier = String(stats.modifier);
-    if (!limits.available) {
-      game.spellSelectionSummary.textContent = "A classe recebe conjuração a partir do nível " + (rule.availableAt || 1) + ".";
+    if (!limits.available && racialSpellIds.size === 0) {
+      game.spellSelectionSummary.textContent = "A classe recebe conjuração a partir do nível " + (rule?.availableAt || 1) + ".";
       game.spellbookList.replaceChildren();
     } else {
       renderSpellManagement(character);
@@ -2628,6 +2694,14 @@ export async function startApp() {
       renderSpellDetails();
       return;
     }
+    const racialGrant = getCharacterRacialSpellResource(character, spell.id);
+    const racialRemaining = racialGrant?.state?.remaining || 0;
+    if (racialGrant && racialRemaining > 0) {
+      const option = document.createElement("option");
+      option.value = "racial-free";
+      option.textContent = "Legado racial · conjuração gratuita (1 uso restante)";
+      game.spellSlotSelect.append(option);
+    }
     const available = getAvailableSpellSlotLevels(spell, character.spellSlots);
     for (const level of available) {
       const option = document.createElement("option");
@@ -2635,15 +2709,20 @@ export async function startApp() {
       option.textContent = "Espaço de " + level + "º círculo · " + (character.spellSlots.max[level] - (character.spellSlots.spent?.[level] || 0)) + " disponível(is)";
       game.spellSlotSelect.append(option);
     }
-    if (!available.length) {
+    if (!available.length && !racialGrant?.state?.remaining) {
       const option = document.createElement("option");
       option.value = "";
       option.textContent = "Sem espaços disponíveis para esta magia";
       game.spellSlotSelect.append(option);
     }
-    game.spellSlotSelect.disabled = available.length === 0;
-    game.spellCast.disabled = available.length === 0;
-    game.spellSlotSelect.value = available.includes(Number(previousLevel)) ? previousLevel : String(available[0] || "");
+    const racialFreeAvailable = Boolean(racialGrant?.state?.remaining);
+    game.spellSlotSelect.disabled = available.length === 0 && !racialFreeAvailable;
+    game.spellCast.disabled = available.length === 0 && !racialFreeAvailable;
+    game.spellSlotSelect.value = previousLevel === "racial-free" && racialFreeAvailable
+      ? "racial-free"
+      : racialFreeAvailable
+        ? "racial-free"
+        : String(available[0] || "");
     renderSpellDetails();
   }
 
@@ -2653,8 +2732,9 @@ export async function startApp() {
     if (!character || !spell) return;
     const ritualInfo = getSpellRitualAccess(spell, character);
     const useRitual = spell.level > 0 && game.spellRitual.checked && ritualInfo.allowed;
-    const slotLevel = spell.level === 0 || useRitual ? 0 : Number(game.spellSlotSelect.value);
-    if (spell.level > 0 && !useRitual && (!Number.isInteger(slotLevel) || slotLevel < spell.level)) {
+    const useRacialFree = spell.level > 0 && game.spellSlotSelect.value === "racial-free";
+    const slotLevel = spell.level === 0 || useRitual || useRacialFree ? 0 : Number(game.spellSlotSelect.value);
+    if (spell.level > 0 && !useRitual && !useRacialFree && (!Number.isInteger(slotLevel) || slotLevel < spell.level)) {
       game.spellCastResult.textContent = "Escolha um espaço de nível adequado.";
       return;
     }
@@ -2667,9 +2747,23 @@ export async function startApp() {
       const modifier = Number(game.spellSelect.dataset.spellcastingModifier || 0);
       const saveDc = Number(game.spellSelect.dataset.saveDc || 0);
       let updated = character;
-      if (slotLevel > 0) updated = spendSpellSlot(updated, slotLevel);
+      let racialGrant = null;
+      if (useRacialFree) {
+        racialGrant = getCharacterRacialSpellResource(character, spell.id);
+        if (!racialGrant?.state?.remaining) throw new Error("O uso gratuito desta magia racial já foi gasto até o próximo descanso longo.");
+        const prepared = {
+          ...character,
+          resourceState: getResourceStateForCharacter(character, racialGrant.definitions)
+        };
+        updated = spendResource(prepared, racialGrant.key, 1, racialGrant.definitions);
+      } else if (slotLevel > 0) {
+        updated = spendSpellSlot(updated, slotLevel);
+      }
       const lines = [
-        spell.name + " lançada" + (useRitual ? " como ritual (+10 minutos, sem gastar espaço)." : slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")
+        spell.name + " lançada" +
+          (useRitual ? " como ritual (+10 minutos, sem gastar espaço)." :
+           useRacialFree ? " pelo legado racial, sem gastar espaço de magia." :
+           slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")
       ];
       let critical = false;
       let attackHit = true;
@@ -2709,7 +2803,7 @@ export async function startApp() {
         lines.push("Nenhum dano rolado porque o ataque errou; a concentração desta magia não foi iniciada.");
       }
 
-      const plans = getSpellEffectPlans(spell, slotLevel, character.level, modifier);
+      const plans = getSpellEffectPlans(spell, useRacialFree ? spell.level : slotLevel, character.level, modifier);
       if (!spell.attackType || attackHit) {
         if (plans.length) {
           for (const plan of plans) {
@@ -2766,7 +2860,7 @@ export async function startApp() {
     const background = catalogs.backgrounds.find((entry) => entry.id === character.backgroundId);
     const race = catalogs.races.find((entry) => entry.id === character.raceId);
     const subrace = catalogs.subraces.find((entry) => entry.id === character.subraceId);
-    const featureIds = new Set([...(race?.featureIds || []), ...(subrace?.featureIds || [])]);
+    const featureIds = new Set(getRacialFeatureIds(race, subrace));
     const racialSkills = catalogs.features
       .filter((feature) => featureIds.has(feature.id))
       .flatMap((feature) => feature.effects?.skillProficiencies || []);
@@ -2898,7 +2992,7 @@ export async function startApp() {
     game.racialFeatureList.replaceChildren();
     const race = catalogs.races.find(entry => entry.id === character.raceId);
     const subrace = catalogs.subraces.find(entry => entry.id === character.subraceId);
-    const ids = new Set([...(race?.featureIds || []), ...(subrace?.featureIds || [])]);
+    const ids = new Set(getRacialFeatureIds(race, subrace));
     const features = catalogs.features.filter(feature => ids.has(feature.id));
     if (!features.length) {
       const note = document.createElement("p");
@@ -4255,6 +4349,19 @@ updateActiveCharacter((active) => ({
   });
   game.spellSelect.addEventListener("change", () => {
     game.spellRitual.checked = false;
+    const activeCharacter = findCharacter(selectedCharacterId);
+    const selectedSpell = catalogs.spells.find((entry) => entry.id === game.spellSelect.value);
+    const isRacial = Boolean(activeCharacter?.racialSpellIds?.includes(selectedSpell?.id));
+    const activeStats = activeCharacter && (isRacial
+      ? getRacialSpellcastingStats(activeCharacter)
+      : getSpellcastingStats(activeCharacter,
+          catalogs.classes.find((entry) => entry.id === activeCharacter.classId),
+          catalogs.subclasses.find((entry) => entry.id === activeCharacter.subclassId)));
+    if (activeStats) {
+      game.spellSelect.dataset.saveDc = String(activeStats.saveDc);
+      game.spellSelect.dataset.attackBonus = String(activeStats.attackBonus);
+      game.spellSelect.dataset.spellcastingModifier = String(activeStats.modifier);
+    }
     renderSpellDetails();
     updateSpellSlotOptions();
   });
@@ -4575,6 +4682,8 @@ updateActiveCharacter((active) => ({
       raceId: race?.id || "",
       raceName: race?.name || "",
       raceFeatureChoices: { ...raceFeatureChoices },
+      racialSpellIds: getSelectedRacialSpellIds(),
+      racialSpellcastingAbility: getSelectedRacialSpellcastingAbility(),
       subclassFeatureChoices: { ...subclassFeatureChoices },
       backgroundId: background?.id || "",
       backgroundName: background?.name || "",
