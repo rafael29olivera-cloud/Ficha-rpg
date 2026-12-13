@@ -1834,6 +1834,34 @@ export async function startApp() {
       appendSpellSlotRecoveryControls(card, resource, character);
       const spendKey = current ? key : sharedState ? sharedDefinition.key : null;
       const spendPool = current || sharedState;
+      if (resource.id === "tides-of-chaos" && current) {
+        const recovery = document.createElement("button");
+        recovery.type = "button";
+        recovery.className = "delete-button";
+        recovery.textContent = current.remaining > 0
+          ? "Marés do Caos disponível"
+          : "Restaurar após Surto pedido pelo Mestre";
+        recovery.disabled = current.remaining > 0;
+        recovery.title = "Use somente quando o Mestre solicitar o Surto de Magia Selvagem que recupera Marés do Caos.";
+        recovery.addEventListener("click", () => {
+          updateActiveCharacter((active) => {
+            const freshDefinitions = getCharacterResourceDefinitions(active);
+            const definition = freshDefinitions.find((entry) => entry.resource.id === "tides-of-chaos");
+            if (!definition) throw new Error("Recurso Marés do Caos não encontrado.");
+            const freshState = getResourceStateForCharacter(active, freshDefinitions);
+            const state = freshState[definition.key];
+            if (!state || state.remaining > 0) throw new Error("Marés do Caos já está disponível.");
+            return {
+              ...active,
+              resourceState: {
+                ...freshState,
+                [definition.key]: { ...state, spent: 0, remaining: state.maximum }
+              }
+            };
+          }, "O Mestre solicitou um Surto de Magia Selvagem. Marés do Caos foi recuperada.");
+        });
+        card.append(recovery);
+      }
       if (spendKey && spendPool && spendPool.maximum > 0 && !resource.spellId) {
         const controls = document.createElement("div");
         controls.className = "resource-spend-controls";
