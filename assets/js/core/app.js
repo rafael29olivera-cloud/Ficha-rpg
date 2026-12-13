@@ -2032,6 +2032,202 @@ export async function startApp() {
     }
   }
 
+  function renderConcentration(character) {
+    const active = character.concentration;
+    game.concentrationStatus.textContent = active
+      ? "Concentrando em " + active.spellName + " · duração: " + active.duration
+      : "Nenhuma magia exige concentração no momento.";
+    game.endConcentration.disabled = !active;
+    game.deathSave.disabled = Number(character.currentHp) !== 0 || Boolean(character.deathSaves?.dead);
+    if (character.deathSaves?.dead) {
+      game.deathSaveStatus.textContent = "O personagem morreu.";
+    } else if (character.deathSaves?.stable) {
+      game.deathSaveStatus.textContent = "Estável: três sucessos nos salvamentos contra morte.";
+    } else if (Number(character.currentHp) === 0) {
+      game.deathSaveStatus.textContent = "Salvamentos contra morte: " +
+        Number(character.deathSaves?.successes || 0) + " sucessos · " +
+        Number(character.deathSaves?.failures || 0) + " falhas.";
+    } else {
+      game.deathSaveStatus.textContent = "";
+    }
+  }
+
+  function renderAttackProfile(character) {
+    const profile = character.attackProfile || {
+      name: "Ataque desarmado",
+      ability: "strength",
+      proficient: true,
+      damageFormula: "1 + MOD",
+      damageType: "contundente"
+    };
+    game.attackName.value = profile.name || "Ataque";
+    game.attackAbility.value = profile.ability || "strength";
+    game.attackDamage.value = profile.damageFormula || "1 + MOD";
+    game.attackDamageType.value = profile.damageType || "contundente";
+    game.attackProficient.checked = profile.proficient !== false;
+    const last = character.lastAttack || null;
+    lastWeaponAttack = last;
+    game.damageRoll.disabled = !last || last.hit === false;
+    game.damageRoll.textContent = last?.hit === null ? "Rolar dano (se acertou)" : "Rolar dano";
+    if (last) {
+      game.attackResult.textContent = last.summary || "Último ataque: " + last.total;
+      game.attackResult.className = "result-line";
+    }
+  }
+
+  function getAttackProfile() {
+    return {
+      name: game.attackName.value.trim() || "Ataque",
+      ability: game.attackAbility.value,
+      proficient: game.attackProficient.checked,
+      damageFormula: game.attackDamage.value.trim(),
+      damageType: game.attackDamageType.value
+    };
+  }
+
+  function performWeaponAttack() {
+    const character = findCharacter(selectedCharacterId);
+    if (!character) return;
+    const profile = getAttackProfile();
+    const abilityModifier = getAbilityModifier(Number(character.abilityScores?.[profile.ability] ?? 10));
+    const proficiency = profile.proficient ? Number(character.proficiencyBonus || getProficiencyBonus(character.level)) : 0;
+    const targetACValue = game.attackAC.value.trim();
+    const targetAC = targetACValue ? Number(targetACValue) : null;
+    if (targetAC !== null && (!Number.isInteger(targetAC) || targetAC < 0 || targetAC > 100)) {
+      game.attackResult.textContent = "Informe uma CA válida entre 0 e 100.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
+    const attackBonus = abilityModifier + proficiency;
+    const result = rollAttack({ attackBonus, targetAC, mode: getRollMode() });
+    const summary = profile.name + ": d20 [" + result.rolls.join(", ") + "] " +
+      (attackBonus >= 0 ? "+" : "−") + " " + Math.abs(attackBonus) + " = " + result.total +
+      (targetAC === null ? " · compare com a CA do alvo" : " contra CA " + targetAC + ": " +
+        (result.hit ? (result.critical ? "ACERTO CRÍTICO" : "ACERTO") : "ERRO"));
+    const attackState = {
+      name: profile.name,
+      ability: profile.ability,
+      proficient: profile.proficient,
+      attackBonus,
+      targetAC,
+      natural: result.natural,
+      rolls: result.rolls,
+      total: result.total,
+      hit: result.hit,
+      critical: result.critical,
+      damageFormula: profile.damageFormula,
+      damageType: profile.damageType,
+      summary
+    };
+    lastWeaponAttack = attackState;
+    game.attackResult.textContent = summary;
+    game.attackResult.className = "result-line";
+    game.damageRoll.disabled = result.hit === false;
+    game.damageRoll.textContent = result.hit === null ? "Rolar dano (se acertou)" : "Rolar dano";
+    updateActiveCharacter((active) => ({
+      ...active,
+      attackProfile: profile,
+      lastAttack: attackState
+    }), "Jogada de ataque registrada.");
+  }
+
+  function rollLastAttackDamage() {
+    const character = findCharacter(selectedCharacterId);
+    const attack = lastWeaponAttack || character?.lastAttack;
+    if (!character || !attack) return;
+    if (attack.hit === false) {
+      game.attackResult.textContent = "O ataque errou. Não há dano para rolar.";
+      return;
+    }
+    try {
+      const modifier = getAbilityModifier(Number(character.abilityScores?.[attack.ability] ?? 10));
+      const result = rollDamageFormula(attack.damageFormula, { modifier, critical: Boolean(attack.critical) });
+      const rolls = result.rolls.map((term) => term.rolls.join(", ")).join(" | ");
+      const label = attack.critical ? "DANO CRÍTICO" : "DANO";
+      const text = label + " · " + attack.name + " · " + attack.damageType + ": " +
+        attack.damageFormula + " → " + (rolls || "sem dados") + " + modificadores = " + result.total + ".";
+      game.attackResult.textContent = text;
+      game.attackResult.className = "result-line";
+      updateActiveCharacter((active) => ({
+        ...active,
+        lastAttack: { ...(active.lastAttack || attack), damageRolls: result.rolls, damageTotal: result.total }
+      }), "Rolagem de dano registrada.");
+      game.attackResult.textContent = text;
+    } catch (error) {
+      game.attackResult.textContent = error.message || "Fórmula de dano inválida.";
+      game.attackResult.className = "result-line error";
+    }
+  }
+
+  function applyDamageToActiveCharacter() {
+    const character = findCharacter(selectedCharacterId);
+    if (!character) return;
+    const amount = Number(game.damageTaken.value);
+    if (!Number.isInteger(amount) || amount < 0 || amount > 9999) {
+      game.damageResult.textContent = "Informe uma quantidade de dano válida.";
+      game.damageResult.className = "result-line error";
+      return;
+    }
+    const damageType = game.damageType.value;
+    const beforeHp = Number(character.currentHp || 0);
+    const updated = applyDamageToCharacter(character, amount, damageType);
+    const lines = ["Recebeu " + amount + " de dano " + damageType + ". PV: " + updated.currentHp + "/" + updated.maxHp + "."];
+    if (character.concentration && amount > 0 && updated.currentHp > 0) {
+      const dc = Math.max(10, Math.floor(amount / 2));
+      const result = runAbilityCheck(character, "constitution", "save", { dc });
+      if (result) {
+        const maintained = result.total >= dc;
+        if (!maintained) updated.concentration = null;
+        lines.push("Teste de concentração (CD " + dc + "): " + result.total + " — " + (maintained ? "concentração mantida" : "concentração perdida") + ".");
+      }
+    } else if (character.concentration && updated.currentHp === 0) {
+      updated.concentration = null;
+      lines.push("A concentração terminou porque o personagem ficou inconsciente.");
+    }
+    if (updated.currentHp === 0 && beforeHp > 0) updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: false };
+    if (updated.currentHp === 0 && amount >= Number(character.maxHp || 0) + beforeHp) {
+      updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: true };
+      lines.push("Dano massivo: o personagem morreu instantaneamente.");
+    }
+    if (persistCharacter(updated)) {
+      game.damageResult.textContent = lines.join(" ");
+      game.damageResult.className = "result-line";
+    }
+  }
+
+  function rollDeathSave() {
+    const character = findCharacter(selectedCharacterId);
+    if (!character || Number(character.currentHp) !== 0 || character.deathSaves?.dead) return;
+    const result = rollD20Test({ modifier: 0, mode: "normal" });
+    let successes = Number(character.deathSaves?.successes || 0);
+    let failures = Number(character.deathSaves?.failures || 0);
+    let updated = { ...character };
+    const lines = ["Salvamento contra morte: d20 " + result.natural + "."];
+    if (result.natural === 20) {
+      updated.currentHp = 1;
+      updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: false };
+      lines.push("20 natural: recupera 1 PV.");
+    } else if (result.natural === 1) {
+      failures += 2;
+    } else if (result.natural >= 10) {
+      successes += 1;
+    } else {
+      failures += 1;
+    }
+    if (result.natural !== 20) {
+      const dead = failures >= 3;
+      const stable = successes >= 3 && !dead;
+      updated.deathSaves = { successes, failures, stable, dead };
+      lines.push(successes + " sucesso(s), " + failures + " falha(s).");
+      if (stable) lines.push("O personagem está estável.");
+      if (dead) lines.push("Três falhas: o personagem morreu.");
+    }
+    if (persistCharacter(updated)) {
+      game.deathSaveStatus.textContent = lines.join(" ");
+      game.deathSaveStatus.className = "result-line";
+    }
+  }
+
   function renderGame() {
     const character = findCharacter(selectedCharacterId);
     if (!character) {
