@@ -682,7 +682,7 @@ test("grimório persiste seleções e inclui magias sempre preparadas do Domíni
     { level: 7, spellIds: ["arcane-eye", "confusion"] },
     { level: 9, spellIds: ["legend-lore", "scrying"] }
   ]);
-  assert.equal(knowledge.resourcePools, undefined);
+  assert.deepEqual(knowledge.resourcePools, []);
   const character = {
     classId: "cleric", subclassId: "knowledge", level: 5,
     spellSlots: { max: { 1: 4, 2: 3, 3: 2 } },
