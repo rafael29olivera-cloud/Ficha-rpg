@@ -1575,6 +1575,7 @@ test("magias de linhagem do Tiefling respeitam os níveis e têm usos separados 
   assert.match(app, /getCharacterRacialSpellResource/);
   assert.match(app, /value = "racial-free"/);
   assert.match(app, /spendResource\(prepared, racialGrant\.key, 1/);
+  assert.match(app, /spendPool\.maximum > 0 && !resource\.spellId/);
 });
 
 test("o Bruxo escolhe patrono como subclasse no nível 1 e Dádiva do Pacto no nível 3", async () => {
