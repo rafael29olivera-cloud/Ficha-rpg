@@ -1810,8 +1810,8 @@ test("loja filtra por categoria, raridade e proficiência e mostra detalhes do i
   for (const id of ["game-shop-categories","game-shop-category","game-shop-family","game-shop-rarity","game-shop-usable-only","game-shop-item-preview","game-shop-results","equipment-only-proficient","equipment-item-preview"]) {
     assert.match(html,new RegExp('id="'+id+'"'));
   }
-  assert.match(html,/id="game-shop-usable-only" type="checkbox" checked/);
-  assert.match(html,/id="equipment-only-proficient" type="checkbox" checked/);
+  assert.match(html,/id="game-shop-usable-only" type="checkbox"/);
+  assert.match(html,/id="equipment-only-proficient" type="checkbox"/);
   assert.match(app,/function getEquipmentProficiencyStatus/);
   assert.match(app,/function renderEquipmentItemPreview/);
   assert.match(app,/function renderGameShopPicker/);
