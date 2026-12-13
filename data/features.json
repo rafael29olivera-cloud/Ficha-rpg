@@ -13555,7 +13555,18 @@
       },
       "requiresSpellIds": [
         "compulsion"
-      ]
+      ],
+      "resource": {
+        "id": "warlock-invocation-bewitching-whispers-uses",
+        "name": "Sussurros Enfeitiçadores",
+        "availableAt": 7,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação · 1 uso",
+        "notes": "A conjuração gratuita de Compulsão é recuperada no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-book-of-ancient-secrets",
@@ -13627,7 +13638,18 @@
       "actionType": "Ação · 1 uso",
       "prerequisites": {
         "minWarlockLevel": 7
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-dreadful-word-uses",
+        "name": "Palavra Terrível",
+        "availableAt": 7,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação · 1 uso",
+        "notes": "A conjuração gratuita de Confusão é recuperada no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-eldritch-sight",
@@ -13785,7 +13807,18 @@
       "actionType": "Ação · 1 uso",
       "prerequisites": {
         "minWarlockLevel": 9
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-minions-of-chaos-uses",
+        "name": "Lacaios do Caos",
+        "availableAt": 9,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação · 1 uso",
+        "notes": "A conjuração gratuita de Conjurar Elementais é recuperada no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-mire-the-mind",
@@ -13802,7 +13835,18 @@
       "actionType": "Ação · 1 uso",
       "prerequisites": {
         "minWarlockLevel": 5
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-mire-the-mind-uses",
+        "name": "Atolar a Mente",
+        "availableAt": 5,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação · 1 uso",
+        "notes": "A conjuração gratuita de Lentidão é recuperada no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-misty-visions",
@@ -13890,7 +13934,18 @@
       "actionType": "Ação · 1 uso",
       "prerequisites": {
         "minWarlockLevel": 7
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-sculptor-of-flesh-uses",
+        "name": "Escultor da Carne",
+        "availableAt": 7,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação · 1 uso",
+        "notes": "A conjuração gratuita de Metamorfose é recuperada no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-sign-of-ill-omen",
@@ -13907,7 +13962,18 @@
       "actionType": "Ação · 1 uso",
       "prerequisites": {
         "minWarlockLevel": 5
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-sign-of-ill-omen-uses",
+        "name": "Sinal de Mau Presságio",
+        "availableAt": 5,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação · 1 uso",
+        "notes": "A conjuração gratuita de Rogar Maldição é recuperada no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-thief-of-five-fates",
@@ -13924,7 +13990,18 @@
       "actionType": "Ação · 1 uso",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-thief-of-five-fates-uses",
+        "name": "Ladrão dos Cinco Destinos",
+        "availableAt": 2,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação · 1 uso",
+        "notes": "A conjuração gratuita de Perdição é recuperada no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-thirsting-blade",
@@ -14085,7 +14162,18 @@
       "actionType": "Ação · duração limitada",
       "prerequisites": {
         "minWarlockLevel": 7
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-ghostly-gaze-uses",
+        "name": "Olhar Fantasmagórico",
+        "availableAt": 7,
+        "maximum": 1,
+        "recovery": "short-or-long-rest",
+        "activation": "Ação · duração limitada",
+        "notes": "O olhar fantasmagórico é recuperado em descanso curto ou longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "short-or-long-rest"
     },
     {
       "id": "warlock-invocation-gift-of-the-depths",
@@ -14102,7 +14190,18 @@
       "actionType": "Benefício contínuo; magia gratuita 1 vez por descanso longo",
       "prerequisites": {
         "minWarlockLevel": 5
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-gift-of-the-depths-uses",
+        "name": "Dádiva das Profundezas",
+        "availableAt": 5,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Benefício contínuo; magia gratuita 1 vez por descanso longo",
+        "notes": "A conjuração gratuita de Respirar na Água é recuperada no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-gift-of-the-ever-living-ones",
@@ -14243,7 +14342,18 @@
       "actionType": "Reação · 1 uso por descanso curto ou longo",
       "prerequisites": {
         "minWarlockLevel": 5
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-tomb-of-levistus-uses",
+        "name": "Túmulo de Levistus",
+        "availableAt": 5,
+        "maximum": 1,
+        "recovery": "short-or-long-rest",
+        "activation": "Reação · 1 uso por descanso curto ou longo",
+        "notes": "A reação é recuperada após descanso curto ou longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "short-or-long-rest"
     },
     {
       "id": "warlock-invocation-tricksters-escape",
@@ -14260,7 +14370,18 @@
       "actionType": "Ação · 1 uso",
       "prerequisites": {
         "minWarlockLevel": 7
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-tricksters-escape-uses",
+        "name": "Fuga do Trapaceiro",
+        "availableAt": 7,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação · 1 uso",
+        "notes": "A conjuração gratuita de Remover Maldição é recuperada no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-bond-of-the-talisman",
@@ -14334,7 +14455,18 @@
         "minWarlockLevel": 9,
         "pactBoon": "pact-of-tome"
       },
-      "requiresPact": "pact-of-tome"
+      "requiresPact": "pact-of-tome",
+      "resource": {
+        "id": "warlock-invocation-gift-of-the-protectors-uses",
+        "name": "Dádiva dos Protetores",
+        "availableAt": 9,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Uma proteção por descanso longo",
+        "notes": "A proteção contra cair a 0 PV se recupera no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-investment-of-the-chain-master",
@@ -14372,7 +14504,18 @@
         "minWarlockLevel": 7,
         "pactBoon": "pact-of-talisman"
       },
-      "requiresPact": "pact-of-talisman"
+      "requiresPact": "pact-of-talisman",
+      "resource": {
+        "id": "warlock-invocation-protection-of-the-talisman-uses",
+        "name": "Proteção do Talismã",
+        "availableAt": 7,
+        "maximum": "bônus de proficiência",
+        "recovery": "long-rest",
+        "activation": "Reação ao falhar em teste de habilidade",
+        "notes": "Usos iguais ao bônus de proficiência; recupera todos no descanso longo."
+      },
+      "usage": "Usos iguais ao bônus de proficiência",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-rebuke-of-the-talisman",
@@ -14391,7 +14534,18 @@
         "minWarlockLevel": 2,
         "pactBoon": "pact-of-talisman"
       },
-      "requiresPact": "pact-of-talisman"
+      "requiresPact": "pact-of-talisman",
+      "resource": {
+        "id": "warlock-invocation-rebuke-of-the-talisman-uses",
+        "name": "Repreensão do Talismã",
+        "availableAt": 2,
+        "maximum": "bônus de proficiência",
+        "recovery": "long-rest",
+        "activation": "Reação quando o portador é atingido",
+        "notes": "Usos iguais ao bônus de proficiência; recupera todos no descanso longo."
+      },
+      "usage": "Usos iguais ao bônus de proficiência",
+      "recovery": "long-rest"
     },
     {
       "id": "warlock-invocation-undying-servitude",
@@ -14408,7 +14562,18 @@
       "actionType": "Ação · 1 uso",
       "prerequisites": {
         "minWarlockLevel": 5
-      }
+      },
+      "resource": {
+        "id": "warlock-invocation-undying-servitude-uses",
+        "name": "Servidão Imortal",
+        "availableAt": 5,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação · 1 uso",
+        "notes": "A conjuração gratuita de Animar Mortos é recuperada no descanso longo."
+      },
+      "usage": "1 uso(s)",
+      "recovery": "long-rest"
     }
   ],
   "entryFields": {
