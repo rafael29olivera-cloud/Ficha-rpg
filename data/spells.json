@@ -120,7 +120,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Powdered rhubarb leaf and an adder's stomach.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "acid-splash",
@@ -183,7 +187,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "aid",
@@ -237,7 +245,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A tiny strip of white cloth.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "alarm",
@@ -282,7 +294,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "wizard"
-      ]
+      ],
+      "materialComponent": "A tiny bell and a piece of fine silver wire.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "alter-self",
@@ -321,7 +337,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "animal-friendship",
@@ -360,7 +380,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A morsel of food.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "animal-messenger",
@@ -404,7 +428,11 @@
       "ritualAccessClasses": [
         "bard",
         "druid"
-      ]
+      ],
+      "materialComponent": "A morsel of food.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "animal-shapes",
@@ -440,7 +468,11 @@
       "concentrationDuration": "Até 24 horas",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "animate-dead",
@@ -480,7 +512,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A drop of blood, a piece of flesh, and a pinch of bone dust.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "animate-objects",
@@ -518,7 +554,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "antilife-shell",
@@ -557,7 +597,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "antimagic-field",
@@ -598,7 +642,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of powdered iron or iron filings.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "antipathy-sympathy",
@@ -639,7 +687,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Either a lump of alum soaked in vinegar for the antipathy effect or a drop of honey for the sympathy effect.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "arcane-eye",
@@ -680,7 +732,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of bat fur.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "arcane-hand",
@@ -717,7 +773,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "An eggshell and a snakeskin glove.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "arcane-lock",
@@ -756,7 +816,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Gold dust worth at least 25gp, which the spell consumes.",
+      "materialCostGp": 25,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "arcane-sword",
@@ -812,7 +876,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A miniature platinum sword with a grip and pommel of copper and zinc, worth 250 gp.",
+      "materialCostGp": 250,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "arcanists-magic-aura",
@@ -851,7 +919,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small square of silk.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "astral-projection",
@@ -890,7 +962,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "For each creature you affect with this spell, you must provide one jacinth worth at least 1,000gp and one ornately carved bar of silver worth at least 100gp, all of which the spell consumes.",
+      "materialCostGp": 1000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "augury",
@@ -931,7 +1007,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "cleric"
-      ]
+      ],
+      "materialComponent": "Specially marked sticks, bones, or similar tokens worth at least 25gp.",
+      "materialCostGp": 25,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "awaken",
@@ -969,7 +1049,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "An agate worth at least 1,000 gp, which the spell consumes.",
+      "materialCostGp": 1000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "bane",
@@ -1009,7 +1093,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A drop of blood.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "banishment",
@@ -1050,7 +1138,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "An item distasteful to the target.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "barkskin",
@@ -1091,7 +1183,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A handful of oak bark.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "beacon-of-hope",
@@ -1131,7 +1227,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "bestow-curse",
@@ -1171,7 +1271,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "black-tentacles",
@@ -1229,7 +1333,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A piece of tentacle from a giant octopus or a giant squid",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "blade-barrier",
@@ -1286,7 +1394,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "bless",
@@ -1327,7 +1439,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A sprinkling of holy water.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "blight",
@@ -1396,7 +1512,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "blindness-deafness",
@@ -1437,7 +1557,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "blink",
@@ -1476,7 +1600,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "blur",
@@ -1515,7 +1643,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "branding-smite",
@@ -1582,7 +1714,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "burning-hands",
@@ -1659,7 +1795,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "call-lightning",
@@ -1731,7 +1871,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "calm-emotions",
@@ -1773,7 +1917,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "chain-lightning",
@@ -1829,7 +1977,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of fur; a piece of amber, glass, or a crystal rod; and three silver pins.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "charm-person",
@@ -1871,7 +2023,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "chill-touch",
@@ -1935,7 +2091,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "circle-of-death",
@@ -2001,7 +2161,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "The powder of a crushed black pearl worth at least 500 gp.",
+      "materialCostGp": 500,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "clairvoyance",
@@ -2043,7 +2207,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A focus worth at least 100gp, either a jeweled horn for hearing or a glass eye for seeing.",
+      "materialCostGp": 100,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "clone",
@@ -2080,7 +2248,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A diamond worth at least 1,000 gp and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel worth at least 2,000 gp that has a sealable lid and is large enough to hold a Medium creature, such as a huge urn, coffin, mud-filled cyst in the ground, or crystal container filled with salt water.",
+      "materialCostGp": 1000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "cloudkill",
@@ -2148,7 +2320,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "color-spray",
@@ -2191,7 +2367,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of powder or sand that is colored red, yellow, and blue.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "command",
@@ -2230,7 +2410,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "commune",
@@ -2271,7 +2455,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "cleric"
-      ]
+      ],
+      "materialComponent": "Incense and a vial of holy or unholy water.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "commune-with-nature",
@@ -2312,7 +2500,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "druid"
-      ]
+      ],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "comprehend-languages",
@@ -2357,7 +2549,11 @@
       "ritualAccessClasses": [
         "bard",
         "wizard"
-      ]
+      ],
+      "materialComponent": "A pinch of soot and salt.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "compulsion",
@@ -2393,7 +2589,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "cone-of-cold",
@@ -2462,7 +2662,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small crystal or glass cone.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "confusion",
@@ -2505,7 +2709,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Three walnut shells.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "conjure-animals",
@@ -2544,7 +2752,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "conjure-celestial",
@@ -2580,7 +2792,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "conjure-elemental",
@@ -2623,7 +2839,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Burning incense for air, soft clay for earth, sulfur and phosphorus for fire, or water and sand for water.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "conjure-fey",
@@ -2660,7 +2880,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "conjure-minor-elementals",
@@ -2697,7 +2921,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "conjure-woodland-beings",
@@ -2735,7 +2963,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "One holly berry per creature summoned.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "contact-other-plane",
@@ -2773,7 +3005,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "wizard"
-      ]
+      ],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "contagion",
@@ -2810,7 +3046,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "contingency",
@@ -2847,7 +3087,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A statuette of yourself carved from ivory and decorated with gems worth at least 1,500 gp.",
+      "materialCostGp": 1500,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "continual-flame",
@@ -2887,7 +3131,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Ruby dust worth 50 gp, which the spell consumes.",
+      "materialCostGp": 50,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "control-water",
@@ -2947,7 +3195,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A drop of water and a pinch of dust.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "control-weather",
@@ -2988,7 +3240,11 @@
       "concentrationDuration": "Até 8 horas",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Burning incense and bits of earth and wood mixed in water.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "counterspell",
@@ -3025,7 +3281,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "create-food-and-water",
@@ -3066,7 +3326,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "create-undead",
@@ -3105,7 +3369,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "One clay pot filled with grave dirt, one clay pot filled with brackish water, and one 150 gp black onyx stone for each corpse.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "create-or-destroy-water",
@@ -3148,7 +3416,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A drop of water if creating water, or a few grains of sand if destroying it.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "creation",
@@ -3189,7 +3461,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A tiny piece of matter of the same type of the item you plan to create.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "cure-wounds",
@@ -3247,7 +3523,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "dancing-lights",
@@ -3288,7 +3568,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of phosphorus or wychwood, or a glowworm.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "darkness",
@@ -3332,7 +3616,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Bat fur and a drop of pitch or piece of coal.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "darkvision",
@@ -3374,7 +3662,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Either a pinch of dried carrot or an agate.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "daylight",
@@ -3420,7 +3712,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "death-ward",
@@ -3459,7 +3755,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "delayed-blast-fireball",
@@ -3522,7 +3822,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A tiny ball of bat guano and sulfur.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "demiplane",
@@ -3558,7 +3862,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "detect-evil-and-good",
@@ -3600,7 +3908,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "detect-magic",
@@ -3652,7 +3964,11 @@
         "cleric",
         "druid",
         "wizard"
-      ]
+      ],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "detect-poison-and-disease",
@@ -3700,7 +4016,11 @@
       "ritualAccessClasses": [
         "cleric",
         "druid"
-      ]
+      ],
+      "materialComponent": "A yew leaf.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "detect-thoughts",
@@ -3741,7 +4061,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A copper coin.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "dimension-door",
@@ -3797,7 +4121,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "disguise-self",
@@ -3837,7 +4165,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "disintegrate",
@@ -3896,7 +4228,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A lodestone and a pinch of dust.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "dispel-evil-and-good",
@@ -3934,7 +4270,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Holy water or powdered silver and iron.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "dispel-magic",
@@ -3979,7 +4319,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "divination",
@@ -4020,7 +4364,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "druid"
-      ]
+      ],
+      "materialComponent": "Incense and a sacrificial offering appropriate to your religion, together worth at least 25gp, which the spell consumes.",
+      "materialCostGp": 25,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "divine-favor",
@@ -4076,7 +4424,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "divine-word",
@@ -4111,7 +4463,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "dominate-beast",
@@ -4148,7 +4504,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "dominate-monster",
@@ -4187,7 +4547,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "dominate-person",
@@ -4225,7 +4589,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "dream",
@@ -4284,7 +4652,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A handful of sand, a dab of ink, and a writing quill plucked from a sleeping bird.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "druidcraft",
@@ -4320,7 +4692,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "earthquake",
@@ -4362,7 +4738,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of dirt, a piece of rock, and a lump of clay.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "eldritch-blast",
@@ -4424,7 +4804,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "enhance-ability",
@@ -4466,7 +4850,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Fur or a feather from a beast.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "enlarge-reduce",
@@ -4506,7 +4894,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch iron powder.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "entangle",
@@ -4547,7 +4939,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "enthrall",
@@ -4586,7 +4982,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "etherealness",
@@ -4626,7 +5026,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "expeditious-retreat",
@@ -4666,7 +5070,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "eyebite",
@@ -4705,7 +5113,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "fabricate",
@@ -4741,7 +5153,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "faerie-fire",
@@ -4781,7 +5197,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "faithful-hound",
@@ -4836,7 +5256,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A tiny silver whistle, a piece of bone, and a thread",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "false-life",
@@ -4891,7 +5315,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small amount of alcohol or distilled spirits.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "fear",
@@ -4936,7 +5364,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A white feather or the heart of a hen.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "feather-fall",
@@ -4976,7 +5408,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small feather or a piece of down.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "feeblemind",
@@ -5034,7 +5470,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A handful of clay, crystal, glass, or mineral spheres.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "find-familiar",
@@ -5073,7 +5513,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "wizard"
-      ]
+      ],
+      "materialComponent": "10gp worth of charcoal, incense, and herbs that must be consumed by fire in a brass brazier.",
+      "materialCostGp": null,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "find-steed",
@@ -5111,7 +5555,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "find-traps",
@@ -5151,7 +5599,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "find-the-path",
@@ -5190,7 +5642,11 @@
       "concentrationDuration": "Até 24 horas",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A set of divinatory tools--such as bones, ivory sticks, cards, teeth, or carved runes--worth 100gp and an object from the location you wish to find.",
+      "materialCostGp": 100,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "finger-of-death",
@@ -5246,7 +5702,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "fire-bolt",
@@ -5307,7 +5767,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "fire-shield",
@@ -5367,7 +5831,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A little phosphorus or a firefly.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "fire-storm",
@@ -5426,7 +5894,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "fireball",
@@ -5500,7 +5972,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A tiny ball of bat guano and sulfur.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "flame-blade",
@@ -5563,7 +6039,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Leaf of sumac.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "flame-strike",
@@ -5645,7 +6125,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Pinch of sulfur.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "flaming-sphere",
@@ -5717,7 +6201,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of tallow, a pinch of brimstone, and a dusting of powdered iron.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "flesh-to-stone",
@@ -5755,7 +6243,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of lime, water, and earth.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "floating-disk",
@@ -5796,7 +6288,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "wizard"
-      ]
+      ],
+      "materialComponent": "A drop of mercury.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "fly",
@@ -5837,7 +6333,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A wing feather from any bird.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "fog-cloud",
@@ -5881,7 +6381,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "forbiddance",
@@ -5923,7 +6427,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "cleric"
-      ]
+      ],
+      "materialComponent": "A sprinkling of holy water, rare incense, and powdered ruby worth at least 1,000 gp.",
+      "materialCostGp": 1000,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "forcecage",
@@ -5965,7 +6473,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Ruby dust worth 1,500 gp.",
+      "materialCostGp": 1500,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "foresight",
@@ -6005,7 +6517,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A hummingbird feather.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "freedom-of-movement",
@@ -6048,7 +6564,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A leather strap, bound around the arm or a similar appendage.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "freezing-sphere",
@@ -6106,7 +6626,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small crystal sphere.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "gaseous-form",
@@ -6148,7 +6672,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of gauze and a wisp of smoke.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "gate",
@@ -6187,7 +6715,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A diamond worth at least 5,000gp.",
+      "materialCostGp": 5000,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "geas",
@@ -6226,7 +6758,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "gentle-repose",
@@ -6269,7 +6805,11 @@
       "ritualAccessClasses": [
         "cleric",
         "wizard"
-      ]
+      ],
+      "materialComponent": "A pinch of salt and one copper piece placed on each of the corpse's eyes, which must remain there for the duration.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "giant-insect",
@@ -6305,7 +6845,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "glibness",
@@ -6341,7 +6885,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "globe-of-invulnerability",
@@ -6382,7 +6930,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A glass or crystal bead that shatters when the spell ends.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "glyph-of-warding",
@@ -6423,7 +6975,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Incense and powdered diamond worth at least 200 gp, which the spell consumes.",
+      "materialCostGp": 200,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "goodberry",
@@ -6461,7 +7017,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A sprig of mistletoe.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "grease",
@@ -6503,7 +7063,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of pork rind or butter.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "greater-invisibility",
@@ -6543,7 +7107,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "greater-restoration",
@@ -6582,7 +7150,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Diamond dust worth at least 100gp, which the spell consumes.",
+      "materialCostGp": 100,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "guardian-of-faith",
@@ -6638,7 +7210,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "guards-and-wards",
@@ -6679,7 +7255,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Burning incense, a small measure of brimstone and oil, a knotted string, a small amount of umber hulk blood, and a small silver rod worth at least 10 gp.",
+      "materialCostGp": 10,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "guidance",
@@ -6718,7 +7298,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "guiding-bolt",
@@ -6790,7 +7374,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "gust-of-wind",
@@ -6834,7 +7422,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A legume seed.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "hallow",
@@ -6876,7 +7468,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Herbs, oils, and incense worth at least 1,000 gp, which the spell consumes.",
+      "materialCostGp": 1000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "hallucinatory-terrain",
@@ -6921,7 +7517,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A stone, a twig, and a bit of green plant.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "harm",
@@ -6975,7 +7575,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "haste",
@@ -7016,7 +7620,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A shaving of licorice root.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "heal",
@@ -7063,7 +7671,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "healing-word",
@@ -7117,7 +7729,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "heat-metal",
@@ -7189,7 +7805,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A piece of iron and a flame.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "hellish-rebuke",
@@ -7259,7 +7879,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "heroes-feast",
@@ -7297,7 +7921,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A gem-encrusted bowl worth at least 1,000gp, which the spell consumes.",
+      "materialCostGp": 1000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "heroism",
@@ -7336,7 +7964,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "hideous-laughter",
@@ -7376,7 +8008,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Tiny tarts and a feather that is waved in the air.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "hold-monster",
@@ -7416,7 +8052,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small piece of iron.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "hold-person",
@@ -7461,7 +8101,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small, straight piece of iron.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "holy-aura",
@@ -7501,7 +8145,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A tiny reliquary worth at least 1,000gp containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text.",
+      "materialCostGp": 1000,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "hunters-mark",
@@ -7536,7 +8184,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "hypnotic-pattern",
@@ -7577,7 +8229,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A glowing stick of incense or a crystal vial filled with phosphorescent material.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "ice-storm",
@@ -7663,7 +8319,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of dust and a few drops of water.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "identify",
@@ -7706,7 +8366,11 @@
       "ritualAccessClasses": [
         "bard",
         "wizard"
-      ]
+      ],
+      "materialComponent": "A pearl worth at least 100gp and an owl feather.",
+      "materialCostGp": 100,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "illusory-script",
@@ -7749,7 +8413,11 @@
       "ritualAccessClasses": [
         "bard",
         "wizard"
-      ]
+      ],
+      "materialComponent": "A lead-based ink worth at least 10gp, which this spell consumes.",
+      "materialCostGp": 10,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "imprisonment",
@@ -7787,7 +8455,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A vellum depiction or a carved statuette in the likeness of the target, and a special component that varies according to the version of the spell you choose, worth at least 500gp per Hit Die of the target.",
+      "materialCostGp": 500,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "incendiary-cloud",
@@ -7845,7 +8517,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "inflict-wounds",
@@ -7917,7 +8593,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "insect-plague",
@@ -7987,7 +8667,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A few grains of sugar, some kernels of grain, and a smear of fat.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "instant-summons",
@@ -8026,7 +8710,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "wizard"
-      ]
+      ],
+      "materialComponent": "A sapphire worth 1,000 gp.",
+      "materialCostGp": 1000,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "invisibility",
@@ -8069,7 +8757,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "An eyelash encased in gum arabic.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "irresistible-dance",
@@ -8105,7 +8797,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "jump",
@@ -8147,7 +8843,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A grasshopper's hind leg.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "knock",
@@ -8186,7 +8886,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "legend-lore",
@@ -8225,7 +8929,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Incense worth at least 250 gp, which the spell consumes, and four ivory strips worth at least 50 gp each.",
+      "materialCostGp": 250,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "lesser-restoration",
@@ -8269,7 +8977,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "levitate",
@@ -8309,7 +9021,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Either a small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "light",
@@ -8350,7 +9066,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A firefly or phosphorescent moss.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "lightning-bolt",
@@ -8424,7 +9144,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of fur and a rod of amber, crystal, or glass.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "locate-animals-or-plants",
@@ -8468,7 +9192,11 @@
       "ritualAccessClasses": [
         "bard",
         "druid"
-      ]
+      ],
+      "materialComponent": "A bit of fur from a bloodhound.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "locate-creature",
@@ -8512,7 +9240,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of fur from a bloodhound.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "locate-object",
@@ -8556,7 +9288,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A forked twig.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "longstrider",
@@ -8598,7 +9334,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of dirt.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "mage-armor",
@@ -8638,7 +9378,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A piece of cured leather.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "mage-hand",
@@ -8679,7 +9423,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "magic-circle",
@@ -8724,7 +9472,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Holy water or powdered silver and iron worth at least 100 gp, which the spell consumes.",
+      "materialCostGp": 100,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "magic-jar",
@@ -8761,7 +9513,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A gem, crystal, reliquary, or some other ornamental container worth at least 500 gp.",
+      "materialCostGp": 500,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "magic-missile",
@@ -8834,7 +9590,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "magic-mouth",
@@ -8877,7 +9637,11 @@
       "ritualAccessClasses": [
         "bard",
         "wizard"
-      ]
+      ],
+      "materialComponent": "A honeycomb and jade dust of at least 10 inches, the spell consumes.",
+      "materialCostGp": null,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "magic-weapon",
@@ -8916,7 +9680,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "magnificent-mansion",
@@ -8957,7 +9725,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A miniature portal carved from ivory, a small piece of polished marble, and a tiny silver spoon, each item worth at least 5 gp.",
+      "materialCostGp": 5,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "major-image",
@@ -8999,7 +9771,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of fleece.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "mass-cure-wounds",
@@ -9053,7 +9829,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "mass-heal",
@@ -9096,7 +9876,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "mass-healing-word",
@@ -9146,7 +9930,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "mass-suggestion",
@@ -9185,7 +9973,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A snake's tongue and either a bit of honeycomb or a drop of sweet oil.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "maze",
@@ -9221,7 +10013,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "meld-into-stone",
@@ -9262,7 +10058,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "cleric"
-      ]
+      ],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "mending",
@@ -9305,7 +10105,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Two lodestones.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "message",
@@ -9346,7 +10150,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A short piece of copper wire.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "meteor-swarm",
@@ -9413,7 +10221,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "mind-blank",
@@ -9450,7 +10262,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "minor-illusion",
@@ -9491,7 +10307,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of fleece.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "mirage-arcane",
@@ -9532,7 +10352,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "mirror-image",
@@ -9573,7 +10397,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "mislead",
@@ -9609,7 +10437,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "misty-step",
@@ -9649,7 +10481,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "modify-memory",
@@ -9686,7 +10522,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "moonbeam",
@@ -9760,7 +10600,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Several seeds of any moonseed plant and a piece of opalescent feldspar.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "move-earth",
@@ -9802,7 +10646,11 @@
       "concentrationDuration": "Até 2 horas",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "An iron blade and a small bag containing a mixture of soils--clay, loam, and sand.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "nondetection",
@@ -9843,7 +10691,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of diamond dust worth 25 gp sprinkled over the target, which the spell consumes.",
+      "materialCostGp": 25,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "pass-without-trace",
@@ -9884,7 +10736,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Ashes from a burned leaf of mistletoe and a sprig of spruce.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "passwall",
@@ -9923,7 +10779,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of sesame seeds.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "phantasmal-killer",
@@ -9977,7 +10837,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "phantom-steed",
@@ -10017,7 +10881,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "wizard"
-      ]
+      ],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "planar-ally",
@@ -10053,7 +10921,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "planar-binding",
@@ -10093,7 +10965,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A jewel worth at least 1,000 gp, which the spell consumes.",
+      "materialCostGp": 1000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "plane-shift",
@@ -10134,7 +11010,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A forked, metal rod worth at least 250 gp, attuned to a particular plane of existence.",
+      "materialCostGp": 250,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "plant-growth",
@@ -10175,7 +11055,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "poison-spray",
@@ -10238,7 +11122,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "polymorph",
@@ -10278,7 +11166,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A caterpillar cocoon.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "power-word-kill",
@@ -10316,7 +11208,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "power-word-stun",
@@ -10354,7 +11250,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "prayer-of-healing",
@@ -10405,7 +11305,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "prestidigitation",
@@ -10446,7 +11350,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "prismatic-spray",
@@ -10504,7 +11412,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "prismatic-wall",
@@ -10543,7 +11455,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "private-sanctum",
@@ -10583,7 +11499,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered chrysolite.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "produce-flame",
@@ -10645,7 +11565,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "programmed-illusion",
@@ -10686,7 +11610,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of fleece and jade dust worth at least 25 gp.",
+      "materialCostGp": 25,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "project-image",
@@ -10724,7 +11652,11 @@
       "concentrationDuration": "Até 24 horas",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small replica of you made from materials worth at least 5 gp.",
+      "materialCostGp": 5,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "protection-from-energy",
@@ -10767,7 +11699,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "protection-from-evil-and-good",
@@ -10810,7 +11746,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Holy water or powdered silver and iron, which the spell consumes.",
+      "materialCostGp": null,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "protection-from-poison",
@@ -10851,7 +11791,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "purify-food-and-drink",
@@ -10894,7 +11838,11 @@
       "ritualAccessClasses": [
         "cleric",
         "druid"
-      ]
+      ],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "raise-dead",
@@ -10935,7 +11883,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A diamond worth at least 500gp, which the spell consumes.",
+      "materialCostGp": 500,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "ray-of-enfeeblement",
@@ -10974,7 +11926,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "ray-of-frost",
@@ -11037,7 +11993,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "regenerate",
@@ -11083,7 +12043,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A prayer wheel and holy water.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "reincarnate",
@@ -11120,7 +12084,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Rare oils and unguents worth at least 1,000 gp, which the spell consumes.",
+      "materialCostGp": 1000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "remove-curse",
@@ -11161,7 +12129,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "resilient-sphere",
@@ -11198,7 +12170,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "resistance",
@@ -11238,7 +12214,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A miniature cloak.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "resurrection",
@@ -11276,7 +12256,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A diamond worth at least 1,000gp, which the spell consumes.",
+      "materialCostGp": 1000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "reverse-gravity",
@@ -11318,7 +12302,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A lodestone and iron filings.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "revivify",
@@ -11359,7 +12347,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Diamonds worth 300gp, which the spell consumes.",
+      "materialCostGp": 300,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "rope-trick",
@@ -11398,7 +12390,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Powdered corn extract and a twisted loop of parchment.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "sacred-flame",
@@ -11460,7 +12456,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "sanctuary",
@@ -11500,7 +12500,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small silver mirror.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "scorching-ray",
@@ -11558,7 +12562,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "scrying",
@@ -11601,7 +12609,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A focus worth at least 1,000 gp, such as a crystal ball, a silver mirror, or a font filled with holy water.",
+      "materialCostGp": 1000,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "secret-chest",
@@ -11638,7 +12650,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "An exquisite chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth at least 5,000 gp, and a Tiny replica made from the same materials worth at least 50 gp.",
+      "materialCostGp": 5000,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "see-invisibility",
@@ -11679,7 +12695,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A dash of talc and a small amount of silver powder.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "seeming",
@@ -11717,7 +12737,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "sending",
@@ -11758,7 +12782,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A short piece of fine copper wire.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "sequester",
@@ -11795,7 +12823,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A powder composed of diamond, emerald, ruby, and sapphire dust worth at least 5,000 gp, which the spell consumes.",
+      "materialCostGp": 5000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "shapechange",
@@ -11833,7 +12865,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A jade circlet worth at least 1,500 gp, which you must place on your head before you cast the spell.",
+      "materialCostGp": 1500,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "shatter",
@@ -11910,7 +12946,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A burst of mica.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "shield",
@@ -11949,7 +12989,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "shield-of-faith",
@@ -11989,7 +13033,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small parchment with a bit of holy text written on it.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "shillelagh",
@@ -12028,7 +13076,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Mistletoe, a shamrock leaf, and a club or quarterstaff.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "shocking-grasp",
@@ -12091,7 +13143,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "silence",
@@ -12138,7 +13194,11 @@
       "ritualAccessClasses": [
         "bard",
         "cleric"
-      ]
+      ],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "silent-image",
@@ -12182,7 +13242,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of fleece.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "simulacrum",
@@ -12219,7 +13283,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Snow or ice in quantities sufficient to made a life-size copy of the duplicated creature; some hair, fingernail clippings, or other piece of that creature's body placed inside the snow or ice; and powdered ruby worth 1,500 gp, sprinkled over the duplicate and consumed by the spell.",
+      "materialCostGp": 1500,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "sleep",
@@ -12281,7 +13349,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of fine sand, rose petals, or a cricket.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "sleet-storm",
@@ -12326,7 +13398,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of dust and a few drops of water.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "slow",
@@ -12370,7 +13446,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A drop of molasses.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "spare-the-dying",
@@ -12406,7 +13486,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "speak-with-animals",
@@ -12449,7 +13533,11 @@
       "ritualAccessClasses": [
         "bard",
         "druid"
-      ]
+      ],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "speak-with-dead",
@@ -12489,7 +13577,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Burning incense.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "speak-with-plants",
@@ -12532,7 +13624,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "spider-climb",
@@ -12574,7 +13670,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A drop of bitumen and a spider.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "spike-growth",
@@ -12618,7 +13718,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Seven sharp thorns or seven small twigs, each sharpened to a point.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "spirit-guardians",
@@ -12657,7 +13761,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A holy symbol.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "spiritual-weapon",
@@ -12728,7 +13836,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "stinking-cloud",
@@ -12774,7 +13886,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A rotten egg or several skunk cabbage leaves.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "stone-shape",
@@ -12815,7 +13931,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Soft clay, to be crudely worked into the desired shape for the stone object.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "stoneskin",
@@ -12857,7 +13977,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Diamond dust worth 100 gp, which the spell consumes.",
+      "materialCostGp": 100,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "storm-of-vengeance",
@@ -12914,7 +14038,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "suggestion",
@@ -12955,7 +14083,11 @@
       "concentrationDuration": "Até 8 horas",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A snake's tongue and either a bit of honeycomb or a drop of sweet oil.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "sunbeam",
@@ -13015,7 +14147,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A magnifying glass.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "sunburst",
@@ -13075,7 +14211,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Fire and a piece of sunstone.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "symbol",
@@ -13117,7 +14257,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Mercury, phosphorus, and powdered diamond and opal with a total value of at least 1,000 gp, which the spell consumes.",
+      "materialCostGp": 1000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "telekinesis",
@@ -13157,7 +14301,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "telepathic-bond",
@@ -13196,7 +14344,11 @@
       "ritualConsumesSlot": false,
       "ritualAccessClasses": [
         "wizard"
-      ]
+      ],
+      "materialComponent": "Pieces of eggshell from two different kinds of creatures",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "teleport",
@@ -13236,7 +14388,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "teleportation-circle",
@@ -13277,7 +14433,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Rare chalks and inks infused with precious gems with 50 gp, which the spell consumes.",
+      "materialCostGp": null,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "thaumaturgy",
@@ -13314,7 +14474,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "thunderwave",
@@ -13392,7 +14556,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "time-stop",
@@ -13428,7 +14596,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "tiny-hut",
@@ -13474,7 +14646,11 @@
       "ritualAccessClasses": [
         "bard",
         "wizard"
-      ]
+      ],
+      "materialComponent": "A small crystal bead.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "tongues",
@@ -13516,7 +14692,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small clay model of a ziggurat.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "transport-via-plants",
@@ -13552,7 +14732,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "tree-stride",
@@ -13591,7 +14775,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "true-polymorph",
@@ -13630,7 +14818,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A drop of mercury, a dollop of gum arabic, and a wisp of smoke.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "true-resurrection",
@@ -13668,7 +14860,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A sprinkle of holy water and diamonds worth at least 25,000gp, which the spell consumes.",
+      "materialCostGp": 25000,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "true-seeing",
@@ -13709,7 +14905,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "An ointment for the eyes that costs 25gp; is made from mushroom powder, saffron, and fat; and is consumed by the spell.",
+      "materialCostGp": null,
+      "materialConsumed": true,
+      "materialRequired": true
     },
     {
       "id": "true-strike",
@@ -13749,7 +14949,11 @@
       "concentrationDuration": "Até 1 round",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "unseen-servant",
@@ -13793,7 +14997,11 @@
       "ritualAccessClasses": [
         "bard",
         "wizard"
-      ]
+      ],
+      "materialComponent": "A piece of string and a bit of wood.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "vampiric-touch",
@@ -13862,7 +15070,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "vicious-mockery",
@@ -13921,7 +15133,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "wall-of-fire",
@@ -13983,7 +15199,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small piece of phosphorus.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "wall-of-force",
@@ -14020,7 +15240,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pinch of powder made by crushing a clear gemstone.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "wall-of-ice",
@@ -14084,7 +15308,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small piece of quartz.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "wall-of-stone",
@@ -14125,7 +15353,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A small block of granite.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "wall-of-thorns",
@@ -14189,7 +15421,11 @@
       "concentrationDuration": "Até 10 minutos",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A handful of thorns.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "warding-bond",
@@ -14228,7 +15464,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A pair of platinum rings worth at least 50gp each, which you and the target must wear for the duration.",
+      "materialCostGp": 50,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "water-breathing",
@@ -14274,7 +15514,11 @@
       "ritualAccessClasses": [
         "druid",
         "wizard"
-      ]
+      ],
+      "materialComponent": "A short piece of reed or straw.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "water-walk",
@@ -14320,7 +15564,11 @@
       "ritualAccessClasses": [
         "cleric",
         "druid"
-      ]
+      ],
+      "materialComponent": "A piece of cork.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "web",
@@ -14364,7 +15612,11 @@
       "concentrationDuration": "Até 1 hora",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A bit of spiderweb.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "weird",
@@ -14403,7 +15655,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "wind-walk",
@@ -14440,7 +15696,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "Fire and holy water.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "wind-wall",
@@ -14501,7 +15761,11 @@
       "concentrationDuration": "Até 1 minuto",
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": "A tiny fan and a feather of exotic origin.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     },
     {
       "id": "wish",
@@ -14537,7 +15801,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "word-of-recall",
@@ -14575,7 +15843,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     },
     {
       "id": "zone-of-truth",
@@ -14619,7 +15891,11 @@
       "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
-      "ritualAccessClasses": []
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
     }
   ],
   "notes": [
@@ -14628,7 +15904,8 @@
     "Os dados de dano, cura, resistência, duração, componentes, classes e escalonamento foram normalizados para permitir filtros e lançamento.",
     "Magias concedidas por subclasses são marcadas no campo subclasses. Magias adicionais de Artífice e suplementos fora do SRD ficam para lotes posteriores.",
     "Nomes foram traduzidos para português quando há uma forma localizada cadastrada; onde não há tradução no catálogo, o nome original é mantido e marcado como não localizado.",
-    "O SRD 5.1 contém listas para Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago. A lista do Artífice e magias de suplementos (por exemplo, Xanathar e Tasha) será adicionada separadamente com a fonte identificada."
+    "O SRD 5.1 contém listas para Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago. A lista do Artífice e magias de suplementos (por exemplo, Xanathar e Tasha) será adicionada separadamente com a fonte identificada.",
+    "Componentes materiais foram detalhados com descrição de referência, valor em PO quando indicado e indicação se o componente é consumido. A descrição material original pode permanecer em inglês quando não há tradução revisada."
   ],
   "license": "SRD 5.1 — Creative Commons Attribution 4.0 International (CC-BY-4.0)"
 }
