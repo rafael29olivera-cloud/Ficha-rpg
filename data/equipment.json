@@ -206,7 +206,9 @@
         "acuidade",
         "leve",
         "arremesso"
-      ]
+      ],
+      "weaponFamily": "dagger",
+      "handedness": "one-handed"
     },
     {
       "id": "shortsword",
@@ -222,7 +224,9 @@
       "properties": [
         "acuidade",
         "leve"
-      ]
+      ],
+      "weaponFamily": "sword",
+      "handedness": "one-handed"
     },
     {
       "id": "longsword",
@@ -236,9 +240,11 @@
       "damage": "1d8",
       "damageType": "cortante",
       "properties": [
-        "versátil"
+        "versatil"
       ],
-      "versatileDamage": "1d10"
+      "versatileDamage": "1d10",
+      "weaponFamily": "sword",
+      "handedness": "versatile"
     },
     {
       "id": "rapier",
@@ -253,7 +259,9 @@
       "damageType": "perfurante",
       "properties": [
         "acuidade"
-      ]
+      ],
+      "weaponFamily": "sword",
+      "handedness": "one-handed"
     },
     {
       "id": "mace",
@@ -265,7 +273,10 @@
       "source": "D&D 5e 2014",
       "weaponGroup": "simple",
       "damage": "1d6",
-      "damageType": "contundente"
+      "damageType": "contundente",
+      "properties": [],
+      "weaponFamily": "bludgeon",
+      "handedness": "one-handed"
     },
     {
       "id": "warhammer",
@@ -279,9 +290,11 @@
       "damage": "1d8",
       "damageType": "contundente",
       "properties": [
-        "versátil"
+        "versatil"
       ],
-      "versatileDamage": "1d10"
+      "versatileDamage": "1d10",
+      "weaponFamily": "bludgeon",
+      "handedness": "versatile"
     },
     {
       "id": "quarterstaff",
@@ -295,9 +308,11 @@
       "damage": "1d6",
       "damageType": "contundente",
       "properties": [
-        "versátil"
+        "versatil"
       ],
-      "versatileDamage": "1d8"
+      "versatileDamage": "1d8",
+      "weaponFamily": "staff",
+      "handedness": "versatile"
     },
     {
       "id": "greataxe",
@@ -312,8 +327,10 @@
       "damageType": "cortante",
       "properties": [
         "pesada",
-        "duas mãos"
-      ]
+        "duas maos"
+      ],
+      "weaponFamily": "axe",
+      "handedness": "two-handed"
     },
     {
       "id": "handaxe",
@@ -329,7 +346,9 @@
       "properties": [
         "leve",
         "arremesso"
-      ]
+      ],
+      "weaponFamily": "axe",
+      "handedness": "one-handed"
     },
     {
       "id": "javelin",
@@ -344,7 +363,9 @@
       "damageType": "perfurante",
       "properties": [
         "arremesso"
-      ]
+      ],
+      "weaponFamily": "spear",
+      "handedness": "one-handed"
     },
     {
       "id": "shortbow",
@@ -358,9 +379,11 @@
       "damage": "1d6",
       "damageType": "perfurante",
       "properties": [
-        "munição",
-        "duas mãos"
-      ]
+        "municao",
+        "duas maos"
+      ],
+      "weaponFamily": "bow",
+      "handedness": "two-handed"
     },
     {
       "id": "longbow",
@@ -374,10 +397,12 @@
       "damage": "1d8",
       "damageType": "perfurante",
       "properties": [
-        "munição",
+        "municao",
         "pesada",
-        "duas mãos"
-      ]
+        "duas maos"
+      ],
+      "weaponFamily": "bow",
+      "handedness": "two-handed"
     },
     {
       "id": "light-crossbow",
@@ -391,10 +416,12 @@
       "damage": "1d8",
       "damageType": "perfurante",
       "properties": [
-        "munição",
+        "municao",
         "recarga",
-        "duas mãos"
-      ]
+        "duas maos"
+      ],
+      "weaponFamily": "crossbow",
+      "handedness": "two-handed"
     },
     {
       "id": "crossbow-bolts-20",
@@ -710,7 +737,11 @@
       "source": "D&D 5e 2014",
       "weaponGroup": "simple",
       "damage": "1d6",
-      "damageType": "contundente"
+      "damageType": "contundente",
+      "properties": [],
+      "weaponFamily": "staff",
+      "handedness": "one-handed",
+      "versatileDamage": "1d8"
     },
     {
       "id": "hunting-trap",
@@ -749,7 +780,10 @@
       "source": "D&D 5e 2014",
       "weaponGroup": "simple",
       "damage": "1d4",
-      "damageType": "perfurante"
+      "damageType": "perfurante",
+      "properties": [],
+      "weaponFamily": "dagger",
+      "handedness": "one-handed"
     },
     {
       "id": "letter-introduction",
@@ -1172,7 +1206,10 @@
       "source": "D&D 5e 2014",
       "weaponGroup": "simple",
       "damage": "1d4",
-      "damageType": "contundente"
+      "damageType": "contundente",
+      "properties": [],
+      "weaponFamily": "bludgeon",
+      "handedness": "one-handed"
     },
     {
       "id": "sword-plus-one",
@@ -1350,7 +1387,9 @@
         "arremesso"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "thrown",
+      "handedness": "one-handed"
     },
     {
       "id": "sickle",
@@ -1365,7 +1404,9 @@
         "leve"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "other",
+      "handedness": "one-handed"
     },
     {
       "id": "spear",
@@ -1378,11 +1419,13 @@
       "damageType": "perfurante",
       "properties": [
         "arremesso",
-        "versátil"
+        "versatil"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
-      "versatileDamage": "1d8"
+      "versatileDamage": "1d8",
+      "weaponFamily": "spear",
+      "handedness": "versatile"
     },
     {
       "id": "light-hammer",
@@ -1398,7 +1441,9 @@
         "arremesso"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "bludgeon",
+      "handedness": "one-handed"
     },
     {
       "id": "greatclub",
@@ -1410,10 +1455,12 @@
       "damage": "1d8",
       "damageType": "contundente",
       "properties": [
-        "duas mãos"
+        "duas maos"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "bludgeon",
+      "handedness": "two-handed"
     },
     {
       "id": "sling",
@@ -1425,10 +1472,12 @@
       "damage": "1d4",
       "damageType": "contundente",
       "properties": [
-        "munição"
+        "municao"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "bow",
+      "handedness": "one-handed"
     },
     {
       "id": "hand-crossbow",
@@ -1440,12 +1489,14 @@
       "damage": "1d6",
       "damageType": "perfurante",
       "properties": [
-        "munição",
+        "municao",
         "leve",
         "recarga"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "crossbow",
+      "handedness": "one-handed"
     },
     {
       "id": "scimitar",
@@ -1461,7 +1512,9 @@
         "leve"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "sword",
+      "handedness": "one-handed"
     },
     {
       "id": "battleaxe",
@@ -1473,11 +1526,13 @@
       "damage": "1d8",
       "damageType": "cortante",
       "properties": [
-        "versátil"
+        "versatil"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
-      "versatileDamage": "1d10"
+      "versatileDamage": "1d10",
+      "weaponFamily": "axe",
+      "handedness": "versatile"
     },
     {
       "id": "flail",
@@ -1490,7 +1545,9 @@
       "damageType": "contundente",
       "properties": [],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "bludgeon",
+      "handedness": "one-handed"
     },
     {
       "id": "glaive",
@@ -1504,10 +1561,12 @@
       "properties": [
         "pesada",
         "alcance",
-        "duas mãos"
+        "duas maos"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "polearm",
+      "handedness": "two-handed"
     },
     {
       "id": "greatsword",
@@ -1520,10 +1579,12 @@
       "damageType": "cortante",
       "properties": [
         "pesada",
-        "duas mãos"
+        "duas maos"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "sword",
+      "handedness": "two-handed"
     },
     {
       "id": "halberd",
@@ -1537,10 +1598,12 @@
       "properties": [
         "pesada",
         "alcance",
-        "duas mãos"
+        "duas maos"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "polearm",
+      "handedness": "two-handed"
     },
     {
       "id": "lance",
@@ -1556,7 +1619,9 @@
         "especial"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "spear",
+      "handedness": "one-handed"
     },
     {
       "id": "maul",
@@ -1569,10 +1634,12 @@
       "damageType": "contundente",
       "properties": [
         "pesada",
-        "duas mãos"
+        "duas maos"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "bludgeon",
+      "handedness": "two-handed"
     },
     {
       "id": "morningstar",
@@ -1585,7 +1652,9 @@
       "damageType": "perfurante",
       "properties": [],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "bludgeon",
+      "handedness": "one-handed"
     },
     {
       "id": "pike",
@@ -1599,10 +1668,12 @@
       "properties": [
         "pesada",
         "alcance",
-        "duas mãos"
+        "duas maos"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "polearm",
+      "handedness": "two-handed"
     },
     {
       "id": "trident",
@@ -1615,11 +1686,13 @@
       "damageType": "perfurante",
       "properties": [
         "arremesso",
-        "versátil"
+        "versatil"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
-      "versatileDamage": "1d8"
+      "versatileDamage": "1d8",
+      "weaponFamily": "spear",
+      "handedness": "versatile"
     },
     {
       "id": "war-pick",
@@ -1632,7 +1705,8 @@
       "damageType": "perfurante",
       "properties": [],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "handedness": "one-handed"
     },
     {
       "id": "whip",
@@ -1648,7 +1722,9 @@
         "alcance"
       ],
       "rarity": "mundane",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "weaponFamily": "polearm",
+      "handedness": "one-handed"
     },
     {
       "id": "entertainers-pack",
@@ -1749,9 +1825,11 @@
       "damageType": "perfurante",
       "range": "7,5/30 m",
       "properties": [
-        "Munição",
-        "Recarga"
-      ]
+        "municao",
+        "recarga"
+      ],
+      "weaponFamily": "other",
+      "handedness": "one-handed"
     },
     {
       "id": "heavy-crossbow",
@@ -1766,11 +1844,13 @@
       "damageType": "perfurante",
       "range": "30/120 m",
       "properties": [
-        "Munição",
-        "Pesada",
-        "Recarga",
-        "Duas mãos"
-      ]
+        "municao",
+        "pesada",
+        "recarga",
+        "duas maos"
+      ],
+      "weaponFamily": "crossbow",
+      "handedness": "two-handed"
     },
     {
       "id": "net",
@@ -1785,9 +1865,11 @@
       "damageType": "",
       "range": "1,5/4,5 m",
       "properties": [
-        "Especial",
-        "Arremesso"
-      ]
+        "especial",
+        "arremesso"
+      ],
+      "weaponFamily": "thrown",
+      "handedness": "one-handed"
     },
     {
       "id": "acid-vial",
