@@ -592,6 +592,29 @@ test("características raciais e sub-raciais referenciadas existem e têm uso/re
   assert.ok(subraces.entries.every((subrace) => (subrace.featureIds || []).length > 0));
 });
 
+test("Eladrin mostra Passo Feérico, atributo da CD e estação desde a criação", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const eladrin = races.entries.find((race) => race.id === "eladrin-mpmm");
+  const feyStep = features.entries.find((feature) => feature.id === "eladrin-fey-step");
+  assert.ok(eladrin.featureIds.includes("eladrin-fey-step"));
+  assert.ok(feyStep.resource);
+  assert.equal(feyStep.resource.id, "fey-step");
+  assert.equal(feyStep.choices.find((choice) => choice.id === "eladrinFeyStepAbility").availableFromLevel, 1);
+  assert.equal(feyStep.choices.find((choice) => choice.id === "eladrinSeason").availableFromLevel, 1);
+  assert.deepEqual(
+    feyStep.choices.find((choice) => choice.id === "eladrinSeason").options.map((option) => option.id),
+    ["autumn", "winter", "spring", "summer"]
+  );
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const start = app.indexOf("  function renderRacialFeatures() {");
+  const end = app.indexOf("\\n  function renderClassFeatureChoices", start);
+  const render = app.slice(start, end);
+  assert.match(render, /const resourceCharacter = \\{ level, abilityScores: getFinalAbilityScores\\(\\) \\};/);
+  assert.match(render, /getResourceMaximum\\(resource, level, resourceCharacter\\)/);
+  assert.match(app, /incompleteRaceFeature\\.choice\\.label/);
+});
+
 test("interface inclui painel de recursos, traços raciais e opção de ritual com consumo zero", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
