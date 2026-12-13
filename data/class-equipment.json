@@ -1458,6 +1458,28 @@
                   "itemId": "dagger",
                   "quantity": 2
                 }
+              ],
+              "choices": [
+                {
+                  "label": "Escolha uma arma simples",
+                  "itemIds": [
+                    "club",
+                    "dagger",
+                    "greatclub",
+                    "handaxe",
+                    "javelin",
+                    "light-hammer",
+                    "mace",
+                    "quarterstaff",
+                    "sickle",
+                    "spear",
+                    "dart",
+                    "shortbow",
+                    "sling",
+                    "light-crossbow"
+                  ],
+                  "quantity": 1
+                }
               ]
             }
           ]
