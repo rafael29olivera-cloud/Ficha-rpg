@@ -4,7 +4,7 @@ import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abi
 import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula } from "../assets/js/domain/combat.js";
 import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, restoreSpellSlots, getHitDiceState, rollHitDice, spendSpellSlot, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
-import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel } from "../assets/js/domain/spells.js";
+import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection } from "../assets/js/domain/spells.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
   const cases = [[1, -5], [8, -1], [10, 0], [11, 0], [12, 1], [14, 2], [20, 5], [30, 10]];
@@ -626,6 +626,96 @@ test("interface inclui painel de recursos, traços raciais e opção de ritual c
   assert.match(app, /ritual — não gasta espaço/i);
 });
 
+
+test("limites do grimório respeitam magias conhecidas, preparadas e livro de magias", async () => {
+  const rules = JSON.parse(await readFile(new URL("../data/spellcasting-rules.json", import.meta.url), "utf8"));
+  const findRule = (id) => rules.entries.find((entry) => entry.id === id);
+  const cleric = getSpellSelectionLimits(findRule("cleric"), {
+    level: 5, abilityScores: { wisdom: 16 }
+  });
+  assert.equal(cleric.mode, "prepared");
+  assert.equal(cleric.cantrips, 4);
+  assert.equal(cleric.prepared, 6);
+
+  const paladin = getSpellSelectionLimits(findRule("paladin"), {
+    level: 5, abilityScores: { charisma: 16 }
+  });
+  assert.equal(paladin.prepared, 5);
+
+  const bard = getSpellSelectionLimits(findRule("bard"), { level: 10, abilityScores: { charisma: 16 } });
+  assert.equal(bard.mode, "known");
+  assert.equal(bard.cantrips, 4);
+  assert.equal(bard.spells, 14);
+
+  const ranger = getSpellSelectionLimits(findRule("ranger"), { level: 5, abilityScores: { wisdom: 14 } });
+  assert.equal(ranger.cantrips, 0);
+  assert.equal(ranger.spells, 4);
+
+  const wizard = getSpellSelectionLimits(findRule("wizard"), {
+    level: 7, abilityScores: { intelligence: 16 }
+  });
+  assert.equal(wizard.mode, "spellbook");
+  assert.equal(wizard.cantrips, 4);
+  assert.equal(wizard.spellbook, 18);
+  assert.equal(wizard.prepared, 10);
+
+  const eldritchKnight = getSpellSelectionLimits(findRule("eldritch-knight"), {
+    level: 7, abilityScores: { intelligence: 14 }
+  });
+  assert.equal(eldritchKnight.spells, 5);
+  assert.equal(eldritchKnight.cantrips, 2);
+  const trickster = getSpellSelectionLimits(findRule("arcane-trickster"), {
+    level: 10, abilityScores: { intelligence: 16 }
+  });
+  assert.equal(trickster.spells, 7);
+  assert.equal(trickster.cantrips, 4);
+});
+
+test("grimório persiste seleções e inclui magias sempre preparadas do Domínio do Conhecimento", async () => {
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const knowledge = subclasses.entries.find((entry) => entry.id === "knowledge");
+  assert.deepEqual(knowledge.alwaysPreparedSpells, [
+    { level: 1, spellIds: ["command", "identify"] },
+    { level: 3, spellIds: ["augury", "suggestion"] },
+    { level: 5, spellIds: ["nondetection", "speak-with-dead"] },
+    { level: 7, spellIds: ["arcane-eye", "confusion"] },
+    { level: 9, spellIds: ["legend-lore", "scrying"] }
+  ]);
+  assert.equal(knowledge.resourcePools, undefined);
+  const character = {
+    classId: "cleric", subclassId: "knowledge", level: 5,
+    spellSlots: { max: { 1: 4, 2: 3, 3: 2 } },
+    spellSelection: { cantripIds: ["guidance"], preparedSpellIds: ["bless"] }
+  };
+  const available = getSpellsForCharacter(spells.entries, character, knowledge);
+  for (const id of ["command", "identify", "augury", "suggestion", "nondetection", "speak-with-dead"]) {
+    assert.ok(available.some((spell) => spell.id === id), id);
+  }
+  const selection = getCharacterSpellSelection(character);
+  assert.deepEqual(selection.cantripIds, ["guidance"]);
+  assert.deepEqual(selection.preparedSpellIds, ["bless"]);
+  assert.deepEqual(selection.knownSpellIds, []);
+
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  assert.match(features.entries.find((entry) => entry.id === "knowledge-level-2").description, /10 minutos/);
+  assert.match(features.entries.find((entry) => entry.id === "knowledge-level-6").description, /18 metros/);
+  assert.match(features.entries.find((entry) => entry.id === "knowledge-level-6").description, /Sugestão/);
+});
+
+test("modo de jogo tem abas fixas e painel para adicionar magias ao grimório", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /data-game-tab="home"/);
+  assert.match(html, /data-game-tab="spells"/);
+  assert.match(html, /data-game-tab="abilities"/);
+  assert.match(html, /data-game-tab="combat"/);
+  assert.match(html, /id="game-quick-dice"/);
+  assert.match(html, /id="game-spell-library-list"/);
+  assert.ok(app.includes("function renderSpellManagement(character)"));
+  assert.ok(app.includes("spellSelection,"));
+  assert.ok(app.includes("function setGameTab(tab)"));
+});
 
 test("características de nível alto não usam descrições genéricas sem efeito", async () => {
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
