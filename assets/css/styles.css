@@ -919,3 +919,41 @@ input::placeholder { color: #9aa6ad; }
   .game-nav-button span { font-size:.98rem; }
   .game-nav-button small { font-size:.61rem; }
 }
+
+
+/* Final mobile density adjustments */
+@media(max-width:600px) {
+  .game-tab-panel[data-game-panel="home"] .game-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+  }
+  .game-tab-panel[data-game-panel="home"] .hp-card {
+    grid-column:1/-1;
+  }
+  .game-tab-panel[data-game-panel="home"] .resource-card {
+    padding:13px;
+  }
+  .game-tab-panel[data-game-panel="home"] .hp-readout output:first-child {
+    font-size:2.1rem;
+  }
+  .game-tab-panel[data-game-panel="abilities"] .ability-test-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .editor-step-panel > .field,
+  .editor-step-panel .ability-section,
+  .editor-step-panel .equipment-creation-panel {
+    margin-top:0;
+  }
+}
+@media(max-width:380px) {
+  .editor-step-button {
+    grid-template-columns:20px minmax(0,1fr);
+    gap:3px;
+  }
+  .editor-step-button small { font-size:.58rem; }
+  .editor-step-button > span { width:20px; height:20px; }
+  .game-tab-panel[data-game-panel="home"] .game-grid {
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+}
