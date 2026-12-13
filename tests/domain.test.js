@@ -1485,3 +1485,14 @@ test("a ficha de jogo mostra a Dádiva do Pacto e escolhas da subclasse já salv
   assert.match(app, /character\.advancementChoices\?\.\[choice\.unlockedAtLevel\]\?\.featureChoices\?\.\[choice\.id\]/);
   assert.match(app, /character\.subclassFeatureChoices\?\.\[feature\.id \+ ":" \+ choice\.id\]/);
 });
+
+
+test("descanso dos novos patronos do Bruxo respeita os gatilhos de cada característica", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const fathomless = catalog.entries.find((entry) => entry.id === "fathomless");
+  const undead = catalog.entries.find((entry) => entry.id === "undead");
+  const genie = catalog.entries.find((entry) => entry.id === "genie");
+  assert.equal(fathomless.resourcePools.find((resource) => resource.id === "fathomless-plunge").recovery, "long-rest");
+  assert.equal(undead.resourcePools.find((resource) => resource.id === "form-of-dread").recovery, "long-rest");
+  assert.equal(genie.resourcePools.find((resource) => resource.id === "elemental-gift").recovery, "long-rest");
+});
