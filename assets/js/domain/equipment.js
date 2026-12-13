@@ -33,6 +33,32 @@ export function isArmorAllowedForClass(classEntry, item) {
   return true;
 }
 
+export function isWeaponProficient(classEntry, item) {
+  if (!classEntry || !item || item.category !== "weapon") return false;
+  const proficiencies = (classEntry.weaponProficiencies || []).map(normalize);
+  const group = normalize(item.weaponGroup);
+  if (proficiencies.some((value) => value.includes("todas as armas") || value.includes("armas marciais") && group === "martial" ||
+      value.includes("armas simples") && group === "simple")) return true;
+  const aliases = {
+    "hand crossbow": "besta de mao",
+    "light crossbow": "besta leve",
+    "shortbow": "arco curto",
+    "longbow": "arco longo",
+    "shortsword": "espada curta",
+    "longsword": "espada longa",
+    "rapier": "rapieira",
+    "dagger": "adaga",
+    "quarterstaff": "bordao",
+    "battleaxe": "machado de batalha",
+    "warhammer": "martelo de guerra"
+  };
+  const itemName = normalize(item.name);
+  const translated = aliases[normalize(item.id)] || "";
+  return proficiencies.some((value) =>
+    value.includes(itemName) || (translated && value.includes(translated))
+  );
+}
+
 export function getPermittedArmor(classEntry, equipment = []) {
   return (equipment || []).filter((item) =>
     ["armor", "shield"].includes(item.category) && isArmorAllowedForClass(classEntry, item)
