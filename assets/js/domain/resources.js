@@ -69,7 +69,7 @@ export function resolveResourceMaximum(resource, character) {
     const uses = maximum.match(/\b(\d+)\s*(?:uso|usos|vez|vezes|elixir|canhão|magia)/i);
     if (uses) return Number(uses[1]);
   }
-  return null;
+  return undefined;
 }
 
 export function buildResourceState(character, definitions = [], previousState = character?.resourceState || {}) {
