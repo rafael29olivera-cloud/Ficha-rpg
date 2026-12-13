@@ -186,3 +186,57 @@ export function getSpellcastingSummary(spell) {
   if (spell?.components?.length) parts.push("componentes " + spell.components.join(", "));
   return parts.join(" · ");
 }
+
+const SAVE_ABILITY_LABELS = {
+  strength: "Força",
+  dexterity: "Destreza",
+  constitution: "Constituição",
+  intelligence: "Inteligência",
+  wisdom: "Sabedoria",
+  charisma: "Carisma"
+};
+
+/**
+ * Resumo compacto para a lista de magias que podem ser adicionadas ao grimório.
+ * Fórmulas e tipos de efeito vêm dos dados estruturados da própria magia.
+ */
+export function getSpellQuickSummary(spell) {
+  if (!spell) return "";
+  const parts = [];
+  const damageEffects = spell.damageEffects?.length
+    ? spell.damageEffects
+    : spell.damage ? [spell.damage] : [];
+
+  for (const effect of damageEffects) {
+    const formula = String(effect.formula || "").replace(/\\bMOD\\b/gi, "mod. de conjuração");
+    if (formula) parts.push(formula + " de dano " + (effect.type || "mágico"));
+  }
+
+  if (spell.healing?.formula) {
+    const formula = String(spell.healing.formula).replace(/\\bMOD\\b/gi, "mod. de conjuração");
+    parts.push(formula + " de cura");
+  }
+
+  if (spell.attackType) {
+    parts.push(spell.attackType === "melee-spell"
+      ? "ataque mágico corpo a corpo"
+      : "ataque mágico à distância");
+  }
+
+  if (spell.savingThrow) {
+    const outcome = spell.savingThrowSuccess === "half"
+      ? " · metade do dano se passar"
+      : spell.savingThrowSuccess === "none"
+        ? " · nenhum efeito se passar"
+        : "";
+    parts.push("resistência de " + (SAVE_ABILITY_LABELS[spell.savingThrow] || spell.savingThrow) + outcome);
+  }
+
+  if (spell.areaOfEffect?.sizeMeters) {
+    const area = { sphere: "esfera", cone: "cone", cube: "cubo", line: "linha", cylinder: "cilindro" }[spell.areaOfEffect.type] || spell.areaOfEffect.type || "área";
+    parts.push(area + " de " + spell.areaOfEffect.sizeMeters + " m");
+  }
+
+  if (spell.description) parts.push(spell.description);
+  return parts.join(" · ").slice(0, 420) || "Consulte os detalhes da magia antes de conjurar.";
+}
