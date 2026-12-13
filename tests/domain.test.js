@@ -942,6 +942,66 @@ test("criador separa pacote de classe, pacote de antecedente e modo de compra po
   assert.ok(app.includes("mustCompleteClassEquipment"));
 });
 
+test("pacotes iniciais por classe incluem opções e itens válidos para todas as classes", async () => {
+  const classEquipment = JSON.parse(await readFile(new URL("../data/class-equipment.json", import.meta.url), "utf8"));
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  assert.equal(classEquipment.entries.length, classes.entries.length);
+  for (const characterClass of classes.entries) {
+    const entry = classEquipment.entries.find((value) => value.classId === characterClass.id);
+    assert.ok(entry, characterClass.id);
+    assert.ok(entry.groups.length > 0, characterClass.id);
+    for (const group of entry.groups) {
+      assert.ok(group.options.length > 0, group.id);
+      for (const option of group.options) {
+        for (const item of [...(option.items || []), ...(option.extraItems || [])]) {
+          const id = typeof item === "string" ? item : item.itemId;
+          assert.ok(equipment.entries.some((value) => value.id === id), id);
+        }
+        for (const choice of option.choices || []) {
+          assert.ok(choice.itemIds.length > 0, option.id);
+          for (const id of choice.itemIds) assert.ok(equipment.entries.some((value) => value.id === id), id);
+        }
+      }
+    }
+  }
+  assert.match(classEquipment.entries.find((entry) => entry.classId === "artificer").source, /Tasha/);
+  const warlock = classEquipment.entries.find((entry) => entry.classId === "warlock");
+  const startingWeapon = warlock.groups.find((group) => group.id === "warlock-fixed").options[0];
+  assert.equal(startingWeapon.choices.length, 1);
+});
+
+test("proficiências de armas filtram escolhas do equipamento inicial", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const getClass = (id) => classes.entries.find((entry) => entry.id === id);
+  const getItem = (id) => equipment.entries.find((entry) => entry.id === id);
+  assert.equal(isWeaponProficient(getClass("fighter"), getItem("greatsword")), true);
+  assert.equal(isWeaponProficient(getClass("bard"), getItem("rapier")), true);
+  assert.equal(isWeaponProficient(getClass("bard"), getItem("greataxe")), false);
+  assert.equal(isWeaponProficient(getClass("wizard"), getItem("light-crossbow")), true);
+  assert.equal(isWeaponProficient(getClass("wizard"), getItem("greatsword")), false);
+  assert.equal(isWeaponProficient(getClass("monk"), getItem("shortsword")), true);
+  assert.equal(isWeaponProficient(getClass("rogue"), getItem("hand-crossbow")), true);
+  const warDomainProfile = {
+    ...getClass("cleric"),
+    weaponProficiencies: [...getClass("cleric").weaponProficiencies, "Armas marciais"]
+  };
+  assert.equal(isWeaponProficient(warDomainProfile, getItem("warhammer")), true);
+});
+
+test("criador separa pacote de classe, pacote de antecedente e modo de compra com ouro", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="class-starting-equipment-list"/);
+  assert.match(html, /value="standard"/);
+  assert.match(html, /value="gold"/);
+  assert.ok(app.includes("function syncClassStartingEquipmentDraft()"));
+  assert.ok(app.includes("function syncBackgroundEquipmentDraft()"));
+  assert.ok(app.includes("classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections))"));
+  assert.ok(app.includes("mustCompleteClassEquipment"));
+});
+
 test("características de nível alto não usam descrições genéricas sem efeito", async () => {
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
   const generic = features.entries.filter((entry) => /recebe a característica de|será detalhada|serão detalhadas/i.test(entry.description || ""));
