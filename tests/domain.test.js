@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
 import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula } from "../assets/js/domain/combat.js";
-import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
+import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, restoreSpellSlots, getHitDiceState, rollHitDice, spendSpellSlot, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel } from "../assets/js/domain/spells.js";
 
@@ -800,4 +800,28 @@ test("calcula espaços de magia no nível da classe e do Cavaleiro Arcano", asyn
   assert.deepEqual(getSpellSlotsForCharacterLevel(wizard, null, 5), { 1: 4, 2: 3, 3: 2 });
   assert.deepEqual(getSpellSlotsForCharacterLevel(warlock, null, 5), { 3: 2 });
   assert.deepEqual(getSpellSlotsForCharacterLevel(fighter, knight, 7), { 1: 4, 2: 2 });
+});
+
+
+test("Recuperação Arcana e Natural restauram escolhas de espaços após descanso curto, uma vez por descanso longo", () => {
+  const character = {
+    level: 5,
+    lastShortRestAt: "2026-01-02T12:00:00.000Z",
+    spellSlots: { max: { 1: 4, 2: 3, 3: 2 }, spent: { 1: 2, 2: 2, 3: 1 } }
+  };
+  const restored = restoreSpellSlots(character, [
+    { level: 1, count: 1 },
+    { level: 2, count: 1 }
+  ], 3, "arcane-recovery");
+  assert.deepEqual(restored.spellSlots.spent, { 1: 1, 2: 1, 3: 1 });
+  assert.ok(restored.recoveryActionsUsed.includes("arcane-recovery"));
+  assert.throws(() => restoreSpellSlots(restored, [{ level: 1, count: 1 }], 3, "arcane-recovery"), /já foi usada/);
+  assert.throws(() => restoreSpellSlots(character, [{ level: 3, count: 2 }], 3, "natural-recovery"), /ultrapassa o limite/);
+  assert.throws(() => restoreSpellSlots(character, [{ level: 6, count: 1 }], 3, "natural-recovery"), /não recupera espaços/);
+  assert.throws(() => restoreSpellSlots({ ...character, lastShortRestAt: null }, [{ level: 1, count: 1 }], 3, "natural-recovery"), /descanso curto/);
+});
+
+test("recursos com limite ainda não estruturado não são tratados como à vontade", () => {
+  assert.equal(resolveResourceMaximum({ maximum: "Soma de círculos até metade do nível de mago" }, { level: 5 }), undefined);
+  assert.equal(resolveResourceMaximum({ recovery: "none", maximum: "À vontade" }, { level: 5 }), null);
 });
