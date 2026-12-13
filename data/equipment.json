@@ -1729,6 +1729,700 @@
       },
       "emoji": "🧪",
       "description": "Ao beber, recupera 10d4 + 20 pontos de vida. Preço de referência: ponto médio da faixa de raridade muito rara."
+    },
+    {
+      "id": "blowgun",
+      "name": "Zarabatana",
+      "category": "weapon",
+      "weight": 1,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "weaponGroup": "martial",
+      "damage": "1",
+      "damageType": "perfurante",
+      "range": "7,5/30 m",
+      "properties": [
+        "Munição",
+        "Recarga"
+      ]
+    },
+    {
+      "id": "heavy-crossbow",
+      "name": "Besta pesada",
+      "category": "weapon",
+      "weight": 18,
+      "priceGp": 50,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "weaponGroup": "martial",
+      "damage": "1d10",
+      "damageType": "perfurante",
+      "range": "30/120 m",
+      "properties": [
+        "Munição",
+        "Pesada",
+        "Recarga",
+        "Duas mãos"
+      ]
+    },
+    {
+      "id": "net",
+      "name": "Rede",
+      "category": "weapon",
+      "weight": 3,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "weaponGroup": "martial",
+      "damage": "",
+      "damageType": "",
+      "range": "1,5/4,5 m",
+      "properties": [
+        "Especial",
+        "Arremesso"
+      ]
+    },
+    {
+      "id": "acid-vial",
+      "name": "Frasco de ácido",
+      "category": "consumable",
+      "weight": 1,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Reagente alquímico de uso aventureiro; o Mestre determina efeitos e riscos conforme a ação."
+    },
+    {
+      "id": "alchemists-fire",
+      "name": "Fogo alquímico",
+      "category": "consumable",
+      "weight": 1,
+      "priceGp": 50,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Frasco inflamável de uso aventureiro; exige ação para empregar e apagar conforme a regra."
+    },
+    {
+      "id": "antitoxin",
+      "name": "Antitoxina",
+      "category": "consumable",
+      "weight": 0,
+      "priceGp": 50,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Dose que concede vantagem em testes de resistência contra venenos por uma hora."
+    },
+    {
+      "id": "barrel",
+      "name": "Barril",
+      "category": "container",
+      "weight": 70,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 5,
+      "description": "Recipiente de madeira robusto."
+    },
+    {
+      "id": "basket",
+      "name": "Cesta",
+      "category": "container",
+      "weight": 2,
+      "priceGp": 0.4,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 1,
+      "description": "Cesta trançada para transportar objetos."
+    },
+    {
+      "id": "block-and-tackle",
+      "name": "Polia e cordame",
+      "category": "adventuring",
+      "weight": 5,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Conjunto de roldanas que facilita levantar cargas."
+    },
+    {
+      "id": "glass-bottle",
+      "name": "Garrafa de vidro",
+      "category": "container",
+      "weight": 2,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 0.05,
+      "description": "Garrafa de vidro com tampa."
+    },
+    {
+      "id": "bucket",
+      "name": "Balde",
+      "category": "container",
+      "weight": 2,
+      "priceGp": 0.05,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 0.15,
+      "description": "Balde de madeira ou metal."
+    },
+    {
+      "id": "caltrops-20",
+      "name": "Mochila de migalhas de metal (20 estrepes)",
+      "category": "adventuring",
+      "weight": 2,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Saco com estrepes para dificultar passagem em uma área."
+    },
+    {
+      "id": "candle",
+      "name": "Vela",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0.01,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ilumina uma pequena área por até uma hora."
+    },
+    {
+      "id": "case-crossbow-bolts",
+      "name": "Estojo para virotes",
+      "category": "container",
+      "weight": 1,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 0.05,
+      "description": "Estojo que acomoda até 20 virotes."
+    },
+    {
+      "id": "case-map-scroll",
+      "name": "Estojo para mapas ou pergaminhos",
+      "category": "container",
+      "weight": 1,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 0.05,
+      "description": "Estojo cilíndrico para documentos."
+    },
+    {
+      "id": "chain-10ft",
+      "name": "Corrente (3 m)",
+      "category": "adventuring",
+      "weight": 10,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Corrente de metal resistente."
+    },
+    {
+      "id": "chalk",
+      "name": "Giz",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0.01,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Bastão de giz para marcar superfícies."
+    },
+    {
+      "id": "climbers-kit",
+      "name": "Kit de escalada",
+      "category": "tool",
+      "weight": 12,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Pitões, pontas para botas, luvas e arnês."
+    },
+    {
+      "id": "costume",
+      "name": "Fantasia",
+      "category": "clothing",
+      "weight": 4,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Roupa de fantasia ou disfarce."
+    },
+    {
+      "id": "fishing-tackle",
+      "name": "Equipamento de pesca",
+      "category": "tool",
+      "weight": 4,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Vara, linha, anzóis e acessórios de pesca."
+    },
+    {
+      "id": "flask",
+      "name": "Frasco",
+      "category": "container",
+      "weight": 1,
+      "priceGp": 0.02,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 0.02,
+      "description": "Pequeno recipiente de vidro ou metal."
+    },
+    {
+      "id": "grappling-hook",
+      "name": "Gancho de escalada",
+      "category": "adventuring",
+      "weight": 4,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Gancho metálico usado com corda."
+    },
+    {
+      "id": "healers-kit",
+      "name": "Kit de curandeiro",
+      "category": "tool",
+      "weight": 3,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Dez usos para estabilizar criaturas sem teste de Medicina."
+    },
+    {
+      "id": "holy-water",
+      "name": "Água benta",
+      "category": "consumable",
+      "weight": 1,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Frasco de água consagrada para uso contra criaturas vulneráveis."
+    },
+    {
+      "id": "jug",
+      "name": "Jarra",
+      "category": "container",
+      "weight": 4,
+      "priceGp": 0.02,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 0.2,
+      "description": "Jarra de cerâmica."
+    },
+    {
+      "id": "ladder-10ft",
+      "name": "Escada (3 m)",
+      "category": "adventuring",
+      "weight": 25,
+      "priceGp": 0.1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Escada de madeira de 3 metros."
+    },
+    {
+      "id": "bullseye-lantern",
+      "name": "Lanterna furta-foco",
+      "category": "adventuring",
+      "weight": 2,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Facho de luz direcionado em cone."
+    },
+    {
+      "id": "lock",
+      "name": "Fechadura",
+      "category": "tool",
+      "weight": 1,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Fechadura com chave."
+    },
+    {
+      "id": "magnifying-glass",
+      "name": "Lupa",
+      "category": "tool",
+      "weight": 0,
+      "priceGp": 100,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Lente que auxilia a examinar detalhes pequenos."
+    },
+    {
+      "id": "manacles",
+      "name": "Algemas",
+      "category": "adventuring",
+      "weight": 6,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Algemas de metal com chave."
+    },
+    {
+      "id": "steel-mirror",
+      "name": "Espelho de aço",
+      "category": "adventuring",
+      "weight": 0.5,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Pequeno espelho de aço polido."
+    },
+    {
+      "id": "oil-flask",
+      "name": "Frasco de óleo",
+      "category": "consumable",
+      "weight": 1,
+      "priceGp": 0.1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Óleo para lâmpadas e usos de aventura."
+    },
+    {
+      "id": "miners-pick",
+      "name": "Picareta de minerador",
+      "category": "tool",
+      "weight": 10,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramenta pesada para mineração."
+    },
+    {
+      "id": "pole-10ft",
+      "name": "Vara (3 m)",
+      "category": "adventuring",
+      "weight": 7,
+      "priceGp": 0.05,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Vara de madeira com aproximadamente 3 metros."
+    },
+    {
+      "id": "quiver",
+      "name": "Aljava",
+      "category": "container",
+      "weight": 1,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 0.1,
+      "description": "Aljava para até 20 flechas."
+    },
+    {
+      "id": "portable-ram",
+      "name": "Aríete portátil",
+      "category": "adventuring",
+      "weight": 35,
+      "priceGp": 4,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Aríete compacto para arrombar portas."
+    },
+    {
+      "id": "robe",
+      "name": "Manto",
+      "category": "clothing",
+      "weight": 4,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Manto de tecido simples."
+    },
+    {
+      "id": "sack",
+      "name": "Saco",
+      "category": "container",
+      "weight": 0.5,
+      "priceGp": 0.01,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 1,
+      "description": "Saco de tecido para transportar objetos."
+    },
+    {
+      "id": "signal-whistle",
+      "name": "Apito de sinalização",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0.05,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Apito para emitir sinais sonoros."
+    },
+    {
+      "id": "iron-spikes-10",
+      "name": "Dez cravos de ferro",
+      "category": "adventuring",
+      "weight": 5,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Conjunto de cravos de ferro para fixação e escalada."
+    },
+    {
+      "id": "spyglass",
+      "name": "Luneta",
+      "category": "tool",
+      "weight": 1,
+      "priceGp": 1000,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Instrumento óptico que amplia objetos distantes."
+    },
+    {
+      "id": "tent-two-person",
+      "name": "Barraca para duas pessoas",
+      "category": "container",
+      "weight": 20,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "volumeFt3": 12,
+      "description": "Barraca de lona para duas pessoas."
+    },
+    {
+      "id": "whetstone",
+      "name": "Pedra de amolar",
+      "category": "tool",
+      "weight": 1,
+      "priceGp": 0.01,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Pedra para afiar lâminas."
+    },
+    {
+      "id": "alchemists-supplies",
+      "name": "Suprimentos de alquimista",
+      "category": "tool",
+      "weight": 8,
+      "priceGp": 50,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas e recipientes para práticas alquímicas."
+    },
+    {
+      "id": "brewers-supplies",
+      "name": "Suprimentos de cervejeiro",
+      "category": "tool",
+      "weight": 9,
+      "priceGp": 20,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para preparar bebidas fermentadas."
+    },
+    {
+      "id": "calligraphers-supplies",
+      "name": "Suprimentos de calígrafo",
+      "category": "tool",
+      "weight": 5,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Tintas, penas e instrumentos de escrita decorativa."
+    },
+    {
+      "id": "carpenters-tools",
+      "name": "Ferramentas de carpinteiro",
+      "category": "tool",
+      "weight": 6,
+      "priceGp": 8,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para trabalhar madeira."
+    },
+    {
+      "id": "cartographers-tools",
+      "name": "Ferramentas de cartógrafo",
+      "category": "tool",
+      "weight": 6,
+      "priceGp": 15,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Instrumentos para produzir mapas."
+    },
+    {
+      "id": "cobblers-tools",
+      "name": "Ferramentas de sapateiro",
+      "category": "tool",
+      "weight": 5,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para fabricar e reparar calçados."
+    },
+    {
+      "id": "cooks-utensils",
+      "name": "Utensílios de cozinheiro",
+      "category": "tool",
+      "weight": 8,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Utensílios para preparar refeições."
+    },
+    {
+      "id": "glassblowers-tools",
+      "name": "Ferramentas de soprador de vidro",
+      "category": "tool",
+      "weight": 5,
+      "priceGp": 30,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para moldar vidro."
+    },
+    {
+      "id": "jewelers-tools",
+      "name": "Ferramentas de joalheiro",
+      "category": "tool",
+      "weight": 2,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para trabalhar pedras e metais preciosos."
+    },
+    {
+      "id": "leatherworkers-tools",
+      "name": "Ferramentas de curtidor",
+      "category": "tool",
+      "weight": 5,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para tratar e trabalhar couro."
+    },
+    {
+      "id": "masons-tools",
+      "name": "Ferramentas de pedreiro",
+      "category": "tool",
+      "weight": 8,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para trabalhar pedra."
+    },
+    {
+      "id": "painters-supplies",
+      "name": "Suprimentos de pintor",
+      "category": "tool",
+      "weight": 5,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Tintas e ferramentas para pintura."
+    },
+    {
+      "id": "potters-tools",
+      "name": "Ferramentas de oleiro",
+      "category": "tool",
+      "weight": 3,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para modelar cerâmica."
+    },
+    {
+      "id": "smiths-tools",
+      "name": "Ferramentas de ferreiro",
+      "category": "tool",
+      "weight": 8,
+      "priceGp": 20,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para trabalhar metais."
+    },
+    {
+      "id": "tinkers-tools",
+      "name": "Ferramentas de inventor",
+      "category": "tool",
+      "weight": 10,
+      "priceGp": 50,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para consertar e criar pequenos mecanismos."
+    },
+    {
+      "id": "weavers-tools",
+      "name": "Ferramentas de tecelão",
+      "category": "tool",
+      "weight": 5,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para tecer tecidos."
+    },
+    {
+      "id": "woodcarvers-tools",
+      "name": "Ferramentas de entalhador",
+      "category": "tool",
+      "weight": 5,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas para entalhar madeira."
+    },
+    {
+      "id": "navigator-tools",
+      "name": "Ferramentas de navegador",
+      "category": "tool",
+      "weight": 2,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Instrumentos para navegação e orientação."
+    },
+    {
+      "id": "poisoners-kit",
+      "name": "Kit de envenenador",
+      "category": "tool",
+      "weight": 2,
+      "priceGp": 50,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ferramentas de personagem para identificar e manipular venenos dentro das regras do jogo."
+    },
+    {
+      "id": "musical-instrument-dulcimer",
+      "name": "Saltério",
+      "category": "instrument",
+      "weight": 10,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Instrumento musical de cordas percutidas."
+    },
+    {
+      "id": "musical-instrument-lyre",
+      "name": "Lira",
+      "category": "instrument",
+      "weight": 2,
+      "priceGp": 30,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Instrumento musical de cordas."
+    },
+    {
+      "id": "musical-instrument-horn",
+      "name": "Trompa",
+      "category": "instrument",
+      "weight": 2,
+      "priceGp": 3,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Instrumento de sopro metálico."
+    },
+    {
+      "id": "musical-instrument-viol",
+      "name": "Viola",
+      "category": "instrument",
+      "weight": 1,
+      "priceGp": 30,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Instrumento musical de cordas friccionadas."
     }
   ]
 }
