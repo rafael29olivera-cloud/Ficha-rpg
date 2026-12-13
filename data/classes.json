@@ -1483,7 +1483,19 @@
           "id": "wild-shape",
           "name": "Forma Selvagem",
           "availableAt": 2,
-          "maximum": 2,
+          "maximum": {
+            "byLevel": [
+              {
+                "from": 2,
+                "to": 19,
+                "value": 2
+              },
+              {
+                "from": 20,
+                "value": "ilimitado"
+              }
+            ]
+          },
           "recovery": "short-or-long-rest",
           "duration": "Até metade do nível de druida em horas (mínimo 1 hora)",
           "notes": "No nível 20, Arquidruida torna os usos ilimitados. Círculo da Lua pode gastar espaços de magia para recuperar PV durante a forma."
