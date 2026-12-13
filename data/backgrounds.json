@@ -15,6 +15,7 @@
       "startingEquipment": [
         "incense-5",
         "prayer-book",
+        "holy-symbol",
         "vestments",
         "common-clothes",
         "belt-pouch"
@@ -170,7 +171,7 @@
         "ink-bottle",
         "quill",
         "small-knife",
-        "book-lore",
+        "letter-from-colleague",
         "common-clothes",
         "belt-pouch"
       ]
@@ -206,7 +207,7 @@
       "startingEquipment": [
         "soldiers-insignia",
         "hunting-trophy",
-        "gaming-set-chess",
+        "gaming-set-dice",
         "common-clothes",
         "belt-pouch"
       ]
@@ -225,6 +226,7 @@
         "small-knife",
         "city-map",
         "pet-mouse",
+        "parents-token",
         "common-clothes",
         "belt-pouch"
       ]
