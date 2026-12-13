@@ -126,7 +126,7 @@ test("catálogos incluem raças SRD, Volo e Monstros do Multiverso, subclasses e
   assert.equal(races.entries.length, 54);
   assert.equal(subraces.entries.length, 24);
   assert.equal(classes.entries.length, 13);
-  assert.equal(subclasses.entries.length, 50);
+  assert.equal(subclasses.entries.length, 103);
   assert.ok(races.entries.some((race) => race.source?.includes("Monstros do Multiverso")));
   assert.ok(races.entries.some((race) => race.source?.includes("Guia de Volo")));
   const raceIds = new Set(races.entries.map((race) => race.id));
@@ -1592,4 +1592,65 @@ test("o Bruxo escolhe patrono como subclasse no nível 1 e Dádiva do Pacto no n
   assert.match(app, /function renderClassFeatureChoices\(characterClass, level\)/);
   assert.match(app, /advancementChoices\[unlockedLevel\] =/);
   assert.match(app, /character\.advancementChoices\?\.\[choice\.unlockedAtLevel\]/);
+});
+
+
+test("catálogo inclui as 53 subclasses suplementares de Xanathar e Tasha", async () => {
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const added = subclasses.entries.filter((entry) =>
+    entry.source === "Xanathar's Guide to Everything (2017)" ||
+    entry.source === "Tasha's Cauldron of Everything (2020)"
+  );
+  assert.equal(subclasses.entries.length, 103);
+  assert.equal(added.filter((entry) => entry.source.startsWith("Xanathar")).length, 29);
+  assert.equal(added.filter((entry) => entry.source.startsWith("Tasha")).length, 24);
+});
+
+test("todas as características suplementares têm nível, descrição e classificação ativa/passiva/ escolha", async () => {
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const featureMap = new Map(features.entries.map((entry) => [entry.id, entry]));
+  const supplemented = subclasses.entries.filter((entry) =>
+    entry.source === "Xanathar's Guide to Everything (2017)" ||
+    entry.source === "Tasha's Cauldron of Everything (2020)"
+  );
+  for (const subclass of supplemented) {
+    assert.ok(subclass.selectionLevel, subclass.id + " sem nível de seleção");
+    assert.ok(subclass.levels?.length, subclass.id + " sem progressão");
+    for (const levelGroup of subclass.levels) {
+      assert.ok(levelGroup.level >= subclass.selectionLevel, subclass.id + " libera característica antes da subclasse");
+      for (const id of levelGroup.featureIds) {
+        const feature = featureMap.get(id);
+        assert.ok(feature, subclass.id + " referencia característica ausente: " + id);
+        assert.equal(feature.subclassId, subclass.id);
+        assert.equal(feature.classId, subclass.classId);
+        assert.equal(feature.level, levelGroup.level);
+        assert.ok(feature.description?.length > 10, id + " sem resumo");
+        assert.ok(["active","passive","choice"].includes(feature.activationType), id + " sem classificação");
+        assert.ok(feature.source, id + " sem fonte");
+      }
+    }
+  }
+});
+
+test("características suplementares documentam gatilho, ação e recuperação", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const added = features.entries.filter((entry) =>
+    entry.id.includes("-supp-")
+  );
+  for (const feature of added) {
+    assert.ok(feature.documentation?.type, feature.id + " sem tipo documentado");
+    assert.ok(feature.documentation?.trigger, feature.id + " sem gatilho/ativação documentada");
+    if (feature.activationType === "active") {
+      assert.ok(feature.actionType, feature.id + " sem ação ou gatilho");
+      assert.ok(feature.documentation.recovery, feature.id + " sem nota de recuperação");
+    }
+  }
+});
+
+test("a interface mostra etiquetas de habilidades ativas, passivas e escolhas", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /feature-activation-label/);
+  assert.match(app, /feature\.activationType === "active"/);
+  assert.match(app, /feature\.activationType === "choice"/);
 });
