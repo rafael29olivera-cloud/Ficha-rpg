@@ -261,7 +261,8 @@
           "activation": "Ação bônus",
           "notes": "No nível 20, os usos são ilimitados."
         }
-      ]
+      ],
+      "startingWealth": "2d4×10"
     },
     {
       "id": "bard",
@@ -685,7 +686,8 @@
           "maximumByAbility": "charisma",
           "minimum": 1
         }
-      ]
+      ],
+      "startingWealth": "5d4×10"
     },
     {
       "id": "cleric",
@@ -1088,7 +1090,8 @@
           "recovery": "short-or-long-rest",
           "notes": "O mesmo conjunto de usos é compartilhado entre as opções concedidas pelo domínio."
         }
-      ]
+      ],
+      "startingWealth": "5d4×10"
     },
     {
       "id": "druid",
@@ -1500,7 +1503,8 @@
           "duration": "Até metade do nível de druida em horas (mínimo 1 hora)",
           "notes": "No nível 20, Arquidruida torna os usos ilimitados. Círculo da Lua pode gastar espaços de magia para recuperar PV durante a forma."
         }
-      ]
+      ],
+      "startingWealth": "2d4×10"
     },
     {
       "id": "fighter",
@@ -1789,7 +1793,8 @@
           "recovery": "long-rest",
           "notes": "Permite repetir um teste de resistência falho e usar o novo resultado."
         }
-      ]
+      ],
+      "startingWealth": "5d4×10"
     },
     {
       "id": "monk",
@@ -2015,7 +2020,8 @@
           "notes": "Técnicas do monge e disciplinas do Caminho dos Quatro Elementos consomem Ki conforme a opção.",
           "maximumByCharacterLevel": true
         }
-      ]
+      ],
+      "startingWealth": "5d4"
     },
     {
       "id": "paladin",
@@ -2379,7 +2385,8 @@
           "recovery": "short-or-long-rest",
           "notes": "As opções do Juramento compartilham o mesmo uso."
         }
-      ]
+      ],
+      "startingWealth": "5d4×10"
     },
     {
       "id": "ranger",
@@ -2708,7 +2715,8 @@
         "Força",
         "Destreza"
       ],
-      "resourcePools": []
+      "resourcePools": [],
+      "startingWealth": "5d4×10"
     },
     {
       "id": "rogue",
@@ -2954,7 +2962,8 @@
         "Destreza",
         "Inteligência"
       ],
-      "resourcePools": []
+      "resourcePools": [],
+      "startingWealth": "4d4×10"
     },
     {
       "id": "sorcerer",
@@ -3348,7 +3357,8 @@
           "recovery": "short-rest-once-per-long-rest",
           "notes": "Uma vez por descanso longo, ao terminar um descanso curto, recupera até 4 pontos de feitiçaria."
         }
-      ]
+      ],
+      "startingWealth": "3d4×10"
     },
     {
       "id": "warlock",
@@ -3677,7 +3687,8 @@
           "recovery": "long-rest",
           "notes": "Cada magia pode ser conjurada uma vez sem gastar espaço; os usos voltam no descanso longo."
         }
-      ]
+      ],
+      "startingWealth": "4d4×10"
     },
     {
       "id": "wizard",
@@ -4064,7 +4075,8 @@
           "activation": "Ao terminar um descanso curto",
           "notes": "Uma vez por dia; não recupera espaços de 6º círculo ou superiores."
         }
-      ]
+      ],
+      "startingWealth": "4d4×10"
     },
     {
       "id": "artificer",
@@ -4456,7 +4468,8 @@
           "maximumModifierTimes": 2,
           "minimum": 2
         }
-      ]
+      ],
+      "startingWealth": "5d4×10"
     }
   ],
   "notes": [
