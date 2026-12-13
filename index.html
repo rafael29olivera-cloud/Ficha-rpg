@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171923">
+  <meta name="theme-color" content="#f4f6f8">
   <meta name="description" content="Ficha de personagem de RPG modular e expansível.">
   <title>Ficha RPG</title>
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -202,6 +202,9 @@
                   <p class="game-muted">Capacidade normal: 15 × Força, ajustada pelo tamanho.</p>
                 </article>
               </div>
+              <details class="editor-disclosure" open>
+                <summary>Pacote inicial da classe</summary>
+                <div class="editor-disclosure-content">
               <section class="class-starting-equipment">
                 <div>
                   <p class="eyebrow">PACOTE DA CLASSE</p>
@@ -212,6 +215,11 @@
                   <p class="empty-state">Escolha uma classe para exibir as opções de equipamento inicial.</p>
                 </div>
               </section>
+                </div>
+              </details>
+              <details class="editor-disclosure">
+                <summary>Ouro inicial e pacote do antecedente</summary>
+                <div class="editor-disclosure-content">
               <div class="field-row">
                 <div class="field">
                   <label for="equipment-start-mode">Método de equipamento inicial</label>
@@ -230,7 +238,12 @@
                 <p id="starting-gold-note" class="field-hint">Escolha uma classe para consultar a fórmula de ouro inicial.</p>
               </div>
               <p id="background-equipment-summary" class="field-hint">Escolha um antecedente para ver os itens que ele concede.</p>
+                </div>
+              </details>
 
+              <details class="editor-disclosure">
+                <summary>Armadura e escudo</summary>
+                <div class="editor-disclosure-content">
               <div class="equipment-selection-grid">
                 <div class="field">
                   <label for="starting-armor-select">Armadura para equipar</label>
@@ -243,7 +256,12 @@
                   <button class="button button-secondary" id="add-starting-shield" type="button">Adicionar e equipar escudo</button>
                 </div>
               </div>
+                </div>
+              </details>
 
+              <details class="editor-disclosure">
+                <summary>Buscar itens no catálogo</summary>
+                <div class="editor-disclosure-content">
               <div class="equipment-catalog-filters">
                 <div class="field">
                   <label for="equipment-category-filter">Categoria</label>
@@ -300,6 +318,11 @@
                 </div>
                 <button class="button button-primary" id="add-equipment-item" type="button">Adicionar item</button>
               </div>
+                </div>
+              </details>
+              <details class="editor-disclosure">
+                <summary>Criar item personalizado</summary>
+                <div class="editor-disclosure-content">
               <div class="equipment-custom-panel">
                 <p class="eyebrow">ITEM PERSONALIZADO</p>
                 <div class="equipment-custom-grid">
@@ -360,11 +383,17 @@
                 <button class="button button-secondary" id="add-custom-equipment" type="button">Adicionar item personalizado</button>
                 <p class="field-hint">“Épico” não é uma raridade oficial da tabela de 2014; esta opção serve para itens especiais criados pelo Mestre ou pela campanha.</p>
               </div>
-              <p id="equipment-draft-summary" class="spell-selection-summary">Peso carregado: 0 lb.</p>
-              <div id="equipment-draft-list" class="equipment-inventory-list"></div>
+                </div>
+              </details>
+              <details class="editor-disclosure">
+                <summary>Itens selecionados</summary>
+                <div class="editor-disclosure-content">
+                  <p id="equipment-draft-summary" class="spell-selection-summary">Peso carregado: 0 lb.</p>
+                  <div id="equipment-draft-list" class="equipment-inventory-list"></div>
+                </div>
+              </details>
             </section>
 
-            <p class="field-hint">Raças, sub-raças, classes e características serão cadastradas em arquivos próprios. A interface não precisa ser reescrita quando o conteúdo aumentar.</p>
             </section>
 
 
@@ -710,6 +739,7 @@
           </details>
 
 
+          <button class="button button-secondary game-open-dice" id="game-quick-dice" type="button">Abrir rolagem livre</button>
           <details class="game-disclosure" id="game-dice-disclosure">
             <summary>Rolador livre de dados</summary>
             <div class="disclosure-content">
@@ -838,7 +868,6 @@
             </section>
           </section>
           </section>
-                    <button class="button button-secondary game-open-dice" id="game-quick-dice" type="button">Abrir rolagem livre</button>
           <nav class="game-bottom-nav" aria-label="Atalhos do modo de jogo">
             <button class="game-nav-button is-active" type="button" data-game-tab="home" aria-selected="true"><span>◉</span><small>Ficha</small></button>
             <button class="game-nav-button" type="button" data-game-tab="spells" aria-selected="false"><span>✧</span><small>Grimório</small></button>
