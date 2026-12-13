@@ -181,8 +181,8 @@
     {
       "id": "tiefling",
       "name": "Tiefling",
-      "source": "SRD 5.1",
-      "subracePolicy": "none",
+      "source": "Player's Handbook 2014 · variantes de Mordenkainen e Monsters of the Multiverse",
+      "subracePolicy": "required",
       "size": "Médio",
       "speed": 30,
       "abilityBonuses": {
