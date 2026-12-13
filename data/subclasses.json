@@ -34,6 +34,16 @@
             "berserker-level-14"
           ]
         }
+      ],
+      "resourcePools": [
+        {
+          "id": "frenzy",
+          "name": "Frenesi",
+          "availableAt": 3,
+          "maximum": "1 uso por Fúria",
+          "recovery": "rage-use",
+          "cost": "Ao terminar a Fúria em frenesi, recebe 1 nível de exaustão (regra 2014)."
+        }
       ]
     },
     {
@@ -66,6 +76,16 @@
           "featureIds": [
             "totem-warrior-level-14"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "spirit-seeker-rituals",
+          "name": "Rituais do Buscador Espiritual",
+          "availableAt": 3,
+          "maximum": "À vontade",
+          "recovery": "none",
+          "notes": "Concede Falar com Animais e Sentido Bestial como rituais; não consome espaços de magia."
         }
       ]
     },
@@ -104,6 +124,16 @@
           "options": "all",
           "label": "Escolha três perícias à sua escolha. São proficiências novas, não Especializações."
         }
+      ],
+      "resourcePools": [
+        {
+          "id": "cutting-words",
+          "name": "Palavras Cortantes",
+          "availableAt": 3,
+          "maximum": "Usos de Inspiração de Bardo",
+          "recovery": "shared:bardic-inspiration",
+          "cost": "Gasta um uso de Inspiração de Bardo."
+        }
       ]
     },
     {
@@ -140,7 +170,16 @@
         "weapons": [
           "Armas marciais"
         ]
-      }
+      },
+      "resourcePools": [
+        {
+          "id": "combat-inspiration",
+          "name": "Inspiração de Combate",
+          "availableAt": 3,
+          "maximum": "Dado concedido por Inspiração de Bardo",
+          "recovery": "shared:bardic-inspiration"
+        }
+      ]
     },
     {
       "id": "knowledge",
@@ -270,6 +309,16 @@
             }
           ]
         }
+      ],
+      "resourcePools": [
+        {
+          "id": "knowledge-channel-options",
+          "name": "Conhecimento das Eras e Ler Pensamentos",
+          "availableAt": 2,
+          "maximum": "Usos de Canalizar Divindade do Clérigo",
+          "recovery": "shared:channel-divinity",
+          "cost": "Cada ativação consome um uso de Canalizar Divindade."
+        }
       ]
     },
     {
@@ -314,7 +363,17 @@
         "armor": [
           "Armaduras pesadas"
         ]
-      }
+      },
+      "resourcePools": [
+        {
+          "id": "preserve-life",
+          "name": "Preservar a Vida",
+          "availableAt": 2,
+          "maximum": "Usos de Canalizar Divindade do Clérigo",
+          "recovery": "shared:channel-divinity",
+          "cost": "Consome um uso de Canalizar Divindade; cura PV até um total de 5 × nível de clérigo, sem elevar acima da metade do máximo."
+        }
+      ]
     },
     {
       "id": "light",
@@ -352,6 +411,23 @@
           "featureIds": [
             "light-level-17"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "warding-flare",
+          "name": "Labareda de Proteção",
+          "availableAt": 1,
+          "maximum": "Modificador de Sabedoria (mínimo 1)",
+          "recovery": "long-rest",
+          "activation": "Reação"
+        },
+        {
+          "id": "radiance-of-dawn",
+          "name": "Aurora do Amanhecer",
+          "availableAt": 2,
+          "maximum": "Usos de Canalizar Divindade do Clérigo",
+          "recovery": "shared:channel-divinity"
         }
       ]
     },
@@ -406,6 +482,15 @@
           ],
           "label": "Escolha uma perícia entre Adestrar Animais, Natureza e Sobrevivência."
         }
+      ],
+      "resourcePools": [
+        {
+          "id": "charm-animals-plants",
+          "name": "Enfeitiçar Animais e Plantas",
+          "availableAt": 2,
+          "maximum": "Usos de Canalizar Divindade do Clérigo",
+          "recovery": "shared:channel-divinity"
+        }
       ]
     },
     {
@@ -453,7 +538,24 @@
         "weapons": [
           "Armas marciais"
         ]
-      }
+      },
+      "resourcePools": [
+        {
+          "id": "wrath-of-the-storm",
+          "name": "Ira da Tormenta",
+          "availableAt": 1,
+          "maximum": "Modificador de Sabedoria (mínimo 1)",
+          "recovery": "long-rest",
+          "activation": "Reação"
+        },
+        {
+          "id": "destructive-wrath",
+          "name": "Ira Destruidora",
+          "availableAt": 2,
+          "maximum": "Usos de Canalizar Divindade do Clérigo",
+          "recovery": "shared:channel-divinity"
+        }
+      ]
     },
     {
       "id": "trickery",
@@ -491,6 +593,15 @@
           "featureIds": [
             "trickery-level-17"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "invoke-duplicity",
+          "name": "Invocar Duplicidade",
+          "availableAt": 2,
+          "maximum": "Usos de Canalizar Divindade do Clérigo",
+          "recovery": "shared:channel-divinity"
         }
       ]
     },
@@ -539,7 +650,24 @@
         "weapons": [
           "Armas marciais"
         ]
-      }
+      },
+      "resourcePools": [
+        {
+          "id": "war-priest",
+          "name": "Sacerdote da Guerra",
+          "availableAt": 1,
+          "maximum": "Modificador de Sabedoria (mínimo 1)",
+          "recovery": "long-rest",
+          "activation": "Ação bônus"
+        },
+        {
+          "id": "guided-strike",
+          "name": "Golpe Guiado",
+          "availableAt": 2,
+          "maximum": "Usos de Canalizar Divindade do Clérigo",
+          "recovery": "shared:channel-divinity"
+        }
+      ]
     },
     {
       "id": "land",
@@ -571,6 +699,17 @@
           "featureIds": [
             "land-level-14"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "natural-recovery",
+          "name": "Recuperação Natural",
+          "availableAt": 2,
+          "maximum": 1,
+          "recovery": "long-rest",
+          "activation": "Ao terminar um descanso curto",
+          "notes": "Recupera espaços gastos cuja soma de círculos não ultrapasse metade do nível de druida, arredondada para cima; não recupera espaços de 6º círculo ou superiores."
         }
       ]
     },
@@ -604,6 +743,16 @@
           "featureIds": [
             "moon-level-14"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "combat-wild-shape-heal",
+          "name": "Cura em Forma Selvagem",
+          "availableAt": 2,
+          "maximum": "Espaços de magia disponíveis",
+          "recovery": "spell-slots",
+          "cost": "Gasta um espaço de magia para recuperar 1d8 PV por círculo do espaço."
         }
       ]
     },
@@ -644,7 +793,8 @@
             "champion-level-18"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "battle-master",
@@ -761,6 +911,53 @@
               "name": "Ferramentas de entalhador"
             }
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "superiority-dice",
+          "name": "Dados de Superioridade",
+          "availableAt": 3,
+          "maximum": {
+            "byLevel": [
+              {
+                "from": 3,
+                "to": 6,
+                "value": 4
+              },
+              {
+                "from": 7,
+                "to": 14,
+                "value": 5
+              },
+              {
+                "from": 15,
+                "to": 20,
+                "value": 6
+              }
+            ]
+          },
+          "die": {
+            "byLevel": [
+              {
+                "from": 3,
+                "to": 9,
+                "value": "d8"
+              },
+              {
+                "from": 10,
+                "to": 17,
+                "value": "d10"
+              },
+              {
+                "from": 18,
+                "to": 20,
+                "value": "d12"
+              }
+            ]
+          },
+          "recovery": "short-or-long-rest",
+          "cost": "A maioria das manobras gasta um dado de superioridade."
         }
       ]
     },
@@ -888,7 +1085,17 @@
             "4": 1
           }
         }
-      }
+      },
+      "resourcePools": [
+        {
+          "id": "eldritch-knight-spell-slots",
+          "name": "Espaços de Magia do Cavaleiro Arcano",
+          "availableAt": 3,
+          "maximum": "Tabela de conjuração de 1/3",
+          "recovery": "long-rest",
+          "notes": "Usa Inteligência; as regras de magias conhecidas e restrições de escola são distintas."
+        }
+      ]
     },
     {
       "id": "open-hand",
@@ -920,6 +1127,16 @@
           "featureIds": [
             "open-hand-level-17"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "open-hand-techniques",
+          "name": "Técnicas da Mão Aberta",
+          "availableAt": 3,
+          "maximum": "Pontos de Ki",
+          "recovery": "shared:ki",
+          "cost": "Aplicadas ao acertar com Rajada de Golpes; gastam o Ki normal da Rajada."
         }
       ]
     },
@@ -953,6 +1170,16 @@
           "featureIds": [
             "shadow-level-17"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "shadow-arts",
+          "name": "Artes das Sombras",
+          "availableAt": 3,
+          "maximum": "Pontos de Ki",
+          "recovery": "shared:ki",
+          "cost": "Cada magia da lista exige o custo de Ki indicado pela característica."
         }
       ]
     },
@@ -988,7 +1215,17 @@
           ]
         }
       ],
-      "spellcastingAbility": "wisdom"
+      "spellcastingAbility": "wisdom",
+      "resourcePools": [
+        {
+          "id": "elemental-disciplines",
+          "name": "Disciplinas Elementais",
+          "availableAt": 3,
+          "maximum": "Pontos de Ki",
+          "recovery": "shared:ki",
+          "cost": "Cada disciplina informa seu custo em Ki; não gasta espaços de magia."
+        }
+      ]
     },
     {
       "id": "devotion",
@@ -1020,6 +1257,16 @@
           "featureIds": [
             "devotion-level-20"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "sacred-weapon",
+          "name": "Arma Sagrada e Expulsar o Profano",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "cost": "Compartilha o uso de Canalizar Divindade do Juramento."
         }
       ]
     },
@@ -1054,6 +1301,16 @@
             "ancients-level-20"
           ]
         }
+      ],
+      "resourcePools": [
+        {
+          "id": "ancients-channel-divinity",
+          "name": "Ira da Natureza e Expulsar os Infiéis",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "cost": "As opções compartilham o uso de Canalizar Divindade do Juramento."
+        }
       ]
     },
     {
@@ -1086,6 +1343,16 @@
           "featureIds": [
             "vengeance-level-20"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "vengeance-channel-divinity",
+          "name": "Abjurar Inimigo e Voto de Inimizade",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "cost": "As opções compartilham o uso de Canalizar Divindade do Juramento."
         }
       ]
     },
@@ -1120,7 +1387,8 @@
             "hunter-level-15"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "beast-master",
@@ -1153,7 +1421,8 @@
             "beast-master-level-15"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "thief",
@@ -1186,7 +1455,8 @@
             "thief-level-17"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "assassin",
@@ -1225,7 +1495,8 @@
           "Kit de disfarce",
           "Kit de envenenador"
         ]
-      }
+      },
+      "resourcePools": []
     },
     {
       "id": "arcane-trickster",
@@ -1345,7 +1616,17 @@
             "4": 1
           }
         }
-      }
+      },
+      "resourcePools": [
+        {
+          "id": "arcane-trickster-spell-slots",
+          "name": "Espaços de Magia do Trapaceiro Arcano",
+          "availableAt": 3,
+          "maximum": "Tabela de conjuração de 1/3",
+          "recovery": "long-rest",
+          "notes": "Usa Inteligência; lista e exceções de escola devem ser tratadas no módulo de magias."
+        }
+      ]
     },
     {
       "id": "draconic-bloodline",
@@ -1378,7 +1659,8 @@
             "draconic-bloodline-level-18"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "wild-magic",
@@ -1410,6 +1692,16 @@
           "featureIds": [
             "wild-magic-level-18"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "tides-of-chaos",
+          "name": "Marés do Caos",
+          "availableAt": 1,
+          "maximum": 1,
+          "recovery": "long-rest-or-dm-trigger",
+          "notes": "O Mestre pode exigir um Surto de Magia Selvagem para restaurar o uso antes do descanso longo."
         }
       ]
     },
@@ -1444,6 +1736,32 @@
             "archfey-level-14"
           ]
         }
+      ],
+      "resourcePools": [
+        {
+          "id": "fey-presence",
+          "name": "Presença Feérica",
+          "availableAt": 1,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "activation": "Ação"
+        },
+        {
+          "id": "misty-escape",
+          "name": "Fuga Nebulosa",
+          "availableAt": 6,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "activation": "Reação quando sofre dano"
+        },
+        {
+          "id": "dark-delirium",
+          "name": "Delírio Sombrio",
+          "availableAt": 14,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "activation": "Ação"
+        }
       ]
     },
     {
@@ -1476,6 +1794,24 @@
           "featureIds": [
             "fiend-level-14"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "dark-ones-own-luck",
+          "name": "Sorte do Próprio Sombrio",
+          "availableAt": 6,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "activation": "Antes ou depois de teste de habilidade ou resistência"
+        },
+        {
+          "id": "hurl-through-hell",
+          "name": "Arremessar pelo Inferno",
+          "availableAt": 14,
+          "maximum": 1,
+          "recovery": "long-rest",
+          "activation": "Quando acerta uma criatura com ataque"
         }
       ]
     },
@@ -1510,6 +1846,16 @@
             "great-old-one-level-14"
           ]
         }
+      ],
+      "resourcePools": [
+        {
+          "id": "entropic-ward",
+          "name": "Proteção Entrópica",
+          "availableAt": 6,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "activation": "Reação quando uma criatura faz jogada de ataque contra você"
+        }
       ]
     },
     {
@@ -1543,7 +1889,8 @@
             "abjuration-level-14"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "conjuration",
@@ -1576,7 +1923,8 @@
             "conjuration-level-14"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "divination",
@@ -1608,6 +1956,23 @@
           "featureIds": [
             "divination-level-14"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "portent",
+          "name": "Presságio",
+          "availableAt": 2,
+          "maximum": 2,
+          "recovery": "long-rest",
+          "notes": "Após descanso longo, role dois d20 e guarde os resultados para substituir jogadas elegíveis."
+        },
+        {
+          "id": "third-eye",
+          "name": "Terceiro Olho",
+          "availableAt": 10,
+          "maximum": 1,
+          "recovery": "short-or-long-rest"
         }
       ]
     },
@@ -1642,7 +2007,8 @@
             "enchantment-level-14"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "evocation",
@@ -1675,7 +2041,8 @@
             "evocation-level-14"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "illusion",
@@ -1707,6 +2074,16 @@
           "featureIds": [
             "illusion-level-14"
           ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "illusory-self",
+          "name": "Eu Ilusório",
+          "availableAt": 10,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "activation": "Reação quando uma criatura faz ataque contra você"
         }
       ]
     },
@@ -1741,7 +2118,8 @@
             "necromancy-level-14"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "transmutation",
@@ -1774,7 +2152,8 @@
             "transmutation-level-14"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "alchemist",
@@ -1812,7 +2191,17 @@
         "tools": [
           "Suprimentos de alquimista (ou outra ferramenta de artesão se já possuir proficiência)"
         ]
-      }
+      },
+      "resourcePools": [
+        {
+          "id": "experimental-elixir",
+          "name": "Elixir Experimental",
+          "availableAt": 3,
+          "maximum": "1 elixir gratuito por descanso longo; elixires extras gastam espaço de magia",
+          "recovery": "long-rest-or-spell-slot",
+          "notes": "O elixir gratuito tem efeito aleatório; espaços podem ser gastos para criar elixires adicionais."
+        }
+      ]
     },
     {
       "id": "armorer",
@@ -1850,7 +2239,16 @@
         "armor": [
           "Armaduras pesadas"
         ]
-      }
+      },
+      "resourcePools": [
+        {
+          "id": "armor-models",
+          "name": "Modelos da Armadura Arcana",
+          "availableAt": 3,
+          "maximum": "Escolhe Guardião ou Infiltrador; pode trocar ao concluir descanso curto ou longo",
+          "recovery": "short-or-long-rest"
+        }
+      ]
     },
     {
       "id": "artillerist",
@@ -1888,7 +2286,18 @@
         "tools": [
           "Ferramentas de entalhador (ou outra ferramenta de artesão se já possuir proficiência)"
         ]
-      }
+      },
+      "resourcePools": [
+        {
+          "id": "eldritch-cannon",
+          "name": "Canhão Místico",
+          "availableAt": 3,
+          "maximum": "1 canhão gratuito por descanso longo; usos adicionais gastam espaço de magia",
+          "recovery": "long-rest-or-spell-slot",
+          "duration": "1 hora",
+          "notes": "Só pode manter um canhão ativo de cada vez."
+        }
+      ]
     },
     {
       "id": "battle-smith",
@@ -1929,7 +2338,17 @@
         "tools": [
           "Ferramentas de ferreiro (ou outra ferramenta de artesão se já possuir proficiência)"
         ]
-      }
+      },
+      "resourcePools": [
+        {
+          "id": "steel-defender",
+          "name": "Defensor de Aço",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest-or-repair",
+          "notes": "Pode reconstruí-lo ao concluir descanso longo; também pode usar uma ação e espaço de magia para restaurá-lo, conforme a característica."
+        }
+      ]
     }
   ],
   "notes": "44 subclasses cadastradas; marcos de progressão ampliados até o nível 20 conforme a classe.,Características descritas em resumos; escolhas internas complexas ainda serão detalhadas.,Cavaleiro Arcano e Trapaceiro Arcano usam Inteligência para conjuração; Quatro Elementos usa Sabedoria para CD. Cavaleiro Arcano e Trapaceiro Arcano usam progressão de conjuração de um terço e lista-base de mago no primeiro lote; a escolha individual de magias será automatizada depois."
