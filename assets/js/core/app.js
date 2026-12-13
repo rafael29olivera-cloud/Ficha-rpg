@@ -2871,7 +2871,7 @@ export async function startApp() {
     if (equipmentStartMode.value === "gold") {
       const note = document.createElement("p");
       note.className = "empty-state";
-      note.textContent = "Modo de compra por ouro: o pacote inicial da classe não será adicionado. Escolha seus itens no catálogo abaixo.";
+      note.textContent = "Modo de compra por ouro: os pacotes da classe e do antecedente não serão adicionados. Escolha seus itens no catálogo abaixo.";
       classStartingEquipmentList.append(note);
       return;
     }
@@ -3224,7 +3224,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       backgroundEquipmentSummary.textContent = "Modo de compra: você não recebe o pacote de equipamento do antecedente; escolha seus itens usando o ouro inicial da classe.";
     } else {
       if (background && startingGoldInput.value === "") startingGoldInput.value = String(background.startingGold || 0);
-      startingGoldNote.textContent = "Modo padrão: o ouro vem do antecedente. Os pacotes da classe e do antecedente serão adicionados após concluir as escolhas.";
+      startingGoldNote.textContent = "Modo padrão: o ouro vem do antecedente. O pacote da classe é escolhido acima; o pacote do antecedente é adicionado automaticamente.";
       const items = getBackgroundStartingItems(background);
       backgroundEquipmentSummary.textContent = background
         ? "Pacote de " + background.name + ": " + items.map((item) => item.name).join(", ") + ". Inclui " + Number(background.startingGold || 0) + " PO."
