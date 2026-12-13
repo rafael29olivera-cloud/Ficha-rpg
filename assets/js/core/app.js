@@ -675,8 +675,10 @@ export async function startApp() {
     return catalogs.features.filter((feature) => ids.has(feature.id));
   }
 
-  function getSelectedRacialSpellIds() {
-    return [...new Set(getSelectedRaceFeatures().flatMap((feature) => feature.spellIds || []))];
+  function getSelectedRacialSpellIds(level = Number(levelInput.value) || 1) {
+    return [...new Set(getSelectedRaceFeatures().flatMap((feature) =>
+      (feature.spellIds || []).filter((spellId) => level >= Number(feature.spellGrantLevels?.[spellId] || 1))
+    ))];
   }
 
   function getSelectedRacialSpellcastingAbility() {
