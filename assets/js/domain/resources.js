@@ -74,6 +74,7 @@ export function resolveResourceMaximum(resource, character) {
 
 export function buildResourceState(character, definitions = [], previousState = character?.resourceState || {}) {
   const next = {};
+  const level = Number(character?.level || 1);
   for (const definition of definitions) {
     const key = definition.key;
     const resource = definition.resource;
