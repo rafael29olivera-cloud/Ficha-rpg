@@ -5,6 +5,7 @@ import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula } from "
 import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, restoreSpellSlots, getHitDiceState, rollHitDice, spendSpellSlot, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection } from "../assets/js/domain/spells.js";
+import { isArmorProficient, isArmorAllowedForClass, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem } from "../assets/js/domain/equipment.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
   const cases = [[1, -5], [8, -1], [10, 0], [11, 0], [12, 1], [14, 2], [20, 5], [30, 10]];
@@ -716,6 +717,107 @@ test("modo de jogo tem abas fixas e painel para adicionar magias ao grimório", 
   assert.ok(app.includes("function renderSpellManagement(character)"));
   assert.ok(app.includes("spellSelection,"));
   assert.ok(app.includes("function setGameTab(tab)"));
+});
+
+test("proficiências de armadura filtram opções por classe e respeitam a restrição metálica do Druida", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const fighter = classes.entries.find((entry) => entry.id === "fighter");
+  const rogue = classes.entries.find((entry) => entry.id === "rogue");
+  const druid = classes.entries.find((entry) => entry.id === "druid");
+  const chainMail = equipment.entries.find((entry) => entry.id === "chain-mail");
+  const leather = equipment.entries.find((entry) => entry.id === "leather-armor");
+  const shield = equipment.entries.find((entry) => entry.id === "shield");
+  const woodShield = equipment.entries.find((entry) => entry.id === "wooden-shield");
+  assert.equal(isArmorProficient(fighter, chainMail), true);
+  assert.equal(isArmorProficient(rogue, chainMail), false);
+  assert.equal(isArmorProficient(rogue, leather), true);
+  assert.equal(isArmorAllowedForClass(druid, chainMail), false);
+  assert.equal(isArmorAllowedForClass(druid, woodShield), true);
+  assert.equal(isArmorAllowedForClass(druid, shield), false);
+  assert.ok(getPermittedArmor(rogue, equipment.entries).every((entry) =>
+    entry.category === "armor" ? entry.armorCategory === "light" : false
+  ));
+});
+
+test("calcula CA de armadura, escudo e Defesa sem Armadura", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const fighter = classes.entries.find((entry) => entry.id === "fighter");
+  const barbarian = classes.entries.find((entry) => entry.id === "barbarian");
+  const monk = classes.entries.find((entry) => entry.id === "monk");
+  const character = {
+    classId: "fighter",
+    abilityScores: { strength: 16, dexterity: 14, constitution: 14, wisdom: 12 },
+    inventory: [
+      { instanceId: "armor", itemId: "chain-mail", equipped: true },
+      { instanceId: "shield", itemId: "wooden-shield", equipped: true }
+    ]
+  };
+  const fighterAC = calculateArmorClass(character, equipment.entries, fighter);
+  assert.equal(fighterAC.value, 18);
+  assert.equal(fighterAC.armorProficient, true);
+  assert.equal(fighterAC.shieldProficient, true);
+  const barbarianAC = calculateArmorClass({ ...character, classId: "barbarian", inventory: [{ instanceId: "shield", itemId: "wooden-shield", equipped: true }] }, equipment.entries, barbarian);
+  assert.equal(barbarianAC.value, 18);
+  const monkAC = calculateArmorClass({ ...character, classId: "monk", inventory: [] }, equipment.entries, monk);
+  assert.equal(monkAC.value, 13);
+  const monkShieldAC = calculateArmorClass({ ...character, classId: "monk" }, equipment.entries, monk);
+  assert.equal(monkShieldAC.value, 15);
+});
+
+test("capacidade de carga usa Força × 15 e Bolsa de Armazenamento não soma o peso do conteúdo", async () => {
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const bag = equipment.entries.find((entry) => entry.id === "bag-of-holding");
+  const character = {
+    abilityScores: { strength: 16 },
+    inventory: [
+      { instanceId: "bag-1", itemId: "bag-of-holding", quantity: 1, weight: 15, containerWeightMode: "fixed", containerCapacityLb: 500, containerCapacityCuFt: 64 },
+      { instanceId: "ration-1", itemId: "rations-10", quantity: 1, weight: 20, containerId: "bag-1" },
+      { instanceId: "sword-1", itemId: "longsword", quantity: 1, weight: 3, containerId: null }
+    ]
+  };
+  assert.equal(getCarryingCapacity(character), 240);
+  assert.equal(calculateCarriedWeight(character, equipment.entries), 18);
+  const usage = getBagOfHoldingUsage(character.inventory[0], character.inventory, equipment.entries);
+  assert.equal(usage.weight, 20);
+  assert.equal(usage.maxWeight, 500);
+  assert.equal(usage.weightOnCharacter, 15);
+  const full = { ...character, inventory: [...character.inventory, { instanceId: "heavy", itemId: "plate-armor", quantity: 8, weight: 65, containerId: "bag-1" }] };
+  assert.throws(() => addEquipmentToInventory(full, equipment.entries.find((entry) => entry.id === "plate-armor"), 1, "bag-1"), /não comporta esse peso/);
+});
+
+test("sobrecarga opcional indica limiares de 5 e 10 vezes a Força", () => {
+  const character = { abilityScores: { strength: 10 } };
+  assert.equal(getEncumbrance(character, 51, false).status, "normal");
+  assert.equal(getEncumbrance(character, 51, true).status, "encumbered");
+  assert.equal(getEncumbrance(character, 101, true).status, "heavily-encumbered");
+  assert.equal(getEncumbrance(character, 151, true).status, "over-capacity");
+});
+
+test("equipar item substitui apenas outro item do mesmo espaço", async () => {
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const character = { inventory: [
+    { instanceId: "armor-1", itemId: "leather-armor", equipped: true },
+    { instanceId: "armor-2", itemId: "studded-leather-armor", equipped: false },
+    { instanceId: "shield-1", itemId: "wooden-shield", equipped: true }
+  ] };
+  const updated = equipInventoryItem(character, "armor-2", equipment.entries);
+  assert.equal(updated.inventory.find((entry) => entry.instanceId === "armor-1").equipped, false);
+  assert.equal(updated.inventory.find((entry) => entry.instanceId === "armor-2").equipped, true);
+  assert.equal(updated.inventory.find((entry) => entry.instanceId === "shield-1").equipped, true);
+});
+
+test("classes e antecedentes recebem tabelas de ouro e pacotes iniciais cadastrados", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const backgrounds = JSON.parse(await readFile(new URL("../data/backgrounds.json", import.meta.url), "utf8"));
+  const items = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  assert.equal(classes.entries.find((entry) => entry.id === "fighter").startingWealth, "5d4×10");
+  assert.equal(classes.entries.find((entry) => entry.id === "monk").startingWealth, "5d4");
+  for (const background of backgrounds.entries) {
+    assert.ok(Number.isFinite(background.startingGold));
+    for (const id of background.startingEquipment) assert.ok(items.entries.some((item) => item.id === id), id);
+  }
 });
 
 test("características de nível alto não usam descrições genéricas sem efeito", async () => {
