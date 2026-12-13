@@ -2445,7 +2445,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 14,
-      "description": "Recebe a característica de 14º nível do Caminho Primitivo.",
+      "description": "O Caminho Primitivo escolhido concede uma característica adicional neste nível; consulte a seção da subclasse selecionada.",
       "source": "SRD 5.1"
     },
     {
@@ -2535,7 +2535,7 @@
       "category": "class",
       "classId": "bard",
       "level": 14,
-      "description": "Aprende duas magias de qualquer classe e recebe a característica de 14º nível do Colégio.",
+      "description": "Segredos Mágicos: aprenda duas magias adicionais de qualquer lista de classe, de círculos para os quais tenha espaços de magia. Elas contam como magias de bardo conhecidas.",
       "source": "SRD 5.1"
     },
     {
@@ -2652,7 +2652,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 17,
-      "description": "Recebe a característica de 17º nível do Domínio e aprimora Destruir Mortos-Vivos.",
+      "description": "Destruir Mortos-Vivos passa a afetar mortos-vivos de ND 4 ou inferior. O Domínio Divino também concede uma característica própria neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -2715,7 +2715,7 @@
       "category": "class",
       "classId": "druid",
       "level": 14,
-      "description": "Envelhece mais lentamente e recebe a característica de 14º nível do Círculo.",
+      "description": "Corpo Atemporal: para cada 10 anos que passam, seu corpo envelhece apenas 1 ano. O Círculo Druídico também concede sua característica de 14º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -2814,7 +2814,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 15,
-      "description": "Recebe a característica de 15º nível do Arquétipo Marcial.",
+      "description": "O Arquétipo Marcial escolhido concede sua característica específica de 15º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -2841,7 +2841,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 18,
-      "description": "Recebe a característica de 18º nível do Arquétipo Marcial.",
+      "description": "O Arquétipo Marcial escolhido concede sua característica específica de 18º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -2868,7 +2868,7 @@
       "category": "class",
       "classId": "monk",
       "level": 11,
-      "description": "Recebe a característica de 11º nível da Tradição Monástica.",
+      "description": "A Tradição Monástica escolhida concede sua característica específica de 11º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -2922,7 +2922,7 @@
       "category": "class",
       "classId": "monk",
       "level": 17,
-      "description": "Recebe a característica de 17º nível da Tradição Monástica.",
+      "description": "A Tradição Monástica escolhida concede sua característica específica de 17º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -2994,7 +2994,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 15,
-      "description": "Recebe a característica de 15º nível do Juramento Sagrado.",
+      "description": "O Juramento Sagrado escolhido concede sua característica específica de 15º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3039,7 +3039,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 20,
-      "description": "Recebe a característica de 20º nível do Juramento Sagrado.",
+      "description": "O Juramento Sagrado escolhido concede sua característica definitiva de 20º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3048,7 +3048,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 11,
-      "description": "Recebe a característica de 11º nível do Arquétipo de Patrulheiro.",
+      "description": "O Arquétipo de Patrulheiro escolhido concede sua característica específica de 11º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3084,7 +3084,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 15,
-      "description": "Recebe a característica de 15º nível do Arquétipo.",
+      "description": "O Arquétipo de Patrulheiro escolhido concede sua característica específica de 15º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3156,7 +3156,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 13,
-      "description": "Recebe a característica de 13º nível do Arquétipo.",
+      "description": "O Arquétipo Ladino escolhido concede sua característica específica de 13º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3192,7 +3192,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 17,
-      "description": "Recebe a característica de 17º nível do Arquétipo.",
+      "description": "O Arquétipo Ladino escolhido concede sua característica específica de 17º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3255,7 +3255,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 14,
-      "description": "Recebe a característica de 14º nível da Origem.",
+      "description": "A Origem Feiticeira escolhida concede sua característica específica de 14º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3291,7 +3291,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 18,
-      "description": "Recebe a característica de 18º nível da Origem.",
+      "description": "A Origem Feiticeira escolhida concede sua característica específica de 18º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3345,7 +3345,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 14,
-      "description": "Recebe a característica de 14º nível do Patrono Sobrenatural.",
+      "description": "O Patrono Sobrenatural escolhido concede sua característica específica de 14º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3435,7 +3435,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 14,
-      "description": "Recebe a característica de 14º nível da Tradição.",
+      "description": "A Tradição Arcana escolhida concede sua característica específica de 14º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3534,7 +3534,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 15,
-      "description": "Recebe a característica de 15º nível da Especialização de Artífice.",
+      "description": "A Especialização de Artífice escolhida concede sua característica específica de 15º nível.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -3589,7 +3589,7 @@
       "classId": "barbarian",
       "subclassId": "berserker",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Caminho do Furioso. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Retaliação: quando uma criatura a até 1,5 metro causa dano a você, pode usar sua reação para fazer um ataque corpo a corpo contra ela.",
       "source": "PHB 2014"
     },
     {
@@ -3599,8 +3599,33 @@
       "classId": "barbarian",
       "subclassId": "totem-warrior",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Caminho do Guerreiro Totêmico. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
-      "source": "PHB 2014"
+      "description": "Sintonia Totêmica: escolhe uma sintonia adicional de urso, águia ou lobo. O benefício escolhido funciona enquanto você está em Fúria.",
+      "source": "PHB 2014",
+      "choices": [
+        {
+          "id": "totemAttunement",
+          "name": "Sintonia Totêmica",
+          "count": 1,
+          "required": true,
+          "options": [
+            {
+              "id": "bear",
+              "name": "Urso",
+              "description": "Enquanto em Fúria, criaturas hostis próximas têm desvantagem em ataques contra alvos que não sejam você ou outro bárbaro com esta característica."
+            },
+            {
+              "id": "eagle",
+              "name": "Águia",
+              "description": "Enquanto em Fúria, pode voar durante seu turno, desde que termine o turno no chão e não esteja usando armadura pesada."
+            },
+            {
+              "id": "wolf",
+              "name": "Lobo",
+              "description": "Enquanto em Fúria, como ação bônus, pode tentar derrubar uma criatura Grande ou menor que tenha atingido com ataque corpo a corpo."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "lore-level-14",
@@ -3619,7 +3644,7 @@
       "classId": "bard",
       "subclassId": "valor",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Colégio da Bravura. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Magia de Batalha: depois de usar sua ação para conjurar uma magia de bardo, pode realizar um ataque com arma como ação bônus.",
       "source": "PHB 2014"
     },
     {
@@ -3629,7 +3654,7 @@
       "classId": "cleric",
       "subclassId": "knowledge",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Domínio do Conhecimento. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Visões do Passado: medita para receber visões espirituais sobre um objeto tocado ou sobre acontecimentos ocorridos em uma área.",
       "source": "PHB 2014"
     },
     {
@@ -3639,7 +3664,7 @@
       "classId": "cleric",
       "subclassId": "life",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Domínio da Vida. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Cura Suprema: as magias de cura restauram o valor máximo possível nos dados de cura, sem precisar rolar esses dados.",
       "source": "PHB 2014"
     },
     {
@@ -3649,7 +3674,7 @@
       "classId": "cleric",
       "subclassId": "light",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Domínio da Luz. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Coroa de Luz: como ação, emite uma aura luminosa por 1 minuto. Inimigos na área têm desvantagem em testes de resistência contra suas magias de dano radiante ou de fogo.",
       "source": "PHB 2014"
     },
     {
@@ -3659,7 +3684,7 @@
       "classId": "cleric",
       "subclassId": "nature",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Domínio da Natureza. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Mestre da Natureza: pode comandar como ação bônus animais e plantas que estejam enfeitiçados por Enfeitiçar Animais e Plantas.",
       "source": "PHB 2014"
     },
     {
@@ -3669,7 +3694,7 @@
       "classId": "cleric",
       "subclassId": "tempest",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Domínio da Tempestade. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Nascido da Tempestade: recebe deslocamento de voo igual ao deslocamento de caminhada enquanto não estiver no subterrâneo ou em local fechado.",
       "source": "PHB 2014"
     },
     {
@@ -3679,7 +3704,7 @@
       "classId": "cleric",
       "subclassId": "trickery",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Domínio da Trapaça. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Duplicidade Aprimorada: pode criar até quatro duplicatas ilusórias com Invocar Duplicidade e reposicioná-las dentro do alcance da característica.",
       "source": "PHB 2014"
     },
     {
@@ -3689,7 +3714,7 @@
       "classId": "cleric",
       "subclassId": "war",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Domínio da Guerra. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Avatar da Batalha: recebe resistência a dano de concussão, perfurante e cortante de ataques não mágicos.",
       "source": "PHB 2014"
     },
     {
@@ -3699,7 +3724,7 @@
       "classId": "druid",
       "subclassId": "land",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Círculo da Terra. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Santuário da Natureza: criaturas do mundo natural têm dificuldade para atacar você; podem ter de passar em teste de Sabedoria ou escolher outro alvo.",
       "source": "PHB 2014"
     },
     {
@@ -3709,7 +3734,7 @@
       "classId": "druid",
       "subclassId": "moon",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Círculo da Lua. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Mil Formas: pode conjurar Alterar-se à vontade, sem gastar espaços de magia.",
       "source": "PHB 2014"
     },
     {
@@ -3719,7 +3744,7 @@
       "classId": "fighter",
       "subclassId": "champion",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Campeão. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Crítico Superior: seus ataques com arma conseguem acerto crítico com resultado 18, 19 ou 20 no d20.",
       "source": "PHB 2014"
     },
     {
@@ -3729,7 +3754,7 @@
       "classId": "fighter",
       "subclassId": "champion",
       "level": 18,
-      "description": "Recebe a característica de 18º nível de Campeão. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Sobrevivente: no início de cada turno, recupera 5 + modificador de Constituição em PV se estiver com metade ou menos dos PV máximos e não estiver com 0 PV.",
       "source": "PHB 2014"
     },
     {
@@ -3739,7 +3764,7 @@
       "classId": "fighter",
       "subclassId": "battle-master",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Mestre de Batalha. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Implacável: quando rola iniciativa sem nenhum dado de superioridade restante, recupera um dado.",
       "source": "PHB 2014"
     },
     {
@@ -3749,7 +3774,7 @@
       "classId": "fighter",
       "subclassId": "battle-master",
       "level": 18,
-      "description": "Recebe a característica de 18º nível de Mestre de Batalha. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Inimigo Superior: seus dados de superioridade passam a ser d12.",
       "source": "PHB 2014"
     },
     {
@@ -3759,7 +3784,7 @@
       "classId": "fighter",
       "subclassId": "eldritch-knight",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Cavaleiro Arcano. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Carga Arcana: quando usa Surto de Ação, pode se teleportar até 9 metros para um espaço desocupado que veja, antes ou depois da ação adicional.",
       "source": "PHB 2014"
     },
     {
@@ -3769,7 +3794,7 @@
       "classId": "fighter",
       "subclassId": "eldritch-knight",
       "level": 18,
-      "description": "Recebe a característica de 18º nível de Cavaleiro Arcano. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Magia de Guerra Aprimorada: quando usa sua ação para conjurar uma magia, pode realizar um ataque com arma como ação bônus.",
       "source": "PHB 2014"
     },
     {
@@ -3779,7 +3804,7 @@
       "classId": "monk",
       "subclassId": "open-hand",
       "level": 11,
-      "description": "Recebe a característica de 11º nível de Caminho da Mão Aberta. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Tranquilidade: ao terminar um descanso longo, recebe o efeito de Santuário até o início do próximo descanso longo ou até o efeito terminar normalmente.",
       "source": "PHB 2014"
     },
     {
@@ -3789,7 +3814,7 @@
       "classId": "monk",
       "subclassId": "open-hand",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Caminho da Mão Aberta. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Palma Vibrante: ao acertar com golpe desarmado, pode gastar 3 pontos de Ki para estabelecer vibrações letais. Depois, usa uma ação para encerrá-las; o alvo faz teste de Constituição ou cai a 0 PV, sofrendo 10d10 de dano necrótico se passar.",
       "source": "PHB 2014"
     },
     {
@@ -3799,7 +3824,7 @@
       "classId": "monk",
       "subclassId": "shadow",
       "level": 11,
-      "description": "Recebe a característica de 11º nível de Caminho da Sombra. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Manto das Sombras: em luz fraca ou escuridão, pode usar sua ação para ficar invisível até atacar, conjurar magia ou entrar em luz plena.",
       "source": "PHB 2014"
     },
     {
@@ -3809,7 +3834,7 @@
       "classId": "monk",
       "subclassId": "shadow",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Caminho da Sombra. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Oportunista: quando uma criatura a até 1,5 metro é atingida por ataque de outra criatura, pode usar reação para atacá-la corpo a corpo.",
       "source": "PHB 2014"
     },
     {
@@ -3819,7 +3844,7 @@
       "classId": "monk",
       "subclassId": "four-elements",
       "level": 11,
-      "description": "Recebe a característica de 11º nível de Caminho dos Quatro Elementos. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Disciplina Elemental Adicional: aprende uma disciplina elemental adicional, respeitando os requisitos e custos em Ki da tradição.",
       "source": "PHB 2014"
     },
     {
@@ -3829,7 +3854,7 @@
       "classId": "monk",
       "subclassId": "four-elements",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Caminho dos Quatro Elementos. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Disciplina Elemental Adicional: aprende outra disciplina elemental, respeitando os requisitos e custos em Ki da tradição.",
       "source": "PHB 2014"
     },
     {
@@ -3839,7 +3864,7 @@
       "classId": "paladin",
       "subclassId": "devotion",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Juramento de Devoção. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Pureza de Espírito: fica permanentemente sob o efeito de Proteção contra o Bem e o Mal.",
       "source": "PHB 2014"
     },
     {
@@ -3849,7 +3874,7 @@
       "classId": "paladin",
       "subclassId": "devotion",
       "level": 20,
-      "description": "Recebe a característica de 20º nível de Juramento de Devoção. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Santo Nimbus: como ação, emana aura sagrada por 1 minuto, iluminando a área e causando dano radiante a inimigos próximos.",
       "source": "PHB 2014"
     },
     {
@@ -3859,7 +3884,7 @@
       "classId": "paladin",
       "subclassId": "ancients",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Juramento dos Anciões. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Sentinela Imortal: quando é reduzido a 0 PV sem morrer imediatamente, pode cair para 1 PV. Recupera o uso após descanso longo e não pode envelhecer magicamente.",
       "source": "PHB 2014"
     },
     {
@@ -3869,7 +3894,7 @@
       "classId": "paladin",
       "subclassId": "ancients",
       "level": 20,
-      "description": "Recebe a característica de 20º nível de Juramento dos Anciões. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Campeão Ancião: como ação bônus, assume uma forma primal por 1 minuto, com regeneração, resistência e aprimoramento de suas magias. Recupera o uso após descanso longo ou gasto de espaço de 5º círculo.",
       "source": "PHB 2014"
     },
     {
@@ -3879,7 +3904,7 @@
       "classId": "paladin",
       "subclassId": "vengeance",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Juramento de Vingança. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Alma de Vingança: quando o alvo de seu Voto de Inimizade ataca, pode usar reação para fazer um ataque corpo a corpo contra ele se estiver ao alcance.",
       "source": "PHB 2014"
     },
     {
@@ -3889,7 +3914,7 @@
       "classId": "paladin",
       "subclassId": "vengeance",
       "level": 20,
-      "description": "Recebe a característica de 20º nível de Juramento de Vingança. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Anjo Vingador: como ação, assume forma alada por 1 hora, recebe deslocamento de voo e emana uma aura que pode amedrontar inimigos. Recupera após descanso longo.",
       "source": "PHB 2014"
     },
     {
@@ -3899,8 +3924,28 @@
       "classId": "ranger",
       "subclassId": "hunter",
       "level": 11,
-      "description": "Recebe a característica de 11º nível de Caçador. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
-      "source": "PHB 2014"
+      "description": "Ataque Múltiplo: escolhe Rajada, para atacar diversos alvos à distância em uma área, ou Redemoinho, para atacar várias criaturas próximas em sequência.",
+      "source": "PHB 2014",
+      "choices": [
+        {
+          "id": "hunterMultiattack",
+          "name": "Ataque Múltiplo",
+          "count": 1,
+          "required": true,
+          "options": [
+            {
+              "id": "volley",
+              "name": "Rajada",
+              "description": "Usa sua ação para realizar ataques à distância contra vários alvos em uma área, com munição separada para cada um."
+            },
+            {
+              "id": "whirlwind",
+              "name": "Redemoinho",
+              "description": "Usa sua ação para realizar ataques corpo a corpo contra várias criaturas a até 1,5 metro."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "hunter-level-15",
@@ -3909,8 +3954,33 @@
       "classId": "ranger",
       "subclassId": "hunter",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Caçador. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
-      "source": "PHB 2014"
+      "description": "Defesa Superior do Caçador: escolhe uma defesa adicional entre Evasão, Resistir à Maré ou Esquiva Sobrenatural.",
+      "source": "PHB 2014",
+      "choices": [
+        {
+          "id": "hunterSuperiorDefense",
+          "name": "Defesa Superior do Caçador",
+          "count": 1,
+          "required": true,
+          "options": [
+            {
+              "id": "evasion",
+              "name": "Evasão",
+              "description": "Em testes de Destreza para metade do dano, não sofre dano se passar e sofre metade se falhar."
+            },
+            {
+              "id": "standAgainstTide",
+              "name": "Resistir à Maré",
+              "description": "Quando uma criatura erra ataque corpo a corpo contra você, pode usar reação para fazê-la repetir o ataque contra outra criatura."
+            },
+            {
+              "id": "uncannyDodge",
+              "name": "Esquiva Sobrenatural",
+              "description": "Quando atacante que você vê acerta você, pode usar reação para reduzir o dano à metade."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beast-master-level-11",
@@ -3919,7 +3989,7 @@
       "classId": "ranger",
       "subclassId": "beast-master",
       "level": 11,
-      "description": "Recebe a característica de 11º nível de Mestre das Feras. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Fúria Bestial: quando ordena ao companheiro que ataque, ele pode realizar dois ataques ou usar uma ação especial.",
       "source": "PHB 2014"
     },
     {
@@ -3929,7 +3999,7 @@
       "classId": "ranger",
       "subclassId": "beast-master",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Mestre das Feras. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Compartilhar Magias: uma magia que você conjura tendo a si mesmo como alvo também pode afetar seu companheiro se estiver a até 9 metros.",
       "source": "PHB 2014"
     },
     {
@@ -3939,7 +4009,7 @@
       "classId": "rogue",
       "subclassId": "thief",
       "level": 13,
-      "description": "Recebe a característica de 13º nível de Ladrão. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Usar Dispositivo Mágico: ignora requisitos de classe, raça e nível para usar itens mágicos.",
       "source": "PHB 2014"
     },
     {
@@ -3949,7 +4019,7 @@
       "classId": "rogue",
       "subclassId": "thief",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Ladrão. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Reflexos de Ladrão: na primeira rodada de cada combate, pode realizar dois turnos, um na iniciativa normal e outro logo depois.",
       "source": "PHB 2014"
     },
     {
@@ -3959,7 +4029,7 @@
       "classId": "rogue",
       "subclassId": "assassin",
       "level": 13,
-      "description": "Recebe a característica de 13º nível de Assassino. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Impostor: após observar alguém por pelo menos 3 horas, consegue imitar com precisão sua fala, escrita e comportamento.",
       "source": "PHB 2014"
     },
     {
@@ -3969,7 +4039,7 @@
       "classId": "rogue",
       "subclassId": "assassin",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Assassino. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Golpe Mortal: quando atinge uma criatura surpreendida, o ataque pode se tornar crítico; o alvo faz teste de Constituição ou sofre dano dobrado.",
       "source": "PHB 2014"
     },
     {
@@ -3979,7 +4049,7 @@
       "classId": "rogue",
       "subclassId": "arcane-trickster",
       "level": 13,
-      "description": "Recebe a característica de 13º nível de Trapaceiro Arcano. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Trapaceiro Versátil: como ação bônus, usa a Mão Mágica para distrair uma criatura e ganha vantagem nos ataques contra ela até o fim do turno.",
       "source": "PHB 2014"
     },
     {
@@ -3989,7 +4059,7 @@
       "classId": "rogue",
       "subclassId": "arcane-trickster",
       "level": 17,
-      "description": "Recebe a característica de 17º nível de Trapaceiro Arcano. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Ladrão de Magia: quando uma criatura conjura magia que o afeta, pode usar reação para tentar roubá-la com teste de resistência de Inteligência; se falhar, fica impedida de conjurá-la por 8 horas e você pode conjurá-la usando seus próprios espaços.",
       "source": "PHB 2014"
     },
     {
@@ -3999,7 +4069,7 @@
       "classId": "sorcerer",
       "subclassId": "draconic-bloodline",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Linhagem Dracônica. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Asas de Dragão: manifesta asas dracônicas e ganha deslocamento de voo igual ao deslocamento atual. Armaduras precisam acomodar as asas.",
       "source": "PHB 2014"
     },
     {
@@ -4009,7 +4079,7 @@
       "classId": "sorcerer",
       "subclassId": "draconic-bloodline",
       "level": 18,
-      "description": "Recebe a característica de 18º nível de Linhagem Dracônica. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Presença Dracônica: gasta 5 pontos de feitiçaria para emanar aura de temor ou fascínio por 1 minuto; criaturas fazem teste de Carisma para resistir.",
       "source": "PHB 2014"
     },
     {
@@ -4019,7 +4089,7 @@
       "classId": "sorcerer",
       "subclassId": "wild-magic",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Magia Selvagem. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Dobra da Sorte: gasta 2 pontos de feitiçaria e usa reação para acrescentar 1d4 como bônus ou penalidade ao teste de outra criatura que veja.",
       "source": "PHB 2014"
     },
     {
@@ -4029,7 +4099,7 @@
       "classId": "sorcerer",
       "subclassId": "wild-magic",
       "level": 18,
-      "description": "Recebe a característica de 18º nível de Magia Selvagem. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Controle do Caos: tem maior controle sobre Surto de Magia Selvagem e pode recuperar Marés do Caos por meio de um surto, conforme a característica.",
       "source": "PHB 2014"
     },
     {
@@ -4039,7 +4109,7 @@
       "classId": "warlock",
       "subclassId": "archfey",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de A Arquifada. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Defesas Enganosas: fica imune à condição enfeitiçado e pode usar reação para tentar devolver um efeito de encantamento a quem o lançou.",
       "source": "PHB 2014"
     },
     {
@@ -4049,7 +4119,7 @@
       "classId": "warlock",
       "subclassId": "fiend",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de O Corruptor. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Arremessar pelo Inferno: uma vez por turno, quando acerta criatura com ataque, pode enviá-la momentaneamente aos planos inferiores; quando retorna, sofre 10d10 de dano psíquico. Recupera após descanso longo.",
       "source": "PHB 2014"
     },
     {
@@ -4059,7 +4129,7 @@
       "classId": "warlock",
       "subclassId": "great-old-one",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de O Grande Antigo. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Criar Servo: pode tocar a mente de um humanoide incapacitado e transformá-lo em servo telepático, seguindo as condições da característica.",
       "source": "PHB 2014"
     },
     {
@@ -4069,7 +4139,7 @@
       "classId": "wizard",
       "subclassId": "abjuration",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Escola de Abjuração. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Resistência à Magia: tem vantagem em testes de resistência contra magias e resistência ao dano causado por magias.",
       "source": "PHB 2014"
     },
     {
@@ -4079,7 +4149,7 @@
       "classId": "wizard",
       "subclassId": "conjuration",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Escola de Conjuração. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Invocação Duradoura: criaturas conjuradas ou criadas por suas magias recebem 30 PV temporários.",
       "source": "PHB 2014"
     },
     {
@@ -4089,7 +4159,7 @@
       "classId": "wizard",
       "subclassId": "divination",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Escola de Adivinhação. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Presságio Maior: ao terminar um descanso longo, rola três d20 para Presságio, em vez de dois.",
       "source": "PHB 2014"
     },
     {
@@ -4099,7 +4169,7 @@
       "classId": "wizard",
       "subclassId": "enchantment",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Escola de Encantamento. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Alterar Memórias: quando enfeitiça uma criatura com magia de encantamento, pode alterar parte de suas lembranças recentes.",
       "source": "PHB 2014"
     },
     {
@@ -4109,7 +4179,7 @@
       "classId": "wizard",
       "subclassId": "evocation",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Escola de Evocação. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Sobrecarga: ao conjurar magia de evocação de 1º a 5º círculo que cause dano, pode maximizar os dados de dano e sofrer dano necrótico de retorno.",
       "source": "PHB 2014"
     },
     {
@@ -4119,7 +4189,7 @@
       "classId": "wizard",
       "subclassId": "illusion",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Escola de Ilusão. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Realidade Ilusória: ao conjurar magia de ilusão de 1º círculo ou superior, torna real por até 1 minuto um objeto inanimado e não mágico que faça parte da ilusão.",
       "source": "PHB 2014"
     },
     {
@@ -4129,7 +4199,7 @@
       "classId": "wizard",
       "subclassId": "necromancy",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Escola de Necromancia. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Comandar Mortos-Vivos: como ação, tenta assumir controle de um morto-vivo que veja; o alvo faz teste de Carisma para resistir.",
       "source": "PHB 2014"
     },
     {
@@ -4139,7 +4209,7 @@
       "classId": "wizard",
       "subclassId": "transmutation",
       "level": 14,
-      "description": "Recebe a característica de 14º nível de Escola de Transmutação. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Mestre Transmutador: pode consumir sua Pedra do Transmutador para uma transformação poderosa, como remover doença ou maldição, restaurar vida ou transformar matéria.",
       "source": "PHB 2014"
     },
     {
@@ -4149,7 +4219,7 @@
       "classId": "artificer",
       "subclassId": "alchemist",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Alquimista. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Maestria Química: ganha resistência a dano ácido e venenoso e imunidade à condição envenenado. Pode conjurar Restauração Maior e Curar sem espaço de magia uma vez cada por descanso longo.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -4159,7 +4229,7 @@
       "classId": "artificer",
       "subclassId": "armorer",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Armeiro. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Armadura Perfeita: a Armadura Arcana recebe um benefício avançado conforme o modelo Guardião ou Infiltrador, melhorando controle ou ataque.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -4169,7 +4239,7 @@
       "classId": "artificer",
       "subclassId": "artillerist",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Artilheiro. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Posição Fortificada: você e aliados próximos recebem meia cobertura enquanto estiverem perto do Canhão Místico; pode manter dois canhões ativos ao mesmo tempo.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -4179,7 +4249,7 @@
       "classId": "artificer",
       "subclassId": "battle-smith",
       "level": 15,
-      "description": "Recebe a característica de 15º nível de Ferreiro de Batalha. Esta é uma síntese; opções internas específicas serão detalhadas em módulo próprio.",
+      "description": "Defensor Aprimorado: o Defensor de Aço causa dano adicional e aprimora sua proteção, podendo punir ataques dirigidos a aliados.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
