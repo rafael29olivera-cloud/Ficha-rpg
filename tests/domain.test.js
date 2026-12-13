@@ -2028,8 +2028,9 @@ test("loja tem preços em PO para itens oficiais e identifica a poção de mana 
   assert.deepEqual(healing.healingDice,{count:2,sides:4,modifier:2});
   assert.equal(breastplate.priceGp,400);
   assert.equal(shield.priceGp,10);
-  assert.equal(mana.priceGp,null);
+  assert.equal(mana.priceGp,0);
   assert.match(mana.source,/caseiro/i);
+  assert.equal(mana.consumableEffect,"mana");
   assert.match(mana.description,/definidos pelo Mestre/i);
 });
 
