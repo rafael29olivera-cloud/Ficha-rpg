@@ -5,7 +5,7 @@ import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula } from "
 import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, restoreSpellSlots, getHitDiceState, rollHitDice, spendSpellSlot, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection } from "../assets/js/domain/spells.js";
-import { isArmorProficient, isArmorAllowedForClass, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem } from "../assets/js/domain/equipment.js";
+import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem } from "../assets/js/domain/equipment.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
   const cases = [[1, -5], [8, -1], [10, 0], [11, 0], [12, 1], [14, 2], [20, 5], [30, 10]];
@@ -887,6 +887,59 @@ test("itens de tamanho grande aumentam a capacidade de carga; armaduras pesadas 
     inventory: [{ instanceId: "plate", itemId: "plate-armor", equipped: true }]
   }, equipment.entries, fighter);
   assert.equal(heavy.value, 18);
+});
+
+test("catálogo de equipamento inicial cobre todas as classes e referencia apenas itens existentes", async () => {
+  const classEquipment = JSON.parse(await readFile(new URL("../data/class-equipment.json", import.meta.url), "utf8"));
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  assert.equal(classEquipment.entries.length, classes.entries.length);
+  for (const characterClass of classes.entries) {
+    const entry = classEquipment.entries.find((value) => value.classId === characterClass.id);
+    assert.ok(entry, characterClass.id);
+    assert.ok(entry.groups.length > 0, characterClass.id);
+    for (const group of entry.groups) {
+      assert.ok(group.options.length > 0, group.id);
+      for (const option of group.options) {
+        for (const item of [...(option.items || []), ...(option.extraItems || [])]) {
+          const id = typeof item === "string" ? item : item.itemId;
+          assert.ok(equipment.entries.some((value) => value.id === id), id);
+        }
+        for (const choice of option.choices || []) {
+          assert.ok(choice.itemIds.length > 0, option.id);
+          for (const id of choice.itemIds) assert.ok(equipment.entries.some((value) => value.id === id), id);
+        }
+      }
+    }
+  }
+  assert.match(classEquipment.entries.find((entry) => entry.classId === "artificer").source, /Tasha/);
+});
+
+test("proficiências de armas filtram escolhas de equipamento inicial", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const equipment = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const getClass = (id) => classes.entries.find((entry) => entry.id === id);
+  const getItem = (id) => equipment.entries.find((entry) => entry.id === id);
+  assert.equal(isWeaponProficient(getClass("fighter"), getItem("greatsword")), true);
+  assert.equal(isWeaponProficient(getClass("bard"), getItem("rapier")), true);
+  assert.equal(isWeaponProficient(getClass("bard"), getItem("greataxe")), false);
+  assert.equal(isWeaponProficient(getClass("wizard"), getItem("light-crossbow")), true);
+  assert.equal(isWeaponProficient(getClass("wizard"), getItem("greatsword")), false);
+  assert.equal(isWeaponProficient(getClass("monk"), getItem("shortsword")), true);
+  assert.equal(isWeaponProficient(getClass("rogue"), getItem("hand-crossbow")), true);
+});
+
+test("criador separa pacote de classe, pacote de antecedente e modo de compra por ouro", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="class-starting-equipment-list"/);
+  assert.match(html, /value="standard"/);
+  assert.match(html, /value="gold"/);
+  assert.ok(app.includes("function syncClassStartingEquipmentDraft()"));
+  assert.ok(app.includes("function syncBackgroundEquipmentDraft()"));
+  assert.ok(app.includes("classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections))"));
+  assert.ok(app.includes("classEquipmentGenerated: equipmentStartMode.value === \"standard\""));
+  assert.ok(app.includes("mustCompleteClassEquipment"));
 });
 
 test("características de nível alto não usam descrições genéricas sem efeito", async () => {
