@@ -1810,7 +1810,7 @@ test("loja filtra por categoria, raridade e proficiência e mostra detalhes do i
 test("as 54 invocações do Bruxo têm fonte, descrição, classificação e requisitos estruturados", async () => {
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
   const invocations = features.entries.filter((entry) => entry.featureType === "warlock-invocation");
-  assert.equal(invocations.length,53);
+  assert.equal(invocations.length,54);
   for(const entry of invocations){
     assert.equal(entry.classId,"warlock");
     assert.ok(entry.name && entry.description.length > 12);
