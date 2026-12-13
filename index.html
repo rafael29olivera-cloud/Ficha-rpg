@@ -524,79 +524,49 @@
           </section>
 
           <section class="game-tab-panel" data-game-panel="abilities" hidden>
-          <section class="resource-card">
-            <div class="game-section-heading"><div><p class="eyebrow">ROLAGENS RÁPIDAS</p><h3>Testes e resistências</h3></div><span class="game-section-caption">Toque para rolar</span></div>
-            <div class="field-row mechanics-settings">
-              <div class="field">
-                <label for="game-roll-mode">Modo</label>
-                <select id="game-roll-mode">
-                  <option value="normal">Normal</option>
-                  <option value="advantage">Vantagem</option>
-                  <option value="disadvantage">Desvantagem</option>
-                </select>
+            <section class="resource-card">
+              <div class="game-section-heading">
+                <div><p class="eyebrow">ROLAGENS RÁPIDAS</p><h3>Testes e resistências</h3></div>
+                <span class="game-section-caption">Toque para rolar</span>
               </div>
-              <div class="field">
-                <label for="game-test-dc">CD (opcional)</label>
-                <input id="game-test-dc" type="number" min="0" max="100" placeholder="Ex.: 15">
+              <div class="field-row mechanics-settings">
+                <div class="field">
+                  <label for="game-roll-mode">Modo</label>
+                  <select id="game-roll-mode">
+                    <option value="normal">Normal</option>
+                    <option value="advantage">Vantagem</option>
+                    <option value="disadvantage">Desvantagem</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="game-test-dc">CD (opcional)</label>
+                  <input id="game-test-dc" type="number" min="0" max="100" placeholder="Ex.: 15">
+                </div>
               </div>
-            </div>
-            <div id="game-ability-test-list" class="ability-test-grid"></div>
-            <p id="game-check-result" class="result-line" role="status"></p>
-          </section>
+              <div id="game-ability-test-list" class="ability-test-grid"></div>
+              <p id="game-check-result" class="result-line" role="status"></p>
+            </section>
 
-
+            <section class="resource-card">
+              <p class="eyebrow">PERÍCIAS</p>
+              <p id="game-proficiency-summary" class="game-muted">Perícias e proficiências do personagem. Toque em uma para rolar.</p>
+              <div id="game-skill-list" class="skill-bonus-grid"></div>
+            </section>
 
             <details class="game-disclosure">
               <summary>Recursos e recuperação</summary>
               <div class="disclosure-content">
-          <section class="resource-card rest-card">
-            <p class="eyebrow">RECURSOS E RECUPERAÇÃO</p>
-            <div id="game-resource-list" class="class-resource-summary"></div>
-          </section>
-
-
+                <div id="game-resource-list" class="class-resource-summary"></div>
               </div>
             </details>
+
             <details class="game-disclosure">
-              <summary>Traços raciais e características de classe</summary>
+              <summary>Características de classe, subclasse e raça</summary>
               <div class="disclosure-content">
-          <section class="resource-card rest-card">
-            <p class="eyebrow">TRAÇOS RACIAIS</p>
-            <div id="game-racial-feature-list" class="class-resource-summary"></div>
-          </section>
-
-          <section class="resource-card rest-card">
-            <p class="eyebrow">HABILIDADES DE CLASSE E SUBCLASSE</p>
-            <div id="game-feature-list" class="class-resource-summary"></div>
-          </section>
-
-          <section class="resource-card rest-card">
-            <p class="eyebrow">RECURSOS E RECUPERAÇÃO</p>
-            <div id="game-resource-list" class="class-resource-summary"></div>
-          </section>
-
-          <section class="resource-card rest-card">
-            <p class="eyebrow">TRAÇOS RACIAIS</p>
-            <div id="game-racial-feature-list" class="class-resource-summary"></div>
-          </section>
-
-          <section class="resource-card rest-card">
-            <p class="eyebrow">HABILIDADES DE CLASSE E SUBCLASSE</p>
-            <div id="game-feature-list" class="class-resource-summary"></div>
-          </section>
-
-          <section class="resource-card rest-card">
-            <p class="eyebrow">RECURSOS E RECUPERAÇÃO</p>
-            <div id="game-resource-list" class="class-resource-summary"></div>
-          </section>
-
-          <section class="resource-card rest-card">
-            <p class="eyebrow">PERÍCIAS DO PERSONAGEM</p>
-            <p id="game-proficiency-summary" class="game-muted">Proficiências de armaduras, armas, ferramentas e resistências.</p>
-            <div id="game-skill-list" class="skill-bonus-grid"></div>
-          </section>
-
-
+                <h4 class="disclosure-heading">Classe e subclasse</h4>
+                <div id="game-feature-list" class="class-resource-summary"></div>
+                <h4 class="disclosure-heading">Traços raciais</h4>
+                <div id="game-racial-feature-list" class="class-resource-summary"></div>
               </div>
             </details>
           </section>
