@@ -1702,6 +1702,18 @@ test("invocações do Bruxo verificam Rajada Mística, nível e Dádiva do Pacto
   assert.equal(isWarlockInvocationEligible(byId("lifedrinker"), {
     warlockLevel:12, pactBoon:"pact-of-blade"
   }), true);
+  assert.equal(isWarlockInvocationEligible(byId("eldritch-smite"), {
+    warlockLevel:5, pactBoon:"pact-of-chain"
+  }), false);
+  assert.equal(isWarlockInvocationEligible(byId("eldritch-smite"), {
+    warlockLevel:5, pactBoon:"pact-of-blade"
+  }), true);
+  assert.equal(isWarlockInvocationEligible(byId("gift-of-the-protectors"), {
+    warlockLevel:9, pactBoon:"pact-of-chain"
+  }), false);
+  assert.equal(isWarlockInvocationEligible(byId("gift-of-the-protectors"), {
+    warlockLevel:9, pactBoon:"pact-of-tome"
+  }), true);
 });
 
 test("Bruxo salva invocações por nível e impede repetição ou escolha sem pré-requisito", async () => {
@@ -1786,4 +1798,28 @@ test("loja filtra por categoria, raridade e proficiência e mostra detalhes do i
   assert.match(app,/function renderGameShopPicker/);
   assert.match(app,/const total = Math\.round\(price \* quantity \* 100\) \/ 100/);
   assert.match(app,/Proficiente/);
+});
+
+
+test("as 53 invocações do Bruxo têm fonte, descrição, classificação e requisitos estruturados", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const invocations = features.entries.filter((entry) => entry.featureType === "warlock-invocation");
+  assert.equal(invocations.length,53);
+  for(const entry of invocations){
+    assert.equal(entry.classId,"warlock");
+    assert.ok(entry.name && entry.description.length > 12);
+    assert.ok(entry.source);
+    assert.ok(["active","passive"].includes(entry.activationType));
+    assert.ok(entry.prerequisites?.minWarlockLevel >= 2);
+  }
+});
+
+test("a loja do jogo mostra situação de proficiência e resumo de preço antes da compra", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(app,/game\.shopUsableOnly\.checked/);
+  assert.match(app,/getEquipmentProficiencyStatus\(item, equipmentClass\)/);
+  assert.match(app,/Ouro insuficiente/);
+  assert.match(app,/unitPrice <= 0/);
+  assert.match(html,/id="game-shop-item-preview"/);
 });
