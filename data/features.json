@@ -1867,15 +1867,6 @@
       "source": "Player's Handbook 2014",
       "activationType": "active",
       "actionType": "Gatilho do Mestre · rolagem d20 e, em 1, tabela d100",
-      "resource": {
-        "id": "tides-of-chaos",
-        "name": "Marés do Caos",
-        "availableAt": 1,
-        "maximum": 1,
-        "recovery": "long-rest-or-dm-trigger",
-        "activation": "Sem ação · antes de uma rolagem",
-        "notes": "Após usar, recarrega no descanso longo ou quando o Mestre solicitar um Surto de Magia Selvagem após uma magia de 1º círculo ou superior."
-      },
       "wildMagicTable": [
         {
           "min": 1,
