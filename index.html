@@ -175,6 +175,131 @@
               </div>
             </section>
 
+            <section class="panel subpanel equipment-creation-panel" id="equipment-creation-panel">
+              <p class="eyebrow">EQUIPAMENTO INICIAL</p>
+              <h3>Armaduras, armas, itens e ouro</h3>
+              <p class="field-hint">A lista de armaduras e escudos será filtrada pelas proficiências da sua classe. O antecedente concede seu pacote de equipamento automaticamente no modo padrão.</p>
+              <p id="class-armor-proficiency" class="equipment-proficiency-note">Escolha uma classe para ver quais armaduras e escudos pode usar.</p>
+              <div class="field-row">
+                <div class="field">
+                  <label for="equipment-start-mode">Método de equipamento inicial</label>
+                  <select id="equipment-start-mode">
+                    <option value="standard">Pacote do antecedente + itens escolhidos</option>
+                    <option value="gold">Rolar ouro inicial e comprar equipamentos</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="character-starting-gold">Ouro inicial (PO)</label>
+                  <input id="character-starting-gold" type="number" min="0" max="999999" value="0">
+                </div>
+              </div>
+              <div class="equipment-gold-actions">
+                <button class="button button-secondary" id="roll-starting-gold" type="button">Rolar ouro inicial da classe</button>
+                <p id="starting-gold-note" class="field-hint">Escolha uma classe para consultar a fórmula de ouro inicial.</p>
+              </div>
+              <p id="background-equipment-summary" class="field-hint">Escolha um antecedente para ver os itens que ele concede.</p>
+
+              <div class="equipment-selection-grid">
+                <div class="field">
+                  <label for="starting-armor-select">Armadura para equipar</label>
+                  <select id="starting-armor-select"><option value="">Sem armadura</option></select>
+                  <button class="button button-secondary" id="add-starting-armor" type="button">Adicionar e equipar armadura</button>
+                </div>
+                <div class="field">
+                  <label for="starting-shield-select">Escudo para equipar</label>
+                  <select id="starting-shield-select"><option value="">Sem escudo</option></select>
+                  <button class="button button-secondary" id="add-starting-shield" type="button">Adicionar e equipar escudo</button>
+                </div>
+              </div>
+
+              <div class="equipment-catalog-filters">
+                <div class="field">
+                  <label for="equipment-category-filter">Categoria</label>
+                  <select id="equipment-category-filter">
+                    <option value="all">Todas as categorias</option>
+                    <option value="weapon">Armas</option>
+                    <option value="armor">Armaduras</option>
+                    <option value="shield">Escudos</option>
+                    <option value="pack">Mochilas e pacotes</option>
+                    <option value="container">Bolsas e recipientes</option>
+                    <option value="tool">Ferramentas</option>
+                    <option value="gaming">Jogos</option>
+                    <option value="instrument">Instrumentos musicais</option>
+                    <option value="adventuring">Equipamento de aventura</option>
+                    <option value="clothing">Roupas</option>
+                    <option value="magic-item">Itens mágicos</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="equipment-rarity-filter">Raridade</label>
+                  <select id="equipment-rarity-filter">
+                    <option value="all">Todas as raridades</option>
+                    <option value="mundane">Comum (não mágico)</option>
+                    <option value="common">Comum (mágico)</option>
+                    <option value="uncommon">Incomum</option>
+                    <option value="rare">Raro</option>
+                    <option value="very-rare">Muito raro</option>
+                    <option value="legendary">Lendário</option>
+                    <option value="artifact">Artefato</option>
+                    <option value="epic-custom">Épico (personalizado)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="equipment-search">Buscar item</label>
+                  <input id="equipment-search" type="search" placeholder="Armadura, mochila, espada...">
+                </div>
+              </div>
+              <div class="equipment-add-row">
+                <div class="field">
+                  <label for="equipment-item-select">Item do catálogo</label>
+                  <select id="equipment-item-select"><option value="">Selecione um item</option></select>
+                </div>
+                <div class="field equipment-quantity-field">
+                  <label for="equipment-item-quantity">Quantidade</label>
+                  <input id="equipment-item-quantity" type="number" min="1" max="999" value="1">
+                </div>
+                <div class="field">
+                  <label for="equipment-container-select">Guardar em</label>
+                  <select id="equipment-container-select"><option value="">Carregar consigo</option></select>
+                </div>
+                <button class="button button-primary" id="add-equipment-item" type="button">Adicionar item</button>
+              </div>
+              <div class="equipment-custom-panel">
+                <p class="eyebrow">ITEM PERSONALIZADO</p>
+                <div class="equipment-custom-grid">
+                  <div class="field">
+                    <label for="custom-equipment-name">Nome do item</label>
+                    <input id="custom-equipment-name" type="text" maxlength="80" placeholder="Ex.: Lâmina ancestral">
+                  </div>
+                  <div class="field">
+                    <label for="custom-equipment-rarity">Raridade</label>
+                    <select id="custom-equipment-rarity">
+                      <option value="mundane">Não mágico</option>
+                      <option value="common">Comum</option>
+                      <option value="uncommon">Incomum</option>
+                      <option value="rare">Raro</option>
+                      <option value="very-rare">Muito raro</option>
+                      <option value="legendary">Lendário</option>
+                      <option value="artifact">Artefato</option>
+                      <option value="epic-custom">Épico (personalizado)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="custom-equipment-weight">Peso (lb)</label>
+                    <input id="custom-equipment-weight" type="number" min="0" max="9999" step="0.1" value="0">
+                  </div>
+                  <div class="field">
+                    <label for="custom-equipment-price">Valor (PO)</label>
+                    <input id="custom-equipment-price" type="number" min="0" max="999999" step="0.01" value="0">
+                  </div>
+                </div>
+                <button class="button button-secondary" id="add-custom-equipment" type="button">Adicionar item personalizado</button>
+                <p class="field-hint">“Épico” não é uma raridade oficial da tabela de 2014; esta opção serve para itens especiais criados pelo Mestre ou pela campanha.</p>
+              </div>
+              <p id="equipment-draft-summary" class="spell-selection-summary">Peso carregado: 0 lb.</p>
+              <div id="equipment-draft-list" class="equipment-inventory-list"></div>
+            </section>
+
             <p class="field-hint">Raças, sub-raças, classes e características serão cadastradas em arquivos próprios. A interface não precisa ser reescrita quando o conteúdo aumentar.</p>
             <div class="form-actions">
               <button class="button button-primary" id="save-character-button" type="submit">Salvar personagem</button>
@@ -258,6 +383,28 @@
               <p id="game-hit-dice-result" class="result-line" role="status"></p>
             </section>
           </div>
+          </section>
+
+          <section class="game-tab-panel" data-game-panel="equipment" hidden>
+            <section class="resource-card">
+              <p class="eyebrow">DEFESA E ARMADURA</p>
+              <div class="hp-readout"><output id="game-ac-value">10</output><span>CA</span></div>
+              <p id="game-ac-formula" class="game-muted">10 + modificador de Destreza</p>
+              <p id="game-ac-warnings" class="result-line"></p>
+            </section>
+            <section class="resource-card">
+              <p class="eyebrow">CAPACIDADE DE CARGA</p>
+              <div class="hp-readout"><output id="game-carried-weight">0</output><span>/</span><output id="game-carry-capacity">150</output><span>lb</span></div>
+              <p id="game-carry-status" class="game-muted">Peso carregado e capacidade máxima.</p>
+              <label class="ritual-toggle">
+                <input id="game-encumbrance-toggle" type="checkbox">
+                <span>Usar regra opcional de sobrecarga (5× / 10× Força)</span>
+              </label>
+            </section>
+            <section class="resource-card">
+              <p class="eyebrow">MOCHILA E INVENTÁRIO</p>
+              <div id="game-inventory-list" class="equipment-inventory-list"></div>
+            </section>
           </section>
 
           <section class="game-tab-panel" data-game-panel="abilities" hidden>
@@ -437,15 +584,15 @@
           </section>
 
           <section class="resource-card" id="game-spellcasting-panel" hidden>
-            <p class="eyebrow">GRIMÓRIO</p>
-            <h3>Magias do personagem</h3>
+            <p class="eyebrow">MINHAS MAGIAS</p>
+            <h3>Magias que o personagem possui</h3>
             <p id="game-spellcasting-stats" class="game-muted">Atributo, CD e ataque mágico.</p>
             <p id="game-spell-selection-summary" class="spell-selection-summary">Os limites de magias serão calculados pela classe e nível.</p>
             <div id="game-spellbook-list" class="spellbook-list"></div>
             <details class="spell-library-disclosure">
-              <summary>Adicionar ou preparar novas magias</summary>
+              <summary>Magias disponíveis para adicionar ao grimório</summary>
               <div class="field">
-                <label for="game-spell-library-search">Buscar na lista da classe</label>
+                <label for="game-spell-library-search">Buscar entre as magias disponíveis para sua classe</label>
                 <input id="game-spell-library-search" type="search" placeholder="Buscar magia pelo nome">
               </div>
               <div id="game-spell-library-list" class="spell-library-list"></div>
@@ -524,6 +671,7 @@
             <button class="game-nav-button" type="button" data-game-tab="spells" aria-selected="false"><span>✧</span><small>Grimório</small></button>
             <button class="game-nav-button" type="button" data-game-tab="abilities" aria-selected="false"><span>✦</span><small>Habilidades</small></button>
             <button class="game-nav-button" type="button" data-game-tab="combat" aria-selected="false"><span>⚔</span><small>Combate</small></button>
+            <button class="game-nav-button" type="button" data-game-tab="equipment" aria-selected="false"><span>🎒</span><small>Itens</small></button>
           </nav>
           <button class="game-quick-dice" id="game-quick-dice" type="button" aria-label="Abrir o rolador de dados">d20</button>
         </div>
