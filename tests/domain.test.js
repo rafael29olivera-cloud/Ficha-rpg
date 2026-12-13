@@ -705,7 +705,7 @@ test("grimório persiste seleções e inclui magias sempre preparadas do Domíni
   assert.match(features.entries.find((entry) => entry.id === "knowledge-level-17").description, /15 metros de lado/);
 });
 
-test("modo de jogo tem abas fixas e painel para adicionar magias ao grimório", async () => {
+test("modo de jogo tem abas fixas e grimório único com seleção feita no editor", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /data-game-tab="home"/);
@@ -713,7 +713,9 @@ test("modo de jogo tem abas fixas e painel para adicionar magias ao grimório", 
   assert.match(html, /data-game-tab="abilities"/);
   assert.match(html, /data-game-tab="combat"/);
   assert.match(html, /id="game-quick-dice"/);
-  assert.match(html, /id="game-spell-library-list"/);
+  assert.match(html, /id="editor-spell-selection-list"/);
+  assert.match(html, /id="game-spellbook-list"/);
+  assert.doesNotMatch(html, /Gerenciar magias|Adicionar ou preparar magias|game-spell-library-list/);
   assert.ok(app.includes("function renderSpellManagement(character)"));
   assert.ok(app.includes("spellSelection,"));
   assert.ok(app.includes("function setGameTab(tab)"));
