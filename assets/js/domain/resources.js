@@ -169,6 +169,40 @@ export function completeLongRest(character, now = Date.now()) {
   };
 }
 
+export function restoreSpellSlots(character, selections, maximumTotal, recoveryActionId, maximumSlotLevel = 5) {
+  if (!Array.isArray(selections) || !Number.isInteger(maximumTotal) || maximumTotal < 1) {
+    throw new RangeError("Seleção de recuperação de espaços inválida.");
+  }
+  if (!character.lastShortRestAt) throw new Error("Conclua um descanso curto antes de usar esta característica.");
+  const used = character.recoveryActionsUsed || [];
+  if (recoveryActionId && used.includes(recoveryActionId)) {
+    throw new Error("Esta recuperação já foi usada desde o último descanso longo.");
+  }
+  const slots = character.spellSlots || { max: {}, spent: {} };
+  const spent = { ...(slots.spent || {}) };
+  let total = 0;
+  for (const selection of selections) {
+    if (!Number.isInteger(selection.level) || !Number.isInteger(selection.count) || selection.count < 0) {
+      throw new RangeError("Os círculos e quantidades precisam ser inteiros não negativos.");
+    }
+    if (selection.count === 0) continue;
+    if (selection.level < 1 || selection.level > maximumSlotLevel) {
+      throw new RangeError("Esta característica não recupera espaços desse círculo.");
+    }
+    const current = Number(spent[selection.level] || 0);
+    if (selection.count > current) throw new Error("Você selecionou mais espaços do que os gastos nesse círculo.");
+    total += selection.level * selection.count;
+    spent[selection.level] = current - selection.count;
+  }
+  if (total < 1) throw new Error("Escolha pelo menos um espaço para recuperar.");
+  if (total > maximumTotal) throw new Error("A soma dos círculos ultrapassa o limite de " + maximumTotal + ".");
+  return {
+    ...character,
+    spellSlots: { ...slots, spent },
+    recoveryActionsUsed: recoveryActionId ? [...used, recoveryActionId] : used
+  };
+}
+
 export function spendSpellSlot(character, spellLevel) {
   if (!Number.isInteger(spellLevel) || spellLevel < 1 || spellLevel > 9) {
     throw new RangeError("Nível de espaço de magia inválido.");
