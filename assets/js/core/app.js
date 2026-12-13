@@ -1644,6 +1644,7 @@ export async function startApp() {
     backgroundSelect.value = character.backgroundId || "";
     equipmentDraft = JSON.parse(JSON.stringify(character.inventory || []));
     equipmentStartMode.value = character.equipmentMode || "standard";
+    if (equipmentStartMode.value === "standard" && !character.backgroundEquipmentGenerated) syncBackgroundEquipmentDraft();
     startingGoldInput.value = String(character.currency?.gp ?? character.gold ?? character.backgroundStartingGold ?? 0);
     skillSelections = {
       classSkills: [...(character.skillSelections?.classSkills || [])],
@@ -2823,20 +2824,24 @@ export async function startApp() {
 
   function addEquipmentToDraft(item, quantity = 1, containerId = null, source = "player", priceOverride = null) {
     const itemPrice = priceOverride === null ? Number(item.priceGp || 0) : Number(priceOverride);
+    let purchaseCost = 0;
     if (equipmentStartMode.value === "gold" && source === "player") {
       if (item.magic && itemPrice <= 0) {
         throw new Error("Este item mágico não tem preço de mercado cadastrado. Informe um preço em PO no campo de compra ou adicione-o como item personalizado.");
       }
-      const cost = itemPrice * quantity;
+      purchaseCost = itemPrice * quantity;
       const balance = Math.max(0, Number(startingGoldInput.value || 0));
-      if (cost > balance) throw new Error("O personagem não tem ouro suficiente para comprar este item.");
-      startingGoldInput.value = String(Math.round((balance - cost) * 100) / 100);
+      if (purchaseCost > balance) throw new Error("O personagem não tem ouro suficiente para comprar este item.");
     }
     const pricedItem = priceOverride === null ? item : { ...item, priceGp: itemPrice };
-    const next = addEquipmentToInventory({ inventory: equipmentDraft }, pricedItem, quantity, containerId);
-    equipmentDraft = next.inventory.map((entry, index) =>
-      index === next.inventory.length - 1 ? { ...entry, source } : entry
+    const added = addEquipmentToInventory({ inventory: equipmentDraft }, pricedItem, quantity, containerId);
+    equipmentDraft = added.inventory.map((entry, index) =>
+      index === added.inventory.length - 1 ? { ...entry, source } : entry
     );
+    if (purchaseCost > 0) {
+      const balance = Number(startingGoldInput.value || 0);
+      startingGoldInput.value = String(Math.round((balance - purchaseCost) * 100) / 100);
+    }
     renderEquipmentEditor();
   }
 
