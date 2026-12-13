@@ -1863,7 +1863,7 @@
       "classId": "sorcerer",
       "subclassId": "wild-magic",
       "level": 1,
-      "description": "Uma vez por turno, após conjurar uma magia de Feiticeiro de 1º círculo ou superior, o Mestre pode pedir um teste de gatilho d20. Em 1, role na tabela d100. Marés do Caos concede vantagem em um ataque, teste de atributo ou resistência; depois de usada, pode ser recuperada após descanso longo ou quando o Mestre provocar um surto após uma magia.",
+      "description": "Uma vez por turno, após conjurar uma magia de Feiticeiro de 1º círculo ou superior, o Mestre pode pedir um teste de gatilho d20. Em 1, role na tabela d100. Marés do Caos concede vantagem em um ataque, teste de atributo ou resistência; depois de usada, pode ser recuperada após descanso longo ou quando o Mestre provocar um surto após uma magia. Se a tabela fizer você conjurar uma magia, ela não pode ser afetada por Metamagia e não exige concentração, mesmo que normalmente exigisse.",
       "source": "Player's Handbook 2014",
       "activationType": "active",
       "actionType": "Gatilho do Mestre · rolagem d20 e, em 1, tabela d100",
@@ -2177,7 +2177,12 @@
           "name": "99–100",
           "description": "Você recupera todos os Pontos de Feitiçaria gastos."
         }
-      ]
+      ],
+      "wildMagicRules": {
+        "spellEffectsApplyMetamagic": false,
+        "spellEffectsRequireConcentration": false,
+        "spellEffectDuration": "A magia dura conforme a duração normal indicada no efeito."
+      }
     },
     {
       "id": "wild-magic-level-6",
