@@ -696,7 +696,7 @@ export async function startApp() {
         const resourceDetails = document.createElement("small");
         resourceDetails.textContent = [
           resource.name || "Recurso racial",
-          getResourceMaximum(resource, level, { level, abilityScores: getFinalAbilityScores() }),
+          getResourceMaximum(resource, level, resourceCharacter),
           getResourceRecovery(resource, level),
           resource.activation || "",
           resource.saveDC ? "CD: " + resource.saveDC : "",
@@ -986,7 +986,7 @@ export async function startApp() {
     return RECOVERY_LABELS[recovery] || recovery || "recuperação não especificada";
   }
 
-  function renderResourcePoolSummary(container, characterClass, subclass, level) {
+  function renderResourcePoolSummary(container, characterClass, subclass, level, character = null) {
     container.replaceChildren();
     const resources = [
       ...(characterClass?.resourcePools || []),
@@ -999,6 +999,7 @@ export async function startApp() {
       container.append(note);
       return;
     }
+    const resourceCharacter = character || { level, abilityScores: getFinalAbilityScores() };
     for (const resource of resources) {
       const card = document.createElement("article");
       card.className = "resource-rule-card";
@@ -1721,7 +1722,7 @@ export async function startApp() {
     renderGameRacialFeatures(character);
     const gameClass = catalogs.classes.find(entry => entry.id === character.classId);
     const gameSubclass = catalogs.subclasses.find(entry => entry.id === character.subclassId && entry.classId === character.classId);
-    renderResourcePoolSummary(game.resourceList, gameClass, gameSubclass, Number(character.level));
+    renderResourcePoolSummary(game.resourceList, gameClass, gameSubclass, Number(character.level), character);
     game.currentHp.textContent = Number.isInteger(character.currentHp) ? String(character.currentHp) : "—";
     game.maxHp.textContent = Number.isInteger(character.maxHp) ? String(character.maxHp) : "PV máx. não definido";
     game.hpInput.value = Number.isInteger(character.currentHp) ? String(character.currentHp) : "";
