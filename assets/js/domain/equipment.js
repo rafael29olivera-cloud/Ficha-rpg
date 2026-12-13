@@ -267,6 +267,7 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
     magicAcBonus: Number(item.magicAcBonus || 0),
     priceGp: Number(item.priceGp || 0),
     equipmentSlot: item.equipmentSlot || "",
+    attunement: Boolean(item.attunement),
     attunementRequired: Boolean(item.attunement),
     attuned: false,
     magic: Boolean(item.magic),
