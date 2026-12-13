@@ -4354,7 +4354,17 @@
             }
           ]
         }
-      ]
+      ],
+      "resource": {
+        "id": "fey-step",
+        "name": "Passo Feérico",
+        "availableAt": 1,
+        "maximum": "Bônus de proficiência",
+        "recovery": "long-rest",
+        "activation": "Ação bônus",
+        "distance": "9 m",
+        "notes": "A partir do nível 3, a estação escolhida adiciona um efeito. A CD usa o atributo escolhido entre Inteligência, Sabedoria e Carisma."
+      }
     },
     {
       "id": "eladrin-trance-mpmm",
@@ -4473,43 +4483,53 @@
           "options": [
             {
               "id": "black",
-              "name": "Preto — ácido"
+              "name": "Preto — ácido",
+              "damage": "ácido"
             },
             {
               "id": "blue",
-              "name": "Azul — elétrico"
+              "name": "Azul — elétrico",
+              "damage": "elétrico"
             },
             {
               "id": "brass",
-              "name": "Latão — fogo"
+              "name": "Latão — fogo",
+              "damage": "fogo"
             },
             {
               "id": "bronze",
-              "name": "Bronze — elétrico"
+              "name": "Bronze — elétrico",
+              "damage": "elétrico"
             },
             {
               "id": "copper",
-              "name": "Cobre — ácido"
+              "name": "Cobre — ácido",
+              "damage": "ácido"
             },
             {
               "id": "gold",
-              "name": "Ouro — fogo"
+              "name": "Ouro — fogo",
+              "damage": "fogo"
             },
             {
               "id": "green",
-              "name": "Verde — veneno"
+              "name": "Verde — veneno",
+              "damage": "veneno"
             },
             {
               "id": "red",
-              "name": "Vermelho — fogo"
+              "name": "Vermelho — fogo",
+              "damage": "fogo"
             },
             {
               "id": "silver",
-              "name": "Prata — frio"
+              "name": "Prata — frio",
+              "damage": "frio"
             },
             {
               "id": "white",
-              "name": "Branco — frio"
+              "name": "Branco — frio",
+              "damage": "frio"
             }
           ]
         }
@@ -4550,7 +4570,28 @@
           }
         ],
         "saveDC": "8 + modificador de Constituição + bônus de proficiência",
-        "activation": "Ação"
+        "activation": "Ação",
+        "diceByLevel": [
+          {
+            "from": 1,
+            "to": 5,
+            "dice": "2d6"
+          },
+          {
+            "from": 6,
+            "to": 10,
+            "dice": "3d6"
+          },
+          {
+            "from": 11,
+            "to": 15,
+            "dice": "4d6"
+          },
+          {
+            "from": 16,
+            "dice": "5d6"
+          }
+        ]
       }
     },
     {
@@ -4651,7 +4692,15 @@
       "category": "subrace",
       "subraceId": "high-elf",
       "description": "Escolha um truque da lista de mago. Inteligência é seu atributo de conjuração para ele.",
-      "source": "Player's Handbook 2014"
+      "source": "Player's Handbook 2014",
+      "resource": {
+        "id": "high-elf-cantrip",
+        "name": "Truque Élfico",
+        "availableAt": 1,
+        "maximum": "1 truque de Mago à vontade",
+        "recovery": "none",
+        "spellcastingAbility": "intelligence"
+      }
     },
     {
       "id": "wood-elf-weapon-training",
@@ -4699,7 +4748,16 @@
       "category": "subrace",
       "subraceId": "dark-elf",
       "description": "Conhece Luzes Dançantes; no nível 3, pode conjurar Fogo das Fadas uma vez por descanso longo; no nível 5, Escuridão uma vez por descanso longo. Carisma é seu atributo de conjuração.",
-      "source": "Player's Handbook 2014"
+      "source": "Player's Handbook 2014",
+      "resource": {
+        "id": "drow-magic",
+        "name": "Magia Drow",
+        "availableAt": 1,
+        "maximum": "Luzes Dançantes à vontade; Fogo das Fadas no nível 3 e Escuridão no nível 5, uma vez cada por descanso longo",
+        "recovery": "long-rest",
+        "spellcastingAbility": "charisma",
+        "notes": "As magias concedidas por Legado Drow podem ser conjuradas novamente usando espaços de magia apropriados."
+      }
     },
     {
       "id": "forest-gnome-natural-illusionist",
@@ -4707,7 +4765,15 @@
       "category": "subrace",
       "subraceId": "forest-gnome",
       "description": "Você conhece o truque Ilusão Menor. Inteligência é seu atributo de conjuração.",
-      "source": "Player's Handbook 2014"
+      "source": "Player's Handbook 2014",
+      "resource": {
+        "id": "forest-gnome-cantrip",
+        "name": "Ilusionista Natural",
+        "availableAt": 1,
+        "maximum": "Ilusão Menor à vontade",
+        "recovery": "none",
+        "spellcastingAbility": "intelligence"
+      }
     },
     {
       "id": "forest-gnome-speak-small-beasts",
@@ -4755,7 +4821,17 @@
       "category": "subrace",
       "subraceId": "aasimar-protector-volo",
       "description": "A partir do nível 3, como ação, transforma-se por 1 minuto uma vez por descanso longo. Ganha deslocamento de voo de 9 metros e, uma vez por turno, adiciona dano radiante igual ao seu nível a um ataque ou magia.",
-      "source": "Guia de Volo para Monstros (2016)"
+      "source": "Guia de Volo para Monstros (2016)",
+      "resource": {
+        "id": "aasimar-radiant-soul",
+        "name": "Alma Radiante",
+        "availableAt": 3,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação",
+        "duration": "1 minuto",
+        "notes": "O traço de sub-raça Aasimar de Volo é uma transformação de 1 minuto, com efeito específico conforme a linhagem."
+      }
     },
     {
       "id": "aasimar-radiant-consumption",
@@ -4763,7 +4839,17 @@
       "category": "subrace",
       "subraceId": "aasimar-scourge-volo",
       "description": "A partir do nível 3, como ação, emana energia radiante por 1 minuto uma vez por descanso longo. Você ilumina a área, causa dano radiante a criaturas próximas ao fim de seus turnos e sofre dano radiante também.",
-      "source": "Guia de Volo para Monstros (2016)"
+      "source": "Guia de Volo para Monstros (2016)",
+      "resource": {
+        "id": "aasimar-radiant-consumption",
+        "name": "Consumo Radiante",
+        "availableAt": 3,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação",
+        "duration": "1 minuto",
+        "notes": "O traço de sub-raça Aasimar de Volo é uma transformação de 1 minuto, com efeito específico conforme a linhagem."
+      }
     },
     {
       "id": "aasimar-necrotic-shroud",
@@ -4771,7 +4857,17 @@
       "category": "subrace",
       "subraceId": "aasimar-fallen-volo",
       "description": "A partir do nível 3, como ação, libera energia necrótica por 1 minuto uma vez por descanso longo. Criaturas próximas podem ficar amedrontadas e seus ataques ou magias causam dano necrótico adicional uma vez por turno.",
-      "source": "Guia de Volo para Monstros (2016)"
+      "source": "Guia de Volo para Monstros (2016)",
+      "resource": {
+        "id": "aasimar-necrotic-shroud",
+        "name": "Manto Necrótico",
+        "availableAt": 3,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação",
+        "duration": "1 minuto",
+        "notes": "O traço de sub-raça Aasimar de Volo é uma transformação de 1 minuto, com efeito específico conforme a linhagem."
+      }
     },
     {
       "id": "aasimar-volo-base",
