@@ -4296,6 +4296,412 @@
       "effects": {
         "temporaryWeaponOrToolProficiencies": 2
       }
+    },
+    {
+      "id": "dwarf-dwarven-resilience",
+      "name": "Resiliência Anã",
+      "category": "race",
+      "raceId": "dwarf",
+      "description": "Você tem vantagem em testes de resistência contra veneno e resistência contra dano venenoso.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "dwarf-stonecunning",
+      "name": "Conhecimento de Pedra",
+      "category": "race",
+      "raceId": "dwarf",
+      "description": "Ao fazer um teste de História relacionado à origem de trabalhos em pedra, você é considerado proficiente e dobra seu bônus de proficiência nesse teste.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "dwarf-combat-training",
+      "name": "Treinamento de Combate Anão",
+      "category": "race",
+      "raceId": "dwarf",
+      "description": "Você recebe proficiência com machado de batalha, machadinha, martelo leve e martelo de guerra.",
+      "source": "Player's Handbook 2014",
+      "effects": {
+        "weaponProficiencies": [
+          "Machado de batalha",
+          "Machadinha",
+          "Martelo leve",
+          "Martelo de guerra"
+        ]
+      }
+    },
+    {
+      "id": "dwarf-tool-proficiency",
+      "name": "Proficiência com Ferramentas",
+      "category": "race",
+      "raceId": "dwarf",
+      "description": "Escolha um conjunto de ferramentas entre ferramentas de ferreiro, suprimentos de cervejeiro ou ferramentas de pedreiro.",
+      "source": "Player's Handbook 2014",
+      "choices": [
+        {
+          "id": "dwarfToolChoice",
+          "label": "Ferramenta anã",
+          "options": [
+            {
+              "id": "smith",
+              "name": "Ferramentas de ferreiro"
+            },
+            {
+              "id": "brewer",
+              "name": "Suprimentos de cervejeiro"
+            },
+            {
+              "id": "mason",
+              "name": "Ferramentas de pedreiro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "halfling-brave",
+      "name": "Corajoso",
+      "category": "race",
+      "raceId": "halfling",
+      "description": "Você tem vantagem em testes de resistência para evitar ou encerrar a condição amedrontado.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "halfling-lucky",
+      "name": "Sortudo",
+      "category": "race",
+      "raceId": "halfling",
+      "description": "Quando obtém 1 natural em uma jogada de ataque, teste de habilidade ou teste de resistência, pode rolar novamente o dado e deve usar o novo resultado.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "halfling-nimbleness",
+      "name": "Agilidade Halfling",
+      "category": "race",
+      "raceId": "halfling",
+      "description": "Você pode atravessar o espaço de qualquer criatura cujo tamanho seja maior que o seu.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "gnome-cunning",
+      "name": "Esperteza Gnômica",
+      "category": "race",
+      "raceId": "gnome",
+      "description": "Você tem vantagem em todos os testes de resistência de Inteligência, Sabedoria e Carisma contra magia.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "dragonborn-draconic-ancestry",
+      "name": "Ancestralidade Dracônica",
+      "category": "race",
+      "raceId": "dragonborn",
+      "description": "Escolha uma ancestralidade dracônica. Ela determina o tipo de dano e a forma da Arma de Sopro e o tipo de resistência a dano.",
+      "source": "Player's Handbook 2014",
+      "choices": [
+        {
+          "id": "dragonbornAncestry",
+          "label": "Ancestralidade dracônica",
+          "options": [
+            {
+              "id": "black",
+              "name": "Preto — ácido"
+            },
+            {
+              "id": "blue",
+              "name": "Azul — elétrico"
+            },
+            {
+              "id": "brass",
+              "name": "Latão — fogo"
+            },
+            {
+              "id": "bronze",
+              "name": "Bronze — elétrico"
+            },
+            {
+              "id": "copper",
+              "name": "Cobre — ácido"
+            },
+            {
+              "id": "gold",
+              "name": "Ouro — fogo"
+            },
+            {
+              "id": "green",
+              "name": "Verde — veneno"
+            },
+            {
+              "id": "red",
+              "name": "Vermelho — fogo"
+            },
+            {
+              "id": "silver",
+              "name": "Prata — frio"
+            },
+            {
+              "id": "white",
+              "name": "Branco — frio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragonborn-breath-weapon",
+      "name": "Arma de Sopro",
+      "category": "race",
+      "raceId": "dragonborn",
+      "description": "Como ação, expele energia destrutiva em linha ou cone conforme a ancestralidade. Os alvos fazem teste de resistência de Destreza ou Constituição (definido pela ancestralidade), sofrendo dano do tipo associado.",
+      "source": "Player's Handbook 2014",
+      "resource": {
+        "id": "breath-weapon",
+        "name": "Arma de Sopro",
+        "availableAt": 1,
+        "maximum": 1,
+        "recovery": "short-or-long-rest",
+        "damageByLevel": [
+          {
+            "from": 1,
+            "to": 5,
+            "dice": "2d6"
+          },
+          {
+            "from": 6,
+            "to": 10,
+            "dice": "3d6"
+          },
+          {
+            "from": 11,
+            "to": 15,
+            "dice": "4d6"
+          },
+          {
+            "from": 16,
+            "dice": "5d6"
+          }
+        ],
+        "saveDC": "8 + modificador de Constituição + bônus de proficiência",
+        "activation": "Ação"
+      }
+    },
+    {
+      "id": "dragonborn-damage-resistance",
+      "name": "Resistência Dracônica",
+      "category": "race",
+      "raceId": "dragonborn",
+      "description": "Você tem resistência ao tipo de dano associado à sua ancestralidade dracônica.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "half-orc-menacing",
+      "name": "Ameaçador",
+      "category": "race",
+      "raceId": "half-orc",
+      "description": "Você recebe proficiência na perícia Intimidação.",
+      "source": "Player's Handbook 2014",
+      "effects": {
+        "skillProficiencies": [
+          "intimidation"
+        ]
+      }
+    },
+    {
+      "id": "half-orc-relentless-endurance",
+      "name": "Resistência Implacável",
+      "category": "race",
+      "raceId": "half-orc",
+      "description": "Quando é reduzido a 0 PV, mas não morre imediatamente, pode cair para 1 PV em vez disso. Depois de usar, precisa terminar um descanso longo para usar novamente.",
+      "source": "Player's Handbook 2014",
+      "resource": {
+        "id": "relentless-endurance",
+        "name": "Resistência Implacável",
+        "availableAt": 1,
+        "maximum": 1,
+        "recovery": "long-rest"
+      }
+    },
+    {
+      "id": "half-orc-savage-attacks",
+      "name": "Ataques Selvagens",
+      "category": "race",
+      "raceId": "half-orc",
+      "description": "Quando consegue um acerto crítico com um ataque corpo a corpo com arma, pode rolar um dos dados de dano da arma mais uma vez e adicioná-lo ao dano extra do crítico.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "tiefling-hellish-resistance",
+      "name": "Resistência Infernal",
+      "category": "race",
+      "raceId": "tiefling",
+      "description": "Você tem resistência a dano de fogo.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "tiefling-infernal-legacy",
+      "name": "Legado Infernal",
+      "category": "race",
+      "raceId": "tiefling",
+      "description": "Você conhece o truque Taumaturgia. No 3º nível, pode conjurar Repreensão Infernal uma vez por descanso longo; no 5º nível, pode conjurar Escuridão uma vez por descanso longo. Carisma é seu atributo de conjuração para essas magias.",
+      "source": "Player's Handbook 2014",
+      "resource": {
+        "id": "infernal-legacy-spells",
+        "name": "Magias do Legado Infernal",
+        "availableAt": 1,
+        "maximum": "Taumaturgia à vontade; Repreensão Infernal 1/descanso longo no nível 3; Escuridão 1/descanso longo no nível 5",
+        "recovery": "long-rest",
+        "spellcastingAbility": "charisma"
+      }
+    },
+    {
+      "id": "dwarf-hill-toughness",
+      "name": "Robustez Anã",
+      "category": "subrace",
+      "subraceId": "hill-dwarf",
+      "description": "Você ganha 1 PV máximo adicional sempre que sobe um nível.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "dwarf-mountain-armor",
+      "name": "Treinamento com Armaduras Anãs",
+      "category": "subrace",
+      "subraceId": "mountain-dwarf",
+      "description": "Você recebe proficiência com armaduras leves e médias.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "high-elf-weapon-training",
+      "name": "Treinamento Élfico com Armas",
+      "category": "subrace",
+      "subraceId": "high-elf",
+      "description": "Você recebe proficiência com espada longa, espada curta, arco longo e arco curto.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "high-elf-cantrip",
+      "name": "Truque Élfico",
+      "category": "subrace",
+      "subraceId": "high-elf",
+      "description": "Escolha um truque da lista de mago. Inteligência é seu atributo de conjuração para ele.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wood-elf-weapon-training",
+      "name": "Treinamento Élfico com Armas",
+      "category": "subrace",
+      "subraceId": "wood-elf",
+      "description": "Você recebe proficiência com espada longa, espada curta, arco longo e arco curto.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wood-elf-fleet-of-foot",
+      "name": "Pés Ligeiros",
+      "category": "subrace",
+      "subraceId": "wood-elf",
+      "description": "Seu deslocamento de caminhada aumenta para 10,5 metros.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "wood-elf-mask-of-the-wild",
+      "name": "Máscara da Natureza",
+      "category": "subrace",
+      "subraceId": "wood-elf",
+      "description": "Você pode tentar se esconder mesmo quando estiver apenas levemente obscurecido por folhagem, chuva forte, neve, névoa ou outro fenômeno natural.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "drow-superior-darkvision",
+      "name": "Visão no Escuro Superior",
+      "category": "subrace",
+      "subraceId": "dark-elf",
+      "description": "Seu alcance de Visão no Escuro é de 36 metros.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "drow-sunlight-sensitivity",
+      "name": "Sensibilidade à Luz Solar",
+      "category": "subrace",
+      "subraceId": "dark-elf",
+      "description": "Você tem desvantagem em jogadas de ataque e testes de Percepção baseados em visão quando você, o alvo ou aquilo que tenta perceber está sob luz solar direta.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "drow-magic",
+      "name": "Magia Drow",
+      "category": "subrace",
+      "subraceId": "dark-elf",
+      "description": "Conhece Luzes Dançantes; no nível 3, pode conjurar Fogo das Fadas uma vez por descanso longo; no nível 5, Escuridão uma vez por descanso longo. Carisma é seu atributo de conjuração.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "forest-gnome-natural-illusionist",
+      "name": "Ilusionista Natural",
+      "category": "subrace",
+      "subraceId": "forest-gnome",
+      "description": "Você conhece o truque Ilusão Menor. Inteligência é seu atributo de conjuração.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "forest-gnome-speak-small-beasts",
+      "name": "Falar com Pequenas Feras",
+      "category": "subrace",
+      "subraceId": "forest-gnome",
+      "description": "Você pode comunicar ideias simples a feras Pequenas ou menores por meio de sons e gestos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rock-gnome-artificers-lore",
+      "name": "Conhecimento de Artífice",
+      "category": "subrace",
+      "subraceId": "rock-gnome",
+      "description": "Ao fazer testes de História relacionados a itens mágicos, objetos alquímicos ou dispositivos tecnológicos, você adiciona o dobro do bônus de proficiência.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rock-gnome-tinker",
+      "name": "Engenhoqueiro",
+      "category": "subrace",
+      "subraceId": "rock-gnome",
+      "description": "Você recebe proficiência com ferramentas de funileiro e pode construir pequenos dispositivos mecânicos.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "lightfoot-naturally-stealthy",
+      "name": "Furtividade Natural",
+      "category": "subrace",
+      "subraceId": "lightfoot-halfling",
+      "description": "Você pode tentar se esconder mesmo quando estiver obscurecido apenas por uma criatura que seja pelo menos um tamanho maior que você.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "stout-resilience",
+      "name": "Resiliência Robusta",
+      "category": "subrace",
+      "subraceId": "stout-halfling",
+      "description": "Você tem vantagem em testes de resistência contra veneno e resistência a dano venenoso.",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "aasimar-radiant-soul",
+      "name": "Alma Radiante",
+      "category": "subrace",
+      "subraceId": "aasimar-protector-volo",
+      "description": "A partir do nível 3, como ação, transforma-se por 1 minuto uma vez por descanso longo. Ganha deslocamento de voo de 9 metros e, uma vez por turno, adiciona dano radiante igual ao seu nível a um ataque ou magia.",
+      "source": "Guia de Volo para Monstros (2016)"
+    },
+    {
+      "id": "aasimar-radiant-consumption",
+      "name": "Consumo Radiante",
+      "category": "subrace",
+      "subraceId": "aasimar-scourge-volo",
+      "description": "A partir do nível 3, como ação, emana energia radiante por 1 minuto uma vez por descanso longo. Você ilumina a área, causa dano radiante a criaturas próximas ao fim de seus turnos e sofre dano radiante também.",
+      "source": "Guia de Volo para Monstros (2016)"
+    },
+    {
+      "id": "aasimar-necrotic-shroud",
+      "name": "Manto Necrótico",
+      "category": "subrace",
+      "subraceId": "aasimar-fallen-volo",
+      "description": "A partir do nível 3, como ação, libera energia necrótica por 1 minuto uma vez por descanso longo. Criaturas próximas podem ficar amedrontadas e seus ataques ou magias causam dano necrótico adicional uma vez por turno.",
+      "source": "Guia de Volo para Monstros (2016)"
     }
   ],
   "entryFields": {
