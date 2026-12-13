@@ -29,7 +29,8 @@ export function isArmorProficient(classEntry, item) {
 
 export function isArmorAllowedForClass(classEntry, item) {
   if (!isArmorProficient(classEntry, item)) return false;
-  if (classEntry?.id === "druid" && item.material === "metal") return false;
+  // A restrição tradicional do Druida também se aplica a escudos metálicos.
+  if (classEntry?.id === "druid" && ["armor", "shield"].includes(item.category) && item.material === "metal") return false;
   return true;
 }
 
