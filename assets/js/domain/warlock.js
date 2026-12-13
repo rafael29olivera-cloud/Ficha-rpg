@@ -37,11 +37,12 @@ export function isWarlockInvocationEligible(invocation, context = {}) {
 
   if (level < Number(prerequisites.minWarlockLevel || invocation.minWarlockLevel || 2)) return false;
   if (prerequisites.pactBoon && prerequisites.pactBoon !== pactBoon) return false;
-  if ((prerequisites.requiresSpellIds || []).some((id) => !spellIds.has(id))) return false;
-  if ((prerequisites.requiresInvocationIds || []).some((id) => !knownIds.has(id))) return false;
+  const requiredSpellIds = prerequisites.requiresSpellIds || invocation.requiresSpellIds || [];
+  if (requiredSpellIds.some((id) => !spellIds.has(id))) return false;
+  if ((prerequisites.requiresInvocationIds || invocation.requiresInvocationIds || []).some((id) => !knownIds.has(id))) return false;
 
-  const spellAlternatives = prerequisites.requiresAnySpellIds || [];
-  const subclassAlternatives = prerequisites.requiresSubclassIds || [];
+  const spellAlternatives = prerequisites.requiresAnySpellIds || invocation.requiresAnySpellIds || [];
+  const subclassAlternatives = prerequisites.requiresSubclassIds || invocation.requiresSubclassIds || [];
   if (spellAlternatives.length || subclassAlternatives.length) {
     const hasSpellAlternative = spellAlternatives.some((id) => spellIds.has(id));
     const hasSubclassAlternative = subclassAlternatives.some((id) => subclassIds.has(id));
