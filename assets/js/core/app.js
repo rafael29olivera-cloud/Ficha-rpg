@@ -1076,7 +1076,7 @@ export async function startApp() {
       for (const item of choice.options || []) {
         const option = document.createElement("option");
         option.value = item.id;
-        option.textContent = item.name + " · " + formatGold(item.priceGp);
+        option.textContent = item.name;
         select.append(option);
       }
       select.value = saved.featureChoices?.[choice.id] || "";
@@ -3324,7 +3324,7 @@ export async function startApp() {
       for (const item of items) {
         const option = document.createElement("option");
         option.value = item.id;
-        option.textContent = item.name + " · CA " +
+        option.textContent = item.name + " · " + formatGold(item.priceGp) + " · CA " +
           (item.dexterityCap === 0 ? item.acBase : item.acBase + " + DES" + (Number.isFinite(item.dexterityCap) ? " (máx. +" + item.dexterityCap + ")" : ""));
         select.append(option);
       }
