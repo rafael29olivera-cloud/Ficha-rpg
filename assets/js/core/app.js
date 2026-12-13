@@ -102,6 +102,9 @@ export async function startApp() {
     attackRoll: document.querySelector("#game-attack-roll"),
     damageRoll: document.querySelector("#game-damage-roll"),
     attackResult: document.querySelector("#game-attack-result"),
+    healingAmount: document.querySelector("#game-healing-amount"),
+    applyHealing: document.querySelector("#game-apply-healing"),
+    healingResult: document.querySelector("#game-healing-result"),
     damageTaken: document.querySelector("#game-damage-taken"),
     damageType: document.querySelector("#game-damage-type"),
     applyDamage: document.querySelector("#game-apply-damage"),
@@ -2207,6 +2210,28 @@ export async function startApp() {
     }
   }
 
+  function applyHealingToActiveCharacter() {
+    const character = findCharacter(selectedCharacterId);
+    if (!character) return;
+    const amount = Number(game.healingAmount.value);
+    if (!Number.isInteger(amount) || amount < 0 || amount > 9999) {
+      game.healingResult.textContent = "Informe uma quantidade de cura válida.";
+      game.healingResult.className = "result-line error";
+      return;
+    }
+    try {
+      const updated = applyHealingToCharacter(character, amount);
+      const actual = updated.currentHp - Number(character.currentHp || 0);
+      if (persistCharacter(updated)) {
+        game.healingResult.textContent = "Cura aplicada: " + actual + " PV recuperados. Total: " + updated.currentHp + "/" + updated.maxHp + " PV.";
+        game.healingResult.className = "result-line";
+      }
+    } catch (error) {
+      game.healingResult.textContent = error.message || "Não foi possível aplicar a cura.";
+      game.healingResult.className = "result-line error";
+    }
+  }
+
   function rollDeathSave() {
     const character = findCharacter(selectedCharacterId);
     if (!character || Number(character.currentHp) !== 0 || character.deathSaves?.dead) return;
@@ -2337,6 +2362,7 @@ export async function startApp() {
   game.attackRoll.addEventListener("click", performWeaponAttack);
   game.damageRoll.addEventListener("click", rollLastAttackDamage);
   game.applyDamage.addEventListener("click", applyDamageToActiveCharacter);
+  game.applyHealing.addEventListener("click", applyHealingToActiveCharacter);
   game.endConcentration.addEventListener("click", () => updateActiveCharacter((character) => ({ ...character, concentration: null }), "Concentração encerrada."));
   game.deathSave.addEventListener("click", rollDeathSave);
   game.select.addEventListener("change", () => {
