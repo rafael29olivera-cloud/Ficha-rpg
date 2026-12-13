@@ -4,7 +4,7 @@ const VALID_HIT_DICE = new Set([6, 8, 10, 12]);
 const SHORT_REST_RECOVERY = new Set(["short", "short-rest", "short-or-long-rest"]);
 const LONG_REST_RECOVERY = new Set([
   "long", "long-rest", "short", "short-rest", "short-or-long-rest",
-  "long-rest-or-spell-slot", "long-rest-or-repair", "long-rest-or-dm-trigger"
+  "short-rest-once-per-long-rest", "long-rest-or-spell-slot", "long-rest-or-repair", "long-rest-or-dm-trigger"
 ]);
 
 export function getHitDiceState(character) {
@@ -82,6 +82,9 @@ export function buildResourceState(character, definitions = [], previousState = 
         resource.recovery === "spell-slots") continue;
     const maximum = resolveResourceMaximum(resource, character);
     if (maximum === null || maximum <= 0) continue;
+    const effectiveRecovery = resource.recoveryChangesAt && level >= resource.recoveryChangesAt.level
+      ? resource.recoveryChangesAt.recovery
+      : resource.recovery;
     const previous = previousState[key];
     const spent = Math.min(maximum, Math.max(0, Number(previous?.spent || 0)));
     next[key] = {
@@ -91,7 +94,7 @@ export function buildResourceState(character, definitions = [], previousState = 
       maximum,
       spent,
       remaining: Math.max(0, maximum - spent),
-      recovery: resource.recovery,
+      recovery: effectiveRecovery,
       unit: resource.unit || definition.unit || "uso(s)",
       owner: definition.owner || "",
       notes: resource.notes || "",
@@ -135,7 +138,7 @@ export function completeShortRest(character) {
 
 export function completeLongRest(character, now = Date.now()) {
   const currentHp = Number.isInteger(character.currentHp) ? character.currentHp : 0;
-  if (currentHp < 1) throw new Error("O personagem precisa ter pelo menos 1 ponto de vida no início do descanso longo.");
+  if (character.deathSaves?.dead) throw new Error("Um personagem morto não recebe os benefícios de um descanso longo.");
   const lastRest = character.lastLongRestAt ? Date.parse(character.lastLongRestAt) : NaN;
   if (Number.isFinite(lastRest) && now - lastRest < 24 * 60 * 60 * 1000) {
     throw new Error("O personagem já recebeu os benefícios de um descanso longo nas últimas 24 horas.");
