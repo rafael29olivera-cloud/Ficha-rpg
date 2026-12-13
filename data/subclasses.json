@@ -317,14 +317,41 @@
           ]
         }
       ],
-      "resourcePools": [
+      "alwaysPreparedSpells": [
         {
-          "id": "knowledge-channel-options",
-          "name": "Conhecimento das Eras e Ler Pensamentos",
-          "availableAt": 2,
-          "maximum": "Usos de Canalizar Divindade do Clérigo",
-          "recovery": "shared:channel-divinity",
-          "cost": "Cada ativação consome um uso de Canalizar Divindade."
+          "level": 1,
+          "spellIds": [
+            "command",
+            "identify"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "augury",
+            "suggestion"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "nondetection",
+            "speak-with-dead"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "arcane-eye",
+            "confusion"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "legend-lore",
+            "scrying"
+          ]
         }
       ]
     },
