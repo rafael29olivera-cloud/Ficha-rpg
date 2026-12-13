@@ -208,7 +208,9 @@
         "arremesso"
       ],
       "weaponFamily": "dagger",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee",
+      "range": "6/18 m"
     },
     {
       "id": "shortsword",
@@ -226,7 +228,8 @@
         "leve"
       ],
       "weaponFamily": "sword",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "longsword",
@@ -244,7 +247,8 @@
       ],
       "versatileDamage": "1d10",
       "weaponFamily": "sword",
-      "handedness": "versatile"
+      "handedness": "versatile",
+      "attackType": "melee"
     },
     {
       "id": "rapier",
@@ -261,7 +265,8 @@
         "acuidade"
       ],
       "weaponFamily": "sword",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "mace",
@@ -276,7 +281,8 @@
       "damageType": "contundente",
       "properties": [],
       "weaponFamily": "bludgeon",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "warhammer",
@@ -294,7 +300,8 @@
       ],
       "versatileDamage": "1d10",
       "weaponFamily": "bludgeon",
-      "handedness": "versatile"
+      "handedness": "versatile",
+      "attackType": "melee"
     },
     {
       "id": "quarterstaff",
@@ -312,7 +319,8 @@
       ],
       "versatileDamage": "1d8",
       "weaponFamily": "staff",
-      "handedness": "versatile"
+      "handedness": "versatile",
+      "attackType": "melee"
     },
     {
       "id": "greataxe",
@@ -331,7 +339,8 @@
         "duas mãos"
       ],
       "weaponFamily": "axe",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "melee"
     },
     {
       "id": "handaxe",
@@ -349,7 +358,9 @@
         "arremesso"
       ],
       "weaponFamily": "axe",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee",
+      "range": "6/18 m"
     },
     {
       "id": "javelin",
@@ -366,7 +377,9 @@
         "arremesso"
       ],
       "weaponFamily": "spear",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee",
+      "range": "9/36 m"
     },
     {
       "id": "shortbow",
@@ -384,7 +397,9 @@
         "duas mãos"
       ],
       "weaponFamily": "bow",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "ranged",
+      "range": "24/96 m"
     },
     {
       "id": "longbow",
@@ -403,7 +418,9 @@
         "duas mãos"
       ],
       "weaponFamily": "bow",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "ranged",
+      "range": "45/180 m"
     },
     {
       "id": "light-crossbow",
@@ -422,7 +439,9 @@
         "duas mãos"
       ],
       "weaponFamily": "crossbow",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "ranged",
+      "range": "24/96 m"
     },
     {
       "id": "crossbow-bolts-20",
@@ -742,7 +761,8 @@
       "properties": [],
       "weaponFamily": "staff",
       "handedness": "one-handed",
-      "versatileDamage": "1d8"
+      "versatileDamage": "1d8",
+      "attackType": "melee"
     },
     {
       "id": "hunting-trap",
@@ -784,7 +804,8 @@
       "damageType": "perfurante",
       "properties": [],
       "weaponFamily": "dagger",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "letter-introduction",
@@ -1210,7 +1231,8 @@
       "damageType": "contundente",
       "properties": [],
       "weaponFamily": "bludgeon",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "sword-plus-one",
@@ -1390,7 +1412,9 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "thrown",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "ranged",
+      "range": "6/18 m"
     },
     {
       "id": "sickle",
@@ -1407,7 +1431,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "other",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "spear",
@@ -1426,7 +1451,9 @@
       "source": "D&D 5e 2014",
       "versatileDamage": "1d8",
       "weaponFamily": "spear",
-      "handedness": "versatile"
+      "handedness": "versatile",
+      "attackType": "melee",
+      "range": "6/18 m"
     },
     {
       "id": "light-hammer",
@@ -1444,7 +1471,9 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "bludgeon",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee",
+      "range": "6/18 m"
     },
     {
       "id": "greatclub",
@@ -1461,7 +1490,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "bludgeon",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "melee"
     },
     {
       "id": "sling",
@@ -1478,7 +1508,9 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "bow",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "ranged",
+      "range": "9/36 m"
     },
     {
       "id": "hand-crossbow",
@@ -1497,7 +1529,9 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "crossbow",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "ranged",
+      "range": "9/36 m"
     },
     {
       "id": "scimitar",
@@ -1515,7 +1549,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "sword",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "battleaxe",
@@ -1533,7 +1568,8 @@
       "source": "D&D 5e 2014",
       "versatileDamage": "1d10",
       "weaponFamily": "axe",
-      "handedness": "versatile"
+      "handedness": "versatile",
+      "attackType": "melee"
     },
     {
       "id": "flail",
@@ -1548,7 +1584,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "bludgeon",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "glaive",
@@ -1568,7 +1605,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "polearm",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "melee"
     },
     {
       "id": "greatsword",
@@ -1587,7 +1625,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "sword",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "melee"
     },
     {
       "id": "halberd",
@@ -1607,7 +1646,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "polearm",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "melee"
     },
     {
       "id": "lance",
@@ -1625,7 +1665,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "spear",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "maul",
@@ -1644,7 +1685,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "bludgeon",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "melee"
     },
     {
       "id": "morningstar",
@@ -1659,7 +1701,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "bludgeon",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "pike",
@@ -1679,7 +1722,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "polearm",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "melee"
     },
     {
       "id": "trident",
@@ -1698,7 +1742,9 @@
       "source": "D&D 5e 2014",
       "versatileDamage": "1d8",
       "weaponFamily": "spear",
-      "handedness": "versatile"
+      "handedness": "versatile",
+      "attackType": "melee",
+      "range": "6/18 m"
     },
     {
       "id": "war-pick",
@@ -1713,7 +1759,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "handedness": "one-handed",
-      "weaponFamily": "other"
+      "weaponFamily": "other",
+      "attackType": "melee"
     },
     {
       "id": "whip",
@@ -1731,7 +1778,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "weaponFamily": "polearm",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "melee"
     },
     {
       "id": "entertainers-pack",
@@ -1836,7 +1884,8 @@
         "recarga"
       ],
       "weaponFamily": "other",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "ranged"
     },
     {
       "id": "heavy-crossbow",
@@ -1858,7 +1907,8 @@
         "duas mãos"
       ],
       "weaponFamily": "crossbow",
-      "handedness": "two-handed"
+      "handedness": "two-handed",
+      "attackType": "ranged"
     },
     {
       "id": "net",
@@ -1877,7 +1927,8 @@
         "arremesso"
       ],
       "weaponFamily": "thrown",
-      "handedness": "one-handed"
+      "handedness": "one-handed",
+      "attackType": "ranged"
     },
     {
       "id": "acid-vial",
