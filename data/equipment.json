@@ -2769,6 +2769,34 @@
       "source": "Player's Handbook 2014",
       "focusType": "holy",
       "description": "Símbolo sagrado para foco de conjuração de clérigo ou paladino."
+    },
+    {
+      "id": "abacus",
+      "name": "Ábaco",
+      "category": "tool",
+      "weight": 2,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Instrumento de cálculo para contar e registrar valores."
+    },
+    {
+      "id": "paper-sheet",
+      "name": "Uma folha de papel",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0.02,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "parchment-sheet",
+      "name": "Uma folha de pergaminho",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0.01,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014"
     }
   ]
 }
