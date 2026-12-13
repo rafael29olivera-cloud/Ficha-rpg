@@ -1961,3 +1961,32 @@ test("Marés do Caos tem um único contador e pode ser restaurada quando o Mestr
   assert.match(app,/Restaurar após Surto pedido pelo Mestre/);
   assert.match(app,/O Mestre solicitou um Surto de Magia Selvagem\. Marés do Caos foi recuperada\./);
 });
+
+
+test("loja identifica categorias com emojis e mostra propriedades e empunhadura das armas", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  for (const id of ["shield","armor","weapon","consumable","magic-item"]) {
+    assert.match(html,new RegExp('value="' + id + '">'));
+  }
+  assert.match(app,/function getEquipmentEmoji/);
+  assert.match(app,/function getWeaponHandling/);
+  assert.match(app,/Exige duas mãos para atacar/);
+  assert.match(app,/Duas mãos: /);
+  const longsword = catalog.entries.find(item => item.id === "longsword");
+  const greatsword = catalog.entries.find(item => item.id === "greatsword");
+  assert.equal(longsword.damage,"1d8");
+  assert.equal(longsword.versatileDamage,"1d10");
+  assert.ok(greatsword.properties.includes("duas mãos"));
+  assert.ok(catalog.entries.find(item => item.id === "mana-potion"));
+});
+
+test("Poção de Mana fica identificada como item personalizado sem inventar regra oficial", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const mana = catalog.entries.find(item => item.id === "mana-potion");
+  assert.equal(mana.category,"consumable");
+  assert.equal(mana.priceGp,0);
+  assert.equal(mana.consumableEffect,"mana");
+  assert.match(mana.description,/definidos pelo Mestre/);
+});
