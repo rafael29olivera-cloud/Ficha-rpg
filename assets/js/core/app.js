@@ -691,10 +691,11 @@ export async function startApp() {
       const description = document.createElement("p");
       description.textContent = feature.description || "Característica racial cadastrada.";
       card.append(title, description);
-      if (feature.resource) {
+      const racialResources = [...(feature.resources || []), ...(feature.resource ? [feature.resource] : [])];
+      for (const resource of racialResources) {
         const resourceDetails = document.createElement("small");
-        const resource = feature.resource;
         resourceDetails.textContent = [
+          resource.name || "Recurso racial",
           getResourceMaximum(resource, level),
           getResourceRecovery(resource, level),
           resource.activation || "",
@@ -1665,11 +1666,12 @@ export async function startApp() {
           : (choice.label || "Escolha") + ": não selecionada";
         card.append(line);
       }
-      if (feature.resource) {
-        const resource = feature.resource;
+      const racialResources = [...(feature.resources || []), ...(feature.resource ? [feature.resource] : [])];
+      for (const resource of racialResources) {
         const status = document.createElement("p");
         status.className = "resource-rule-note";
         status.textContent = [
+          resource.name || "Recurso racial",
           getResourceMaximum(resource, Number(character.level)),
           getResourceRecovery(resource, Number(character.level)),
           resource.activation || "",
