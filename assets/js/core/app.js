@@ -14,6 +14,7 @@ import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js"
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../domain/warlock.js";
 
 const CLASS_PRESENTATION = {
   barbarian: { emoji: "🪓", description: "Entra em fúria para resistir a golpes e desferir ataques poderosos." },
@@ -1179,6 +1180,9 @@ export async function startApp() {
         const current = advancementChoices[unlockedLevel] || {};
         advancementChoices[unlockedLevel] = { ...current, featureChoices: { ...(current.featureChoices || {}), [choice.id]: select.value } };
         updateDescription();
+        if (characterClass?.id === "warlock" && choice.id === "warlock-pact-boon") {
+          renderClassFeatureChoices(characterClass, Number(levelInput.value) || level);
+        }
       });
       field.append(label, select);
       card.append(title, field, description);
@@ -1231,6 +1235,126 @@ export async function startApp() {
         card.append(title, detail, field, selectedDetail);
         updateSelectedDetail();
         classFeatureChoiceList.append(card);
+      }
+    }
+
+    if (characterClass?.id === "warlock") {
+      const milestones = getWarlockInvocationMilestones(characterClass, level);
+      const invocationCatalog = catalogs.features.filter((entry) => entry.featureType === "warlock-invocation");
+      const pactBoon = Number(level) >= 3
+        ? (advancementChoices[3]?.featureChoices?.["warlock-pact-boon"] || "")
+        : "";
+      const selectedSpellIds = [
+        ...(spellSelectionDraft.cantripIds || []),
+        ...(spellSelectionDraft.knownSpellIds || []),
+        ...(spellSelectionDraft.preparedSpellIds || []),
+        ...(spellSelectionDraft.spellbookSpellIds || [])
+      ];
+      const subclassIds = subclassSelect.value ? [subclassSelect.value] : [];
+      for (const milestone of milestones) {
+        const unlockedLevel = milestone.unlockedAtLevel;
+        const card = document.createElement("article");
+        card.className = "feature-choice-card warlock-invocation-card";
+        const saved = advancementChoices[unlockedLevel] || {};
+        const savedIds = Array.isArray(saved.invocationIds) ? [...saved.invocationIds] : [];
+        const priorIds = getKnownWarlockInvocationIds(advancementChoices, unlockedLevel);
+        const title = document.createElement("h4");
+        title.textContent = "Nível " + unlockedLevel + " · Invocações Místicas";
+        const note = document.createElement("p");
+        note.className = "field-hint";
+        note.textContent = "Escolha " + milestone.count + " invocação(ões) nova(s). Os pré-requisitos de nível, magia e Dádiva do Pacto são verificados automaticamente.";
+        card.append(title, note);
+        const selects = [];
+        const details = [];
+        const updateDetail = (index) => {
+          const selected = invocationCatalog.find((entry) => entry.id === selects[index]?.value);
+          details[index].textContent = selected
+            ? selected.description + (selected.source ? " · " + selected.source : "") +
+              (selected.activationType === "active" ? " · Ativa" : " · Passiva") +
+              (selected.actionType ? " · " + selected.actionType : "")
+            : "Selecione uma invocação disponível para ver o que ela faz e como funciona.";
+        };
+        const refreshOptions = () => {
+          const currentPicks = selects.map((select) => select.value).filter(Boolean);
+          selects.forEach((select, index) => {
+            const current = select.value;
+            const otherPicks = currentPicks.filter((id, position) => position !== index);
+            const known = [...priorIds, ...otherPicks];
+            const eligible = invocationCatalog
+              .filter((invocation) => isWarlockInvocationEligible(invocation, {
+                warlockLevel: unlockedLevel,
+                pactBoon: unlockedLevel >= 3 ? pactBoon : "",
+                selectedSpellIds,
+                subclassIds,
+                knownInvocationIds: known
+              }))
+              .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+            select.replaceChildren();
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = "Selecione uma invocação";
+            select.append(placeholder);
+            for (const invocation of eligible) {
+              const option = document.createElement("option");
+              option.value = invocation.id;
+              option.textContent = invocation.name + (invocation.source ? " · " + invocation.source : "");
+              select.append(option);
+            }
+            if (current && !eligible.some((entry) => entry.id === current)) {
+              const stored = invocationCatalog.find((entry) => entry.id === current);
+              if (stored) {
+                const option = document.createElement("option");
+                option.value = current;
+                option.textContent = stored.name + " · pré-requisito não atendido";
+                option.disabled = true;
+                select.append(option);
+              }
+            }
+            select.value = current && [...select.options].some((option) => option.value === current) ? current : "";
+          });
+          selects.forEach((_, index) => updateDetail(index));
+          const picked = selects.filter((select) => select.value).length;
+          note.textContent = "Escolha " + milestone.count + " invocação(ões) nova(s) · " + picked + "/" + milestone.count +
+            " selecionada(s). Requisitos de nível, magia conhecida e Dádiva do Pacto são verificados automaticamente.";
+        };
+        for (let index = 0; index < Number(milestone.count || 0); index++) {
+          const field = document.createElement("div");
+          field.className = "field warlock-invocation-slot";
+          const label = document.createElement("label");
+          label.textContent = "Invocação " + (index + 1);
+          const select = document.createElement("select");
+          select.required = true;
+          const detail = document.createElement("p");
+          detail.className = "field-hint";
+          selects.push(select);
+          details.push(detail);
+          select.addEventListener("change", () => {
+            const picks = selects.map((value) => value.value).filter(Boolean);
+            const unique = new Set(picks);
+            if (unique.size !== picks.length) {
+              select.value = "";
+              note.textContent = "Cada invocação só pode ser escolhida uma vez. Selecione outra opção.";
+              refreshOptions();
+              return;
+            }
+            const current = advancementChoices[unlockedLevel] || {};
+            advancementChoices[unlockedLevel] = {
+              ...current,
+              invocationIds: selects.map((value) => value.value).filter(Boolean)
+            };
+            refreshOptions();
+          });
+          field.append(label, select, detail);
+          card.append(field);
+        }
+        classFeatureChoiceList.append(card);
+        refreshOptions();
+        if (savedIds.length && savedIds.every((id) => invocationCatalog.some((entry) => entry.id === id))) {
+          selects.forEach((select, index) => {
+            select.value = savedIds[index] || "";
+          });
+          refreshOptions();
+        }
       }
     }
   }
@@ -2989,9 +3113,14 @@ export async function startApp() {
     const characterClass = getSelectedCharacterClass(character);
     const subclass = getSelectedCharacterSubclass(character);
     const level = Number(character.level || 1);
+    const selectedInvocationIds = character.invocationIds || getKnownWarlockInvocationIds(character.advancementChoices || {});
+    const selectedInvocations = catalogs.features.filter((entry) =>
+      entry.featureType === "warlock-invocation" && selectedInvocationIds.includes(entry.id)
+    );
     const features = [
       ...getUnlockedFeatures(characterClass, level, catalogs.features),
-      ...getUnlockedSubclassFeatures(subclass, level, catalogs.features)
+      ...getUnlockedSubclassFeatures(subclass, level, catalogs.features),
+      ...selectedInvocations
     ].sort((a, b) => (a.level || 1) - (b.level || 1) || a.name.localeCompare(b.name, "pt-BR"));
     if (!features.length) {
       const empty = document.createElement("p");
@@ -4513,6 +4642,20 @@ updateActiveCharacter((active) => ({
     const incompleteClassChoice = getAvailableClassChoices(characterClass, level).find((choice) =>
       choice.type === "feature-choice" && choice.required !== false && !advancementChoices[choice.unlockedAtLevel]?.featureChoices?.[choice.id]
     );
+    const invocationCatalog = catalogs.features.filter((entry) => entry.featureType === "warlock-invocation");
+    const invocationValidation = characterClass?.id === "warlock"
+      ? validateWarlockInvocationSelections(characterClass, level, advancementChoices, invocationCatalog, {
+          pactBoon: advancementChoices[3]?.featureChoices?.["warlock-pact-boon"] || "",
+          selectedSpellIds: [
+            ...(spellSelectionDraft.cantripIds || []),
+            ...(spellSelectionDraft.knownSpellIds || []),
+            ...(spellSelectionDraft.preparedSpellIds || []),
+            ...(spellSelectionDraft.spellbookSpellIds || [])
+          ],
+          subclassIds: selectedSubclass?.id ? [selectedSubclass.id] : []
+        })
+      : { valid: true, errors: [] };
+    const incompleteInvocationChoice = invocationValidation.valid ? null : invocationValidation.errors[0];
     const incompleteSubclassFeatureChoice = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features)
       .flatMap((feature) => (feature.choices || []).map((choice) => ({ feature, choice })))
       .find(({ feature, choice }) => (choice.availableFromLevel || choice.level || feature.level || 1) <= level && choice.required !== false && !subclassFeatureChoices[feature.id + ":" + choice.id]);
@@ -4625,6 +4768,17 @@ updateActiveCharacter((active) => ({
     if (incompleteClassChoice) {
       setEditorStep("class", false);
       feedback.textContent = `Escolha uma opção para ${incompleteClassChoice.name} (nível ${incompleteClassChoice.unlockedAtLevel}).`;
+      feedback.className = "feedback error";
+      classFeatureChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteInvocationChoice) {
+      setEditorStep("class", false);
+      feedback.textContent = incompleteInvocationChoice.type === "count"
+        ? "No nível " + incompleteInvocationChoice.level + ", escolha exatamente " + incompleteInvocationChoice.expected + " invocação(ões) mística(s) do Bruxo."
+        : incompleteInvocationChoice.type === "duplicate"
+          ? "A mesma Invocação Mística não pode ser escolhida duas vezes."
+          : "Uma Invocação Mística selecionada não atende aos pré-requisitos de nível, magia conhecida ou Dádiva do Pacto.";
       feedback.className = "feedback error";
       classFeatureChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
@@ -4755,6 +4909,7 @@ updateActiveCharacter((active) => ({
       raceFeatureChoices: { ...raceFeatureChoices },
       racialSpellIds: getSelectedRacialSpellIds(),
       racialSpellcastingAbility: getSelectedRacialSpellcastingAbility(),
+      invocationIds: getKnownWarlockInvocationIds(advancementChoices),
       subclassFeatureChoices: { ...subclassFeatureChoices },
       backgroundId: background?.id || "",
       backgroundName: background?.name || "",
