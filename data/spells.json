@@ -298,7 +298,8 @@
       "materialComponent": "A tiny bell and a piece of fine silver wire.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "alter-self",
@@ -432,7 +433,8 @@
       "materialComponent": "A morsel of food.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "animal-shapes",
@@ -1011,7 +1013,8 @@
       "materialComponent": "Specially marked sticks, bones, or similar tokens worth at least 25gp.",
       "materialCostGp": 25,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "awaken",
@@ -2184,7 +2187,7 @@
         "lore"
       ],
       "castingTime": "10 minutos",
-      "range": "1 mile",
+      "range": "1,6 km",
       "components": [
         "V",
         "S",
@@ -2459,7 +2462,8 @@
       "materialComponent": "Incense and a vial of holy or unholy water.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "commune-with-nature",
@@ -2504,7 +2508,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "comprehend-languages",
@@ -2553,7 +2558,8 @@
       "materialComponent": "A pinch of soot and salt.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "compulsion",
@@ -3009,7 +3015,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "contagion",
@@ -3968,7 +3975,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "detect-poison-and-disease",
@@ -4020,7 +4028,8 @@
       "materialComponent": "A yew leaf.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "detect-thoughts",
@@ -4368,7 +4377,8 @@
       "materialComponent": "Incense and a sacrificial offering appropriate to your religion, together worth at least 25gp, which the spell consumes.",
       "materialCostGp": 25,
       "materialConsumed": true,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "divine-favor",
@@ -5517,7 +5527,8 @@
       "materialComponent": "10gp worth of charcoal, incense, and herbs that must be consumed by fire in a brass brazier.",
       "materialCostGp": null,
       "materialConsumed": true,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "find-steed",
@@ -6292,7 +6303,8 @@
       "materialComponent": "A drop of mercury.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "fly",
@@ -6431,7 +6443,8 @@
       "materialComponent": "A sprinkling of holy water, rare incense, and powdered ruby worth at least 1,000 gp.",
       "materialCostGp": 1000,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "forcecage",
@@ -6809,7 +6822,8 @@
       "materialComponent": "A pinch of salt and one copper piece placed on each of the corpse's eyes, which must remain there for the duration.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "giant-insect",
@@ -8370,7 +8384,8 @@
       "materialComponent": "A pearl worth at least 100gp and an owl feather.",
       "materialCostGp": 100,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "illusory-script",
@@ -8417,7 +8432,8 @@
       "materialComponent": "A lead-based ink worth at least 10gp, which this spell consumes.",
       "materialCostGp": 10,
       "materialConsumed": true,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "imprisonment",
@@ -8714,7 +8730,8 @@
       "materialComponent": "A sapphire worth 1,000 gp.",
       "materialCostGp": 1000,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "invisibility",
@@ -9196,7 +9213,8 @@
       "materialComponent": "A bit of fur from a bloodhound.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "locate-creature",
@@ -9641,7 +9659,8 @@
       "materialComponent": "A honeycomb and jade dust of at least 10 inches, the spell consumes.",
       "materialCostGp": null,
       "materialConsumed": true,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "magic-weapon",
@@ -10062,7 +10081,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "mending",
@@ -10169,7 +10189,7 @@
       ],
       "subclasses": [],
       "castingTime": "1 ação",
-      "range": "1 mile",
+      "range": "1,6 km",
       "components": [
         "V",
         "S"
@@ -10885,7 +10905,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "planar-ally",
@@ -11629,7 +11650,7 @@
       ],
       "subclasses": [],
       "castingTime": "1 ação",
-      "range": "500 miles",
+      "range": "805 km",
       "components": [
         "V",
         "S",
@@ -11842,7 +11863,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "raise-dead",
@@ -13198,7 +13220,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "silent-image",
@@ -13259,7 +13282,7 @@
         "wizard"
       ],
       "subclasses": [],
-      "castingTime": "12 hours",
+      "castingTime": "12 horas",
       "range": "Toque",
       "components": [
         "V",
@@ -13538,7 +13561,10 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "ritualAccessSubclasses": [
+        "totem-warrior"
+      ]
     },
     {
       "id": "speak-with-dead",
@@ -14349,7 +14375,8 @@
       "materialComponent": "Pieces of eggshell from two different kinds of creatures",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "teleport",
@@ -14651,7 +14678,8 @@
       "materialComponent": "A small crystal bead.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "tongues",
@@ -14933,7 +14961,7 @@
       "components": [
         "S"
       ],
-      "duration": "Até 1 round",
+      "duration": "Até 1 rodada",
       "concentration": true,
       "ritual": false,
       "attackType": null,
@@ -15002,7 +15030,8 @@
       "materialComponent": "A piece of string and a bit of wood.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "vampiric-touch",
@@ -15519,7 +15548,8 @@
       "materialComponent": "A short piece of reed or straw.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "water-walk",
@@ -15569,7 +15599,8 @@
       "materialComponent": "A piece of cork.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "ritualAccessSubclasses": []
     },
     {
       "id": "web",
@@ -15906,7 +15937,8 @@
     "Magias concedidas por subclasses são marcadas no campo subclasses. Magias adicionais de Artífice e suplementos fora do SRD ficam para lotes posteriores.",
     "Nomes foram traduzidos para português quando há uma forma localizada cadastrada; onde não há tradução no catálogo, o nome original é mantido e marcado como não localizado.",
     "O SRD 5.1 contém listas para Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago. A lista do Artífice e magias de suplementos (por exemplo, Xanathar e Tasha) será adicionada separadamente com a fonte identificada.",
-    "Componentes materiais foram detalhados com descrição de referência, valor em PO quando indicado e indicação se o componente é consumido. A descrição material original pode permanecer em inglês quando não há tradução revisada."
+    "Componentes materiais foram detalhados com descrição de referência, valor em PO quando indicado e indicação se o componente é consumido. A descrição material original pode permanecer em inglês quando não há tradução revisada.",
+    "Tempo de conjuração, alcance e duração foram normalizados para português e unidades métricas no catálogo; componentes materiais permanecem com a nota de referência da fonte quando não há tradução revisada."
   ],
   "license": "SRD 5.1 — Creative Commons Attribution 4.0 International (CC-BY-4.0)"
 }
