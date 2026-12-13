@@ -1662,7 +1662,7 @@ test("Bruxo recebe Invocações Místicas em quantidade correta nos níveis 2, 5
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
   const warlock = classes.entries.find((entry) => entry.id === "warlock");
   const invocations = features.entries.filter((entry) => entry.featureType === "warlock-invocation");
-  assert.equal(invocations.length, 53);
+  assert.equal(invocations.length, 54);
   assert.deepEqual(
     getWarlockInvocationMilestones(warlock, 20).map((entry) => [entry.unlockedAtLevel, entry.count]),
     [[2,2],[5,1],[7,1],[9,1],[12,1],[15,1],[18,1]]
@@ -1695,6 +1695,12 @@ test("invocações do Bruxo verificam Rajada Mística, nível e Dádiva do Pacto
   }), false);
   assert.equal(isWarlockInvocationEligible(byId("rebuke-of-the-talisman"), {
     warlockLevel:3, pactBoon:"pact-of-talisman"
+  }), true);
+  assert.equal(isWarlockInvocationEligible(byId("relentless-hex"), {
+    warlockLevel:6, selectedSpellIds:["hex"]
+  }), false);
+  assert.equal(isWarlockInvocationEligible(byId("relentless-hex"), {
+    warlockLevel:7, selectedSpellIds:["hex"]
   }), true);
   assert.equal(isWarlockInvocationEligible(byId("lifedrinker"), {
     warlockLevel:11, pactBoon:"pact-of-blade"
@@ -1753,7 +1759,7 @@ test("Invocações com recarga têm recursos vinculados ao rastreador de descans
     "bewitching-whispers","dreadful-word","ghostly-gaze","gift-of-the-depths",
     "minions-of-chaos","mire-the-mind","sculptor-of-flesh","sign-of-ill-omen",
     "thief-of-five-fates","tomb-of-levistus","tricksters-escape","undying-servitude",
-    "gift-of-the-protectors","protection-of-the-talisman","rebuke-of-the-talisman"
+    "gift-of-the-protectors","protection-of-the-talisman","bond-of-the-talisman"
   ]) {
     const invocation = invocations.find((entry) => entry.invocationId === id);
     assert.ok(invocation?.resource, "contador ausente para " + id);
@@ -1801,7 +1807,7 @@ test("loja filtra por categoria, raridade e proficiência e mostra detalhes do i
 });
 
 
-test("as 53 invocações do Bruxo têm fonte, descrição, classificação e requisitos estruturados", async () => {
+test("as 54 invocações do Bruxo têm fonte, descrição, classificação e requisitos estruturados", async () => {
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
   const invocations = features.entries.filter((entry) => entry.featureType === "warlock-invocation");
   assert.equal(invocations.length,53);
