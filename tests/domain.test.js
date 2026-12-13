@@ -1,3 +1,4 @@
+import { getRacialIncreaseTokens, resolveRacialAbilityBonuses } from "../assets/js/domain/point-buy.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
@@ -1507,4 +1508,88 @@ test("Celestial patron grants two bonus cantrips without consuming the Warlock's
   const available = getSpellsForCharacter(spells.entries, character, celestial);
   assert.ok(available.some((spell) => spell.id === "light"));
   assert.ok(available.some((spell) => spell.id === "sacred-flame"));
+});
+
+
+test("Tiefling exige uma linhagem e oferece Asmodeus, oito linhagens de Mordenkainen e três Legados de Multiverso", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const subraces = JSON.parse(await readFile(new URL("../data/subraces.json", import.meta.url), "utf8"));
+  const tiefling = races.entries.find((race) => race.id === "tiefling");
+  const lineages = subraces.entries.filter((entry) => entry.raceId === "tiefling");
+  assert.equal(tiefling.subracePolicy, "required");
+  assert.equal(lineages.length, 12);
+  for (const id of [
+    "tiefling-asmodeus","tiefling-baalzebul","tiefling-dispater","tiefling-fierna",
+    "tiefling-glasya","tiefling-levistus","tiefling-mammon","tiefling-mephistopheles",
+    "tiefling-zariel","tiefling-abyssal","tiefling-chthonic","tiefling-infernal-mpmm"
+  ]) assert.ok(lineages.some((entry) => entry.id === id), "Linhagem ausente: " + id);
+});
+
+test("linhagens de Mordenkainen substituem os bônus do Tiefling base sem duplicá-los", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const subraces = JSON.parse(await readFile(new URL("../data/subraces.json", import.meta.url), "utf8"));
+  const tiefling = races.entries.find((race) => race.id === "tiefling");
+  const baalzebul = subraces.entries.find((entry) => entry.id === "tiefling-baalzebul");
+  const tokens = getRacialIncreaseTokens(tiefling, baalzebul);
+  const result = resolveRacialAbilityBonuses(tiefling, baalzebul, "fixed", {});
+  assert.equal(tokens.length, 2);
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.bonuses, { strength:0,dexterity:0,constitution:0,intelligence:1,wisdom:0,charisma:2 });
+  assert.deepEqual(baalzebul.replacesRaceFeatureIds, ["tiefling-infernal-legacy"]);
+});
+
+test("Legados de Monsters of the Multiverse permitem escolher os aumentos +2/+1 e atributo de magia", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const subraces = JSON.parse(await readFile(new URL("../data/subraces.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const tiefling = races.entries.find((race) => race.id === "tiefling");
+  const abyssal = subraces.entries.find((entry) => entry.id === "tiefling-abyssal");
+  const tokens = getRacialIncreaseTokens(tiefling, abyssal);
+  assert.deepEqual(tokens.map((token) => token.amount), [2,1]);
+  const allocations = { [tokens[0].id]:"wisdom", [tokens[1].id]:"dexterity" };
+  const result = resolveRacialAbilityBonuses(tiefling, abyssal, "fixed", allocations);
+  assert.equal(result.valid, true);
+  assert.equal(result.bonuses.wisdom, 2);
+  assert.equal(result.bonuses.dexterity, 1);
+  assert.deepEqual(abyssal.replacesRaceFeatureIds, ["tiefling-infernal-legacy","tiefling-hellish-resistance"]);
+  const legacy = features.entries.find((entry) => entry.id === "tiefling-mpmm-abyssal");
+  assert.equal(legacy.spellcastingAbilityChoiceId, "tiefling-mpmm-spellcasting-ability");
+  assert.deepEqual(legacy.choices[0].options.map((option) => option.id), ["intelligence","wisdom","charisma"]);
+});
+
+test("magias de linhagem do Tiefling respeitam os níveis e têm usos separados por descanso longo", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const base = features.entries.find((entry) => entry.id === "tiefling-infernal-legacy");
+  const baalzebul = features.entries.find((entry) => entry.id === "tiefling-bloodline-baalzebul");
+  assert.deepEqual(base.spellGrantLevels, { thaumaturgy:1,"hellish-rebuke":3,darkness:5 });
+  assert.equal(base.resources.find((resource) => resource.spellId === "hellish-rebuke").availableAt, 3);
+  assert.equal(base.resources.find((resource) => resource.spellId === "darkness").availableAt, 5);
+  assert.equal(base.resources.every((resource) => resource.recovery === "long-rest" && resource.maximum === 1), true);
+  assert.equal(baalzebul.spellGrantLevels["ray-of-sickness"], 3);
+  assert.equal(baalzebul.spellGrantLevels["crown-of-madness"], 5);
+  for (const entry of features.entries.filter((feature) => feature.id.startsWith("tiefling-bloodline-") || feature.id.startsWith("tiefling-mpmm-"))) {
+    for (const spellId of entry.spellIds || []) assert.ok(spells.entries.some((spell) => spell.id === spellId), entry.id + " usa magia ausente: " + spellId);
+  }
+  assert.match(app, /getSelectedRacialSpellIds\(level = Number\(levelInput\.value\)/);
+  assert.match(app, /getCharacterRacialSpellResource/);
+  assert.match(app, /value = "racial-free"/);
+  assert.match(app, /spendResource\(prepared, racialGrant\.key, 1/);
+});
+
+test("o Bruxo escolhe patrono como subclasse no nível 1 e Dádiva do Pacto no nível 3", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const warlock = classes.entries.find((entry) => entry.id === "warlock");
+  const patronOptions = subclasses.entries.filter((entry) => entry.classId === "warlock");
+  const pactChoice = getAvailableClassChoices(warlock, 3).find((choice) => choice.id === "warlock-pact-boon");
+  assert.equal(warlock.subclassSelectionLevel, 1);
+  assert.equal(patronOptions.length, 9);
+  assert.equal(pactChoice.unlockedAtLevel, 3);
+  assert.deepEqual(pactChoice.options.map((option) => option.id), ["pact-of-chain","pact-of-blade","pact-of-tome","pact-of-talisman"]);
+  assert.match(app, /function renderClassFeatureChoices\(characterClass, level\)/);
+  assert.match(app, /advancementChoices\[unlockedLevel\] =/);
+  assert.match(app, /character\.advancementChoices\?\.\[choice\.unlockedAtLevel\]/);
 });
