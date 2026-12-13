@@ -427,7 +427,9 @@
           "availableAt": 1,
           "maximum": "Modificador de Sabedoria (mínimo 1)",
           "recovery": "long-rest",
-          "activation": "Reação"
+          "activation": "Reação",
+          "maximumByAbility": "wisdom",
+          "minimum": 1
         },
         {
           "id": "radiance-of-dawn",
@@ -553,7 +555,9 @@
           "availableAt": 1,
           "maximum": "Modificador de Sabedoria (mínimo 1)",
           "recovery": "long-rest",
-          "activation": "Reação"
+          "activation": "Reação",
+          "maximumByAbility": "wisdom",
+          "minimum": 1
         },
         {
           "id": "destructive-wrath",
@@ -665,7 +669,9 @@
           "availableAt": 1,
           "maximum": "Modificador de Sabedoria (mínimo 1)",
           "recovery": "long-rest",
-          "activation": "Ação bônus"
+          "activation": "Ação bônus",
+          "maximumByAbility": "wisdom",
+          "minimum": 1
         },
         {
           "id": "guided-strike",
