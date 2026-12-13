@@ -825,3 +825,36 @@ test("recursos com limite ainda não estruturado não são tratados como à vont
   assert.equal(resolveResourceMaximum({ maximum: "Soma de círculos até metade do nível de mago" }, { level: 5 }), undefined);
   assert.equal(resolveResourceMaximum({ recovery: "none", maximum: "À vontade" }, { level: 5 }), null);
 });
+
+
+test("Restauração Arcana e Natural recuperam espaços escolhidos após descanso curto e uma vez por descanso longo", () => {
+  const character = {
+    level: 5,
+    lastShortRestAt: "2026-01-02T12:00:00.000Z",
+    spellSlots: { max: { 1: 4, 2: 3, 3: 2 }, spent: { 1: 2, 2: 2, 3: 1 } }
+  };
+  const restored = restoreSpellSlots(character, [
+    { level: 1, count: 1 },
+    { level: 2, count: 1 }
+  ], 3, "arcane-recovery");
+  assert.deepEqual(restored.spellSlots.spent, { 1: 1, 2: 1, 3: 1 });
+  assert.ok(restored.recoveryActionsUsed.includes("arcane-recovery"));
+  assert.throws(() => restoreSpellSlots(restored, [{ level: 1, count: 1 }], 3, "arcane-recovery"), /já foi usada/);
+  assert.throws(() => restoreSpellSlots(character, [{ level: 3, count: 2 }], 3, "natural-recovery"), /ultrapassa o limite/);
+  assert.throws(() => restoreSpellSlots(character, [{ level: 6, count: 1 }], 3, "natural-recovery"), /não recupera espaços/);
+  assert.throws(() => restoreSpellSlots({ ...character, lastShortRestAt: null }, [{ level: 1, count: 1 }], 3, "natural-recovery"), /descanso curto/);
+});
+
+test("recursos sem máximo numérico estruturado não são tratados como ilimitados", () => {
+  assert.equal(resolveResourceMaximum({ maximum: "Soma de círculos até metade do nível de mago" }, { level: 5 }), undefined);
+  assert.equal(resolveResourceMaximum({ recovery: "none", maximum: "À vontade" }, { level: 5 }), null);
+});
+
+test("Restauração Mística tem um uso por descanso longo no nível 20", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const sorcerer = classes.entries.find((entry) => entry.id === "sorcerer");
+  const restoration = sorcerer.resourcePools.find((entry) => entry.id === "sorcerous-restoration");
+  assert.equal(restoration.maximum, 1);
+  assert.equal(restoration.recovery, "short-rest-once-per-long-rest");
+  assert.equal(restoration.availableAt, 20);
+});
