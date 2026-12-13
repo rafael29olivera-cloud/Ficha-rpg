@@ -1155,16 +1155,18 @@ export async function startApp() {
         : null;
       const sharedState = sharedDefinition ? state[sharedDefinition.key] : null;
       const current = state[key];
-      if (maximum === null) {
-        details.textContent = "À vontade · " + resourceRecoveryText(resource, level);
+      if (sharedState) {
+        details.textContent = sharedState.remaining + " / " + sharedState.maximum + " do recurso compartilhado · " + resourceRecoveryText(resource, level);
       } else if (current) {
         details.textContent = current.remaining + " / " + current.maximum + " disponíveis · " + current.spent + " gastos · " + resourceRecoveryText(resource, level);
-      } else if (sharedState) {
-        details.textContent = sharedState.remaining + " / " + sharedState.maximum + " do recurso compartilhado · " + resourceRecoveryText(resource, level);
+      } else if (maximum === null) {
+        details.textContent = "À vontade · " + resourceRecoveryText(resource, level);
+      } else if (maximum === undefined) {
+        details.textContent = "Limite variável, ainda sem contador automático · " + resourceRecoveryText(resource, level);
       } else if (resource.recovery === "spell-slots") {
         details.textContent = (resource.maximum || "Recurso vinculado") + " · " + resourceRecoveryText(resource, level);
       } else {
-        details.textContent = (maximum || "Uso variável") + " · " + resourceRecoveryText(resource, level);
+        details.textContent = maximum + " uso(s) · " + resourceRecoveryText(resource, level);
       }
       card.append(title, details);
       const noteParts = [resource.activation, resource.duration, resource.saveDC ? "CD: " + resource.saveDC : "", resource.cost, resource.effect, resource.notes].filter(Boolean);
