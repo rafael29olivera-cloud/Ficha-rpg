@@ -61,7 +61,10 @@ export function getRacialIncreaseTokens(race, subrace) {
       });
     }
     const choice = source.choiceBonuses;
-    if (choice && Number.isInteger(choice.count) && Number.isInteger(choice.amount) && Array.isArray(choice.abilities)) {
+    const hasValidAmounts = Array.isArray(choice?.amounts) &&
+      choice.amounts.length >= Number(choice.count || 0) &&
+      choice.amounts.slice(0, Number(choice.count || 0)).every(Number.isInteger);
+    if (choice && Number.isInteger(choice.count) && (Number.isInteger(choice.amount) || hasValidAmounts) && Array.isArray(choice.abilities)) {
       for (let index = 0; index < choice.count; index += 1) {
         tokens.push({
           id: `${source.id}-choice-${index + 1}`,
