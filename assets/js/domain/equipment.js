@@ -132,11 +132,12 @@ export function calculateArmorClass(character, equipment = [], classEntry = null
   const dexterity = Math.floor((Number(character?.abilityScores?.dexterity ?? 10) - 10) / 2);
   const constitution = Math.floor((Number(character?.abilityScores?.constitution ?? 10) - 10) / 2);
   const wisdom = Math.floor((Number(character?.abilityScores?.wisdom ?? 10) - 10) / 2);
-  const acMagicItems = equipped
-    .map((entry) => resolve(entry))
-    .filter((item) => item.category === "magic-item" && Number(item.acBonus || 0) > 0 &&
-      (!item.attunement || inventory.find(entry => entry.itemId === item.id)?.attuned === true))
-    .reduce((sum, item) => sum + Number(item.acBonus || 0), 0);
+  const acMagicItems = equipped.reduce((sum, entry) => {
+    const item = resolve(entry);
+    if (item.category !== "magic-item" || Number(item.acBonus || 0) <= 0) return sum;
+    if (item.attunement && !entry.attuned) return sum;
+    return sum + Number(item.acBonus || 0);
+  }, 0);
   const magicArmorBonus = Number(armor?.magicAcBonus || 0);
   let base = 10 + dexterity;
   let formula = "10 + Destreza";
@@ -240,7 +241,7 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
     priceGp: Number(item.priceGp || 0),
     equipmentSlot: item.equipmentSlot || "",
     attunementRequired: Boolean(item.attunement),
-    attuned: Boolean(item.attunement),
+    attuned: false,
     magic: Boolean(item.magic),
     description: item.description || "",
     weaponGroup: item.weaponGroup || "",
