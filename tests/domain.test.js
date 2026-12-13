@@ -126,7 +126,7 @@ test("catálogos incluem raças SRD, Volo e Monstros do Multiverso, subclasses e
   assert.equal(races.entries.length, 54);
   assert.equal(subraces.entries.length, 12);
   assert.equal(classes.entries.length, 13);
-  assert.equal(subclasses.entries.length, 44);
+  assert.equal(subclasses.entries.length, 50);
   assert.ok(races.entries.some((race) => race.source?.includes("Monstros do Multiverso")));
   assert.ok(races.entries.some((race) => race.source?.includes("Guia de Volo")));
   const raceIds = new Set(races.entries.map((race) => race.id));
@@ -470,12 +470,14 @@ test("Eladrin e Meio-elfo possuem dados das escolhas e características raciais"
   assert.equal(halfElf.skillChoices.options, "all");
 });
 
-test("Bruxo escolhe uma das três Dádivas do Pacto no nível 3", async () => {
+test("Bruxo escolhe uma das quatro Dádivas do Pacto no nível 3", async () => {
   const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
   const warlock = classes.entries.find((entry) => entry.id === "warlock");
   const levelThreeChoice = warlock.levels.find((entry) => entry.level === 3).choices.find((choice) => choice.id === "warlock-pact-boon");
   assert.equal(levelThreeChoice.required, true);
-  assert.deepEqual(levelThreeChoice.options.map((option) => option.id), ["pact-of-chain", "pact-of-blade", "pact-of-tome"]);
+  assert.deepEqual(levelThreeChoice.options.map((option) => option.id), ["pact-of-chain", "pact-of-blade", "pact-of-tome", "pact-of-talisman"]);
+  assert.equal(getAvailableClassChoices(warlock, 2).some((choice) => choice.id === "warlock-pact-boon"), false);
+  assert.equal(getAvailableClassChoices(warlock, 3).some((choice) => choice.id === "warlock-pact-boon"), true);
 });
 
 
@@ -1435,4 +1437,51 @@ test("poderes raciais ativos aparecem junto das habilidades mágicas e podem apl
   assert.match(app, /resource.id === "aasimar-healing-hands"/);
   assert.match(app, /resource.id === "healing-hands-volo"/);
   assert.match(app, /game.magicFeatureList/);
+});
+
+
+test("catálogo de Bruxo inclui os Patronos oficiais ausentes e suas fontes", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const warlocks = catalog.entries.filter((entry) => entry.classId === "warlock");
+  const names = new Set(warlocks.map((entry) => entry.id));
+  for (const id of ["archfey","fiend","great-old-one","celestial","hexblade","genie","fathomless","undead","undying"]) {
+    assert.ok(names.has(id), "Patrono ausente: " + id);
+  }
+  assert.equal(warlocks.length, 9);
+  assert.ok(warlocks.find((entry) => entry.id === "celestial").source.includes("Xanathar"));
+  assert.ok(warlocks.find((entry) => entry.id === "genie").source.includes("Tasha"));
+  assert.ok(warlocks.find((entry) => entry.id === "undead").source.includes("Van Richten"));
+  assert.ok(warlocks.find((entry) => entry.id === "undying").source.includes("Sword Coast"));
+});
+
+test("Gênio exige escolha de linhagem e filtra as magias expandidas pela escolha", async () => {
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const genie = subclasses.entries.find((entry) => entry.id === "genie");
+  const genieFeature = features.entries.find((entry) => entry.id === "genie-level-1");
+  assert.deepEqual(Object.keys(genie.spellListsByChoice).sort(), ["dao","djinni","efreeti","marid"]);
+  assert.equal(genieFeature.choices[0].required, true);
+  const daoCharacter = { classId:"warlock", subclassId:"genie", level:5, subclassFeatureChoices:{"genie-level-1:genie-kind":"dao"}, spellSlots:{max:{1:2,2:2,3:2},spent:{}} };
+  const genieSpells = getSpellsForCharacter(spells.entries, daoCharacter, genie);
+  assert.ok(genieSpells.some((spell) => spell.id === "spike-growth"));
+  assert.ok(!genieSpells.some((spell) => spell.id === "fireball"));
+});
+
+test("Luz Curativa do Celestial tem reserva de nível de Bruxo mais um e cura em dados d6", async () => {
+  const resources = await readFile(new URL("../assets/js/domain/resources.js", import.meta.url), "utf8");
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const celestial = subclasses.entries.find((entry) => entry.id === "celestial");
+  const healing = celestial.resourcePools.find((resource) => resource.id === "healing-light");
+  assert.equal(healing.maximumByCharacterLevelPlus, 1);
+  assert.match(resources, /maximumByCharacterLevelPlus/);
+  assert.match(app, /resource\.id === "healing-light"/);
+  assert.match(app, /sides: 6/);
+});
+
+test("a ficha de jogo mostra a Dádiva do Pacto e escolhas da subclasse já salvas", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /character\.advancementChoices\?\.\[choice\.unlockedAtLevel\]\?\.featureChoices\?\.\[choice\.id\]/);
+  assert.match(app, /character\.subclassFeatureChoices\?\.\[feature\.id \+ ":" \+ choice\.id\]/);
 });
