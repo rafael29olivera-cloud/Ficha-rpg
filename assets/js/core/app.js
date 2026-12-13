@@ -11,7 +11,7 @@ import {
 } from "../domain/point-buy.js";
 import { rollDice } from "../domain/dice.js";
 import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
-import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
+import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel } from "../domain/spells.js";
 
 function createId() {
@@ -1178,26 +1178,7 @@ export async function startApp() {
         const cost = chosen.reduce((sum, entry) => sum + entry.level * entry.count, 0);
         if (cost <= 0) throw new Error("Escolha pelo menos um espaço para recuperar.");
         if (cost > budget) throw new Error("A soma dos círculos ultrapassa o limite de " + budget + ".");
-        updateActiveCharacter((active) => {
-          if (!active.lastShortRestAt) throw new Error("Conclua um descanso curto antes de usar esta característica.");
-          if ((active.recoveryActionsUsed || []).includes(resource.id)) {
-            throw new Error("Esta recuperação já foi usada desde o último descanso longo.");
-          }
-          const activeSlots = active.spellSlots || { max: {}, spent: {} };
-          const spent = { ...(activeSlots.spent || {}) };
-          for (const entry of chosen) {
-            const current = Number(spent[entry.level] || 0);
-            if (entry.level >= 6 || entry.count > current) {
-              throw new Error("A quantidade selecionada não está mais disponível.");
-            }
-            spent[entry.level] = current - entry.count;
-          }
-          return {
-            ...active,
-            spellSlots: { ...activeSlots, spent },
-            recoveryActionsUsed: [...(active.recoveryActionsUsed || []), resource.id]
-          };
-        }, "Espaços de magia recuperados: " + chosen.filter((x) => x.count > 0).map((x) => x.count + " de " + x.level + "º").join(", ") + ".");
+        updateActiveCharacter((active) => restoreSpellSlots(active, chosen, budget, resource.id, 5)       }, "Espaços de magia recuperados: " + chosen.filter((x) => x.count > 0).map((x) => x.count + " de " + x.level + "º").join(", ") + ".");
       } catch (error) {
         game.restResult.textContent = error.message || "Não foi possível recuperar os espaços.";
         game.restResult.className = "result-line error";
