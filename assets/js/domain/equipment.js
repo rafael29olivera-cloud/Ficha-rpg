@@ -300,6 +300,9 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
     attunementRequired: Boolean(item.attunement),
     attuned: false,
     magic: Boolean(item.magic),
+    consumable: Boolean(item.consumable),
+    consumableEffect: item.consumableEffect || "",
+    healingDice: item.healingDice ? { ...item.healingDice } : null,
     description: item.description || "",
     weaponGroup: item.weaponGroup || "",
     damage: item.damage || "",
@@ -365,4 +368,70 @@ export function removeEquipmentFromInventory(character, instanceId) {
     .filter((entry) => entry.instanceId !== instanceId)
     .map((entry) => entry.containerId === instanceId ? { ...entry, containerId: null } : entry);
   return { ...character, inventory };
+}
+
+
+/**
+ * Remove uma quantidade de unidades de uma pilha sem apagar o restante.
+ * Usado ao consumir poções e ao vender itens por unidade.
+ */
+export function removeInventoryQuantity(character, instanceId, quantity = 1) {
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    throw new RangeError("A quantidade removida deve ser um inteiro positivo.");
+  }
+  const inventory = [...(character.inventory || [])];
+  const entry = inventory.find((item) => item.instanceId === instanceId);
+  if (!entry) throw new Error("O item não foi encontrado no inventário.");
+  const currentQuantity = Math.max(1, Number(entry.quantity || 1));
+  if (quantity > currentQuantity) {
+    throw new RangeError("A quantidade removida supera o que existe no inventário.");
+  }
+  const remaining = currentQuantity - quantity;
+  return {
+    ...character,
+    inventory: remaining > 0
+      ? inventory.map((item) => item.instanceId === instanceId ? { ...item, quantity: remaining } : item)
+      : removeEquipmentFromInventory(character, instanceId).inventory
+  };
+}
+
+/**
+ * Vende unidades do inventário pelo percentual configurado da cotação.
+ * O padrão de 50% é uma convenção de campanha ajustável, não uma regra fixa
+ * obrigatória do Livro do Jogador.
+ */
+export function sellInventoryItem(character, instanceId, quantity = 1, equipmentCatalog = [], saleRate = 0.5) {
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    throw new RangeError("A quantidade vendida deve ser um inteiro positivo.");
+  }
+  if (!Number.isFinite(saleRate) || saleRate < 0 || saleRate > 1) {
+    throw new RangeError("O percentual de venda deve ficar entre 0% e 100%.");
+  }
+  const entry = (character.inventory || []).find((item) => item.instanceId === instanceId);
+  if (!entry) throw new Error("O item não foi encontrado no inventário.");
+  const currentQuantity = Math.max(1, Number(entry.quantity || 1));
+  if (quantity > currentQuantity) throw new RangeError("A quantidade vendida supera o que existe no inventário.");
+  const item = itemForInventory(entry, equipmentCatalog);
+  const unitPrice = Number(entry.priceGp ?? item?.priceGp ?? 0);
+  if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
+    throw new Error("Este item não tem preço de mercado cadastrado. Defina um valor antes de vendê-lo.");
+  }
+  const isContainer = Number(entry.containerCapacityLb || item?.containerCapacityLb || 0) > 0 ||
+    Number(entry.containerCapacityCuFt || item?.containerCapacityCuFt || 0) > 0;
+  const hasContents = (character.inventory || []).some((candidate) => candidate.containerId === instanceId);
+  if (isContainer && hasContents && quantity === currentQuantity) {
+    throw new Error("Esvazie o recipiente antes de vendê-lo.");
+  }
+  const proceeds = Math.round(unitPrice * quantity * saleRate * 100) / 100;
+  const reduced = removeInventoryQuantity(character, instanceId, quantity);
+  const currency = { ...(character.currency || {}) };
+  const currentGold = Number(currency.gp ?? character.gold ?? 0);
+  currency.gp = Math.round((currentGold + proceeds) * 100) / 100;
+  return {
+    character: { ...reduced, currency, gold: currency.gp },
+    proceeds,
+    quantity,
+    unitPrice,
+    saleRate
+  };
 }
