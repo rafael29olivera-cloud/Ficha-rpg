@@ -1,4 +1,3 @@
-import { getRacialIncreaseTokens, resolveRacialAbilityBonuses } from "../assets/js/domain/point-buy.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
@@ -169,7 +168,7 @@ test("descanso curto recupera espaços de pacto do Bruxo, mas preserva espaços 
 
 import {
   POINT_BUY_BUDGET, getPointBuyCost, getPointBuyRemaining,
-  validatePointBuyScores, resolveRacialAbilityBonuses,
+  getRacialIncreaseTokens, validatePointBuyScores, resolveRacialAbilityBonuses,
   applyRacialAbilityBonuses, validateFinalAbilityScores
 } from "../assets/js/domain/point-buy.js";
 
