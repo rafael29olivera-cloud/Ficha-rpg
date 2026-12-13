@@ -3148,6 +3148,7 @@ export async function startApp() {
     updateHitDieFromClass();
     renderSkillChoices();
     updateDerivedStats();
+    renderEquipmentEditor();
   });
   subclassSelect.addEventListener("change", () => {
     renderClassProgression(true);
@@ -3172,11 +3173,116 @@ export async function startApp() {
   });
   backgroundSelect.addEventListener("change", () => {
     renderSkillChoices();
+    if (equipmentStartMode.value === "standard") {
+      startingGoldInput.value = String(getSelectedBackground()?.startingGold || 0);
+    }
+    renderEquipmentEditor();
   });
   racialModeSelect.addEventListener("change", () => {
     renderRacialBonusControls();
     updateDerivedStats();
   });
+  equipmentStartMode.addEventListener("change", () => {
+    startingGoldInput.value = equipmentStartMode.value === "standard"
+      ? String(getSelectedBackground()?.startingGold || 0)
+      : "0";
+    renderEquipmentEditor();
+  });
+  rollStartingGoldButton.addEventListener("click", rollClassStartingGold);
+  for (const control of [equipmentCategoryFilter, equipmentRarityFilter]) {
+    control.addEventListener("change", renderEquipmentCatalogPicker);
+  }
+  equipmentSearch.addEventListener("input", renderEquipmentCatalogPicker);
+
+  addStartingArmorButton.addEventListener("click", () => {
+    const item = getEquipmentItem(startingArmorSelect.value);
+    if (!item) return;
+    try {
+      const existing = equipmentDraft.find((entry) => entry.itemId === item.id);
+      if (existing) {
+        equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, existing.instanceId, catalogs.equipment).inventory;
+        renderEquipmentEditor();
+      } else {
+        addEquipmentToDraft(item, 1, null, "class-starting");
+        const added = equipmentDraft[equipmentDraft.length - 1];
+        equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, added.instanceId, catalogs.equipment).inventory;
+        renderEquipmentEditor();
+      }
+    } catch (error) {
+      feedback.textContent = error.message || "Não foi possível equipar esta armadura.";
+      feedback.className = "feedback error";
+    }
+  });
+  addStartingShieldButton.addEventListener("click", () => {
+    const item = getEquipmentItem(startingShieldSelect.value);
+    if (!item) return;
+    try {
+      const existing = equipmentDraft.find((entry) => entry.itemId === item.id);
+      if (existing) {
+        equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, existing.instanceId, catalogs.equipment).inventory;
+        renderEquipmentEditor();
+      } else {
+        addEquipmentToDraft(item, 1, null, "class-starting");
+        const added = equipmentDraft[equipmentDraft.length - 1];
+        equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, added.instanceId, catalogs.equipment).inventory;
+        renderEquipmentEditor();
+      }
+    } catch (error) {
+      feedback.textContent = error.message || "Não foi possível equipar este escudo.";
+      feedback.className = "feedback error";
+    }
+  });
+  addEquipmentButton.addEventListener("click", () => {
+    const item = getEquipmentItem(equipmentItemSelect.value);
+    if (!item) {
+      feedback.textContent = "Selecione um item do catálogo.";
+      feedback.className = "feedback error";
+      return;
+    }
+    try {
+      addEquipmentToDraft(item, Number(equipmentItemQuantity.value), equipmentContainerSelect.value || null);
+      feedback.textContent = item.name + " adicionado ao inventário.";
+      feedback.className = "feedback";
+    } catch (error) {
+      feedback.textContent = error.message || "Não foi possível adicionar o item.";
+      feedback.className = "feedback error";
+    }
+  });
+  addCustomEquipmentButton.addEventListener("click", () => {
+    const name = customEquipmentName.value.trim();
+    const weight = Number(customEquipmentWeight.value);
+    const priceGp = Number(customEquipmentPrice.value);
+    if (!name || !Number.isFinite(weight) || weight < 0 || !Number.isFinite(priceGp) || priceGp < 0) {
+      feedback.textContent = "Informe nome, peso e valor válidos para o item personalizado.";
+      feedback.className = "feedback error";
+      return;
+    }
+    const item = {
+      id: "custom-" + createId(),
+      name,
+      category: "magic-item",
+      weight,
+      priceGp,
+      rarity: customEquipmentRarity.value,
+      magic: customEquipmentRarity.value !== "mundane",
+      source: "Homebrew / campanha"
+    };
+    try {
+      addEquipmentToDraft(item);
+      customEquipmentName.value = "";
+      feedback.textContent = "Item personalizado adicionado.";
+      feedback.className = "feedback";
+    } catch (error) {
+      feedback.textContent = error.message || "Não foi possível adicionar o item personalizado.";
+      feedback.className = "feedback error";
+    }
+  });
+  game.encumbranceToggle.addEventListener("change", () => {
+    useVariantEncumbrance = game.encumbranceToggle.checked;
+    const character = findCharacter(selectedCharacterId);
+    if (character) renderGameEquipment(character);
+  });
+
   for (const button of gameTabButtons) {
     button.addEventListener("click", () => setGameTab(button.dataset.gameTab));
   }
@@ -3607,6 +3713,7 @@ export async function startApp() {
   renderRacialFeatures();
   renderClassProgression(false);
   renderSkillChoices();
+  renderEquipmentEditor();
   refreshList();
   updateDerivedStats();
   renderGame();
