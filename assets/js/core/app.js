@@ -74,6 +74,18 @@ export async function startApp() {
   const saveButton = document.querySelector("#save-character-button");
   const cancelEditButton = document.querySelector("#cancel-edit-button");
   const editorTitle = document.querySelector("#editor-title");
+  const editorStepHeading = document.querySelector("#editor-step-heading");
+  const editorStepDescription = document.querySelector("#editor-step-description");
+  const editorStepCount = document.querySelector("#editor-step-count");
+  const editorStepProgress = document.querySelector("#editor-step-progress");
+  const editorPreviousStep = document.querySelector("#editor-previous-step");
+  const editorNextStep = document.querySelector("#editor-next-step");
+  const editorReviewIdentity = document.querySelector("#editor-review-identity");
+  const editorReviewBuild = document.querySelector("#editor-review-build");
+  const editorReviewAbilities = document.querySelector("#editor-review-abilities");
+  const editorReviewEquipment = document.querySelector("#editor-review-equipment");
+  const editorStepButtons = [...document.querySelectorAll("[data-editor-step]")];
+  const editorStepPanels = [...document.querySelectorAll("[data-editor-step-panel]")];
   const equipmentStartMode = document.querySelector("#equipment-start-mode");
   const startingGoldInput = document.querySelector("#character-starting-gold");
   const rollStartingGoldButton = document.querySelector("#roll-starting-gold");
@@ -183,6 +195,7 @@ export async function startApp() {
     spellLibraryList: document.querySelector("#game-spell-library-list"),
     spellbookList: document.querySelector("#game-spellbook-list"),
     quickDice: document.querySelector("#game-quick-dice"),
+    diceDisclosure: document.querySelector("#game-dice-disclosure"),
     spellSearch: document.querySelector("#game-spell-search"),
     spellLevelFilter: document.querySelector("#game-spell-level-filter"),
     spellSchoolFilter: document.querySelector("#game-spell-school-filter"),
@@ -224,6 +237,60 @@ export async function startApp() {
     }
   }
 
+  function renderEditorReview() {
+    const race = getSelectedRace();
+    const subrace = getSelectedSubrace();
+    const characterClass = getCurrentEditorClass();
+    const subclass = getSelectedSubclass();
+    const background = getSelectedBackground();
+    const finalScores = getFinalAbilityScores();
+    const raceLabel = [race?.name, subrace?.name].filter(Boolean).join(" · ") || "Raça não definida";
+    editorReviewIdentity.textContent = [
+      nameInput.value.trim() || "Sem nome",
+      "Nível " + (Number(levelInput.value) || 1),
+      raceLabel
+    ].join(" · ");
+    editorReviewBuild.textContent = [
+      characterClass?.name || "Classe não definida",
+      subclass?.name || "",
+      background?.name || "Sem antecedente"
+    ].filter(Boolean).join(" · ");
+    editorReviewAbilities.textContent = ABILITIES.map(({ id, shortLabel, label }) =>
+      (shortLabel || label || id) + " " + Number(finalScores[id] || 10) +
+      " (" + formatModifier(getAbilityModifier(Number(finalScores[id] || 10))) + ")"
+    ).join(" · ");
+    editorReviewEquipment.textContent = "CA " + (equipmentPreviewACValue.textContent || "10") +
+      " · Carga " + (equipmentPreviewWeight.textContent || "0 lb") + " / " +
+      (equipmentPreviewCapacity.textContent || "150 lb") +
+      " · " + equipmentDraft.length + " item(ns)";
+  }
+
+  function setEditorStep(stepId, shouldScroll = true) {
+    const index = editorSteps.findIndex((step) => step.id === stepId);
+    if (index < 0) return;
+    activeEditorStep = stepId;
+    const current = editorSteps[index];
+    for (const panel of editorStepPanels) panel.hidden = panel.dataset.editorStepPanel !== stepId;
+    for (const button of editorStepButtons) {
+      const selected = button.dataset.editorStep === stepId;
+      button.classList.toggle("is-active", selected);
+      button.classList.toggle("is-complete", editorSteps.findIndex((step) => step.id === button.dataset.editorStep) < index);
+      if (selected) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    }
+    editorStepHeading.textContent = current.title;
+    editorStepDescription.textContent = current.description;
+    editorStepCount.textContent = "ETAPA " + String(index + 1).padStart(2, "0") + " DE " + String(editorSteps.length).padStart(2, "0");
+    editorStepProgress.style.width = ((index + 1) / editorSteps.length * 100) + "%";
+    editorPreviousStep.disabled = index === 0;
+    editorNextStep.hidden = index === editorSteps.length - 1;
+    if (stepId === "review") {
+      renderEquipmentEditor();
+      renderEditorReview();
+    }
+    if (shouldScroll) document.querySelector(".editor-wizard-head")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function setGameTab(tab) {
     activeGameTab = tab;
     for (const panel of gameTabPanels) panel.hidden = panel.dataset.gamePanel !== tab;
@@ -241,7 +308,9 @@ export async function startApp() {
     pointRemainingOutput, racialModeSelect, racialChoicesContainer, racialBonusSummary,
     ...Object.values(pointCostOutputs),
     savedCount, proficiencyOutput, editModeButton, playModeButton, editorView, playView,
-    saveButton, cancelEditButton, editorTitle, ...Object.values(abilityInputs),
+    saveButton, cancelEditButton, editorTitle, editorStepHeading, editorStepDescription, editorStepCount, editorStepProgress,
+    editorPreviousStep, editorNextStep, editorReviewIdentity, editorReviewBuild, editorReviewAbilities, editorReviewEquipment,
+    ...editorStepButtons, ...editorStepPanels, ...Object.values(abilityInputs),
     ...Object.values(modifierOutputs), ...Object.values(game),
     equipmentStartMode, startingGoldInput, rollStartingGoldButton, startingGoldNote, classArmorProficiency,
     backgroundEquipmentSummary, classStartingEquipmentList, startingArmorSelect, startingShieldSelect, addStartingArmorButton, addStartingShieldButton,
@@ -253,6 +322,8 @@ export async function startApp() {
   if (requiredElements.some((element) => !element)) {
     throw new Error("A estrutura HTML da ficha está incompleta.");
   }
+
+  form.noValidate = true;
 
   const catalogs = await loadCatalogs();
   fillSelect(raceSelect, catalogs.races, "Catálogo de raças ainda não preenchido");
@@ -272,6 +343,15 @@ export async function startApp() {
   let availableSpellsForCharacter = [];
   let spellCatalogForCharacter = [];
   let activeGameTab = "home";
+  let activeEditorStep = "identity";
+  const editorSteps = [
+    { id: "identity", title: "Identidade", description: "Defina nome, classe, nível, raça e antecedente." },
+    { id: "class", title: "Classe e traços", description: "Escolha subclasse e configure as características liberadas." },
+    { id: "attributes", title: "Atributos", description: "Distribua os 27 pontos e aplique os bônus raciais." },
+    { id: "skills", title: "Perícias", description: "Escolha treinamentos, especializações, idiomas e ferramentas." },
+    { id: "equipment", title: "Equipamento", description: "Defina o pacote inicial, ouro, armadura e itens." },
+    { id: "review", title: "Revisão", description: "Confira os dados derivados e salve a ficha." }
+  ];
   let selectedCharacterId = null;
   let lastWeaponAttack = null;
 
@@ -1627,6 +1707,7 @@ export async function startApp() {
 
   function resetEditor() {
     editingCharacterId = null;
+    setEditorStep("identity", false);
     form.reset();
     levelInput.value = "1";
     racialModeSelect.value = "tasha";
@@ -1660,6 +1741,7 @@ export async function startApp() {
   function beginEdit(id) {
     const character = findCharacter(id);
     if (!character) return;
+    setEditorStep("identity", false);
     editingCharacterId = id;
     nameInput.value = character.name || "";
     levelInput.value = String(character.level || 1);
@@ -3698,6 +3780,17 @@ updateActiveCharacter((active) => ({
     if (character) renderGameEquipment(character);
   });
 
+  for (const button of editorStepButtons) {
+    button.addEventListener("click", () => setEditorStep(button.dataset.editorStep));
+  }
+  editorPreviousStep.addEventListener("click", () => {
+    const index = editorSteps.findIndex((step) => step.id === activeEditorStep);
+    if (index > 0) setEditorStep(editorSteps[index - 1].id);
+  });
+  editorNextStep.addEventListener("click", () => {
+    const index = editorSteps.findIndex((step) => step.id === activeEditorStep);
+    if (index >= 0 && index < editorSteps.length - 1) setEditorStep(editorSteps[index + 1].id);
+  });
   for (const button of gameTabButtons) {
     button.addEventListener("click", () => setGameTab(button.dataset.gameTab));
   }
@@ -3706,6 +3799,7 @@ updateActiveCharacter((active) => ({
   }
   game.quickDice.addEventListener("click", () => {
     setGameTab("combat");
+    game.diceDisclosure.open = true;
     document.querySelector("#game-dice-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
   });
   game.spellLibrarySearch.addEventListener("input", () => {
@@ -3828,106 +3922,124 @@ updateActiveCharacter((active) => ({
     });
 
     if (!name) {
+      setEditorStep("identity", false);
       feedback.textContent = "Informe o nome do personagem.";
       feedback.className = "feedback error";
       nameInput.focus();
       return;
     }
     if (!Number.isInteger(level) || level < 1 || level > 20) {
+      setEditorStep("identity", false);
       feedback.textContent = "O nível precisa ser um número inteiro entre 1 e 20.";
       feedback.className = "feedback error";
       levelInput.focus();
       return;
     }
     if (!background) {
+      setEditorStep("identity", false);
       feedback.textContent = "Escolha um antecedente para receber as duas perícias correspondentes.";
       feedback.className = "feedback error";
       backgroundSelect.focus();
       return;
     }
     if (!pointValidation.valid) {
+      setEditorStep("attributes", false);
       feedback.textContent = pointValidation.reason || "Confira a compra de pontos de atributo.";
       feedback.className = "feedback error";
       return;
     }
     if (characterClass && level >= (characterClass.subclassSelectionLevel || 3) && catalogs.subclasses.some((entry) => entry.classId === characterClass.id) && !selectedSubclass) {
+      setEditorStep("class", false);
       feedback.textContent = `Escolha uma subclasse para ${characterClass.name}; ela é liberada no nível ${characterClass.subclassSelectionLevel || 3}.`;
       feedback.className = "feedback error";
       subclassSelect.focus();
       return;
     }
     if (characterClass && skillSelections.classSkills.length !== expectedClassSkills) {
+      setEditorStep("skills", false);
       feedback.textContent = `Escolha ${expectedClassSkills} perícia(s) da classe.`;
       feedback.className = "feedback error";
       skillChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteRaceChoice) {
+      setEditorStep("skills", false);
       feedback.textContent = `Escolha ${expectedRaceSkills} perícia(s) adicionais da raça.`;
       feedback.className = "feedback error";
       skillChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteSubclassSkillChoice) {
+      setEditorStep("skills", false);
       feedback.textContent = `Complete a escolha de perícias de ${incompleteSubclassSkillChoice.name} (nível ${incompleteSubclassSkillChoice.level}).`;
       feedback.className = "feedback error";
       skillChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteSubclassLanguageChoice) {
+      setEditorStep("skills", false);
       feedback.textContent = `Escolha ${incompleteSubclassLanguageChoice.count} idiomas em ${incompleteSubclassLanguageChoice.name}.`;
       feedback.className = "feedback error";
       subclassLanguageChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteSubclassToolChoice) {
+      setEditorStep("skills", false);
       feedback.textContent = `Escolha ${incompleteSubclassToolChoice.count} ferramenta(s) em ${incompleteSubclassToolChoice.name}.`;
       feedback.className = "feedback error";
       subclassToolChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteExpertise) {
+      setEditorStep("skills", false);
       feedback.textContent = `Complete a Especialização liberada no nível ${incompleteExpertise.level}: escolha ${incompleteExpertise.count} perícias já treinadas.`;
       feedback.className = "feedback error";
       expertiseChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteClassChoice) {
+      setEditorStep("class", false);
       feedback.textContent = `Escolha uma opção para ${incompleteClassChoice.name} (nível ${incompleteClassChoice.unlockedAtLevel}).`;
       feedback.className = "feedback error";
       classFeatureChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteRaceFeature) {
+      setEditorStep("class", false);
       feedback.textContent = `Escolha uma opção em "${incompleteRaceFeature.feature.name}" — ${incompleteRaceFeature.choice.label || "característica racial"} — antes de salvar.`;
       feedback.className = "feedback error";
       racialFeaturePanel.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteSubclassFeatureChoice) {
+      setEditorStep("class", false);
       feedback.textContent = "Complete a escolha da característica " + incompleteSubclassFeatureChoice.feature.name + " antes de salvar.";
       feedback.className = "feedback error";
       classFeatureChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteASI) {
+      setEditorStep("class", false);
       feedback.textContent = `Complete a escolha de aumento de atributo ou talento liberada no nível ${incompleteASI.unlockedAtLevel}.`;
       feedback.className = "feedback error";
       asiChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (race && isSubraceRequired(race, raceSubraces) && !selectedSubrace) {
+      setEditorStep("identity", false);
       feedback.textContent = "Escolha uma sub-raça para a raça selecionada.";
       feedback.className = "feedback error";
       subraceSelect.focus();
       return;
     }
     if (!racialResult.valid) {
+      setEditorStep("attributes", false);
       feedback.textContent = racialResult.reason;
       feedback.className = "feedback error";
       return;
     }
     if (!finalScoreValidation.valid) {
+      setEditorStep("attributes", false);
       feedback.textContent = finalScoreValidation.reason;
       feedback.className = "feedback error";
       return;
@@ -3935,6 +4047,7 @@ updateActiveCharacter((active) => ({
 
     const typedCurrentHp = readOptionalInteger(currentHpInput);
     if (Number.isNaN(typedCurrentHp) || (typedCurrentHp !== null && typedCurrentHp < 0)) {
+      setEditorStep("review", false);
       feedback.textContent = "Os PV atuais precisam ser um número inteiro igual ou maior que zero.";
       feedback.className = "feedback error";
       currentHpInput.focus();
@@ -3947,6 +4060,7 @@ updateActiveCharacter((active) => ({
     const mustCompleteClassEquipment = equipmentStartMode.value === "standard" && classEquipmentEntry &&
       (!previous || previous.classEquipmentGenerated || previous.classId !== characterClass?.id || hasStartedClassEquipmentChoices);
     if (mustCompleteClassEquipment && !isClassEquipmentSelectionComplete(classEquipmentEntry)) {
+      setEditorStep("equipment", false);
       const firstMissing = (classEquipmentEntry.groups || []).find((group) => {
         const selection = classEquipmentSelections[group.id];
         const option = group.options?.find((item) => item.id === selection?.optionId);
@@ -3960,6 +4074,7 @@ updateActiveCharacter((active) => ({
     }
     const startingGold = Number(startingGoldInput.value || 0);
     if (!Number.isFinite(startingGold) || startingGold < 0 || startingGold > 999999) {
+      setEditorStep("equipment", false);
       feedback.textContent = "O ouro inicial precisa ser um valor válido entre 0 e 999999 PO.";
       feedback.className = "feedback error";
       startingGoldInput.focus();
@@ -4147,6 +4262,7 @@ updateActiveCharacter((active) => ({
     }
   });
 
+  setEditorStep("identity", false);
   updateHitDieFromClass();
   renderRacialBonusControls();
   renderRacialFeatures();
