@@ -831,7 +831,7 @@ test("Recuperação Arcana e Natural restauram escolhas de espaços após descan
   assert.deepEqual(restored.spellSlots.spent, { 1: 1, 2: 1, 3: 1 });
   assert.ok(restored.recoveryActionsUsed.includes("arcane-recovery"));
   assert.throws(() => restoreSpellSlots(restored, [{ level: 1, count: 1 }], 3, "arcane-recovery"), /já foi usada/);
-  assert.throws(() => restoreSpellSlots(character, [{ level: 3, count: 2 }], 3, "natural-recovery"), /ultrapassa o limite/);
+  assert.throws(() => restoreSpellSlots(character, [{ level: 2, count: 2 }], 3, "natural-recovery"), /ultrapassa o limite/);
   assert.throws(() => restoreSpellSlots(character, [{ level: 6, count: 1 }], 3, "natural-recovery"), /não recupera espaços/);
   assert.throws(() => restoreSpellSlots({ ...character, lastShortRestAt: null }, [{ level: 1, count: 1 }], 3, "natural-recovery"), /descanso curto/);
 });
@@ -855,7 +855,7 @@ test("Restauração Arcana e Natural recuperam espaços escolhidos após descans
   assert.deepEqual(restored.spellSlots.spent, { 1: 1, 2: 1, 3: 1 });
   assert.ok(restored.recoveryActionsUsed.includes("arcane-recovery"));
   assert.throws(() => restoreSpellSlots(restored, [{ level: 1, count: 1 }], 3, "arcane-recovery"), /já foi usada/);
-  assert.throws(() => restoreSpellSlots(character, [{ level: 3, count: 2 }], 3, "natural-recovery"), /ultrapassa o limite/);
+  assert.throws(() => restoreSpellSlots(character, [{ level: 2, count: 2 }], 3, "natural-recovery"), /ultrapassa o limite/);
   assert.throws(() => restoreSpellSlots(character, [{ level: 6, count: 1 }], 3, "natural-recovery"), /não recupera espaços/);
   assert.throws(() => restoreSpellSlots({ ...character, lastShortRestAt: null }, [{ level: 1, count: 1 }], 3, "natural-recovery"), /descanso curto/);
 });
