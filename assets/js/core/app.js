@@ -12,7 +12,7 @@ import {
 import { rollDice } from "../domain/dice.js";
 import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
-import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel } from "../domain/spells.js";
+import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection } from "../domain/spells.js";
 
 function createId() {
   return globalThis.crypto?.randomUUID?.() || `character-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -119,6 +119,7 @@ export async function startApp() {
     spellTargetAC: document.querySelector("#game-spell-target-ac"),
     spellSaveOutcome: document.querySelector("#game-spell-save-outcome"),
     racialFeatureList: document.querySelector("#game-racial-feature-list"),
+    featureList: document.querySelector("#game-feature-list"),
     resourceList: document.querySelector("#game-resource-list"),
     proficiencySummary: document.querySelector("#game-proficiency-summary"),
     currentHp: document.querySelector("#game-current-hp"),
@@ -140,6 +141,11 @@ export async function startApp() {
     spellNote: document.querySelector("#game-spell-note"),
     spellcastingPanel: document.querySelector("#game-spellcasting-panel"),
     spellcastingStats: document.querySelector("#game-spellcasting-stats"),
+    spellSelectionSummary: document.querySelector("#game-spell-selection-summary"),
+    spellLibrarySearch: document.querySelector("#game-spell-library-search"),
+    spellLibraryList: document.querySelector("#game-spell-library-list"),
+    spellbookList: document.querySelector("#game-spellbook-list"),
+    quickDice: document.querySelector("#game-quick-dice"),
     spellSearch: document.querySelector("#game-spell-search"),
     spellLevelFilter: document.querySelector("#game-spell-level-filter"),
     spellSchoolFilter: document.querySelector("#game-spell-school-filter"),
@@ -184,6 +190,8 @@ export async function startApp() {
   let skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
   let raceFeatureChoices = {};
   let availableSpellsForCharacter = [];
+  let spellCatalogForCharacter = [];
+  let activeGameTab = "home";
   let selectedCharacterId = null;
   let lastWeaponAttack = null;
 
@@ -1406,7 +1414,19 @@ export async function startApp() {
     const characterClass = catalogs.classes.find(item => item.id === character.classId);
     const subclass = catalogs.subclasses.find(item => item.id === character.subclassId && item.classId === character.classId);
     const ritualRule = characterClass?.spellcasting?.ritualCasting;
-    if (ritualRule?.enabled && (spell.classes || []).includes(character.classId)) {
+    const selection = getCharacterSpellSelection(character);
+    const alwaysPrepared = (subclass?.alwaysPreparedSpells || [])
+      .filter(entry => Number(character.level || 1) >= Number(entry.level || 1))
+      .some(entry => (entry.spellIds || []).includes(spell.id));
+    let belongsToPermittedList = false;
+    if (ritualRule?.access === "known") {
+      belongsToPermittedList = selection.knownSpellIds.includes(spell.id);
+    } else if (ritualRule?.access === "prepared") {
+      belongsToPermittedList = selection.preparedSpellIds.includes(spell.id) || alwaysPrepared;
+    } else if (ritualRule?.access === "spellbook") {
+      belongsToPermittedList = selection.spellbookSpellIds.includes(spell.id);
+    }
+    if (ritualRule?.enabled && (spell.classes || []).includes(character.classId) && belongsToPermittedList) {
       return {
         allowed: true,
         access: ritualRule.access,
@@ -1420,10 +1440,14 @@ export async function startApp() {
         reason: subclass.ritualCasting.note || `A subclasse ${subclass.name} concede esta conjuração ritual.`
       };
     }
-    return {
-      allowed: false,
-      reason: "A magia tem a etiqueta Ritual, mas esta classe/subclasse não possui uma característica que permita conjurá-la como ritual."
-    };
+    const requirement = ritualRule?.access === "spellbook"
+      ? "A magia precisa estar no livro de magias."
+      : ritualRule?.access === "prepared"
+        ? "A magia precisa estar preparada."
+        : ritualRule?.access === "known"
+          ? "A magia precisa estar entre as magias conhecidas."
+          : "Esta classe/subclasse não possui conjuração ritual para esta magia.";
+    return { allowed: false, reason: requirement };
   }
 
   function renderClassProgression(preserveSelection = true) {
@@ -1811,11 +1835,221 @@ export async function startApp() {
     game.spellDetail.append(title, summary, metadata, effects, ritualInfo, concentrationHelp);
   }
 
+  function getAlwaysPreparedSpellIds(subclass, level) {
+    return (subclass?.alwaysPreparedSpells || [])
+      .filter(entry => Number(level || 1) >= Number(entry.level || 1))
+      .flatMap(entry => entry.spellIds || []);
+  }
+
+  function persistSpellSelection(character, selection) {
+    persistCharacter({
+      ...character,
+      spellSelection: {
+        cantripIds: [...new Set(selection.cantripIds || [])],
+        knownSpellIds: [...new Set(selection.knownSpellIds || [])],
+        preparedSpellIds: [...new Set(selection.preparedSpellIds || [])],
+        spellbookSpellIds: [...new Set(selection.spellbookSpellIds || [])]
+      }
+    });
+  }
+
+  function renderSpellManagement(character) {
+    const selection = getCharacterSpellSelection(character);
+    const characterClass = catalogs.classes.find(entry => entry.id === character.classId);
+    const subclass = catalogs.subclasses.find(entry => entry.id === character.subclassId);
+    const rule = getCharacterSpellRule(catalogs.spellcastingRules, character);
+    const limits = getSpellSelectionLimits(rule, character);
+    const autoPrepared = new Set(getAlwaysPreparedSpellIds(subclass, character.level));
+    const search = game.spellLibrarySearch.value.trim().toLocaleLowerCase("pt-BR");
+    const visible = spellCatalogForCharacter
+      .filter(spell => !search || spell.name.toLocaleLowerCase("pt-BR").includes(search) ||
+        String(spell.englishName || "").toLocaleLowerCase("en").includes(search))
+      .sort((a,b) => a.level - b.level || a.name.localeCompare(b.name, "pt-BR"));
+
+    const spellCount = limits.mode === "known" ? selection.knownSpellIds.length
+      : limits.mode === "prepared" ? selection.preparedSpellIds.filter(id => !autoPrepared.has(id)).length
+      : limits.mode === "spellbook" ? selection.spellbookSpellIds.length : 0;
+    const spellMaximum = limits.mode === "known" ? limits.spells
+      : limits.mode === "prepared" ? limits.prepared
+      : limits.mode === "spellbook" ? limits.spellbook : 0;
+    const preparedCount = selection.preparedSpellIds.filter(id => !autoPrepared.has(id)).length;
+    const preparedSummary = limits.mode === "spellbook"
+      ? "Livro: " + selection.spellbookSpellIds.length + "/" + limits.spellbook + " · Preparadas: " + preparedCount + "/" + limits.prepared
+      : limits.mode === "prepared"
+        ? "Preparadas: " + preparedCount + "/" + limits.prepared
+        : limits.mode === "known" ? "Conhecidas: " + selection.knownSpellIds.length + "/" + limits.spells
+        : "Sem limite de magias cadastrado";
+    game.spellSelectionSummary.textContent = [
+      "Truques: " + selection.cantripIds.length + "/" + limits.cantrips,
+      preparedSummary,
+      autoPrepared.size ? autoPrepared.size + " magia(s) de domínio/subclasse sempre preparadas" : "",
+      limits.changeTiming ? "Alteração: " + limits.changeTiming.toLocaleLowerCase("pt-BR") : ""
+    ].filter(Boolean).join(" · ") + (limits.note ? " — " + limits.note : "");
+
+    game.spellbookList.replaceChildren();
+    const selectedGroups = [
+      { title: "Truques conhecidos", ids: selection.cantripIds },
+      ...(limits.mode === "known" ? [{ title: "Magias conhecidas", ids: selection.knownSpellIds }] : []),
+      ...(limits.mode === "prepared" ? [{ title: "Magias preparadas", ids: selection.preparedSpellIds }] : []),
+      ...(limits.mode === "spellbook" ? [{ title: "Livro de Magias", ids: selection.spellbookSpellIds }] : []),
+      { title: "Sempre preparadas", ids: [...autoPrepared] }
+    ];
+    for (const group of selectedGroups) {
+      if (!group.ids.length) continue;
+      const section = document.createElement("section");
+      section.className = "spellbook-group";
+      const heading = document.createElement("h4");
+      heading.textContent = group.title;
+      section.append(heading);
+      for (const id of group.ids) {
+        const spell = spellCatalogForCharacter.find(entry => entry.id === id) || catalogs.spells.find(entry => entry.id === id);
+        if (!spell) continue;
+        const row = document.createElement("div");
+        row.className = "spellbook-row";
+        const title = document.createElement("strong");
+        title.textContent = spell.name;
+        const subtitle = document.createElement("small");
+        subtitle.textContent = spell.level === 0 ? "Truque" : spell.level + "º círculo · " + spell.school;
+        const copy = document.createElement("div");
+        copy.append(title, subtitle);
+        row.append(copy);
+        const auto = autoPrepared.has(id);
+        if (auto) {
+          const badge = document.createElement("span");
+          badge.className = "spellbook-status";
+          badge.textContent = "Sempre preparada";
+          row.append(badge);
+        } else {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "delete-button";
+          button.textContent = limits.mode === "spellbook" && selection.preparedSpellIds.includes(id)
+            ? "Despreparar"
+            : "Remover";
+          button.addEventListener("click", () => {
+            const next = {
+              cantripIds: selection.cantripIds.filter(value => value !== id),
+              knownSpellIds: selection.knownSpellIds.filter(value => value !== id),
+              preparedSpellIds: selection.preparedSpellIds.filter(value => value !== id),
+              spellbookSpellIds: selection.spellbookSpellIds.filter(value => value !== id)
+            };
+            persistSpellSelection(character, next);
+          });
+          row.append(button);
+        }
+        section.append(row);
+      }
+      game.spellbookList.append(section);
+    }
+    if (!game.spellbookList.children.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "Seu grimório ainda está vazio. Escolha magias na lista abaixo.";
+      game.spellbookList.append(empty);
+    }
+
+    game.spellLibraryList.replaceChildren();
+    if (!limits.available) {
+      const note = document.createElement("p");
+      note.className = "empty-state";
+      note.textContent = "A conjuração desta classe ainda não está disponível neste nível.";
+      game.spellLibraryList.append(note);
+      return;
+    }
+    for (const spell of visible) {
+      const row = document.createElement("article");
+      row.className = "spell-library-row";
+      const info = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = spell.name;
+      const details = document.createElement("small");
+      details.textContent = (spell.level === 0 ? "Truque" : spell.level + "º círculo") + " · " + spell.school + (spell.ritual ? " · Ritual" : "");
+      info.append(title, details);
+      const actions = document.createElement("div");
+      actions.className = "spell-library-actions";
+      const isCantrip = spell.level === 0;
+      const selectedCantrip = selection.cantripIds.includes(spell.id);
+      const selectedKnown = selection.knownSpellIds.includes(spell.id);
+      const selectedPrepared = selection.preparedSpellIds.includes(spell.id);
+      const selectedBook = selection.spellbookSpellIds.includes(spell.id);
+      const auto = autoPrepared.has(spell.id);
+      const addButton = (label, disabled, action) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "delete-button";
+        button.textContent = label;
+        button.disabled = disabled;
+        button.addEventListener("click", action);
+        actions.append(button);
+      };
+      if (auto) {
+        const badge = document.createElement("span");
+        badge.className = "spellbook-status";
+        badge.textContent = "Sempre preparada";
+        actions.append(badge);
+      } else if (isCantrip) {
+        if (selectedCantrip) addButton("Remover", false, () => persistSpellSelection(character, { ...selection, cantripIds: selection.cantripIds.filter(id => id !== spell.id) }));
+        else addButton("Adicionar", selection.cantripIds.length >= limits.cantrips, () => {
+          if (selection.cantripIds.length >= limits.cantrips) return;
+          persistSpellSelection(character, { ...selection, cantripIds: [...selection.cantripIds, spell.id] });
+        });
+      } else if (limits.mode === "known") {
+        if (selectedKnown) addButton("Remover", false, () => persistSpellSelection(character, { ...selection, knownSpellIds: selection.knownSpellIds.filter(id => id !== spell.id) }));
+        else addButton("Adicionar", selection.knownSpellIds.length >= limits.spells, () => {
+          if (selection.knownSpellIds.length >= limits.spells) return;
+          persistSpellSelection(character, { ...selection, knownSpellIds: [...selection.knownSpellIds, spell.id] });
+        });
+      } else if (limits.mode === "prepared") {
+        if (selectedPrepared) addButton("Despreparar", false, () => persistSpellSelection(character, { ...selection, preparedSpellIds: selection.preparedSpellIds.filter(id => id !== spell.id) }));
+        else addButton("Preparar", preparedCount >= limits.prepared, () => {
+          if (preparedCount >= limits.prepared) return;
+          persistSpellSelection(character, { ...selection, preparedSpellIds: [...selection.preparedSpellIds, spell.id] });
+        });
+      } else if (limits.mode === "spellbook") {
+        if (!selectedBook) addButton("Adicionar ao livro", selection.spellbookSpellIds.length >= limits.spellbook, () => {
+          if (selection.spellbookSpellIds.length >= limits.spellbook) return;
+          persistSpellSelection(character, { ...selection, spellbookSpellIds: [...selection.spellbookSpellIds, spell.id] });
+        });
+        else if (selectedPrepared) {
+          addButton("Despreparar", false, () => persistSpellSelection(character, { ...selection, preparedSpellIds: selection.preparedSpellIds.filter(id => id !== spell.id) }));
+        } else {
+          addButton("Preparar", preparedCount >= limits.prepared, () => {
+            if (preparedCount >= limits.prepared) return;
+            persistSpellSelection(character, { ...selection, preparedSpellIds: [...selection.preparedSpellIds, spell.id] });
+          });
+          if (!spell.ritual) addButton("Remover do livro", false, () => persistSpellSelection(character, { ...selection, spellbookSpellIds: selection.spellbookSpellIds.filter(id => id !== spell.id) }));
+        }
+      }
+      row.append(info, actions);
+      game.spellLibraryList.append(row);
+    }
+    if (!visible.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "Nenhuma magia corresponde à busca.";
+      game.spellLibraryList.append(empty);
+    }
+  }
+
   function renderSpellCasting(character) {
     const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
     const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId);
     const stats = getSpellcastingStats(character, characterClass, subclass);
-    availableSpellsForCharacter = getSpellsForCharacter(catalogs.spells, character);
+    spellCatalogForCharacter = stats ? getSpellsForCharacter(catalogs.spells, character, subclass) : [];
+    const selection = getCharacterSpellSelection(character);
+    const alwaysPrepared = getAlwaysPreparedSpellIds(subclass, character.level);
+    const classRule = characterClass?.spellcasting?.ritualCasting;
+    const wizardRitualIds = classRule?.access === "spellbook"
+      ? spellCatalogForCharacter.filter(spell => spell.ritual && selection.spellbookSpellIds.includes(spell.id)).map(spell => spell.id)
+      : [];
+    const castableIds = new Set([
+      ...selection.cantripIds,
+      ...selection.knownSpellIds,
+      ...selection.preparedSpellIds,
+      ...alwaysPrepared,
+      ...wizardRitualIds
+    ]);
+    availableSpellsForCharacter = spellCatalogForCharacter.filter(spell => castableIds.has(spell.id));
     game.spellcastingPanel.hidden = !stats;
     game.spellSelect.disabled = !stats || availableSpellsForCharacter.length === 0;
     game.spellCast.disabled = true;
@@ -1826,15 +2060,28 @@ export async function startApp() {
       game.spellTargetControls.hidden = true;
       game.spellcastingStats.textContent = "Esta classe não possui atributo de conjuração cadastrado.";
       availableSpellsForCharacter = [];
+      spellCatalogForCharacter = [];
       game.spellDetail.textContent = "A conjuração será exibida quando a classe ou subclasse possuir uma lista cadastrada.";
+      game.spellSelectionSummary.textContent = "Esta ficha não possui conjuração cadastrada.";
+      game.spellLibraryList.replaceChildren();
+      game.spellbookList.replaceChildren();
       return;
     }
 
+    const rule = getCharacterSpellRule(catalogs.spellcastingRules, character);
+    const limits = getSpellSelectionLimits(rule, character);
     game.spellcastingStats.textContent =
       stats.abilityLabel + " " + stats.score + " (" + stats.modifierLabel + ") · CD " + stats.saveDc + " · Ataque mágico " + stats.attackBonusLabel;
     game.spellSelect.dataset.saveDc = String(stats.saveDc);
     game.spellSelect.dataset.attackBonus = String(stats.attackBonus);
     game.spellSelect.dataset.spellcastingModifier = String(stats.modifier);
+    if (!limits.available) {
+      game.spellSelectionSummary.textContent = "A classe recebe conjuração a partir do nível " + (rule.availableAt || 1) + ".";
+      game.spellLibraryList.replaceChildren();
+      game.spellbookList.replaceChildren();
+    } else {
+      renderSpellManagement(character);
+    }
 
     const levels = [...new Set(availableSpellsForCharacter.map(spell => spell.level))].sort((a, b) => a - b);
     const priorLevel = game.spellLevelFilter.value || "all";
