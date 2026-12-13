@@ -1453,6 +1453,7 @@ export async function startApp() {
 
   function renderResourceTracker(character) {
     game.resourceList.replaceChildren();
+    game.magicFeatureList.replaceChildren();
     const definitions = getCharacterResourceDefinitions(character);
     const state = getResourceStateForCharacter(character, definitions);
     const level = Number(character.level);
@@ -1462,10 +1463,20 @@ export async function startApp() {
       note.className = "field-hint";
       note.textContent = "Nenhum recurso limitado cadastrado para esta classe, subclasse ou raça.";
       game.resourceList.append(note);
+      const magicNote = document.createElement("p");
+      magicNote.className = "empty-state";
+      magicNote.textContent = "Nenhuma habilidade mágica ativa ou poder racial com usos cadastrados.";
+      game.magicFeatureList.append(magicNote);
       return;
     }
     for (const definition of pools) {
       const { key, resource } = definition;
+      const featureText = [definition.owner, resource.name, resource.effect, resource.notes].filter(Boolean).join(" ");
+      const isActiveMagic = Boolean(resource.activation) && (
+        definition.kind === "racial" || resource.magic === true ||
+        /magia|mágic|arcano|arcana|divino|divina|radiante|necrótico|feitiç|celestial|sagrado|channel divinity/i.test(featureText)
+      );
+      const targetList = isActiveMagic ? game.magicFeatureList : game.resourceList;
       const card = document.createElement("article");
       card.className = "resource-rule-card";
       const title = document.createElement("strong");
@@ -1539,6 +1550,14 @@ export async function startApp() {
               } else if (resource.id === "lay-on-hands") {
                 updated = applyHealingToCharacter(updated, count);
                 extraResult = "Imposição das Mãos: " + count + " PV restaurados.";
+              } else if (resource.id === "aasimar-healing-hands") {
+                const healing = rollDice({ count: getProficiencyBonus(active.level), sides: 4, modifier: 0 });
+                updated = applyHealingToCharacter(updated, healing.total);
+                extraResult = "Cura pelas Mãos: [" + healing.rolls.join(" + ") + "] = " + healing.total + " PV restaurados.";
+              } else if (resource.id === "healing-hands-volo") {
+                const healing = Math.max(1, Number(active.level || 1));
+                updated = applyHealingToCharacter(updated, healing);
+                extraResult = "Cura pelas Mãos: " + healing + " PV restaurados.";
               } else if (resource.id === "sorcerous-restoration") {
                 if (!active.lastShortRestAt) throw new Error("Conclua um descanso curto antes de usar Restauração Mística.");
                 if ((active.recoveryActionsUsed || []).includes(resource.id)) throw new Error("Restauração Mística já foi usada desde o último descanso longo.");
@@ -1571,7 +1590,13 @@ export async function startApp() {
         controls.append(amount, spend);
         card.append(controls);
       }
-      game.resourceList.append(card);
+      targetList.append(card);
+    }
+    if (!game.magicFeatureList.children.length) {
+      const magicNote = document.createElement("p");
+      magicNote.className = "empty-state";
+      magicNote.textContent = "Nenhuma habilidade mágica ativa ou poder racial com usos cadastrados.";
+      game.magicFeatureList.append(magicNote);
     }
   }
 
