@@ -681,7 +681,9 @@
           },
           "duration": "10 minutos para o dado concedido",
           "activation": "Ação bônus",
-          "notes": "Dado d6; d8 no nível 5, d10 no nível 10 e d12 no nível 15."
+          "notes": "Dado d6; d8 no nível 5, d10 no nível 10 e d12 no nível 15.",
+          "maximumByAbility": "charisma",
+          "minimum": 1
         }
       ]
     },
@@ -1998,7 +2000,8 @@
           "maximum": "Nível de monge",
           "recovery": "short-or-long-rest",
           "saveDC": "8 + bônus de proficiência + modificador de Sabedoria",
-          "notes": "Técnicas do monge e disciplinas do Caminho dos Quatro Elementos consomem Ki conforme a opção."
+          "notes": "Técnicas do monge e disciplinas do Caminho dos Quatro Elementos consomem Ki conforme a opção.",
+          "maximumByCharacterLevel": true
         }
       ]
     },
@@ -2334,7 +2337,10 @@
           "maximum": "1 + modificador de Carisma (mínimo 1)",
           "recovery": "long-rest",
           "activation": "Ação",
-          "duration": "Até o fim do próximo turno"
+          "duration": "Até o fim do próximo turno",
+          "maximumByAbility": "charisma",
+          "maximumModifierPlus": 1,
+          "minimum": 1
         },
         {
           "id": "lay-on-hands",
@@ -2343,7 +2349,15 @@
           "maximum": "5 × nível de paladino em PV no reservatório",
           "recovery": "long-rest",
           "activation": "Ação",
-          "notes": "Gasta pontos do reservatório para curar 1 PV por ponto ou 5 pontos para remover doença ou neutralizar veneno."
+          "notes": "Gasta pontos do reservatório para curar 1 PV por ponto ou 5 pontos para remover doença ou neutralizar veneno.",
+          "maximumByLevel": [
+            {
+              "from": 1,
+              "to": 20,
+              "factor": 5,
+              "of": "character-level"
+            }
+          ]
         },
         {
           "id": "oath-channel-divinity",
@@ -3311,7 +3325,8 @@
           "availableAt": 2,
           "maximum": "Nível de feiticeiro",
           "recovery": "long-rest",
-          "notes": "Alimentam Metamagia e conversão entre pontos de feitiçaria e espaços de magia."
+          "notes": "Alimentam Metamagia e conversão entre pontos de feitiçaria e espaços de magia.",
+          "maximumByCharacterLevel": true
         },
         {
           "id": "sorcerous-restoration",
@@ -4414,7 +4429,9 @@
           "availableAt": 7,
           "maximum": "Modificador de Inteligência (mínimo 1)",
           "recovery": "long-rest",
-          "activation": "Reação"
+          "activation": "Reação",
+          "maximumByAbility": "intelligence",
+          "minimum": 1
         },
         {
           "id": "spell-storing-item",
@@ -4422,7 +4439,10 @@
           "availableAt": 11,
           "maximum": "2 × modificador de Inteligência (mínimo 2 usos)",
           "recovery": "long-rest",
-          "notes": "Armazena uma magia de 1º ou 2º círculo da lista de Artífice; cada uso gasta uma carga."
+          "notes": "Armazena uma magia de 1º ou 2º círculo da lista de Artífice; cada uso gasta uma carga.",
+          "maximumByAbility": "intelligence",
+          "maximumModifierTimes": 2,
+          "minimum": 2
         }
       ]
     }
