@@ -87,7 +87,14 @@
           "recovery": "none",
           "notes": "Concede Falar com Animais e Sentido Bestial como rituais; não consome espaços de magia."
         }
-      ]
+      ],
+      "ritualCasting": {
+        "spells": [
+          "speak-with-animals",
+          "beast-sense"
+        ],
+        "note": "O Buscador Espiritual permite conjurar Falar com Animais e Sentido Bestial como rituais. Sentido Bestial não está no lote SRD atual; por isso, só aparecerá no catálogo quando essa magia de suplemento for cadastrada."
+      }
     },
     {
       "id": "lore",
