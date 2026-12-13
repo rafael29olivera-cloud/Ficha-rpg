@@ -1927,10 +1927,10 @@ test("rolagens de Magia Selvagem respeitam gatilho d20 e tabelas d100/d8", async
   assert.deepEqual(rollWildMagicD20(()=>0),{roll:1,triggersSurge:true});
   assert.deepEqual(rollWildMagicD20(()=>0.95),{roll:20,triggersSurge:false});
   const sorcerer=rollWildMagicTable(sorcererTable,{sides:100,random:()=>0});
-  assert.equal(sorcerer.rolls[0].roll,1);
+  assert.equal(sorcerer.rolls[0],1);
   assert.equal(sorcerer.selected.name,"01–02");
   const controlledSorcerer=rollWildMagicTable(sorcererTable,{sides:100,controlled:true,random:(()=>{const values=[0,0.1];return()=>values.shift();})()});
-  assert.deepEqual(controlledSorcerer.rolls.map(x=>x.roll),[1,11]);
+  assert.deepEqual(controlledSorcerer.rolls,[1,11]);
   const controlledBarbarian=rollWildMagicTable(barbarianTable,{sides:8,controlled:true,duplicateAllowsAny:true,random:()=>0});
   assert.equal(controlledBarbarian.mayChooseAny,true);
   assert.equal(controlledBarbarian.results[0].effect.name,controlledBarbarian.results[1].effect.name);
