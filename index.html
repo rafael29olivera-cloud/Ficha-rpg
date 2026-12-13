@@ -36,15 +36,42 @@
           <div class="panel-heading">
             <div>
               <p class="eyebrow">PREPARAÇÃO</p>
-              <h2 id="editor-title">Dados do personagem</h2>
+              <h2 id="editor-title">Criar personagem</h2>
             </div>
-            <span class="step-indicator">EDITAR</span>
+            <span class="step-indicator">PERSONAGEM</span>
           </div>
 
-          <form id="character-form">
+          <div class="editor-wizard-head">
+            <div class="editor-step-heading">
+              <p class="eyebrow">CONSTRUÇÃO DO PERSONAGEM</p>
+              <h3 id="editor-step-heading">Identidade</h3>
+              <p id="editor-step-description">Comece pelo nome, classe, raça e antecedente.</p>
+            </div>
+            <div class="editor-progress-meta">
+              <span id="editor-step-count">ETAPA 01 DE 06</span>
+              <div class="editor-progress-track"><span id="editor-step-progress"></span></div>
+            </div>
+          </div>
+          <nav class="editor-step-nav" aria-label="Etapas da criação do personagem">
+            <button type="button" class="editor-step-button is-active" data-editor-step="identity" aria-current="step"><span>01</span><small>Identidade</small></button>
+            <button type="button" class="editor-step-button" data-editor-step="class"><span>02</span><small>Classe e traços</small></button>
+            <button type="button" class="editor-step-button" data-editor-step="attributes"><span>03</span><small>Atributos</small></button>
+            <button type="button" class="editor-step-button" data-editor-step="skills"><span>04</span><small>Perícias</small></button>
+            <button type="button" class="editor-step-button" data-editor-step="equipment"><span>05</span><small>Equipamento</small></button>
+            <button type="button" class="editor-step-button" data-editor-step="review"><span>06</span><small>Revisão</small></button>
+          </nav>
+          <form id="character-form" novalidate>
+            <section class="editor-step-panel is-active" data-editor-step-panel="identity" aria-label="Identidade">
             <div class="field">
               <label for="character-name">Nome do personagem</label>
               <input id="character-name" name="name" type="text" maxlength="80" placeholder="Como seu personagem se chama?" required>
+            </div>
+
+            <div class="field">
+              <label for="character-class">Classe</label>
+              <select id="character-class" name="classId">
+                <option value="">Carregando catálogo...</option>
+              </select>
             </div>
 
             <div class="field-row">
@@ -60,27 +87,6 @@
               </div>
             </div>
 
-            <div class="field" id="subrace-field" hidden>
-              <label for="character-subrace">Sub-raça</label>
-              <select id="character-subrace" name="subraceId" disabled>
-                <option value="">Selecione primeiro uma raça</option>
-              </select>
-              <p class="field-hint subrace-hint" id="subrace-hint">As opções de sub-raça dependem da raça escolhida.</p>
-            </div>
-
-            <div class="panel subpanel racial-feature-panel" id="racial-feature-panel" hidden>
-              <p class="eyebrow">CARACTERÍSTICAS RACIAIS</p>
-              <h3>Traços da raça</h3>
-              <div id="racial-feature-list" class="feature-choice-list"></div>
-            </div>
-
-            <div class="field">
-              <label for="character-class">Classe</label>
-              <select id="character-class" name="classId">
-                <option value="">Carregando catálogo...</option>
-              </select>
-            </div>
-
             <div class="field">
               <label for="character-background">Antecedente</label>
               <select id="character-background" name="backgroundId" required>
@@ -89,23 +95,22 @@
               <p class="field-hint">O antecedente concede duas perícias. Ferramentas, idiomas, equipamento e benefício narrativo serão adicionados em uma etapa própria.</p>
             </div>
 
-            <section class="panel subpanel skill-proficiency-panel" id="skill-proficiency-panel">
-              <p class="eyebrow">PERÍCIAS E PROFICIÊNCIAS</p>
-              <h3>Treinamento do personagem</h3>
-              <p id="skill-choice-summary" class="field-hint">Escolha uma classe e um antecedente para configurar suas perícias.</p>
-              <div id="skill-choice-list" class="skill-choice-list"></div>
-              <div id="subclass-language-choice-list" class="feature-choice-list"></div>
-              <div id="subclass-tool-choice-list" class="feature-choice-list"></div>
-              <div id="expertise-choice-list" class="feature-choice-list"></div>
-              <div id="skill-bonus-list" class="skill-bonus-grid" aria-label="Bônus de perícias"></div>
             </section>
 
+
+            <section class="editor-step-panel" data-editor-step-panel="class" hidden aria-label="Classe e características">
             <div class="field" id="subclass-field" hidden>
               <label for="character-subclass">Subclasse</label>
               <select id="character-subclass" name="subclassId" disabled>
                 <option value="">Escolha primeiro uma classe</option>
               </select>
               <p class="field-hint" id="subclass-hint">A escolha será liberada no nível previsto para a classe.</p>
+            </div>
+
+            <div class="panel subpanel racial-feature-panel" id="racial-feature-panel" hidden>
+              <p class="eyebrow">CARACTERÍSTICAS RACIAIS</p>
+              <h3>Traços da raça</h3>
+              <div id="racial-feature-list" class="feature-choice-list"></div>
             </div>
 
             <section class="panel subpanel progression-panel" id="progression-panel" hidden>
@@ -118,6 +123,10 @@
               <div id="progression-levels" class="progression-levels"></div>
             </section>
 
+            </section>
+
+
+            <section class="editor-step-panel" data-editor-step-panel="attributes" hidden aria-label="Atributos">
             <section class="ability-section" aria-labelledby="ability-heading">
               <div class="ability-heading">
                 <div>
@@ -155,26 +164,25 @@
               </div>
             </section>
 
-            <section class="panel subpanel">
-              <p class="eyebrow">COMBATE E RECURSOS</p>
-              <h3>Dados de vida e pontos de vida</h3>
-              <p class="field-hint">O dado de vida vem automaticamente da classe escolhida e não pode ser alterado manualmente. Os PV máximos são calculados pelo nível, dado de vida e modificador de Constituição.</p>
-              <div class="field-row">
-                <div class="field">
-                  <label>Dado de vida da classe</label>
-                  <output id="character-hit-die" class="readonly-value">Escolha uma classe</output>
-                </div>
-                <div class="field">
-                  <label for="character-max-hp">PV máximos calculados</label>
-                  <input id="character-max-hp" name="maxHp" type="number" min="1" max="9999" placeholder="Calculado automaticamente" readonly>
-                </div>
-              </div>
-              <div class="field">
-                <label for="character-current-hp">PV atuais</label>
-                <input id="character-current-hp" name="currentHp" type="number" min="0" max="9999" placeholder="A definir">
-              </div>
             </section>
 
+
+            <section class="editor-step-panel" data-editor-step-panel="skills" hidden aria-label="Perícias e proficiências">
+            <section class="panel subpanel skill-proficiency-panel" id="skill-proficiency-panel">
+              <p class="eyebrow">PERÍCIAS E PROFICIÊNCIAS</p>
+              <h3>Treinamento do personagem</h3>
+              <p id="skill-choice-summary" class="field-hint">Escolha uma classe e um antecedente para configurar suas perícias.</p>
+              <div id="skill-choice-list" class="skill-choice-list"></div>
+              <div id="subclass-language-choice-list" class="feature-choice-list"></div>
+              <div id="subclass-tool-choice-list" class="feature-choice-list"></div>
+              <div id="expertise-choice-list" class="feature-choice-list"></div>
+              <div id="skill-bonus-list" class="skill-bonus-grid" aria-label="Bônus de perícias"></div>
+            </section>
+
+            </section>
+
+
+            <section class="editor-step-panel" data-editor-step-panel="equipment" hidden aria-label="Equipamento">
             <section class="panel subpanel equipment-creation-panel" id="equipment-creation-panel">
               <p class="eyebrow">EQUIPAMENTO INICIAL</p>
               <h3>Armaduras, armas, itens e ouro</h3>
@@ -346,10 +354,7 @@
                     <label for="custom-equipment-price">Valor (PO)</label>
                     <input id="custom-equipment-price" type="number" min="0" max="999999" step="0.01" value="0">
                   </div>
-                  <div class="field">
-                    <label for="custom-equipment-volume">Volume (pés³, opcional)</label>
-                    <input id="custom-equipment-volume" type="number" min="0" max="9999" step="0.1" value="0">
-                  </div>
+
                 </div>
                 <button class="button button-secondary" id="add-custom-equipment" type="button">Adicionar item personalizado</button>
                 <p class="field-hint">“Épico” não é uma raridade oficial da tabela de 2014; esta opção serve para itens especiais criados pelo Mestre ou pela campanha.</p>
@@ -359,10 +364,52 @@
             </section>
 
             <p class="field-hint">Raças, sub-raças, classes e características serão cadastradas em arquivos próprios. A interface não precisa ser reescrita quando o conteúdo aumentar.</p>
+            </section>
+
+
+            <section class="editor-step-panel" data-editor-step-panel="review" hidden aria-label="Revisão do personagem">
+              <div class="editor-review-intro">
+                <p class="eyebrow">QUASE PRONTO</p>
+                <h3>Revise seu personagem</h3>
+                <p>Confira o resumo e ajuste qualquer etapa antes de salvar.</p>
+              </div>
+              <div class="editor-review-grid">
+                <article class="editor-review-card"><span>IDENTIDADE</span><p id="editor-review-identity">Nome · nível · raça</p></article>
+                <article class="editor-review-card"><span>CLASSE E ANTECEDENTE</span><p id="editor-review-build">Classe · subclasse · antecedente</p></article>
+                <article class="editor-review-card"><span>ATRIBUTOS FINAIS</span><p id="editor-review-abilities">FOR · DES · CON · INT · SAB · CAR</p></article>
+                <article class="editor-review-card"><span>DEFESA E EQUIPAMENTO</span><p id="editor-review-equipment">CA e carga previstas</p></article>
+              </div>
+            <section class="panel subpanel">
+              <p class="eyebrow">COMBATE E RECURSOS</p>
+              <h3>Dados de vida e pontos de vida</h3>
+              <p class="field-hint">O dado de vida vem automaticamente da classe escolhida e não pode ser alterado manualmente. Os PV máximos são calculados pelo nível, dado de vida e modificador de Constituição.</p>
+              <div class="field-row">
+                <div class="field">
+                  <label>Dado de vida da classe</label>
+                  <output id="character-hit-die" class="readonly-value">Escolha uma classe</output>
+                </div>
+                <div class="field">
+                  <label for="character-max-hp">PV máximos calculados</label>
+                  <input id="character-max-hp" name="maxHp" type="number" min="1" max="9999" placeholder="Calculado automaticamente" readonly>
+                </div>
+              </div>
+              <div class="field">
+                <label for="character-current-hp">PV atuais</label>
+                <input id="character-current-hp" name="currentHp" type="number" min="0" max="9999" placeholder="A definir">
+              </div>
+            </section>
+
+
             <div class="form-actions">
               <button class="button button-primary" id="save-character-button" type="submit">Salvar personagem</button>
               <button class="button button-secondary" id="cancel-edit-button" type="button" hidden>Cancelar edição</button>
               <span id="form-feedback" class="feedback" role="status" aria-live="polite"></span>
+            </div>
+
+            </section>
+            <div class="editor-step-actions">
+              <button class="button button-secondary" id="editor-previous-step" type="button" disabled>Voltar</button>
+              <button class="button button-primary" id="editor-next-step" type="button">Continuar</button>
             </div>
           </form>
         </section>
@@ -416,29 +463,39 @@
             <section class="resource-card hp-card">
               <p class="eyebrow">PONTOS DE VIDA</p>
               <div class="hp-readout"><output id="game-current-hp">—</output><span>/</span><output id="game-max-hp">—</output></div>
-              <div class="field">
-                <label for="game-hp-input">PV atuais</label>
-                <input id="game-hp-input" type="number" min="0" max="9999" inputmode="numeric">
-              </div>
-              <button class="button button-primary" id="game-hp-save" type="button">Atualizar PV</button>
               <div class="temporary-hp-readout">PV temporários: <strong id="game-temporary-hp">0</strong></div>
-              <div class="field">
-                <label for="game-temporary-hp-input">Definir PV temporários</label>
-                <input id="game-temporary-hp-input" type="number" min="0" max="9999" value="0">
-              </div>
-              <button class="button button-secondary" id="game-temporary-hp-save" type="button">Atualizar PV temporários</button>
+              <details class="game-disclosure compact-disclosure">
+                <summary>Ajustar pontos de vida</summary>
+                <div class="disclosure-content">
+                  <div class="field">
+                    <label for="game-hp-input">PV atuais</label>
+                    <input id="game-hp-input" type="number" min="0" max="9999" inputmode="numeric">
+                  </div>
+                  <button class="button button-primary" id="game-hp-save" type="button">Atualizar PV</button>
+                  <div class="field">
+                    <label for="game-temporary-hp-input">Definir PV temporários</label>
+                    <input id="game-temporary-hp-input" type="number" min="0" max="9999" value="0">
+                  </div>
+                  <button class="button button-secondary" id="game-temporary-hp-save" type="button">Atualizar PV temporários</button>
+                </div>
+              </details>
             </section>
 
             <section class="resource-card">
               <p class="eyebrow">DADOS DE VIDA</p>
               <div class="resource-number" id="game-hit-dice">—</div>
               <p id="game-hit-dice-note" class="game-muted">Dados disponíveis / total</p>
-              <div class="field">
-                <label for="game-hit-dice-count">Quantos dados rolar?</label>
-                <input id="game-hit-dice-count" type="number" min="1" max="20" value="1">
-              </div>
-              <button class="button button-primary" id="game-hit-dice-roll" type="button">Rolar dados de vida</button>
-              <p id="game-hit-dice-result" class="result-line" role="status"></p>
+              <details class="game-disclosure compact-disclosure">
+                <summary>Gastar dados de vida</summary>
+                <div class="disclosure-content">
+                  <div class="field">
+                    <label for="game-hit-dice-count">Quantos dados rolar?</label>
+                    <input id="game-hit-dice-count" type="number" min="1" max="20" value="1">
+                  </div>
+                  <button class="button button-primary" id="game-hit-dice-roll" type="button">Rolar dados de vida</button>
+                  <p id="game-hit-dice-result" class="result-line" role="status"></p>
+                </div>
+              </details>
             </section>
             <section class="resource-card game-ac-card">
               <p class="eyebrow">CLASSE DE ARMADURA</p>
@@ -460,13 +517,64 @@
                 <span>Usar regra opcional de sobrecarga (5× / 10× Força)</span>
               </label>
             </section>
-            <section class="resource-card">
-              <p class="eyebrow">MOCHILA E INVENTÁRIO</p>
-              <div id="game-inventory-list" class="equipment-inventory-list"></div>
-            </section>
+            <details class="game-disclosure">
+              <summary>Mochila e inventário</summary>
+              <div class="disclosure-content"><div id="game-inventory-list" class="equipment-inventory-list"></div></div>
+            </details>
           </section>
 
           <section class="game-tab-panel" data-game-panel="abilities" hidden>
+          <section class="resource-card">
+            <div class="game-section-heading"><div><p class="eyebrow">ROLAGENS RÁPIDAS</p><h3>Testes e resistências</h3></div><span class="game-section-caption">Toque para rolar</span></div>
+            <div class="field-row mechanics-settings">
+              <div class="field">
+                <label for="game-roll-mode">Modo</label>
+                <select id="game-roll-mode">
+                  <option value="normal">Normal</option>
+                  <option value="advantage">Vantagem</option>
+                  <option value="disadvantage">Desvantagem</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="game-test-dc">CD (opcional)</label>
+                <input id="game-test-dc" type="number" min="0" max="100" placeholder="Ex.: 15">
+              </div>
+            </div>
+            <div id="game-ability-test-list" class="ability-test-grid"></div>
+            <p id="game-check-result" class="result-line" role="status"></p>
+          </section>
+
+
+
+            <details class="game-disclosure">
+              <summary>Recursos e recuperação</summary>
+              <div class="disclosure-content">
+          <section class="resource-card rest-card">
+            <p class="eyebrow">RECURSOS E RECUPERAÇÃO</p>
+            <div id="game-resource-list" class="class-resource-summary"></div>
+          </section>
+
+
+              </div>
+            </details>
+            <details class="game-disclosure">
+              <summary>Traços raciais e características de classe</summary>
+              <div class="disclosure-content">
+          <section class="resource-card rest-card">
+            <p class="eyebrow">TRAÇOS RACIAIS</p>
+            <div id="game-racial-feature-list" class="class-resource-summary"></div>
+          </section>
+
+          <section class="resource-card rest-card">
+            <p class="eyebrow">HABILIDADES DE CLASSE E SUBCLASSE</p>
+            <div id="game-feature-list" class="class-resource-summary"></div>
+          </section>
+
+          <section class="resource-card rest-card">
+            <p class="eyebrow">RECURSOS E RECUPERAÇÃO</p>
+            <div id="game-resource-list" class="class-resource-summary"></div>
+          </section>
+
           <section class="resource-card rest-card">
             <p class="eyebrow">TRAÇOS RACIAIS</p>
             <div id="game-racial-feature-list" class="class-resource-summary"></div>
@@ -488,32 +596,17 @@
             <div id="game-skill-list" class="skill-bonus-grid"></div>
           </section>
 
-          <section class="resource-card rest-card">
-            <p class="eyebrow">TESTES DE ATRIBUTO E RESISTÊNCIAS</p>
-            <div class="field-row mechanics-settings">
-              <div class="field">
-                <label for="game-roll-mode">Modo de rolagem</label>
-                <select id="game-roll-mode">
-                  <option value="normal">Normal</option>
-                  <option value="advantage">Vantagem</option>
-                  <option value="disadvantage">Desvantagem</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="game-test-dc">CD do teste (opcional)</label>
-                <input id="game-test-dc" type="number" min="0" max="100" placeholder="Ex.: 15">
-              </div>
-            </div>
-            <div id="game-ability-test-list" class="ability-test-grid"></div>
-            <p class="game-muted">Toque no teste de atributo, teste de resistência ou iniciativa. A ficha calcula o modificador e soma proficiência quando você tem treinamento naquela resistência.</p>
-            <p id="game-check-result" class="result-line" role="status"></p>
-          </section>
 
+              </div>
+            </details>
           </section>
 
           <section class="game-tab-panel" data-game-panel="combat" hidden>
           <section class="resource-card rest-card">
             <p class="eyebrow">ATAQUE E DANO</p>
+            <details class="game-disclosure compact-disclosure">
+              <summary>Configurar ataque</summary>
+              <div class="disclosure-content">
             <div class="attack-editor-grid">
               <div class="field">
                 <label for="game-attack-name">Nome do ataque</label>
@@ -560,6 +653,8 @@
                 <span>Somar bônus de proficiência à jogada de ataque</span>
               </label>
             </div>
+              </div>
+            </details>
             <div class="rest-actions">
               <button class="button button-primary" id="game-attack-roll" type="button">Rolar ataque</button>
               <button class="button button-secondary" id="game-damage-roll" type="button" disabled>Rolar dano</button>
@@ -568,6 +663,9 @@
             <p class="game-muted">Este é o motor genérico. Depois, armas e equipamentos poderão preencher automaticamente esses campos.</p>
           </section>
 
+          <details class="game-disclosure">
+            <summary>Dano recebido, cura e concentração</summary>
+            <div class="disclosure-content">
           <section class="resource-card rest-card">
             <p class="eyebrow">DANO RECEBIDO E CONCENTRAÇÃO</p>
             <div class="field-row">
@@ -624,6 +722,12 @@
             <p id="game-death-save-status" class="result-line" role="status"></p>
           </section>
 
+            </div>
+          </details>
+
+          <details class="game-disclosure">
+            <summary>Descansos curtos e longos</summary>
+            <div class="disclosure-content">
           <section class="resource-card rest-card">
             <p class="eyebrow">DESCANSOS</p>
             <div class="rest-actions">
@@ -632,15 +736,46 @@
             </div>
             <p id="game-rest-result" class="result-line" role="status">O descanso curto permite gastar dados de vida. O descanso longo recupera PV, parte dos dados de vida e espaços de magia.</p>
           </section>
+            </div>
+          </details>
 
 
+          <details class="game-disclosure" id="game-dice-disclosure">
+            <summary>Rolador livre de dados</summary>
+            <div class="disclosure-content">
+<section class="resource-card" id="game-dice-card">
+            <p class="eyebrow">ROLADOR DE DADOS</p>
+            <div class="dice-controls">
+              <div class="field">
+                <label for="dice-count">Quantidade</label>
+                <input id="dice-count" type="number" min="1" max="100" value="1">
+              </div>
+              <div class="field">
+                <label for="dice-sides">Dado</label>
+                <select id="dice-sides">
+                  <option value="4">d4</option><option value="6">d6</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option><option value="20" selected>d20</option><option value="100">d100</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dice-modifier">Modificador</label>
+                <input id="dice-modifier" type="number" min="-1000" max="1000" value="0">
+              </div>
+            </div>
+            <button class="button button-primary" id="dice-roll-button" type="button">Rolar dados</button>
+            <p id="dice-roll-result" class="dice-result" role="status">Nenhuma rolagem realizada.</p>
+          </section>
+
+            </div>
+          </details>
           </section>
           <section class="game-tab-panel" data-game-panel="spells" hidden>
-          <section class="resource-card">
-            <p class="eyebrow">ESPAÇOS DE MAGIA</p>
-            <div id="game-spell-slots" class="spell-slot-list"></div>
-            <p id="game-spell-note" class="game-muted">Os espaços de magia são calculados pela classe e pelo nível.</p>
-          </section>
+          <details class="game-disclosure spell-slot-disclosure">
+            <summary>Espaços de magia</summary>
+            <div class="disclosure-content">
+              <div id="game-spell-slots" class="spell-slot-list"></div>
+              <p id="game-spell-note" class="game-muted">Os espaços de magia são calculados pela classe e pelo nível.</p>
+            </div>
+          </details>
 
           <section class="resource-card" id="game-spellcasting-panel" hidden>
             <p class="eyebrow">GRIMÓRIO</p>
@@ -733,30 +868,7 @@
             </section>
           </section>
           </section>
-          <section class="game-tab-panel" data-game-panel="combat" hidden>
-          <section class="resource-card" id="game-dice-card">
-            <p class="eyebrow">ROLADOR DE DADOS</p>
-            <div class="dice-controls">
-              <div class="field">
-                <label for="dice-count">Quantidade</label>
-                <input id="dice-count" type="number" min="1" max="100" value="1">
-              </div>
-              <div class="field">
-                <label for="dice-sides">Dado</label>
-                <select id="dice-sides">
-                  <option value="4">d4</option><option value="6">d6</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option><option value="20" selected>d20</option><option value="100">d100</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="dice-modifier">Modificador</label>
-                <input id="dice-modifier" type="number" min="-1000" max="1000" value="0">
-              </div>
-            </div>
-            <button class="button button-primary" id="dice-roll-button" type="button">Rolar dados</button>
-            <p id="dice-roll-result" class="dice-result" role="status">Nenhuma rolagem realizada.</p>
-          </section>
-          </section>
-
+                    <button class="button button-secondary game-open-dice" id="game-quick-dice" type="button">Abrir rolagem livre</button>
           <nav class="game-bottom-nav" aria-label="Atalhos do modo de jogo">
             <button class="game-nav-button is-active" type="button" data-game-tab="home" aria-selected="true"><span>◉</span><small>Ficha</small></button>
             <button class="game-nav-button" type="button" data-game-tab="spells" aria-selected="false"><span>✧</span><small>Grimório</small></button>
@@ -764,7 +876,6 @@
             <button class="game-nav-button" type="button" data-game-tab="combat" aria-selected="false"><span>⚔</span><small>Combate</small></button>
             <button class="game-nav-button" type="button" data-game-tab="equipment" aria-selected="false"><span>🎒</span><small>Itens</small></button>
           </nav>
-          <button class="game-quick-dice" id="game-quick-dice" type="button" aria-label="Abrir o rolador de dados">d20</button>
         </div>
       </section>
     </section>
