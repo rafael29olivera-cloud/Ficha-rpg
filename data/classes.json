@@ -3005,7 +3005,89 @@
           "featureIds": [
             "sorcerer-level-3"
           ],
-          "choices": []
+          "choices": [
+            {
+              "id": "metamagic-3",
+              "type": "metamagic-choice",
+              "name": "Metamagia — duas opções",
+              "count": 2,
+              "required": true,
+              "options": [
+                {
+                  "id": "careful-spell",
+                  "name": "Magia Cuidadosa",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Ao conjurar magia que exige testes de resistência, escolha até seu modificador de Carisma (mínimo 1) de criaturas afetadas. As escolhidas têm sucesso automático no teste contra essa magia."
+                },
+                {
+                  "id": "distant-spell",
+                  "name": "Magia Distante",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Dobra o alcance de uma magia com alcance de pelo menos 1,5 m; se o alcance for Toque, passa a 9 m."
+                },
+                {
+                  "id": "empowered-spell",
+                  "name": "Magia Potencializada",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "canCombine": true,
+                  "description": "Ao rolar dano de uma magia, permite repetir até seu modificador de Carisma em dados de dano e usar os novos resultados. Pode ser combinada com outra Metamagia na mesma magia."
+                },
+                {
+                  "id": "extended-spell",
+                  "name": "Magia Estendida",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Dobra a duração de uma magia que dure pelo menos 1 minuto, até o máximo de 24 horas."
+                },
+                {
+                  "id": "heightened-spell",
+                  "name": "Magia Elevada",
+                  "cost": 3,
+                  "source": "Player's Handbook 2014",
+                  "description": "Um alvo da magia que exige teste de resistência faz o primeiro teste contra ela com desvantagem."
+                },
+                {
+                  "id": "quickened-spell",
+                  "name": "Magia Acelerada",
+                  "cost": 2,
+                  "source": "Player's Handbook 2014",
+                  "description": "Transforma o tempo de conjuração de uma magia de 1 ação em 1 ação bônus para aquela conjuração."
+                },
+                {
+                  "id": "subtle-spell",
+                  "name": "Magia Sutil",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Conjura a magia sem componentes verbais nem somáticos."
+                },
+                {
+                  "id": "twinned-spell",
+                  "name": "Magia Geminada",
+                  "cost": "nível da magia (1 para truque)",
+                  "source": "Player's Handbook 2014",
+                  "description": "Quando a magia elegível afeta somente uma criatura e não tem alcance Pessoal, permite afetar uma segunda criatura dentro do alcance. A magia não pode atingir mais de um alvo no círculo usado."
+                },
+                {
+                  "id": "seeking-spell",
+                  "name": "Magia Buscadora",
+                  "cost": 2,
+                  "source": "Tasha's Cauldron of Everything (2020)",
+                  "canCombine": true,
+                  "description": "Quando erra uma jogada de ataque de magia, permite repetir o d20 e usar o novo resultado. Pode ser combinada com outra Metamagia na mesma magia."
+                },
+                {
+                  "id": "transmuted-spell",
+                  "name": "Magia Transmutada",
+                  "cost": 1,
+                  "source": "Tasha's Cauldron of Everything (2020)",
+                  "description": "Ao conjurar magia que cause ácido, frio, fogo, elétrico, veneno ou trovejante, troca esse tipo por outro da mesma lista."
+                }
+              ]
+            }
+          ]
         },
         {
           "level": 4,
@@ -3066,7 +3148,89 @@
           "featureIds": [
             "sorcerer-level-10"
           ],
-          "choices": []
+          "choices": [
+            {
+              "id": "metamagic-10",
+              "type": "metamagic-choice",
+              "name": "Metamagia adicional",
+              "count": 1,
+              "required": true,
+              "options": [
+                {
+                  "id": "careful-spell",
+                  "name": "Magia Cuidadosa",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Ao conjurar magia que exige testes de resistência, escolha até seu modificador de Carisma (mínimo 1) de criaturas afetadas. As escolhidas têm sucesso automático no teste contra essa magia."
+                },
+                {
+                  "id": "distant-spell",
+                  "name": "Magia Distante",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Dobra o alcance de uma magia com alcance de pelo menos 1,5 m; se o alcance for Toque, passa a 9 m."
+                },
+                {
+                  "id": "empowered-spell",
+                  "name": "Magia Potencializada",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "canCombine": true,
+                  "description": "Ao rolar dano de uma magia, permite repetir até seu modificador de Carisma em dados de dano e usar os novos resultados. Pode ser combinada com outra Metamagia na mesma magia."
+                },
+                {
+                  "id": "extended-spell",
+                  "name": "Magia Estendida",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Dobra a duração de uma magia que dure pelo menos 1 minuto, até o máximo de 24 horas."
+                },
+                {
+                  "id": "heightened-spell",
+                  "name": "Magia Elevada",
+                  "cost": 3,
+                  "source": "Player's Handbook 2014",
+                  "description": "Um alvo da magia que exige teste de resistência faz o primeiro teste contra ela com desvantagem."
+                },
+                {
+                  "id": "quickened-spell",
+                  "name": "Magia Acelerada",
+                  "cost": 2,
+                  "source": "Player's Handbook 2014",
+                  "description": "Transforma o tempo de conjuração de uma magia de 1 ação em 1 ação bônus para aquela conjuração."
+                },
+                {
+                  "id": "subtle-spell",
+                  "name": "Magia Sutil",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Conjura a magia sem componentes verbais nem somáticos."
+                },
+                {
+                  "id": "twinned-spell",
+                  "name": "Magia Geminada",
+                  "cost": "nível da magia (1 para truque)",
+                  "source": "Player's Handbook 2014",
+                  "description": "Quando a magia elegível afeta somente uma criatura e não tem alcance Pessoal, permite afetar uma segunda criatura dentro do alcance. A magia não pode atingir mais de um alvo no círculo usado."
+                },
+                {
+                  "id": "seeking-spell",
+                  "name": "Magia Buscadora",
+                  "cost": 2,
+                  "source": "Tasha's Cauldron of Everything (2020)",
+                  "canCombine": true,
+                  "description": "Quando erra uma jogada de ataque de magia, permite repetir o d20 e usar o novo resultado. Pode ser combinada com outra Metamagia na mesma magia."
+                },
+                {
+                  "id": "transmuted-spell",
+                  "name": "Magia Transmutada",
+                  "cost": 1,
+                  "source": "Tasha's Cauldron of Everything (2020)",
+                  "description": "Ao conjurar magia que cause ácido, frio, fogo, elétrico, veneno ou trovejante, troca esse tipo por outro da mesma lista."
+                }
+              ]
+            }
+          ]
         },
         {
           "level": 11,
@@ -3127,7 +3291,89 @@
           "featureIds": [
             "sorcerer-level-17"
           ],
-          "choices": []
+          "choices": [
+            {
+              "id": "metamagic-17",
+              "type": "metamagic-choice",
+              "name": "Metamagia adicional",
+              "count": 1,
+              "required": true,
+              "options": [
+                {
+                  "id": "careful-spell",
+                  "name": "Magia Cuidadosa",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Ao conjurar magia que exige testes de resistência, escolha até seu modificador de Carisma (mínimo 1) de criaturas afetadas. As escolhidas têm sucesso automático no teste contra essa magia."
+                },
+                {
+                  "id": "distant-spell",
+                  "name": "Magia Distante",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Dobra o alcance de uma magia com alcance de pelo menos 1,5 m; se o alcance for Toque, passa a 9 m."
+                },
+                {
+                  "id": "empowered-spell",
+                  "name": "Magia Potencializada",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "canCombine": true,
+                  "description": "Ao rolar dano de uma magia, permite repetir até seu modificador de Carisma em dados de dano e usar os novos resultados. Pode ser combinada com outra Metamagia na mesma magia."
+                },
+                {
+                  "id": "extended-spell",
+                  "name": "Magia Estendida",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Dobra a duração de uma magia que dure pelo menos 1 minuto, até o máximo de 24 horas."
+                },
+                {
+                  "id": "heightened-spell",
+                  "name": "Magia Elevada",
+                  "cost": 3,
+                  "source": "Player's Handbook 2014",
+                  "description": "Um alvo da magia que exige teste de resistência faz o primeiro teste contra ela com desvantagem."
+                },
+                {
+                  "id": "quickened-spell",
+                  "name": "Magia Acelerada",
+                  "cost": 2,
+                  "source": "Player's Handbook 2014",
+                  "description": "Transforma o tempo de conjuração de uma magia de 1 ação em 1 ação bônus para aquela conjuração."
+                },
+                {
+                  "id": "subtle-spell",
+                  "name": "Magia Sutil",
+                  "cost": 1,
+                  "source": "Player's Handbook 2014",
+                  "description": "Conjura a magia sem componentes verbais nem somáticos."
+                },
+                {
+                  "id": "twinned-spell",
+                  "name": "Magia Geminada",
+                  "cost": "nível da magia (1 para truque)",
+                  "source": "Player's Handbook 2014",
+                  "description": "Quando a magia elegível afeta somente uma criatura e não tem alcance Pessoal, permite afetar uma segunda criatura dentro do alcance. A magia não pode atingir mais de um alvo no círculo usado."
+                },
+                {
+                  "id": "seeking-spell",
+                  "name": "Magia Buscadora",
+                  "cost": 2,
+                  "source": "Tasha's Cauldron of Everything (2020)",
+                  "canCombine": true,
+                  "description": "Quando erra uma jogada de ataque de magia, permite repetir o d20 e usar o novo resultado. Pode ser combinada com outra Metamagia na mesma magia."
+                },
+                {
+                  "id": "transmuted-spell",
+                  "name": "Magia Transmutada",
+                  "cost": 1,
+                  "source": "Tasha's Cauldron of Everything (2020)",
+                  "description": "Ao conjurar magia que cause ácido, frio, fogo, elétrico, veneno ou trovejante, troca esse tipo por outro da mesma lista."
+                }
+              ]
+            }
+          ]
         },
         {
           "level": 18,
