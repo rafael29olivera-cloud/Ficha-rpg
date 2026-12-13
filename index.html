@@ -601,23 +601,27 @@
             <details class="game-disclosure game-shop-disclosure">
               <summary>Mercado e compras</summary>
               <div class="disclosure-content">
+                <div id="game-shop-categories" class="game-shop-categories" aria-label="Categorias do mercado"></div>
                 <div class="equipment-catalog-filters game-shop-filters">
-                  <div class="field">
-                    <label for="game-shop-category">Categoria</label>
-                    <select id="game-shop-category">
-                      <option value="all">Todas as categorias</option>
-                      <option value="armor">Armaduras</option>
-                      <option value="shield">Escudos</option>
-                      <option value="weapon">Armas</option>
-                      <option value="consumable">🧪 Poções e consumíveis</option>
-                      <option value="pack">Mochilas e pacotes</option>
-                      <option value="container">Bolsas e recipientes</option>
-                      <option value="adventuring">Equipamento de aventura</option>
-                      <option value="tool">Ferramentas</option>
-                      <option value="instrument">Instrumentos musicais</option>
-                      <option value="gaming">Jogos</option>
-                      <option value="clothing">Roupas</option>
-                      <option value="magic-item">Itens mágicos</option>
+                  <select id="game-shop-category" hidden aria-hidden="true">
+                    <option value="all">Todas as categorias</option>
+                    <option value="armor">Armaduras</option>
+                    <option value="shield">Escudos</option>
+                    <option value="weapon">Armas</option>
+                    <option value="consumable">Poções e consumíveis</option>
+                    <option value="pack">Mochilas e pacotes</option>
+                    <option value="container">Bolsas e recipientes</option>
+                    <option value="adventuring">Equipamento de aventura</option>
+                    <option value="tool">Ferramentas</option>
+                    <option value="instrument">Instrumentos musicais</option>
+                    <option value="gaming">Jogos</option>
+                    <option value="clothing">Roupas</option>
+                    <option value="magic-item">Itens mágicos</option>
+                  </select>
+                  <div class="field" id="game-shop-family-field">
+                    <label for="game-shop-family">Tipo</label>
+                    <select id="game-shop-family">
+                      <option value="all">Todos os tipos</option>
                     </select>
                   </div>
                   <div class="field">
