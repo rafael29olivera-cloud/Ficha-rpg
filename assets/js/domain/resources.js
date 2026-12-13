@@ -55,6 +55,9 @@ export function resolveResourceMaximum(resource, character) {
     return Math.max(resource.minimum || 0,
       (modifier + (resource.maximumModifierPlus || 0)) * (resource.maximumModifierTimes || 1));
   }
+  if (resource?.maximumByCharacterLevelPlus !== undefined) {
+    return Math.max(0, level + Number(resource.maximumByCharacterLevelPlus || 0));
+  }
   if (resource?.maximumByCharacterLevel) return level;
   const maximum = resource?.maximum;
   if (typeof maximum === "number") return Math.max(0, maximum);
