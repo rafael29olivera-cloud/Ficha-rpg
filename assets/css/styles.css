@@ -498,3 +498,87 @@ input::placeholder { color: #737f94; }
 .spell-library-disclosure[open] > summary::after { content:"−"; }
 .spell-library-disclosure[open] > summary { padding-bottom:10px; border-bottom:1px solid var(--border); }
 .spell-library-disclosure .field { margin:12px 0 8px; }
+
+
+/* Inventário e equipamento */
+.game-bottom-nav { grid-template-columns:repeat(5,minmax(0,1fr)); width:min(570px,calc(100vw - 18px)); }
+.game-nav-button { min-height:52px; }
+.equipment-creation-panel { display:grid; gap:13px; }
+.equipment-proficiency-note {
+  margin:0;
+  padding:11px 13px;
+  border:1px solid rgba(196,154,98,.22);
+  border-radius:10px;
+  background:rgba(196,154,98,.06);
+  color:#e5d7c4;
+  font-size:.82rem;
+  line-height:1.5;
+}
+.equipment-gold-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.equipment-gold-actions .field-hint { flex:1 1 220px; margin:0; }
+.equipment-selection-grid,.equipment-catalog-filters,.equipment-custom-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.equipment-selection-grid .button { width:100%; margin-top:7px; }
+.equipment-catalog-filters { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.equipment-add-row {
+  display:grid;
+  grid-template-columns:minmax(0,2fr) 90px minmax(0,1.2fr) auto;
+  align-items:end;
+  gap:9px;
+}
+.equipment-add-row .field { min-width:0; margin:0; }
+.equipment-add-row > .button { min-height:43px; white-space:nowrap; }
+.equipment-quantity-field input { text-align:center; }
+.equipment-custom-panel {
+  display:grid;
+  gap:9px;
+  padding:13px;
+  border:1px dashed rgba(196,154,98,.32);
+  border-radius:12px;
+  background:rgba(255,255,255,.018);
+}
+.equipment-custom-panel .eyebrow { margin:0; }
+.equipment-custom-panel .button { justify-self:start; }
+.equipment-inventory-list { display:grid; gap:8px; min-width:0; }
+.equipment-inventory-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+  padding:11px 12px;
+  border:1px solid rgba(134,151,178,.17);
+  border-radius:11px;
+  background:rgba(255,255,255,.025);
+}
+.equipment-inventory-details { display:grid; gap:4px; min-width:0; }
+.equipment-inventory-details strong { color:#edf0f6; font-size:.82rem; overflow-wrap:anywhere; }
+.equipment-inventory-details small { color:var(--muted); font-size:.68rem; line-height:1.4; }
+.equipment-container-load { color:var(--accent-light)!important; }
+.equipment-row-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:5px; flex:0 0 auto; }
+.equipment-row-actions .delete-button { min-height:32px; padding:6px 9px; font-size:.68rem; }
+#game-ac-warnings:empty { display:none; }
+#game-carry-status { margin:8px 0 0; }
+#game-inventory-list { margin-top:12px; }
+#equipment-draft-summary { margin:0; }
+@media (max-width:760px) {
+  .equipment-catalog-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .equipment-add-row { grid-template-columns:minmax(0,1fr) 82px; }
+  .equipment-add-row .field:nth-child(3) { grid-column:1/-1; }
+  .equipment-add-row > .button { grid-column:1/-1; width:100%; }
+}
+@media (max-width:520px) {
+  .game-bottom-nav { width:calc(100vw - 12px); gap:2px; padding:5px; }
+  .game-nav-button { min-height:48px; }
+  .game-nav-button span { font-size:.96rem; }
+  .game-nav-button small { font-size:.58rem; }
+  .equipment-selection-grid,.equipment-catalog-filters,.equipment-custom-grid { grid-template-columns:1fr; }
+  .equipment-gold-actions { align-items:stretch; flex-direction:column; }
+  .equipment-gold-actions .button { width:100%; }
+  .equipment-inventory-row { align-items:flex-start; flex-direction:column; }
+  .equipment-row-actions { width:100%; justify-content:flex-start; }
+  .equipment-row-actions .delete-button { flex:1; }
+}
