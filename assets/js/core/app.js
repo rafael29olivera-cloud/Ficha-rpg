@@ -1781,6 +1781,7 @@ export async function startApp() {
     const rule = getCharacterSpellRule(catalogs.spellcastingRules, character);
     const limits = getSpellSelectionLimits(rule, character);
     const autoPrepared = new Set(getAlwaysPreparedSpellIds(subclass, character.level));
+    const bonusCantrips = new Set(subclass?.bonusCantripIds || []);
     const eligibleSpells = getSpellsForCharacter(catalogs.spells, character, subclass);
     const eligibleSpellIds = new Set(eligibleSpells.map((spell) => spell.id));
     spellSelectionDraft = {
@@ -1801,6 +1802,7 @@ export async function startApp() {
     const preparedCount = selection.preparedSpellIds.filter((id) => !autoPrepared.has(id)).length;
     const summary = [
       "Truques: " + selection.cantripIds.length + "/" + limits.cantrips,
+      bonusCantrips.size ? bonusCantrips.size + " truque(s) adicional(is) do Patrono" : "",
       limits.mode === "spellbook"
         ? "Grimório: " + selection.spellbookSpellIds.length + "/" + limits.spellbook + " · Preparadas: " + preparedCount + "/" + limits.prepared
         : limits.mode === "prepared"
@@ -1871,7 +1873,7 @@ export async function startApp() {
           actions.append(button);
         };
         const isCantrip = spell.level === 0;
-        const selectedCantrip = selection.cantripIds.includes(spell.id);
+        const selectedCantrip = selection.cantripIds.includes(spell.id) || bonusCantrips.has(spell.id);
         const selectedKnown = selection.knownSpellIds.includes(spell.id);
         const selectedPrepared = selection.preparedSpellIds.includes(spell.id);
         const selectedBook = selection.spellbookSpellIds.includes(spell.id);
@@ -1880,6 +1882,11 @@ export async function startApp() {
           const badge = document.createElement("span");
           badge.className = "spellbook-status";
           badge.textContent = "Sempre preparada";
+          actions.append(badge);
+        } else if (bonusCantrips.has(spell.id)) {
+          const badge = document.createElement("span");
+          badge.className = "spellbook-status";
+          badge.textContent = "Truque adicional do Patrono";
           actions.append(badge);
         } else if (isCantrip) {
           makeButton(selectedCantrip ? "Remover" : "Adicionar", !selectedCantrip && selection.cantripIds.length >= limits.cantrips, () => {
@@ -2505,6 +2512,7 @@ export async function startApp() {
     spellCatalogForCharacter = stats ? getSpellsForCharacter(catalogs.spells, character, subclass) : [];
     const selection = getCharacterSpellSelection(character);
     const alwaysPrepared = getAlwaysPreparedSpellIds(subclass, character.level);
+    const bonusCantrips = subclass?.bonusCantripIds || [];
     const classRule = characterClass?.spellcasting?.ritualCasting;
     const spellRule = getCharacterSpellRule(catalogs.spellcastingRules, character);
     const limits = getSpellSelectionLimits(spellRule, character);
@@ -2513,6 +2521,7 @@ export async function startApp() {
       : [];
     const castableIds = new Set([
       ...selection.cantripIds,
+      ...bonusCantrips,
       ...(limits.mode === "known" ? selection.knownSpellIds : []),
       ...(limits.mode === "prepared" || limits.mode === "spellbook" ? selection.preparedSpellIds : []),
       ...alwaysPrepared,
