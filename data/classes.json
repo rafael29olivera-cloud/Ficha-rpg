@@ -3394,7 +3394,17 @@
           "featureIds": [
             "warlock-level-2"
           ],
-          "choices": []
+          "choices": [
+            {
+              "id": "warlock-invocations-2",
+              "type": "invocation-choice",
+              "name": "Invocações Místicas",
+              "choiceKey": "invocationIds",
+              "count": 2,
+              "required": true,
+              "description": "Escolha 2 nova(s) invocação(ões) mística(s), respeitando os pré-requisitos. As escolhas anteriores permanecem registradas."
+            }
+          ]
         },
         {
           "level": 3,
@@ -3451,7 +3461,17 @@
           "featureIds": [
             "warlock-level-5"
           ],
-          "choices": []
+          "choices": [
+            {
+              "id": "warlock-invocations-5",
+              "type": "invocation-choice",
+              "name": "Invocações Místicas",
+              "choiceKey": "invocationIds",
+              "count": 1,
+              "required": true,
+              "description": "Escolha 1 nova(s) invocação(ões) mística(s), respeitando os pré-requisitos. As escolhas anteriores permanecem registradas."
+            }
+          ]
         },
         {
           "level": 6,
@@ -3465,7 +3485,17 @@
           "featureIds": [
             "warlock-level-7"
           ],
-          "choices": []
+          "choices": [
+            {
+              "id": "warlock-invocations-7",
+              "type": "invocation-choice",
+              "name": "Invocações Místicas",
+              "choiceKey": "invocationIds",
+              "count": 1,
+              "required": true,
+              "description": "Escolha 1 nova(s) invocação(ões) mística(s), respeitando os pré-requisitos. As escolhas anteriores permanecem registradas."
+            }
+          ]
         },
         {
           "level": 8,
@@ -3485,7 +3515,17 @@
           "featureIds": [
             "warlock-level-9"
           ],
-          "choices": []
+          "choices": [
+            {
+              "id": "warlock-invocations-9",
+              "type": "invocation-choice",
+              "name": "Invocações Místicas",
+              "choiceKey": "invocationIds",
+              "count": 1,
+              "required": true,
+              "description": "Escolha 1 nova(s) invocação(ões) mística(s), respeitando os pré-requisitos. As escolhas anteriores permanecem registradas."
+            }
+          ]
         },
         {
           "level": 10,
@@ -3511,6 +3551,15 @@
               "id": "asi-12",
               "type": "ability-score-improvement",
               "name": "Aumento no Valor de Habilidade ou Talento"
+            },
+            {
+              "id": "warlock-invocations-12",
+              "type": "invocation-choice",
+              "name": "Invocações Místicas",
+              "choiceKey": "invocationIds",
+              "count": 1,
+              "required": true,
+              "description": "Escolha 1 nova(s) invocação(ões) mística(s), respeitando os pré-requisitos. As escolhas anteriores permanecem registradas."
             }
           ]
         },
@@ -3533,7 +3582,17 @@
           "featureIds": [
             "warlock-level-15"
           ],
-          "choices": []
+          "choices": [
+            {
+              "id": "warlock-invocations-15",
+              "type": "invocation-choice",
+              "name": "Invocações Místicas",
+              "choiceKey": "invocationIds",
+              "count": 1,
+              "required": true,
+              "description": "Escolha 1 nova(s) invocação(ões) mística(s), respeitando os pré-requisitos. As escolhas anteriores permanecem registradas."
+            }
+          ]
         },
         {
           "level": 16,
@@ -3560,7 +3619,17 @@
           "featureIds": [
             "warlock-level-18"
           ],
-          "choices": []
+          "choices": [
+            {
+              "id": "warlock-invocations-18",
+              "type": "invocation-choice",
+              "name": "Invocações Místicas",
+              "choiceKey": "invocationIds",
+              "count": 1,
+              "required": true,
+              "description": "Escolha 1 nova(s) invocação(ões) mística(s), respeitando os pré-requisitos. As escolhas anteriores permanecem registradas."
+            }
+          ]
         },
         {
           "level": 19,
