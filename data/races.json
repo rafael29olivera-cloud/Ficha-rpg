@@ -308,7 +308,18 @@
       ],
       "featureIds": [
         "centaur-mpmm-traits"
-      ]
+      ],
+      "skillChoices": {
+        "count": 1,
+        "options": [
+          "animal-handling",
+          "medicine",
+          "nature",
+          "perception",
+          "survival"
+        ],
+        "label": "Sobrevivente Natural"
+      }
     },
     {
       "id": "changeling-mpmm",
@@ -336,7 +347,18 @@
       ],
       "featureIds": [
         "changeling-mpmm-traits"
-      ]
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "deception",
+          "insight",
+          "intimidation",
+          "performance",
+          "persuasion"
+        ],
+        "label": "Instintos Mutáveis"
+      }
     },
     {
       "id": "deep-gnome-mpmm",
@@ -788,7 +810,17 @@
       ],
       "featureIds": [
         "kenku-mpmm-traits"
-      ]
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "acrobatics",
+          "deception",
+          "stealth",
+          "sleight-of-hand"
+        ],
+        "label": "Perícia de Duplicação"
+      }
     },
     {
       "id": "kobold-mpmm",
@@ -844,7 +876,19 @@
       ],
       "featureIds": [
         "lizardfolk-mpmm-traits"
-      ]
+      ],
+      "skillChoices": {
+        "count": 2,
+        "options": [
+          "animal-handling",
+          "medicine",
+          "nature",
+          "perception",
+          "stealth",
+          "survival"
+        ],
+        "label": "Intuição da Natureza"
+      }
     },
     {
       "id": "minotaur-mpmm",
@@ -1068,7 +1112,19 @@
       ],
       "featureIds": [
         "tortle-mpmm-traits"
-      ]
+      ],
+      "skillChoices": {
+        "count": 1,
+        "options": [
+          "animal-handling",
+          "medicine",
+          "nature",
+          "perception",
+          "stealth",
+          "survival"
+        ],
+        "label": "Instinto da Natureza"
+      }
     },
     {
       "id": "triton-mpmm",
