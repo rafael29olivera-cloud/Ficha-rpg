@@ -161,6 +161,7 @@ export function completeLongRest(character, now = Date.now()) {
     spellSlots: { ...spellSlots, max: spellSlots.max || {}, spent: resetSpellSlots },
     resourceState,
     concentration: null,
+    deathSaves: { successes: 0, failures: 0, stable: false, dead: false },
     lastLongRestAt: new Date(now).toISOString()
   };
 }
