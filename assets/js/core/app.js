@@ -245,7 +245,10 @@ export async function startApp() {
     inventoryList: document.querySelector("#game-inventory-list"),
     goldBalance: document.querySelector("#game-gold-balance"),
     shopSearch: document.querySelector("#game-shop-search"),
+    shopCategories: document.querySelector("#game-shop-categories"),
     shopCategory: document.querySelector("#game-shop-category"),
+    shopFamily: document.querySelector("#game-shop-family"),
+    shopFamilyField: document.querySelector("#game-shop-family-field"),
     shopRarity: document.querySelector("#game-shop-rarity"),
     shopUsableOnly: document.querySelector("#game-shop-usable-only"),
     shopResults: document.querySelector("#game-shop-results"),
@@ -4082,19 +4085,15 @@ export async function startApp() {
 
   function getEquipmentEmoji(item) {
     if (item?.emoji) return item.emoji;
-    return ({armor:"🛡️",shield:"🛡️",weapon:"⚔️",consumable:"🧪",pack:"🎒",container:"🎒",adventuring:"🧭",tool:"🧰",instrument:"🎵",gaming:"🎲",clothing:"👕","magic-item":"✨"})[item?.category] || "📦";
+    if (item?.category === "weapon") return ({sword:"⚔️",bow:"🏹",crossbow:"🎯",axe:"🪓",bludgeon:"🔨",polearm:"🗡️",spear:"🔱",dagger:"🗡️",staff:"🪄",thrown:"🎯",other:"⚔️"})[item.weaponFamily] || "⚔️";
+    return ({armor:"🦺",shield:"🛡️",consumable:"🧪",pack:"🎒",container:"👜",adventuring:"🧭",tool:"🧰",instrument:"🎵",gaming:"🎲",clothing:"🧥","magic-item":"✨"})[item?.category] || "📦";
   }
 
   function getWeaponHandling(item) {
     if (!item || item.category !== "weapon") return "";
-    const properties = (item.properties || []).map(value => String(value).toLocaleLowerCase("pt-BR"));
-    const twoHands = properties.includes("duas mãos");
-    const versatile = properties.includes("versátil");
-    const ranged = properties.includes("munição") || properties.includes("alcance");
-    const hands = twoHands ? "Exige duas mãos para atacar" : versatile
-      ? "Uma mão: " + item.damage + " · Duas mãos: " + (item.versatileDamage || "dano versátil não cadastrado")
-      : ranged ? "Arma à distância; confira munição e recarga" : "Pode ser usada com uma mão";
-    return hands;
+    if (item.handedness === "two-handed") return "Exige duas mãos para realizar ataques.";
+    if (item.handedness === "versatile" || item.versatileDamage) return "Pode ser usada com uma mão (" + item.damage + ") ou duas mãos (" + (item.versatileDamage || "dano versátil não cadastrado") + ").";
+    return "Pode ser usada com uma mão.";
   }
 
   function renderEquipmentItemPreview(container, item, equipmentClass) {
@@ -4113,7 +4112,8 @@ export async function startApp() {
       tag.textContent = label;
       tags.append(tag);
     };
-    addTag(formatGold(item.priceGp || 0) + " · " + formatItemWeight(item.weight || 0));
+    addTag(item.priceGp === null || item.priceGp === undefined ? "Preço a combinar" : formatGold(item.priceGp));
+    addTag(formatItemWeight(item.weight || 0));
     addTag(formatRarity(item.rarity));
     const status = getEquipmentProficiencyStatus(item, equipmentClass);
     if (status.applies) addTag(status.label, !status.allowed);
@@ -4124,9 +4124,12 @@ export async function startApp() {
     }
     if (item.category === "shield") addTag("+" + Number(item.acBonus || 2) + " CA");
     if (item.category === "weapon" && item.damage) {
-      addTag(item.damage + " " + (item.damageType || ""));
-      if (item.versatileDamage) addTag("Duas mãos: " + item.versatileDamage);
-      for (const property of (item.properties || [])) addTag("Propriedade: " + property);
+      addTag("Dano: " + item.damage + " " + (item.damageType || ""));
+      if (item.handedness === "two-handed") addTag("Exige duas mãos");
+      else if (item.handedness === "versatile" && item.versatileDamage) addTag("Uma mão: " + item.damage + " · Duas mãos: " + item.versatileDamage);
+      else addTag("Uma mão");
+      for (const property of (item.properties || [])) addTag(getEquipmentPropertyLabel(property));
+      if (item.range) addTag("Alcance: " + item.range);
     }
     const handling = document.createElement("p");
     handling.className = "field-hint";
@@ -4444,10 +4447,128 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     renderEquipmentEditor();
   }
 
+  const GAME_SHOP_CATEGORIES = [
+    { id:"all", emoji:"🛍️", label:"Tudo" },
+    { id:"armor", emoji:"🦺", label:"Armaduras" },
+    { id:"shield", emoji:"🛡️", label:"Escudos" },
+    { id:"weapon", emoji:"⚔️", label:"Armas" },
+    { id:"consumable", emoji:"🧪", label:"Poções" },
+    { id:"pack", emoji:"🎒", label:"Mochilas" },
+    { id:"container", emoji:"👜", label:"Bolsas" },
+    { id:"adventuring", emoji:"🧭", label:"Aventura" },
+    { id:"tool", emoji:"🧰", label:"Ferramentas" },
+    { id:"instrument", emoji:"🎵", label:"Instrumentos" },
+    { id:"gaming", emoji:"🎲", label:"Jogos" },
+    { id:"clothing", emoji:"🧥", label:"Roupas" },
+    { id:"magic-item", emoji:"✨", label:"Itens mágicos" }
+  ];
+
+  const GAME_SHOP_FAMILIES = {
+    weapon: [
+      {id:"sword",label:"Espadas e lâminas",emoji:"⚔️"},{id:"bow",label:"Arcos e fundas",emoji:"🏹"},
+      {id:"crossbow",label:"Bestas",emoji:"🎯"},{id:"axe",label:"Machados",emoji:"🪓"},
+      {id:"bludgeon",label:"Clavas e martelos",emoji:"🔨"},{id:"polearm",label:"Armas de haste",emoji:"🗡️"},
+      {id:"spear",label:"Lanças e tridentes",emoji:"🔱"},{id:"dagger",label:"Adagas",emoji:"🗡️"},
+      {id:"staff",label:"Bordões e cajados",emoji:"🪄"},{id:"thrown",label:"Armas de arremesso",emoji:"🎯"},
+      {id:"other",label:"Outras armas",emoji:"⚔️"}
+    ],
+    armor: [
+      {id:"light",label:"Armaduras leves",emoji:"🥋"},{id:"medium",label:"Armaduras médias",emoji:"🦺"},
+      {id:"heavy",label:"Armaduras pesadas",emoji:"🛡️"}
+    ],
+    consumable: [
+      {id:"healing",label:"Poções de cura",emoji:"❤️"},{id:"mana",label:"Poções de mana (caseiras)",emoji:"🔷"},
+      {id:"other",label:"Outros consumíveis",emoji:"🧪"}
+    ]
+  };
+
+  function renderGameShopCategoryButtons() {
+    const current = game.shopCategory.value || "all";
+    game.shopCategories.replaceChildren();
+    for (const category of GAME_SHOP_CATEGORIES) {
+      const count = category.id === "all" ? catalogs.equipment.length :
+        catalogs.equipment.filter((item) => item.category === category.id).length;
+      if (!count && category.id !== "all") continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "game-shop-category-button" + (category.id === current ? " is-active" : "");
+      button.setAttribute("aria-pressed",String(category.id === current));
+      const emoji = document.createElement("span");
+      emoji.className = "game-shop-category-emoji";
+      emoji.textContent = category.emoji;
+      const label = document.createElement("strong");
+      label.textContent = category.label;
+      const number = document.createElement("small");
+      number.textContent = String(count);
+      button.append(emoji,label,number);
+      button.addEventListener("click",() => {
+        game.shopCategory.value = category.id;
+        game.shopFamily.value = "all";
+        renderGameShopPicker(findCharacter(selectedCharacterId));
+      });
+      game.shopCategories.append(button);
+    }
+  }
+
+  function renderGameShopFamilyOptions(category) {
+    const options = GAME_SHOP_FAMILIES[category] || [];
+    const previous = game.shopFamily.value || "all";
+    game.shopFamily.replaceChildren();
+    const all = document.createElement("option");
+    all.value = "all";
+    all.textContent = category === "weapon" ? "Todas as armas" :
+      category === "armor" ? "Todos os tipos de armadura" : "Todos os consumíveis";
+    game.shopFamily.append(all);
+    for (const entry of options) {
+      const option = document.createElement("option");
+      option.value = entry.id;
+      option.textContent = entry.emoji + " " + entry.label;
+      game.shopFamily.append(option);
+    }
+    game.shopFamilyField.hidden = !options.length;
+    game.shopFamily.value = options.some((entry) => entry.id === previous) ? previous : "all";
+  }
+
+  function getEquipmentPropertyLabel(property) {
+    const labels = {
+      acuidade:"Acuidade",leve:"Leve",arremesso:"Arremesso",municao:"Munição",recarga:"Recarga",
+      pesada:"Pesada",alcance:"Alcance","duas maos":"Duas mãos",versatil:"Versátil",especial:"Especial"
+    };
+    const key = String(property || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt-BR");
+    return labels[key] || property;
+  }
+
+  function getEquipmentCardDetails(item) {
+    if (!item) return [];
+    const details = [];
+    if (item.category === "weapon") {
+      if (item.damage) details.push("Dano: " + item.damage + " " + (item.damageType || ""));
+      if (item.handedness === "two-handed") details.push("Uso: duas mãos");
+      else if (item.handedness === "versatile" || item.versatileDamage)
+        details.push("Uso: 1 mão (" + item.damage + ") ou 2 mãos (" + (item.versatileDamage || "dano não cadastrado") + ")");
+      else details.push("Uso: uma mão");
+      if (item.properties?.length) details.push("Propriedades: " + item.properties.map(getEquipmentPropertyLabel).join(", "));
+      if (item.range) details.push("Alcance: " + item.range);
+    }
+    if (item.category === "armor") {
+      details.push("Categoria: " + (({light:"leve",medium:"média",heavy:"pesada"})[item.armorCategory] || "armadura"));
+      details.push("CA: " + item.acBase + (item.dexterityCap === 0 ? "" : " + DES" + (Number.isFinite(item.dexterityCap) ? " (máx. +" + item.dexterityCap + ")" : "")));
+      if (item.strengthRequirement) details.push("Força mínima: " + item.strengthRequirement);
+      if (item.stealthDisadvantage) details.push("Desvantagem em Furtividade");
+    }
+    if (item.category === "shield") details.push("Bônus de CA: +" + Number(item.acBonus || 2));
+    if (item.healingDice) details.push("Cura: " + item.healingDice.count + "d" + item.healingDice.sides + (item.healingDice.modifier ? " + " + item.healingDice.modifier : "") + " PV");
+    if (item.consumableType === "mana") details.push("Poção caseira: efeito e preço negociados com o Mestre");
+    return details;
+  }
+
   function renderGameShopPicker(character) {
     const search = game.shopSearch.value.trim().toLocaleLowerCase("pt-BR");
     const category = game.shopCategory.value;
     const rarity = game.shopRarity.value;
+    renderGameShopCategoryButtons();
+    renderGameShopFamilyOptions(category);
+    const family = game.shopFamily.value || "all";
     const current = game.shopItemSelect.value;
     const characterClass = getSelectedCharacterClass(character);
     const subclass = getSelectedCharacterSubclass(character);
@@ -4458,6 +4579,9 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
         return (!search || item.name.toLocaleLowerCase("pt-BR").includes(search)) &&
           (category === "all" || item.category === category) &&
           (rarity === "all" || item.rarity === rarity) &&
+          (family === "all" || (category === "weapon" && item.weaponFamily === family) ||
+            (category === "armor" && item.armorCategory === family) ||
+            (category === "consumable" && (item.consumableType || item.consumableEffect || "other") === family)) &&
           (!game.shopUsableOnly.checked || !status.applies || status.allowed);
       })
       .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
@@ -4488,13 +4612,8 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       price.textContent = Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "Preço a combinar";
       const meta = document.createElement("small");
       meta.textContent = [
-        formatRarity(item.rarity),
-        formatItemWeight(item.weight),
-        status.applies ? status.label : "",
-        item.category === "armor" ? "CA " + item.acBase : "",
-        item.category === "weapon" && item.damage ? item.damage + " " + (item.damageType || "") : "",
-        item.category === "weapon" && item.versatileDamage ? "2 mãos: " + item.versatileDamage : "",
-        item.category === "weapon" && item.properties?.includes("duas mãos") ? "Exige 2 mãos" : ""
+        formatRarity(item.rarity), formatItemWeight(item.weight), status.applies ? status.label : "",
+        ...getEquipmentCardDetails(item)
       ].filter(Boolean).join(" · ");
       const select = document.createElement("button");
       select.type = "button";
@@ -4962,7 +5081,7 @@ updateActiveCharacter((active) => ({
     const character = findCharacter(selectedCharacterId);
     if (character) renderGameShopPicker(character);
   });
-  for (const control of [game.shopCategory, game.shopRarity]) {
+  for (const control of [game.shopCategory, game.shopFamily, game.shopRarity]) {
     control.addEventListener("change", () => {
       const character = findCharacter(selectedCharacterId);
       if (character) renderGameShopPicker(character);
