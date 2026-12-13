@@ -4534,7 +4534,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       acuidade:"Acuidade",leve:"Leve",arremesso:"Arremesso",municao:"Munição",recarga:"Recarga",
       pesada:"Pesada",alcance:"Alcance","duas maos":"Duas mãos",versatil:"Versátil",especial:"Especial"
     };
-    const key = String(property || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt-BR");
+    const key = String(property || "").toLocaleLowerCase("pt-BR");
     return labels[key] || property;
   }
 
@@ -4605,8 +4605,11 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       card.className = "game-shop-item-card" + (item.id === current ? " is-selected" : "");
       card.setAttribute("role","option");
       card.setAttribute("aria-selected",String(item.id === current));
+      const itemEmoji = document.createElement("span");
+      itemEmoji.className = "game-shop-item-emoji";
+      itemEmoji.textContent = getEquipmentEmoji(item);
       const title = document.createElement("strong");
-      title.textContent = getEquipmentEmoji(item) + " " + item.name;
+      title.textContent = item.name;
       const price = document.createElement("small");
       price.className = "game-shop-item-price";
       price.textContent = Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "Preço a combinar";
@@ -4625,7 +4628,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
         updateGameShopSummary(character);
         renderGameShopPicker(character);
       });
-      card.append(title,price,meta,select);
+      card.append(itemEmoji,title,price,meta,select);
       game.shopResults.append(card);
     }
     if (!items.length) {
