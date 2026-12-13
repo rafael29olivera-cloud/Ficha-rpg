@@ -2390,6 +2390,335 @@
           "notes": "Pode reconstruí-lo ao concluir descanso longo; também pode usar uma ação e espaço de magia para restaurá-lo, conforme a característica."
         }
       ]
+    },
+    {
+      "id": "celestial",
+      "classId": "warlock",
+      "name": "O Celestial",
+      "source": "Xanathar's Guide to Everything",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "celestial-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "celestial-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "celestial-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "celestial-level-14"
+          ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "healing-light",
+          "name": "Luz Curativa",
+          "availableAt": 1,
+          "maximumByCharacterLevelPlus": 1,
+          "unit": "dados d6",
+          "recovery": "long-rest",
+          "activation": "Ação bônus",
+          "notes": "A reserva contém 1 + nível de Bruxo dados d6. Em cada uso, gaste até o máximo entre 1 e seu modificador de Carisma."
+        },
+        {
+          "id": "searing-vengeance",
+          "name": "Vingança Ardente",
+          "availableAt": 14,
+          "maximum": 1,
+          "unit": "uso",
+          "recovery": "long-rest",
+          "activation": "Quando você seria reduzido a 0 PV"
+        }
+      ]
+    },
+    {
+      "id": "hexblade",
+      "classId": "warlock",
+      "name": "A Lâmina Maldita",
+      "source": "Xanathar's Guide to Everything",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "hexblade-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "hexblade-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "hexblade-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "hexblade-level-14"
+          ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "hexblades-curse",
+          "name": "Maldição da Lâmina Maldita",
+          "availableAt": 1,
+          "maximum": 1,
+          "unit": "uso",
+          "recovery": "short-or-long-rest",
+          "activation": "Ação bônus; alvo a até 9 metros"
+        },
+        {
+          "id": "accursed-specter",
+          "name": "Espectro Amaldiçoado",
+          "availableAt": 6,
+          "maximum": 1,
+          "unit": "uso",
+          "recovery": "long-rest",
+          "activation": "Quando derrota um humanoide"
+        }
+      ]
+    },
+    {
+      "id": "genie",
+      "classId": "warlock",
+      "name": "O Gênio",
+      "source": "Tasha's Cauldron of Everything",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "genie-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "genie-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "genie-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "genie-level-14"
+          ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "genies-vessel",
+          "name": "Recipiente do Gênio",
+          "availableAt": 1,
+          "maximum": 1,
+          "unit": "vínculo",
+          "recovery": "long-rest",
+          "activation": "Ação para entrar ou sair do recipiente"
+        },
+        {
+          "id": "limited-wish",
+          "name": "Desejo Limitado",
+          "availableAt": 14,
+          "maximum": 1,
+          "unit": "uso",
+          "recovery": "long-rest",
+          "activation": "Ação; a recarga completa segue a regra de 1d4 descansos longos",
+          "notes": "A ficha acompanha o uso; o Mestre deve controlar o intervalo de 1d4 descansos longos para a recarga."
+        }
+      ]
+    },
+    {
+      "id": "fathomless",
+      "classId": "warlock",
+      "name": "O Insondável",
+      "source": "Tasha's Cauldron of Everything",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "fathomless-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "fathomless-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "fathomless-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "fathomless-level-14"
+          ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "tentacle-of-the-deeps",
+          "name": "Tentáculo das Profundezas",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "unit": "usos",
+          "recovery": "long-rest",
+          "activation": "Ação bônus; alcance de 18 metros"
+        },
+        {
+          "id": "fathomless-plunge",
+          "name": "Mergulho Insondável",
+          "availableAt": 14,
+          "maximum": 1,
+          "unit": "uso",
+          "recovery": "long-rest",
+          "activation": "Ação; teleporte entre corpos d'água"
+        }
+      ]
+    },
+    {
+      "id": "undead",
+      "classId": "warlock",
+      "name": "O Morto-Vivo",
+      "source": "Van Richten's Guide to Ravenloft",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "undead-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "undead-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "undead-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "undead-level-14"
+          ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "form-of-dread",
+          "name": "Forma do Pavor",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "unit": "usos",
+          "recovery": "long-rest",
+          "activation": "Ação bônus; duração de 1 minuto"
+        },
+        {
+          "id": "necrotic-husk",
+          "name": "Carapaça Necrótica",
+          "availableAt": 10,
+          "maximum": 1,
+          "unit": "uso",
+          "recovery": "long-rest",
+          "activation": "Quando seria reduzido a 0 PV"
+        },
+        {
+          "id": "spirit-projection",
+          "name": "Projeção Espiritual",
+          "availableAt": 14,
+          "maximum": 1,
+          "unit": "uso",
+          "recovery": "long-rest",
+          "activation": "Ação; duração de até 1 hora"
+        }
+      ]
+    },
+    {
+      "id": "undying",
+      "classId": "warlock",
+      "name": "O Imortal",
+      "source": "Sword Coast Adventurer's Guide",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "undying-level-1"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "undying-level-6"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "undying-level-10"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "undying-level-14"
+          ]
+        }
+      ],
+      "resourcePools": [
+        {
+          "id": "defy-death",
+          "name": "Desafiar a Morte",
+          "availableAt": 6,
+          "maximum": 1,
+          "unit": "uso",
+          "recovery": "short-or-long-rest",
+          "activation": "Ao obter sucesso em um teste contra a morte ou estabilizar uma criatura com Poupar os Moribundos"
+        },
+        {
+          "id": "indestructible-life",
+          "name": "Vida Indestrutível",
+          "availableAt": 14,
+          "maximum": 1,
+          "unit": "uso",
+          "recovery": "short-or-long-rest",
+          "activation": "Ação bônus"
+        }
+      ]
     }
   ],
   "notes": "44 subclasses cadastradas; marcos de progressão ampliados até o nível 20 conforme a classe.,Características descritas em resumos; escolhas internas complexas ainda serão detalhadas.,Cavaleiro Arcano e Trapaceiro Arcano usam Inteligência para conjuração; Quatro Elementos usa Sabedoria para CD. Cavaleiro Arcano e Trapaceiro Arcano usam progressão de conjuração de um terço e lista-base de mago no primeiro lote; a escolha individual de magias será automatizada depois."
