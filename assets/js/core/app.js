@@ -2741,6 +2741,331 @@ export async function startApp() {
     }
   }
 
+  function getEquipmentItem(itemId) {
+    return catalogs.equipment.find((item) => item.id === itemId) || null;
+  }
+
+  function formatItemWeight(value) {
+    const weight = Number(value || 0);
+    return Number.isInteger(weight) ? weight + " lb" : weight.toFixed(1).replace(".", ",") + " lb";
+  }
+
+  function formatRarity(rarity) {
+    const labels = {
+      mundane: "Não mágico",
+      common: "Comum",
+      uncommon: "Incomum",
+      rare: "Raro",
+      "very-rare": "Muito raro",
+      legendary: "Lendário",
+      artifact: "Artefato",
+      "epic-custom": "Épico (personalizado)"
+    };
+    return labels[rarity] || "Não informado";
+  }
+
+  function getCurrentEditorClass() {
+    return catalogs.classes.find((entry) => entry.id === classSelect.value) || null;
+  }
+
+  function getBackgroundStartingItems(background) {
+    return (background?.startingEquipment || [])
+      .map((id) => getEquipmentItem(id))
+      .filter(Boolean);
+  }
+
+  function addEquipmentToDraft(item, quantity = 1, containerId = null, source = "player") {
+    const next = addEquipmentToInventory({ inventory: equipmentDraft }, item, quantity, containerId);
+    equipmentDraft = next.inventory.map((entry, index) =>
+      index === next.inventory.length - 1 ? { ...entry, source } : entry
+    );
+    renderEquipmentEditor();
+  }
+
+  function renderEquipmentOptions() {
+    const characterClass = getCurrentEditorClass();
+    const allowed = getPermittedArmor(characterClass, catalogs.equipment);
+    const armorOptions = allowed.filter((item) => item.category === "armor");
+    const shieldOptions = allowed.filter((item) => item.category === "shield");
+    const currentArmor = equipmentDraft.find((entry) => entry.equipped && entry.category === "armor")?.itemId || "";
+    const currentShield = equipmentDraft.find((entry) => entry.equipped && entry.category === "shield")?.itemId || "";
+    const setOptions = (select, items, placeholder, selectedValue) => {
+      select.replaceChildren();
+      const empty = document.createElement("option");
+      empty.value = "";
+      empty.textContent = placeholder;
+      select.append(empty);
+      for (const item of items) {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.name + " · CA " +
+          (item.dexterityCap === 0 ? item.acBase : item.acBase + " + DES" + (Number.isFinite(item.dexterityCap) ? " (máx. +" + item.dexterityCap + ")" : ""));
+        select.append(option);
+      }
+      select.value = items.some((item) => item.id === selectedValue) ? selectedValue : "";
+    };
+    setOptions(startingArmorSelect, armorOptions, "Sem armadura", currentArmor);
+    setOptions(startingShieldSelect, shieldOptions, "Sem escudo", currentShield);
+    addStartingArmorButton.disabled = armorOptions.length === 0;
+    addStartingShieldButton.disabled = shieldOptions.length === 0;
+  }
+
+  function renderEquipmentCatalogPicker() {
+    const category = equipmentCategoryFilter.value;
+    const rarity = equipmentRarityFilter.value;
+    const search = equipmentSearch.value.trim().toLocaleLowerCase("pt-BR");
+    const current = equipmentItemSelect.value;
+    const visible = catalogs.equipment
+      .filter((item) =>
+        (category === "all" || item.category === category) &&
+        (rarity === "all" || item.rarity === rarity) &&
+        (!search || item.name.toLocaleLowerCase("pt-BR").includes(search))
+      )
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    equipmentItemSelect.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = visible.length ? visible.length + " item(ns) disponível(is)" : "Nenhum item corresponde aos filtros";
+    equipmentItemSelect.append(placeholder);
+    for (const item of visible) {
+      const option = document.createElement("option");
+      option.value = item.id;
+      option.textContent = item.name + " · " + formatItemWeight(item.weight) + " · " + formatRarity(item.rarity);
+      equipmentItemSelect.append(option);
+    }
+    if (visible.some((item) => item.id === current)) equipmentItemSelect.value = current;
+  }
+
+  function renderEquipmentContainers() {
+    const selected = equipmentContainerSelect.value;
+    equipmentContainerSelect.replaceChildren();
+    const none = document.createElement("option");
+    none.value = "";
+    none.textContent = "Carregar consigo";
+    equipmentContainerSelect.append(none);
+    for (const entry of equipmentDraft) {
+      if (!entry.containerCapacityLb) continue;
+      const option = document.createElement("option");
+      option.value = entry.instanceId;
+      option.textContent = entry.name + " (" + entry.containerCapacityLb + " lb)";
+      equipmentContainerSelect.append(option);
+    }
+    if ([...equipmentContainerSelect.options].some((option) => option.value === selected)) {
+      equipmentContainerSelect.value = selected;
+    }
+  }
+
+  function renderEquipmentDraftList() {
+    equipmentDraftList.replaceChildren();
+    for (const entry of equipmentDraft) {
+      const item = getEquipmentItem(entry.itemId) || entry;
+      const row = document.createElement("article");
+      row.className = "equipment-inventory-row";
+      const details = document.createElement("div");
+      details.className = "equipment-inventory-details";
+      const title = document.createElement("strong");
+      title.textContent = entry.name + (entry.quantity > 1 ? " × " + entry.quantity : "");
+      const meta = document.createElement("small");
+      const parent = entry.containerId ? equipmentDraft.find((value) => value.instanceId === entry.containerId) : null;
+      meta.textContent = [
+        formatRarity(entry.rarity),
+        formatItemWeight(entry.weight * entry.quantity),
+        entry.equipped ? "Equipado" : "",
+        parent ? "Dentro de " + parent.name : ""
+      ].filter(Boolean).join(" · ");
+      details.append(title, meta);
+      if (entry.containerCapacityLb) {
+        const usage = getBagOfHoldingUsage(entry, equipmentDraft, catalogs.equipment);
+        const load = document.createElement("small");
+        load.className = "equipment-container-load";
+        load.textContent = "Conteúdo: " + formatItemWeight(usage.weight) + " / " + usage.maxWeight + " lb" +
+          (entry.itemId === "bag-of-holding" ? " · limite de 64 pés³" : "");
+        details.append(load);
+      }
+      row.append(details);
+      const actions = document.createElement("div");
+      actions.className = "equipment-row-actions";
+      if (["armor", "shield"].includes(item.category)) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "delete-button";
+        toggle.textContent = entry.equipped ? "Desequipar" : "Equipar";
+        toggle.addEventListener("click", () => {
+          if (entry.equipped) {
+            equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instanceId ? { ...value, equipped: false } : value);
+          } else {
+            equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, entry.instanceId, catalogs.equipment).inventory;
+          }
+          renderEquipmentEditor();
+        });
+        actions.append(toggle);
+      }
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "delete-button";
+      remove.textContent = "Remover";
+      remove.addEventListener("click", () => {
+        equipmentDraft = removeEquipmentFromInventory({ inventory: equipmentDraft }, entry.instanceId).inventory;
+        renderEquipmentEditor();
+      });
+      actions.append(remove);
+      row.append(actions);
+      equipmentDraftList.append(row);
+    }
+    if (!equipmentDraft.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "Nenhum item adicionado ainda.";
+      equipmentDraftList.append(empty);
+    }
+  }
+
+  function updateStartingGoldDisplay() {
+    const characterClass = getCurrentEditorClass();
+    const background = getSelectedBackground();
+    if (equipmentStartMode.value === "gold") {
+      startingGoldNote.textContent = characterClass
+        ? "Riqueza inicial de " + characterClass.name + ": " + (characterClass.startingWealth || "fórmula não cadastrada") + " PO. Role os dados ou digite o valor."
+        : "Escolha uma classe para ver a fórmula de ouro inicial.";
+      backgroundEquipmentSummary.textContent = "Modo de compra: você não recebe o pacote de equipamento do antecedente; escolha seus itens usando o ouro inicial da classe.";
+    } else {
+      if (background && startingGoldInput.value === "") startingGoldInput.value = String(background.startingGold || 0);
+      startingGoldNote.textContent = "Modo padrão: o ouro mostrado vem do antecedente. O pacote de itens do antecedente será adicionado ao salvar.";
+      const items = getBackgroundStartingItems(background);
+      backgroundEquipmentSummary.textContent = background
+        ? "Pacote de " + background.name + ": " + items.map((item) => item.name).join(", ") + ". Inclui " + Number(background.startingGold || 0) + " PO."
+        : "Escolha um antecedente para ver os itens e o ouro inicial.";
+    }
+  }
+
+  function renderEquipmentEditor() {
+    const characterClass = getCurrentEditorClass();
+    classArmorProficiency.textContent = characterClass
+      ? "Proficiências de " + characterClass.name + ": " + ((characterClass.armorProficiencies || []).join(", ") || "nenhuma armadura ou escudo") +
+        (characterClass.id === "druid" ? ". O Druida não usa armaduras nem escudos de metal." : ".")
+      : "Escolha uma classe para ver quais armaduras e escudos pode usar.";
+    renderEquipmentOptions();
+    renderEquipmentCatalogPicker();
+    renderEquipmentContainers();
+    renderEquipmentDraftList();
+    updateStartingGoldDisplay();
+    const fakeCharacter = {
+      classId: characterClass?.id || "",
+      abilityScores: getFinalAbilityScores(),
+      inventory: equipmentDraft,
+      currency: { gp: Math.max(0, Number(startingGoldInput.value || 0)) }
+    };
+    const carried = calculateCarriedWeight(fakeCharacter, catalogs.equipment);
+    const capacity = getCarryingCapacity(fakeCharacter);
+    const ac = calculateArmorClass(fakeCharacter, catalogs.equipment, characterClass);
+    equipmentDraftSummary.textContent =
+      "CA prevista: " + ac.value + " (" + ac.formula + ") · Peso carregado: " +
+      formatItemWeight(carried) + " / " + formatItemWeight(capacity) + " · " +
+      "Itens do antecedente: " + (equipmentStartMode.value === "standard" ? "incluídos ao salvar" : "não incluídos no modo de compra");
+    if (ac.warnings.length) equipmentDraftSummary.textContent += " · " + ac.warnings.join(" ");
+  }
+
+  function rollClassStartingGold() {
+    const characterClass = getCurrentEditorClass();
+    if (!characterClass?.startingWealth) {
+      feedback.textContent = "Escolha uma classe com fórmula de ouro inicial cadastrada.";
+      feedback.className = "feedback error";
+      return;
+    }
+    const match = /^(\d+)d(\d+)(?:[x×](\d+))?$/i.exec(characterClass.startingWealth.replace(/\s+/g, ""));
+    if (!match) {
+      feedback.textContent = "A fórmula de ouro inicial desta classe está inválida.";
+      feedback.className = "feedback error";
+      return;
+    }
+    const count = Number(match[1]);
+    const sides = Number(match[2]);
+    const multiplier = Number(match[3] || 1);
+    const result = rollDice({ count, sides, modifier: 0 });
+    const total = result.total * multiplier;
+    equipmentStartMode.value = "gold";
+    startingGoldInput.value = String(total);
+    updateStartingGoldDisplay();
+    startingGoldNote.textContent = characterClass.name + ": [" + result.rolls.join(" + ") + "] × " + multiplier + " = " + total + " PO.";
+    renderEquipmentEditor();
+  }
+
+  function renderGameEquipment(character) {
+    const characterClass = getSelectedCharacterClass(character);
+    const ac = calculateArmorClass(character, catalogs.equipment, characterClass);
+    const carried = calculateCarriedWeight(character, catalogs.equipment);
+    const capacity = getCarryingCapacity(character);
+    const encumbrance = getEncumbrance(character, carried, useVariantEncumbrance);
+    game.acValue.textContent = String(ac.value);
+    game.acFormula.textContent = ac.formula + " · " + ac.armorName + " · " + ac.shieldName;
+    game.acWarnings.textContent = ac.warnings.join(" ") || "Nenhuma penalidade de armadura ou escudo.";
+    game.acWarnings.className = ac.warnings.length ? "result-line error" : "result-line";
+    game.carriedWeight.textContent = carried.toFixed(1).replace(/\.0$/, "");
+    game.carryCapacity.textContent = capacity.toFixed(1).replace(/\.0$/, "");
+    game.carryStatus.textContent = encumbrance.message + " Peso das moedas incluído (50 moedas = 1 lb).";
+    game.encumbranceToggle.checked = useVariantEncumbrance;
+    game.inventoryList.replaceChildren();
+    for (const entry of character.inventory || []) {
+      const row = document.createElement("article");
+      row.className = "equipment-inventory-row";
+      const details = document.createElement("div");
+      details.className = "equipment-inventory-details";
+      const title = document.createElement("strong");
+      title.textContent = entry.name + (entry.quantity > 1 ? " × " + entry.quantity : "");
+      const parent = (character.inventory || []).find((value) => value.instanceId === entry.containerId);
+      const meta = document.createElement("small");
+      meta.textContent = [
+        formatRarity(entry.rarity),
+        formatItemWeight(entry.weight * entry.quantity),
+        entry.equipped ? "Equipado" : "",
+        parent ? "Dentro de " + parent.name : ""
+      ].filter(Boolean).join(" · ");
+      details.append(title, meta);
+      if (entry.containerCapacityLb) {
+        const usage = getBagOfHoldingUsage(entry, character.inventory, catalogs.equipment);
+        const load = document.createElement("small");
+        load.className = "equipment-container-load";
+        load.textContent = "Conteúdo: " + formatItemWeight(usage.weight) + " / " + usage.maxWeight + " lb";
+        details.append(load);
+      }
+      row.append(details);
+      const actions = document.createElement("div");
+      actions.className = "equipment-row-actions";
+      const item = getEquipmentItem(entry.itemId) || entry;
+      if (["armor", "shield"].includes(item.category)) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "delete-button";
+        toggle.textContent = entry.equipped ? "Desequipar" : "Equipar";
+        toggle.addEventListener("click", () => {
+          updateActiveCharacter((active) => ({
+            ...active,
+            inventory: entry.equipped
+              ? active.inventory.map((value) => value.instanceId === entry.instanceId ? { ...value, equipped: false } : value)
+              : equipInventoryItem(active, entry.instanceId, catalogs.equipment).inventory
+          }), entry.equipped ? "Item desequipado." : "Item equipado.");
+        });
+        actions.append(toggle);
+      }
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "delete-button";
+      remove.textContent = "Remover";
+      remove.addEventListener("click", () => {
+        updateActiveCharacter((active) => removeEquipmentFromInventory(active, entry.instanceId), "Item removido do inventário.");
+      });
+      actions.append(remove);
+      row.append(actions);
+      game.inventoryList.append(row);
+    }
+    if (!(character.inventory || []).length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "Este personagem ainda não possui itens cadastrados.";
+      game.inventoryList.append(empty);
+    }
+  }
+
   function renderGame() {
     const character = findCharacter(selectedCharacterId);
     if (!character) {
