@@ -818,6 +818,8 @@ test("classes e antecedentes recebem tabelas de ouro e pacotes iniciais cadastra
     assert.ok(Number.isFinite(background.startingGold));
     for (const id of background.startingEquipment) assert.ok(items.entries.some((item) => item.id === id), id);
   }
+  assert.ok(backgrounds.entries.find((entry) => entry.id === "entertainer").startingEquipment.includes("bagpipes"));
+  assert.ok(backgrounds.entries.find((entry) => entry.id === "soldier").startingEquipment.includes("gaming-set-chess"));
 });
 
 test("itens mágicos de proteção só concedem bônus de CA quando equipados e sintonizados", async () => {
