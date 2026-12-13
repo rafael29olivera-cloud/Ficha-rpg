@@ -4772,6 +4772,171 @@
       "subraceId": "aasimar-fallen-volo",
       "description": "A partir do nível 3, como ação, libera energia necrótica por 1 minuto uma vez por descanso longo. Criaturas próximas podem ficar amedrontadas e seus ataques ou magias causam dano necrótico adicional uma vez por turno.",
       "source": "Guia de Volo para Monstros (2016)"
+    },
+    {
+      "id": "aasimar-volo-base",
+      "name": "Traços de Aasimar (Volo)",
+      "category": "race",
+      "raceId": "aasimar-volo",
+      "description": "Você possui Visão no Escuro, resistência a dano necrótico e radiante, e o truque Luz. Cura pelas Mãos: como ação, toca uma criatura e restaura PV iguais ao seu nível de personagem; recupera o uso após descanso longo.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada",
+      "resource": {
+        "id": "healing-hands-volo",
+        "name": "Cura pelas Mãos",
+        "availableAt": 1,
+        "maximum": 1,
+        "recovery": "long-rest",
+        "activation": "Ação",
+        "effect": "Restaura PV iguais ao nível do personagem."
+      }
+    },
+    {
+      "id": "bugbear-volo-traits",
+      "name": "Traços de Bugbear (Volo)",
+      "category": "race",
+      "raceId": "bugbear-volo",
+      "description": "Você possui Visão no Escuro, membros alongados que aumentam o alcance corpo a corpo em 1,5 metro no seu turno, Constituição Poderosa, proficiência em Furtividade e Ataque Surpresa: causa 2d6 de dano adicional quando acerta criatura que ainda não agiu no primeiro turno do combate.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada"
+    },
+    {
+      "id": "firbolg-volo-traits",
+      "name": "Traços de Firbolg (Volo)",
+      "category": "race",
+      "raceId": "firbolg-volo",
+      "description": "Você possui Constituição Poderosa e consegue falar com animais e plantas de forma limitada. Magia Firbolg concede Detectar Magia e Disfarçar-se. Passo Oculto: fica invisível como ação bônus até o início do próximo turno ou até atacar/conjurar magia; recupera o uso após descanso curto ou longo.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada",
+      "resource": {
+        "id": "hidden-step-volo",
+        "name": "Passo Oculto",
+        "availableAt": 1,
+        "maximum": 1,
+        "recovery": "short-or-long-rest",
+        "activation": "Ação bônus",
+        "duration": "Até o início do próximo turno ou até atacar/conjurar magia."
+      }
+    },
+    {
+      "id": "goblin-volo-traits",
+      "name": "Traços de Goblin (Volo)",
+      "category": "race",
+      "raceId": "goblin-volo",
+      "description": "Você possui Visão no Escuro e Fuga Ágil, que permite Esconder-se ou Desengajar como ação bônus. Fúria dos Pequenos: quando acerta criatura maior que você, pode causar dano adicional igual ao seu nível; recupera o uso após descanso curto ou longo.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada",
+      "resource": {
+        "id": "fury-of-the-small-volo",
+        "name": "Fúria dos Pequenos",
+        "availableAt": 1,
+        "maximum": 1,
+        "recovery": "short-or-long-rest",
+        "activation": "Quando acerta criatura maior",
+        "effect": "Dano adicional igual ao nível do personagem."
+      }
+    },
+    {
+      "id": "hobgoblin-volo-traits",
+      "name": "Traços de Hobgoblin (Volo)",
+      "category": "race",
+      "raceId": "hobgoblin-volo",
+      "description": "Você possui Visão no Escuro e Treinamento Marcial com armaduras leves e duas armas marciais à escolha. Salvar a Face: quando falha em ataque, teste ou resistência, recebe bônus igual ao número de aliados que podem vê-lo a até 9 metros; recupera após descanso longo.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada",
+      "resource": {
+        "id": "saving-face-volo",
+        "name": "Salvar a Face",
+        "availableAt": 1,
+        "maximum": "Bônus igual aos aliados próximos que podem ver você",
+        "recovery": "long-rest",
+        "activation": "Após falhar em ataque, teste ou resistência"
+      }
+    },
+    {
+      "id": "kenku-volo-traits",
+      "name": "Traços de Kenku (Volo)",
+      "category": "race",
+      "raceId": "kenku-volo",
+      "description": "Você possui Treinamento Kenku: escolha duas perícias entre Acrobacia, Enganação, Furtividade e Prestidigitação. Imitação permite reproduzir sons e vozes; Perícia de Falsificação concede vantagem para copiar escrita e trabalhos artísticos.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada"
+    },
+    {
+      "id": "lizardfolk-volo-traits",
+      "name": "Traços de Povo-Lagarto (Volo)",
+      "category": "race",
+      "raceId": "lizardfolk-volo",
+      "description": "Você possui mordida natural, pode prender a respiração por 15 minutos, tem armadura natural (CA 13 + modificador de Destreza), recebe duas perícias de Conhecimento do Caçador e pode fabricar ferramentas simples com restos de criaturas. Mandíbulas Famintas: como ação bônus, faz ataque de mordida e recebe PV temporários; recupera após descanso curto ou longo.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada",
+      "resource": {
+        "id": "hungry-jaws-volo",
+        "name": "Mandíbulas Famintas",
+        "availableAt": 1,
+        "maximum": 1,
+        "recovery": "short-or-long-rest",
+        "activation": "Ação bônus",
+        "effect": "Ao acertar a mordida, recebe PV temporários iguais ao modificador de Constituição (mínimo 1)."
+      }
+    },
+    {
+      "id": "orc-volo-traits",
+      "name": "Traços de Orc (Volo, errata aplicada)",
+      "category": "race",
+      "raceId": "orc-volo",
+      "description": "Você possui Visão no Escuro, Constituição Poderosa e Agressivo: como ação bônus, pode mover-se até seu deslocamento em direção a inimigo que veja ou ouça. Intuição Primal (errata): escolha duas perícias entre Adestrar Animais, Intuição, Intimidação, Medicina, Natureza, Percepção e Sobrevivência.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada"
+    },
+    {
+      "id": "tabaxi-volo-traits",
+      "name": "Traços de Tabaxi (Volo)",
+      "category": "race",
+      "raceId": "tabaxi-volo",
+      "description": "Você possui Visão no Escuro, Agilidade Felina (duplica o deslocamento até o fim do turno; só pode usar novamente após mover-se 0 em um turno), Garras de Gato e proficiência em Percepção e Furtividade.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada"
+    },
+    {
+      "id": "triton-volo-traits",
+      "name": "Traços de Tritão (Volo, errata aplicada)",
+      "category": "race",
+      "raceId": "triton-volo",
+      "description": "Você pode respirar ar e água, comunica ideias simples a criaturas que respiram água, tem resistência a dano de frio e Visão no Escuro. Controle do Ar e da Água concede magias como Névoa, Rajada de Vento e Muralha de Água, cada uma com seu uso recuperado após descanso longo.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada",
+      "resource": {
+        "id": "control-air-water-volo",
+        "name": "Controle do Ar e da Água",
+        "availableAt": 1,
+        "maximum": "Névoa à vontade; Rajada de Vento e Muralha de Água 1 vez cada a partir dos níveis exigidos",
+        "recovery": "long-rest",
+        "spellcastingAbility": "charisma"
+      }
+    },
+    {
+      "id": "yuan-ti-volo-traits",
+      "name": "Traços de Sangue Puro Yuan-ti (Volo)",
+      "category": "race",
+      "raceId": "yuan-ti-volo",
+      "description": "Você possui Visão no Escuro, resistência mágica (vantagem em testes de resistência contra magias), imunidade a dano venenoso e à condição envenenado. Conjuração Inata concede o truque Névoa Venenosa, Amizade Animal limitada a serpentes e Sugestão uma vez por descanso longo a partir do 3º nível; Carisma é o atributo de conjuração.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada",
+      "resource": {
+        "id": "innate-spellcasting-yuan-ti-volo",
+        "name": "Conjuração Inata Yuan-ti",
+        "availableAt": 1,
+        "maximum": "Névoa Venenosa à vontade; Amizade Animal (apenas serpentes) à vontade; Sugestão 1 vez por descanso longo a partir do nível 3",
+        "recovery": "long-rest",
+        "spellcastingAbility": "charisma"
+      }
+    },
+    {
+      "id": "kobold-volo-traits",
+      "name": "Traços de Kobold (Volo)",
+      "category": "race",
+      "raceId": "kobold-volo",
+      "description": "Você possui Visão no Escuro, Sensibilidade à Luz Solar e Táticas de Matilha (vantagem em ataques quando um aliado está a até 1,5 metro do alvo e não está incapacitado). Como ação, pode se encolher e implorar; inimigos próximos têm desvantagem em ataques contra outros alvos até o fim do próximo turno; recupera o uso após descanso curto ou longo.",
+      "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada",
+      "resource": {
+        "id": "grovel-cower-beg",
+        "name": "Encolher-se, Amedrontar e Implorar",
+        "availableAt": 1,
+        "maximum": 1,
+        "recovery": "short-or-long-rest",
+        "activation": "Ação",
+        "duration": "Até o fim do próximo turno."
+      }
     }
   ],
   "entryFields": {
