@@ -2034,7 +2034,7 @@ export async function startApp() {
             if (preparedCount >= limits.prepared) return;
             persistSpellSelection(character, { ...selection, preparedSpellIds: [...selection.preparedSpellIds, spell.id] });
           });
-          if (!spell.ritual) addButton("Remover do livro", false, () => persistSpellSelection(character, { ...selection, spellbookSpellIds: selection.spellbookSpellIds.filter(id => id !== spell.id) }));
+          addButton("Remover do livro", false, () => persistSpellSelection(character, { ...selection, spellbookSpellIds: selection.spellbookSpellIds.filter(id => id !== spell.id) }));
         }
       }
       row.append(info, actions);
@@ -2056,13 +2056,15 @@ export async function startApp() {
     const selection = getCharacterSpellSelection(character);
     const alwaysPrepared = getAlwaysPreparedSpellIds(subclass, character.level);
     const classRule = characterClass?.spellcasting?.ritualCasting;
+    const spellRule = getCharacterSpellRule(catalogs.spellcastingRules, character);
+    const limits = getSpellSelectionLimits(spellRule, character);
     const wizardRitualIds = classRule?.access === "spellbook"
       ? spellCatalogForCharacter.filter(spell => spell.ritual && selection.spellbookSpellIds.includes(spell.id)).map(spell => spell.id)
       : [];
     const castableIds = new Set([
       ...selection.cantripIds,
-      ...selection.knownSpellIds,
-      ...selection.preparedSpellIds,
+      ...(limits.mode === "known" ? selection.knownSpellIds : []),
+      ...(limits.mode === "prepared" || limits.mode === "spellbook" ? selection.preparedSpellIds : []),
       ...alwaysPrepared,
       ...wizardRitualIds
     ]);
