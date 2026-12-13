@@ -701,6 +701,7 @@ test("grimório persiste seleções e inclui magias sempre preparadas do Domíni
   assert.match(features.entries.find((entry) => entry.id === "knowledge-level-2").description, /10 minutos/);
   assert.match(features.entries.find((entry) => entry.id === "knowledge-level-6").description, /18 metros/);
   assert.match(features.entries.find((entry) => entry.id === "knowledge-level-6").description, /Sugestão/);
+  assert.match(features.entries.find((entry) => entry.id === "knowledge-level-17").description, /15 metros de lado/);
 });
 
 test("modo de jogo tem abas fixas e painel para adicionar magias ao grimório", async () => {
