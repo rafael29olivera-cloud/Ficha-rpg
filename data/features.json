@@ -13546,10 +13546,10 @@
       "invocationId": "bewitching-whispers",
       "level": 7,
       "minWarlockLevel": 7,
-      "description": "Pode conjurar Compulsão uma vez sem gastar espaço de magia; recupera o uso após descanso longo.",
+      "description": "Pode conjurar Compulsão uma vez usando um espaço de magia de Bruxo. Não pode usar esta invocação novamente até concluir um descanso longo.",
       "source": "Player's Handbook 2014",
       "activationType": "active",
-      "actionType": "Ação · 1 uso",
+      "actionType": "Ação · gasta espaço de magia de Bruxo · 1 vez por descanso longo",
       "prerequisites": {
         "minWarlockLevel": 7
       },
@@ -13632,10 +13632,10 @@
       "invocationId": "dreadful-word",
       "level": 7,
       "minWarlockLevel": 7,
-      "description": "Pode conjurar Confusão uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "description": "Pode conjurar Confusão uma vez usando um espaço de magia de Bruxo. Recupera a possibilidade de usar esta invocação após descanso longo.",
       "source": "Player's Handbook 2014",
       "activationType": "active",
-      "actionType": "Ação · 1 uso",
+      "actionType": "Ação · gasta espaço de magia de Bruxo · 1 vez por descanso longo",
       "prerequisites": {
         "minWarlockLevel": 7
       },
@@ -13801,10 +13801,10 @@
       "invocationId": "minions-of-chaos",
       "level": 9,
       "minWarlockLevel": 9,
-      "description": "Pode conjurar Conjurar Elementais uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "description": "Pode conjurar Conjurar Elementais uma vez usando um espaço de magia de Bruxo. Recupera a possibilidade de usar esta invocação após descanso longo.",
       "source": "Player's Handbook 2014",
       "activationType": "active",
-      "actionType": "Ação · 1 uso",
+      "actionType": "Ação · gasta espaço de magia de Bruxo · 1 vez por descanso longo",
       "prerequisites": {
         "minWarlockLevel": 9
       },
@@ -13829,10 +13829,10 @@
       "invocationId": "mire-the-mind",
       "level": 5,
       "minWarlockLevel": 5,
-      "description": "Pode conjurar Lentidão uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "description": "Pode conjurar Lentidão uma vez usando um espaço de magia de Bruxo. Recupera a possibilidade de usar esta invocação após descanso longo.",
       "source": "Player's Handbook 2014",
       "activationType": "active",
-      "actionType": "Ação · 1 uso",
+      "actionType": "Ação · gasta espaço de magia de Bruxo · 1 vez por descanso longo",
       "prerequisites": {
         "minWarlockLevel": 5
       },
@@ -13928,10 +13928,10 @@
       "invocationId": "sculptor-of-flesh",
       "level": 7,
       "minWarlockLevel": 7,
-      "description": "Pode conjurar Metamorfose uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "description": "Pode conjurar Metamorfose uma vez usando um espaço de magia de Bruxo. Recupera a possibilidade de usar esta invocação após descanso longo.",
       "source": "Player's Handbook 2014",
       "activationType": "active",
-      "actionType": "Ação · 1 uso",
+      "actionType": "Ação · gasta espaço de magia de Bruxo · 1 vez por descanso longo",
       "prerequisites": {
         "minWarlockLevel": 7
       },
@@ -13956,10 +13956,10 @@
       "invocationId": "sign-of-ill-omen",
       "level": 5,
       "minWarlockLevel": 5,
-      "description": "Pode conjurar Rogar Maldição uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "description": "Pode conjurar Rogar Maldição uma vez usando um espaço de magia de Bruxo. Recupera a possibilidade de usar esta invocação após descanso longo.",
       "source": "Player's Handbook 2014",
       "activationType": "active",
-      "actionType": "Ação · 1 uso",
+      "actionType": "Ação · gasta espaço de magia de Bruxo · 1 vez por descanso longo",
       "prerequisites": {
         "minWarlockLevel": 5
       },
@@ -13984,10 +13984,10 @@
       "invocationId": "thief-of-five-fates",
       "level": 2,
       "minWarlockLevel": 2,
-      "description": "Pode conjurar Perdição uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "description": "Pode conjurar Perdição uma vez usando um espaço de magia de Bruxo. Recupera a possibilidade de usar esta invocação após descanso longo.",
       "source": "Player's Handbook 2014",
       "activationType": "active",
-      "actionType": "Ação · 1 uso",
+      "actionType": "Ação · gasta espaço de magia de Bruxo · 1 vez por descanso longo",
       "prerequisites": {
         "minWarlockLevel": 2
       },
@@ -14301,6 +14301,9 @@
         ],
         "requiresSubclassIds": [
           "hexblade"
+        ],
+        "requiresAnyInvocationIds": [
+          "warlock-invocation-sign-of-ill-omen"
         ]
       }
     },
@@ -14311,19 +14314,22 @@
       "classId": "warlock",
       "featureType": "warlock-invocation",
       "invocationId": "relentless-hex",
-      "level": 5,
-      "minWarlockLevel": 5,
-      "description": "Pode teleportar-se para perto do alvo sob Hex ou Maldição da Lâmina Maldita, dentro das condições da característica.",
+      "level": 7,
+      "minWarlockLevel": 7,
+      "description": "Ação bônus teleporta você para um espaço desocupado a até 1,5 metro do alvo sob Hex ou sob uma característica sua que amaldiçoe.",
       "source": "Xanathar's Guide to Everything",
       "activationType": "active",
       "actionType": "Ação bônus · exige Hex ou Maldição da Lâmina Maldita",
       "prerequisites": {
-        "minWarlockLevel": 5,
+        "minWarlockLevel": 7,
         "requiresAnySpellIds": [
           "hex"
         ],
         "requiresSubclassIds": [
           "hexblade"
+        ],
+        "requiresAnyInvocationIds": [
+          "warlock-invocation-sign-of-ill-omen"
         ]
       }
     },
@@ -14364,10 +14370,10 @@
       "invocationId": "tricksters-escape",
       "level": 7,
       "minWarlockLevel": 7,
-      "description": "Pode conjurar Remover Maldição sobre si mesmo uma vez sem espaço por descanso longo.",
+      "description": "Pode conjurar Liberdade de Movimento sobre si mesmo uma vez sem gastar espaço de magia. Recupera esse uso após descanso longo.",
       "source": "Xanathar's Guide to Everything",
       "activationType": "active",
-      "actionType": "Ação · 1 uso",
+      "actionType": "Ação · conjuração gratuita · 1 vez por descanso longo",
       "prerequisites": {
         "minWarlockLevel": 7
       },
@@ -14392,15 +14398,26 @@
       "invocationId": "bond-of-the-talisman",
       "level": 12,
       "minWarlockLevel": 12,
-      "description": "Enquanto portar o talismã, pode teleportar-se para perto do outro portador ou permitir que ele venha até você, conforme as condições.",
+      "description": "Você e o portador do talismã podem teleportar-se para espaços desocupados próximos um do outro, desde que estejam no mesmo plano. A capacidade tem usos iguais ao bônus de proficiência e recupera todos no descanso longo.",
       "source": "Tasha's Cauldron of Everything",
       "activationType": "active",
-      "actionType": "Ação bônus · 1 uso por descanso longo",
+      "actionType": "Ação · teleporte entre portadores",
       "prerequisites": {
         "minWarlockLevel": 12,
         "pactBoon": "pact-of-talisman"
       },
-      "requiresPact": "pact-of-talisman"
+      "requiresPact": "pact-of-talisman",
+      "usage": "Usos iguais ao bônus de proficiência",
+      "recovery": "long-rest",
+      "resource": {
+        "id": "warlock-invocation-bond-of-the-talisman-uses",
+        "name": "Elo do Talismã",
+        "availableAt": 12,
+        "maximum": "bônus de proficiência",
+        "recovery": "long-rest",
+        "activation": "Ação",
+        "notes": "Usos iguais ao bônus de proficiência; recupera todos no descanso longo."
+      }
     },
     {
       "id": "warlock-invocation-eldritch-mind",
@@ -14496,10 +14513,10 @@
       "invocationId": "protection-of-the-talisman",
       "level": 7,
       "minWarlockLevel": 7,
-      "description": "Quando o portador falha em teste de habilidade, pode adicionar 1d4 ao resultado, dentro das condições da dádiva.",
+      "description": "Quando o portador do talismã falha em um teste de resistência, pode adicionar 1d4 ao resultado. Possui usos iguais ao bônus de proficiência, recuperados no descanso longo.",
       "source": "Tasha's Cauldron of Everything",
       "activationType": "active",
-      "actionType": "Reação ao falhar em teste de habilidade",
+      "actionType": "Reação quando o portador falha em teste de resistência",
       "prerequisites": {
         "minWarlockLevel": 7,
         "pactBoon": "pact-of-talisman"
@@ -14526,7 +14543,7 @@
       "invocationId": "rebuke-of-the-talisman",
       "level": 2,
       "minWarlockLevel": 2,
-      "description": "Quando um atacante acerta o portador do talismã, pode usar reação para causar dano psíquico e empurrá-lo.",
+      "description": "Quando o portador do talismã é atingido por um atacante visível a até 9 metros, pode usar reação para causar dano psíquico igual ao bônus de proficiência e empurrá-lo até 3 metros.",
       "source": "Tasha's Cauldron of Everything",
       "activationType": "active",
       "actionType": "Reação quando o portador é atingido",
@@ -14534,18 +14551,7 @@
         "minWarlockLevel": 2,
         "pactBoon": "pact-of-talisman"
       },
-      "requiresPact": "pact-of-talisman",
-      "resource": {
-        "id": "warlock-invocation-rebuke-of-the-talisman-uses",
-        "name": "Repreensão do Talismã",
-        "availableAt": 2,
-        "maximum": "bônus de proficiência",
-        "recovery": "long-rest",
-        "activation": "Reação quando o portador é atingido",
-        "notes": "Usos iguais ao bônus de proficiência; recupera todos no descanso longo."
-      },
-      "usage": "Usos iguais ao bônus de proficiência",
-      "recovery": "long-rest"
+      "requiresPact": "pact-of-talisman"
     },
     {
       "id": "warlock-invocation-undying-servitude",
@@ -14574,6 +14580,23 @@
       },
       "usage": "1 uso(s)",
       "recovery": "long-rest"
+    },
+    {
+      "id": "warlock-invocation-shroud-of-shadow",
+      "name": "Manto das Sombras",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "shroud-of-shadow",
+      "level": 15,
+      "minWarlockLevel": 15,
+      "description": "Pode conjurar Invisibilidade à vontade, sem gastar espaços de magia.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "active",
+      "actionType": "Ação · conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 15
+      }
     }
   ],
   "entryFields": {
