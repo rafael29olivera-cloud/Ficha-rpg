@@ -1608,6 +1608,9 @@ export async function startApp() {
     subclassFeatureChoices = {};
     skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
     raceFeatureChoices = {};
+    equipmentDraft = [];
+    equipmentStartMode.value = "standard";
+    startingGoldInput.value = "0";
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
     subraceSelect.value = "";
     subclassSelect.value = "";
@@ -1618,6 +1621,7 @@ export async function startApp() {
     renderClassProgression(false);
     renderSkillChoices();
     updateDerivedStats();
+    renderEquipmentEditor();
     saveButton.textContent = "Salvar personagem";
     cancelEditButton.hidden = true;
     editorTitle.textContent = "Dados do personagem";
@@ -1636,6 +1640,9 @@ export async function startApp() {
     subraceSelect.value = character.subraceId || "";
     classSelect.value = character.classId || "";
     backgroundSelect.value = character.backgroundId || "";
+    equipmentDraft = JSON.parse(JSON.stringify(character.inventory || []));
+    equipmentStartMode.value = character.equipmentMode || "standard";
+    startingGoldInput.value = String(character.currency?.gp ?? character.gold ?? character.backgroundStartingGold ?? 0);
     skillSelections = {
       classSkills: [...(character.skillSelections?.classSkills || [])],
       raceSkills: [...(character.skillSelections?.raceSkills || [])],
@@ -1665,6 +1672,7 @@ export async function startApp() {
     renderClassProgression(true);
     renderSkillChoices();
     updateDerivedStats();
+    renderEquipmentEditor();
     saveButton.textContent = "Salvar alterações";
     cancelEditButton.hidden = false;
     editorTitle.textContent = "Editar personagem";
@@ -2775,6 +2783,12 @@ export async function startApp() {
   }
 
   function addEquipmentToDraft(item, quantity = 1, containerId = null, source = "player") {
+    if (equipmentStartMode.value === "gold" && source === "player") {
+      const cost = Number(item.priceGp || 0) * quantity;
+      const balance = Math.max(0, Number(startingGoldInput.value || 0));
+      if (cost > balance) throw new Error("O personagem não tem ouro suficiente para comprar este item.");
+      startingGoldInput.value = String(Math.round((balance - cost) * 100) / 100);
+    }
     const next = addEquipmentToInventory({ inventory: equipmentDraft }, item, quantity, containerId);
     equipmentDraft = next.inventory.map((entry, index) =>
       index === next.inventory.length - 1 ? { ...entry, source } : entry
@@ -2905,6 +2919,10 @@ export async function startApp() {
       remove.className = "delete-button";
       remove.textContent = "Remover";
       remove.addEventListener("click", () => {
+        if (equipmentStartMode.value === "gold" && entry.source !== "background") {
+          const itemPrice = Number(entry.priceGp || getEquipmentItem(entry.itemId)?.priceGp || 0);
+          startingGoldInput.value = String(Math.round((Number(startingGoldInput.value || 0) + itemPrice * Number(entry.quantity || 1)) * 100) / 100);
+        }
         equipmentDraft = removeEquipmentFromInventory({ inventory: equipmentDraft }, entry.instanceId).inventory;
         renderEquipmentEditor();
       });
@@ -3110,6 +3128,7 @@ export async function startApp() {
     renderSpellSlots(character);
     renderSpellCasting(character);
     updateSpellSlotOptions();
+    renderGameEquipment(character);
     setGameTab(activeGameTab);
   }
 
@@ -3389,6 +3408,24 @@ export async function startApp() {
     }
 
     const previous = editingCharacterId ? findCharacter(editingCharacterId) : null;
+    const startingGold = Number(startingGoldInput.value || 0);
+    if (!Number.isFinite(startingGold) || startingGold < 0 || startingGold > 999999) {
+      feedback.textContent = "O ouro inicial precisa ser um valor válido entre 0 e 999999 PO.";
+      feedback.className = "feedback error";
+      startingGoldInput.focus();
+      return;
+    }
+    let inventory = equipmentDraft.filter((entry) => entry.source !== "background");
+    if (equipmentStartMode.value === "standard") {
+      for (const itemId of background?.startingEquipment || []) {
+        const item = getEquipmentItem(itemId);
+        if (!item) continue;
+        const appended = addEquipmentToInventory({ inventory }, item, 1);
+        inventory = appended.inventory.map((entry, index) =>
+          index === appended.inventory.length - 1 ? { ...entry, source: "background" } : entry
+        );
+      }
+    }
     const classHitDie = parseDie(characterClass?.hitDie);
     const maxHp = classHitDie
       ? calculateMaximumHitPoints({
@@ -3460,9 +3497,14 @@ export async function startApp() {
         recovery: characterClass?.spellcasting?.recovery || selectedSubclass?.spellcasting?.recovery || previous?.spellSlots?.recovery || "long"
       },
       attackProfile: previous?.attackProfile || { name: "Ataque desarmado", ability: "strength", proficient: true, damageFormula: "1 + MOD", damageType: "contundente" },
+      inventory,
+      equipmentMode: equipmentStartMode.value,
+      gold: startingGold,
+      currency: { cp: previous?.currency?.cp || 0, sp: previous?.currency?.sp || 0, ep: previous?.currency?.ep || 0, gp: startingGold, pp: previous?.currency?.pp || 0 },
+      size: race?.size || race?.sizeCategory || "Medium",
       resourceState: {},
       createdAt: previous?.createdAt || new Date().toISOString(),
-      schemaVersion: 10
+      schemaVersion: 11
     };
     character.resourceState = buildResourceState(character, getCharacterResourceDefinitions(character), previous?.resourceState || {});
 
