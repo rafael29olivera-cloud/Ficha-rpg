@@ -1192,11 +1192,25 @@ export async function startApp() {
         spend.addEventListener("click", () => {
           try {
             const count = Number(amount.value);
+            let extraResult = "";
             updateActiveCharacter((active) => {
               const freshDefinitions = getCharacterResourceDefinitions(active);
               const prepared = { ...active, resourceState: getResourceStateForCharacter(active, freshDefinitions) };
-              return spendResource(prepared, spendKey, count, freshDefinitions);
+              let updated = spendResource(prepared, spendKey, count, freshDefinitions);
+              if (resource.id === "second-wind") {
+                const healing = rollDice({ count: 1, sides: 10, modifier: Number(active.level || 1) });
+                updated = applyHealingToCharacter(updated, healing.total);
+                extraResult = "Segundo Fôlego: [d10 " + healing.rolls[0] + " + nível " + active.level + "] = " + healing.total + " PV de cura.";
+              } else if (resource.id === "lay-on-hands") {
+                updated = applyHealingToCharacter(updated, count);
+                extraResult = "Imposição das Mãos: " + count + " PV restaurados.";
+              }
+              return updated;
             }, (spendPool.name || resource.name) + ": " + count + " gasto(s).");
+            if (extraResult) {
+              game.restResult.textContent = extraResult;
+              game.restResult.className = "result-line";
+            }
           } catch (error) {
             game.restResult.textContent = error.message || "Não foi possível gastar este recurso.";
             game.restResult.className = "result-line error";
@@ -2115,7 +2129,11 @@ export async function startApp() {
       return;
     }
     const attackBonus = abilityModifier + proficiency;
-    const result = rollAttack({ attackBonus, targetAC, mode: getRollMode() });
+    const characterSubclass = getSelectedCharacterSubclass(character);
+    const criticalThreshold = characterSubclass?.id === "champion"
+      ? (Number(character.level) >= 15 ? 18 : 19)
+      : 20;
+    const result = rollAttack({ attackBonus, targetAC, mode: getRollMode(), criticalThreshold });
     const summary = profile.name + ": d20 [" + result.rolls.join(", ") + "] " +
       (attackBonus >= 0 ? "+" : "−") + " " + Math.abs(attackBonus) + " = " + result.total +
       (targetAC === null ? " · compare com a CA do alvo" : " contra CA " + targetAC + ": " +
