@@ -604,7 +604,7 @@ test("características de nível alto não usam descrições genéricas sem efei
   const generic = features.entries.filter((entry) => /recebe a característica de|será detalhada|serão detalhadas/i.test(entry.description || ""));
   assert.equal(generic.length, 0);
   const divination = features.entries.find((entry) => entry.id === "divination-level-14");
-  assert.equal(divination.name, "O Terceiro Olho");
+  assert.equal(divination.name, "Presságio Maior");
   assert.match(divination.description, /três d20/);
 });
 
