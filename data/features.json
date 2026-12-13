@@ -3689,7 +3689,7 @@
     },
     {
       "id": "tempest-level-17",
-      "name": "Fúria da Tempestade",
+      "name": "Nascido da Tempestade",
       "category": "subclass",
       "classId": "cleric",
       "subclassId": "tempest",
@@ -3899,7 +3899,7 @@
     },
     {
       "id": "vengeance-level-15",
-      "name": "Vingador Implacável",
+      "name": "Alma de Vingança",
       "category": "subclass",
       "classId": "paladin",
       "subclassId": "vengeance",
@@ -4154,7 +4154,7 @@
     },
     {
       "id": "divination-level-14",
-      "name": "O Terceiro Olho",
+      "name": "Presságio Maior",
       "category": "subclass",
       "classId": "wizard",
       "subclassId": "divination",
