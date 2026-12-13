@@ -1014,10 +1014,14 @@ export async function startApp() {
       if (resource.duration) parts.push(resource.duration);
       details.textContent = parts.join(" · ");
       card.append(title, details);
-      if (resource.cost || resource.effect || resource.notes || resource.saveDC) {
+      const die = resource.die && Array.isArray(resource.die.byLevel)
+        ? resource.die.byLevel.find(item => level >= item.from && (item.to === undefined || level <= item.to))
+        : null;
+      const extraRule = [resource.cost, resource.effect, resource.saveDC ? `CD: ${resource.saveDC}` : "", die ? `Dado: ${die.value}` : "", resource.notes].filter(Boolean).join(" ");
+      if (extraRule) {
         const note = document.createElement("p");
         note.className = "resource-rule-note";
-        note.textContent = [resource.cost, resource.effect, resource.saveDC ? `CD: ${resource.saveDC}` : "", resource.notes].filter(Boolean).join(" ");
+        note.textContent = extraRule;
         card.append(note);
       }
       container.append(card);
