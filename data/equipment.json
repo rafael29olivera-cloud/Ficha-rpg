@@ -2532,7 +2532,7 @@
       "consumable": true,
       "consumableEffect": "mana",
       "emoji": "🔷",
-      "description": "Item personalizado, não padronizado pelas regras básicas de D&D 5e 2014. A campanha define se recupera pontos de feitiçaria, espaços de magia ou outro recurso, a quantidade, os limites e o preço."
+      "description": "Item personalizado, não padronizado pelas regras básicas de D&D 5e 2014. O Mestre define se recupera pontos de feitiçaria, espaços de magia ou outro recurso. O efeito, a quantidade recuperada, os limites de uso e o preço são definidos pelo Mestre para esta campanha."
     },
     {
       "id": "blowgun-needles-50",
