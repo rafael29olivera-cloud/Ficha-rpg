@@ -2526,7 +2526,16 @@
         "blink",
         "phantasmal-killer",
         "cone-of-cold"
-      ]
+      ],
+      "bonusProficiencies": {
+        "armor": [
+          "Armaduras médias"
+        ],
+        "shields": true,
+        "weapons": [
+          "Armas marciais"
+        ]
+      }
     },
     {
       "id": "genie",
