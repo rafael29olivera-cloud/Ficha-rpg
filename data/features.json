@@ -5995,8 +5995,8 @@
     "prerequisites": "Condições necessárias para receber ou utilizar a característica."
   },
   "notes": [
-    "Resumos próprios de características de classe, subclasse e raça, com recursos de uso/recarga estruturados quando aplicável.",
-    "Os resumos de progressão de nível alto foram revisados para remover frases genéricas; escolhas de subclasse já estão disponíveis para Totem, Caçador e outras características específicas.",
-    "A cobertura racial ainda é parcial: as raças básicas SRD e as 12 sub-raças do catálogo têm características vinculadas; opções MPMM/Volo restantes aguardam revisão individual e vínculo de seus traços."
+    "530 características de classe, subclasse, raça e sub-raça. Descrições genéricas de marcos de nível alto foram substituídas por resumos próprios; algumas escolhas internas de subclasses ainda precisam de estruturação.",
+    "Recursos limitados registram usos, nível de liberação, recuperação e, quando aplicável, custo, duração e CD. A interface exibe os metadados, mas nem todos os recursos têm contador interativo de gasto.",
+    "Características vinculadas às 53 raças com traços e às 12 sub-raças; o Humano básico usa aumentos de atributo e idioma em vez de featureId."
   ]
 }
