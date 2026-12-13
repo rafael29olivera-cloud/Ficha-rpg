@@ -4747,7 +4747,7 @@
       "name": "Magia Drow",
       "category": "subrace",
       "subraceId": "dark-elf",
-      "description": "Conhece Luzes Dançantes; no nível 3, pode conjurar Fogo das Fadas uma vez por descanso longo; no nível 5, Escuridão uma vez por descanso longo. Carisma é seu atributo de conjuração.",
+      "description": "Magia Drow: conhece Luzes Dançantes; no 3º nível pode conjurar Fogo das Fadas uma vez por descanso longo e no 5º nível Escuridão uma vez por descanso longo. Carisma é seu atributo de conjuração; também pode usar espaços de magia apropriados.",
       "source": "Player's Handbook 2014",
       "resource": {
         "id": "drow-magic",
@@ -5047,7 +5047,8 @@
           "name": "Rajada de Vento",
           "availableAt": 3,
           "maximum": 1,
-          "recovery": "long-rest"
+          "recovery": "long-rest",
+          "notes": "Também pode ser conjurada usando espaços de magia apropriados."
         }
       ],
       "choices": [
@@ -5076,14 +5077,14 @@
       "name": "Traços de Aasimar",
       "category": "race",
       "raceId": "aasimar-mpmm",
-      "description": "Visão no Escuro, resistência a dano necrótico e radiante, Cura pelas Mãos (rola d4 em quantidade igual ao bônus de proficiência e cura o total) e o truque Luz. No 3º nível, escolhe uma Revelação Celestial por 1 minuto.",
+      "description": "Visão no Escuro, resistência a dano necrótico e radiante, Cura pelas Mãos (uma vez por descanso longo, rola d4 em quantidade igual ao bônus de proficiência e cura o total) e o truque Luz. No 3º nível, Revelação Celestial: ao usar a característica, escolhe uma das três formas por 1 minuto; pode usar um número de vezes igual ao bônus de proficiência por descanso longo.",
       "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
       "resources": [
         {
           "id": "aasimar-healing-hands",
           "name": "Cura pelas Mãos",
           "availableAt": 1,
-          "maximum": "Bônus de proficiência",
+          "maximum": 1,
           "recovery": "long-rest",
           "activation": "Ação",
           "effect": "Rola d4 em quantidade igual ao bônus de proficiência e restaura o total."
@@ -5098,30 +5099,7 @@
           "duration": "1 minuto"
         }
       ],
-      "choices": [
-        {
-          "id": "aasimarRevelation",
-          "label": "Revelação Celestial (nível 3)",
-          "availableFromLevel": 3,
-          "options": [
-            {
-              "id": "radiant-soul",
-              "name": "Alma Radiante",
-              "description": "Ganha deslocamento de voo e adiciona dano radiante uma vez por turno."
-            },
-            {
-              "id": "necrotic-shroud",
-              "name": "Manto Necrótico",
-              "description": "Libera energia necrótica; criaturas próximas podem ficar amedrontadas e seus ataques causam dano necrótico adicional."
-            },
-            {
-              "id": "radiant-consumption",
-              "name": "Consumo Radiante",
-              "description": "Emana luz e energia radiante, causando dano a criaturas próximas e também a você."
-            }
-          ]
-        }
-      ]
+      "choices": []
     },
     {
       "id": "bugbear-mpmm-traits",
@@ -5136,7 +5114,7 @@
       "name": "Traços de Centauro",
       "category": "race",
       "raceId": "centaur-mpmm",
-      "description": "Você é Feérico. Investida: após mover 9 m em linha reta até um alvo, pode realizar ataque de cascos como ação bônus. Cascos causam 1d6 + Força de dano contundente; Constituição Equina permite transportar carga e servir como montaria em condições específicas. Sobrevivente Natural concede uma perícia à escolha.",
+      "description": "Você é Feérico. Investida: após mover 9 m em linha reta até um alvo, pode realizar ataque de cascos como ação bônus. Cascos causam 1d6 + Força de dano contundente; Constituição Equina permite transportar carga e servir como montaria em condições específicas. Sobrevivente Natural concede proficiência em uma perícia escolhida entre Adestrar Animais, Medicina, Natureza, Percepção e Sobrevivência.",
       "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
     },
     {
@@ -5613,27 +5591,33 @@
           "options": [
             {
               "id": "cloud",
-              "name": "Nuvem"
+              "name": "Nuvem",
+              "description": "Quando uma criatura que você vê acerta você com ataque, usa reação para teleportar-se até 9 m para espaço desocupado que veja."
             },
             {
               "id": "fire",
-              "name": "Fogo"
+              "name": "Fogo",
+              "description": "Quando acerta criatura com ataque, usa reação para causar dano ígneo adicional igual ao bônus de proficiência."
             },
             {
               "id": "frost",
-              "name": "Gelo"
+              "name": "Gelo",
+              "description": "Quando acerta criatura com ataque, reduz o deslocamento dela em 3 m até o início do seu próximo turno."
             },
             {
               "id": "hill",
-              "name": "Colina"
+              "name": "Colina",
+              "description": "Quando causa dano a criatura Grande ou menor, pode derrubá-la no chão."
             },
             {
               "id": "stone",
-              "name": "Pedra"
+              "name": "Pedra",
+              "description": "Quando sofre dano, usa reação para rolar 1d12 + Constituição e reduzir o dano."
             },
             {
               "id": "storm",
-              "name": "Tempestade"
+              "name": "Tempestade",
+              "description": "Quando criatura a até 18 m causa dano a você, usa reação para causar dano elétrico a ela."
             }
           ]
         }
@@ -5644,7 +5628,7 @@
       "name": "Traços de Harengon",
       "category": "race",
       "raceId": "harengon-mpmm",
-      "description": "Gatilho de Lebre adiciona bônus de proficiência à iniciativa; Sentidos Leporinos concede Percepção; Trabalho de Pés Sortudo permite usar reação para adicionar 1d4 a teste de Destreza falho; Salto do Coelho permite saltar como ação bônus sem provocar ataques de oportunidade. Os dois últimos usam bônus de proficiência vezes por descanso longo.",
+      "description": "Gatilho de Lebre adiciona bônus de proficiência à iniciativa; Sentidos Leporinos concede Percepção; Trabalho de Pés Sortudo permite usar reação para adicionar 1d4 a teste de Destreza falho; Salto do Coelho permite saltar como ação bônus até distância igual a 1,5 m × bônus de proficiência, sem provocar ataques de oportunidade. Os dois últimos usam bônus de proficiência vezes por descanso longo.",
       "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
       "resources": [
         {
@@ -5675,7 +5659,7 @@
       "name": "Traços de Hobgoblin",
       "category": "race",
       "raceId": "hobgoblin-mpmm",
-      "description": "Ancestralidade Feérica. Dádiva Feérica: pode usar Ajudar como ação bônus um número de vezes igual ao bônus de proficiência por descanso longo e escolhe um benefício adicional. Fortuna dos Muitos permite adicionar bônus pelo número de aliados próximos a um teste falho, bônus de proficiência usos por descanso longo.",
+      "description": "Ancestralidade Feérica. Dádiva Feérica: usa Ajudar como ação bônus um número de vezes igual ao bônus de proficiência por descanso longo; ao usar, escolhe Hospitalidade (PV temporários iguais ao bônus de proficiência), Passagem (deslocamento +3 m até o início do próximo turno) ou Despeito (o alvo tem desvantagem no próximo ataque). Fortuna dos Muitos permite adicionar bônus igual ao número de aliados próximos a um teste falho, bônus de proficiência usos por descanso longo.",
       "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
       "resources": [
         {
@@ -5699,7 +5683,7 @@
       "name": "Traços de Kenku",
       "category": "race",
       "raceId": "kenku-mpmm",
-      "description": "Perícia de Duplicação concede duas perícias à escolha entre Acrobacia, Enganação, Furtividade e Prestidigitação. Recordação Kenku permite adicionar bônus de proficiência a teste de perícia no qual já possua proficiência, bônus de proficiência usos por descanso longo. Imitação permite reproduzir sons e vozes.",
+      "description": "Perícia de Duplicação concede duas perícias à escolha entre Acrobacia, Enganação, Furtividade e Prestidigitação. Recordação Kenku permite adicionar bônus de proficiência a um teste de habilidade que use uma perícia na qual já possua proficiência; você pode decidir após rolar o d20, antes do resultado ser aplicado. Usos iguais ao bônus de proficiência por descanso longo. Imitação permite reproduzir sons e vozes.",
       "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
       "resources": [
         {
@@ -5736,15 +5720,18 @@
           "options": [
             {
               "id": "craftiness",
-              "name": "Esperteza"
+              "name": "Esperteza",
+              "description": "Escolha uma perícia entre Arcanismo, Investigação, Medicina, Prestidigitação e Sobrevivência para receber proficiência."
             },
             {
               "id": "defiance",
-              "name": "Desafio"
+              "name": "Desafio",
+              "description": "Você tem vantagem em testes para evitar ou encerrar a condição amedrontado."
             },
             {
               "id": "sorcery",
-              "name": "Feitiçaria Dracônica"
+              "name": "Feitiçaria Dracônica",
+              "description": "Escolha um truque de Feiticeiro; Inteligência, Sabedoria ou Carisma é seu atributo de conjuração."
             }
           ]
         }
@@ -5774,7 +5761,7 @@
       "name": "Traços de Minotauro",
       "category": "race",
       "raceId": "minotaur-mpmm",
-      "description": "Chifres naturais (1d6 + Força, perfurante). Investida Górgica permite ataque com chifres como ação bônus após Correr; Chifres Marteladores empurram alvo após acerto; Recordação Labiríntica concede proficiência em História ou Sobrevivência.",
+      "description": "Chifres naturais (1d6 + Força, perfurante). Investida Górgica permite ataque com chifres como ação bônus após Correr; Chifres Marteladores empurram o alvo após acerto. Recordação Labiríntica: sempre sabe a direção norte e tem vantagem em testes de Sabedoria (Sobrevivência) para navegar ou rastrear.",
       "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
     },
     {
@@ -5871,19 +5858,23 @@
           "options": [
             {
               "id": "beasthide",
-              "name": "Pele de Fera"
+              "name": "Pele de Fera",
+              "description": "Enquanto está transmutado, recebe +1 na CA."
             },
             {
               "id": "longtooth",
-              "name": "Presa Longa"
+              "name": "Presa Longa",
+              "description": "Enquanto está transmutado, pode fazer ataque de mordida como ação bônus."
             },
             {
               "id": "swiftstride",
-              "name": "Passo Rápido"
+              "name": "Passo Rápido",
+              "description": "Enquanto está transmutado, aumenta o deslocamento em 3 m e pode usar reação para mover 3 m quando inimigo termina turno próximo."
             },
             {
               "id": "wildhunt",
-              "name": "Caça Selvagem"
+              "name": "Caça Selvagem",
+              "description": "Enquanto está transmutado, tem vantagem em testes de Sabedoria e criaturas a até 9 m não têm vantagem nos ataques contra você, salvo se estiver incapacitado."
             }
           ]
         }
@@ -5910,24 +5901,60 @@
       "name": "Traços de Tritão",
       "category": "race",
       "raceId": "triton-mpmm",
-      "description": "Deslocamento de natação igual ao de caminhada e respira ar e água. Emissário do Mar permite comunicar ideias simples a feras aquáticas. Guardião das Profundezas concede resistência a frio e adaptações para ambientes aquáticos profundos.",
-      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+      "description": "Deslocamento de natação igual ao de caminhada e respira ar e água. Emissário do Mar permite comunicar ideias simples a feras aquáticas. Guardião das Profundezas concede resistência a frio e adaptação à pressão. Controle do Ar e da Água permite conjurar Nuvem de Névoa; no 3º nível, Rajada de Vento; no 5º nível, Muralha de Água, cada magia uma vez por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "triton-fog-cloud",
+          "name": "Nuvem de Névoa",
+          "availableAt": 1,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "triton-gust-of-wind",
+          "name": "Rajada de Vento",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "triton-wall-of-water",
+          "name": "Muralha de Água",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "tritonSpellAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "yuan-ti-mpmm-traits",
       "name": "Traços de Sangue Puro Yuan-ti",
       "category": "race",
       "raceId": "yuan-ti-mpmm",
-      "description": "Visão no Escuro, resistência a dano venenoso e vantagem em testes de resistência contra magias. Conjuração Inata: conhece Névoa Venenosa; Amizade Animal (apenas serpentes) no 3º nível e Sugestão no 5º, uma vez cada por descanso longo.",
+      "description": "Visão no Escuro, resistência a dano venenoso e vantagem em testes de resistência contra magias. Conjuração Inata: conhece Névoa Venenosa; pode conjurar Amizade Animal à vontade, mas apenas tendo serpentes como alvo; a partir do 3º nível pode conjurar Sugestão uma vez por descanso longo.",
       "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
       "resources": [
-        {
-          "id": "yuan-ti-animal-friendship",
-          "name": "Amizade Animal (apenas serpentes)",
-          "availableAt": 3,
-          "maximum": 1,
-          "recovery": "long-rest"
-        },
         {
           "id": "yuan-ti-suggestion",
           "name": "Sugestão",
