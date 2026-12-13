@@ -2801,6 +2801,16 @@ export async function startApp() {
     return catalogs.classes.find((entry) => entry.id === classSelect.value) || null;
   }
 
+  function getEquipmentClassProfile(characterClass, subclass = null) {
+    if (!characterClass) return null;
+    const bonus = subclass?.bonusProficiencies || {};
+    const armorProficiencies = [...(characterClass.armorProficiencies || []), ...(bonus.armor || [])];
+    if (bonus.shields && !armorProficiencies.some((value) => /escudo/i.test(value))) {
+      armorProficiencies.push("Escudos");
+    }
+    return { ...characterClass, armorProficiencies };
+  }
+
   function getBackgroundStartingItems(background) {
     return (background?.startingEquipment || [])
       .map((id) => getEquipmentItem(id))
@@ -2847,7 +2857,8 @@ export async function startApp() {
 
   function renderEquipmentOptions() {
     const characterClass = getCurrentEditorClass();
-    const allowed = getPermittedArmor(characterClass, catalogs.equipment);
+    const equipmentClass = getEquipmentClassProfile(characterClass, getSelectedSubclass());
+    const allowed = getPermittedArmor(equipmentClass, catalogs.equipment);
     const armorOptions = allowed.filter((item) => item.category === "armor");
     const shieldOptions = allowed.filter((item) => item.category === "shield");
     const currentArmor = equipmentDraft.find((entry) => entry.equipped && entry.category === "armor")?.itemId || "";
@@ -3023,8 +3034,10 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
 
   function renderEquipmentEditor() {
     const characterClass = getCurrentEditorClass();
+    const subclass = getSelectedSubclass();
+    const equipmentClass = getEquipmentClassProfile(characterClass, subclass);
     classArmorProficiency.textContent = characterClass
-      ? "Proficiências de " + characterClass.name + ": " + ((characterClass.armorProficiencies || []).join(", ") || "nenhuma armadura ou escudo") +
+      ? "Proficiências de " + characterClass.name + (subclass ? " / " + subclass.name : "") + ": " + ((equipmentClass.armorProficiencies || []).join(", ") || "nenhuma armadura ou escudo") +
         (characterClass.id === "druid" ? ". O Druida não usa armaduras nem escudos de metal." : ".")
       : "Escolha uma classe para ver quais armaduras e escudos pode usar.";
     renderEquipmentOptions();
@@ -3035,12 +3048,13 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     const fakeCharacter = {
       classId: characterClass?.id || "",
       abilityScores: getFinalAbilityScores(),
+      size: getSelectedRace()?.size || "Médio",
       inventory: equipmentDraft,
       currency: { gp: Math.max(0, Number(startingGoldInput.value || 0)) }
     };
     const carried = calculateCarriedWeight(fakeCharacter, catalogs.equipment);
     const capacity = getCarryingCapacity(fakeCharacter);
-    const ac = calculateArmorClass(fakeCharacter, catalogs.equipment, characterClass);
+    const ac = calculateArmorClass(fakeCharacter, catalogs.equipment, equipmentClass);
     equipmentDraftSummary.textContent =
       "CA prevista: " + ac.value + " (" + ac.formula + ") · Peso carregado: " +
       formatItemWeight(carried) + " / " + formatItemWeight(capacity) + " · " +
@@ -3075,10 +3089,16 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
 
   function renderGameEquipment(character) {
     const characterClass = getSelectedCharacterClass(character);
-    const ac = calculateArmorClass(character, catalogs.equipment, characterClass);
-    const carried = calculateCarriedWeight(character, catalogs.equipment);
-    const capacity = getCarryingCapacity(character);
-    const encumbrance = getEncumbrance(character, carried, useVariantEncumbrance);
+    const subclass = getSelectedCharacterSubclass(character);
+    const equipmentClass = getEquipmentClassProfile(characterClass, subclass);
+    const equipmentCharacter = {
+      ...character,
+      size: character.size || catalogs.races.find((race) => race.id === character.raceId)?.size || "Médio"
+    };
+    const ac = calculateArmorClass(equipmentCharacter, catalogs.equipment, equipmentClass);
+    const carried = calculateCarriedWeight(equipmentCharacter, catalogs.equipment);
+    const capacity = getCarryingCapacity(equipmentCharacter);
+    const encumbrance = getEncumbrance(equipmentCharacter, carried, useVariantEncumbrance);
     game.acValue.textContent = String(ac.value);
     game.acFormula.textContent = ac.formula + " · " + ac.armorName + " · " + ac.shieldName;
     game.acWarnings.textContent = ac.warnings.join(" ") || "Nenhuma penalidade de armadura ou escudo.";
@@ -3237,6 +3257,7 @@ updateActiveCharacter((active) => ({
     renderClassProgression(true);
     renderSkillChoices();
     updateDerivedStats();
+    renderEquipmentEditor();
   });
   raceSelect.addEventListener("change", () => {
     updateSubraceOptions();
@@ -3246,6 +3267,7 @@ updateActiveCharacter((active) => ({
     renderRacialFeatures();
     renderSkillChoices();
     updateDerivedStats();
+    renderEquipmentEditor();
   });
   subraceSelect.addEventListener("change", () => {
     raceFeatureChoices = {};
@@ -3253,6 +3275,7 @@ updateActiveCharacter((active) => ({
     renderRacialFeatures();
     renderSkillChoices();
     updateDerivedStats();
+    renderEquipmentEditor();
   });
   backgroundSelect.addEventListener("change", () => {
     renderSkillChoices();
@@ -3265,6 +3288,7 @@ updateActiveCharacter((active) => ({
   racialModeSelect.addEventListener("change", () => {
     renderRacialBonusControls();
     updateDerivedStats();
+    renderEquipmentEditor();
   });
   equipmentStartMode.addEventListener("change", () => {
     startingGoldInput.value = equipmentStartMode.value === "standard"
@@ -3425,6 +3449,7 @@ updateActiveCharacter((active) => ({
       feedback.textContent = "";
       feedback.className = "feedback";
       updateDerivedStats();
+      renderEquipmentEditor();
     });
   });
   levelInput.addEventListener("input", () => {
