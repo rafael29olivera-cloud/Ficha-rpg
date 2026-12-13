@@ -1606,6 +1606,12 @@ export async function startApp() {
       magicNote.textContent = "Nenhuma habilidade mágica ativa ou poder racial com usos cadastrados.";
       game.magicFeatureList.append(magicNote);
     }
+    if (!game.resourceList.children.length) {
+      const resourceNote = document.createElement("p");
+      resourceNote.className = "field-hint";
+      resourceNote.textContent = "Recursos mágicos e poderes ativos com usos estão organizados no Grimório.";
+      game.resourceList.append(resourceNote);
+    }
   }
 
   function getCheckDC() {
@@ -1763,7 +1769,6 @@ export async function startApp() {
     const limits = getSpellSelectionLimits(rule, character);
     const autoPrepared = new Set(getAlwaysPreparedSpellIds(subclass, character.level));
     const spells = getSpellsForCharacter(catalogs.spells, character, subclass)
-      .filter((spell) => !autoPrepared.has(spell.id) || spell.level > 0)
       .filter((spell) => {
         const search = editorSpellSearch.value.trim().toLocaleLowerCase("pt-BR");
         return !search || spell.name.toLocaleLowerCase("pt-BR").includes(search) ||
