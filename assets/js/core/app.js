@@ -1338,12 +1338,13 @@ export async function startApp() {
     const characterClass = getSelectedCharacterClass(character);
     const proficientSaves = new Set(characterClass?.savingThrowProficiencies || []);
     for (const ability of ABILITIES) {
-      const modifier = getAbilityModifier(Number(character.abilityScores?.[ability.id] ?? 10));
+      const score = Number(character.abilityScores?.[ability.id] ?? 10);
+      const modifier = getAbilityModifier(score);
       const trainedSave = proficientSaves.has(ability.id);
       const card = document.createElement("article");
       card.className = "ability-test-card";
       const heading = document.createElement("strong");
-      heading.textContent = ability.label + " " + formatModifier(modifier);
+      heading.textContent = ability.label + " " + score + " (" + formatModifier(modifier) + ")";
       const saveLabel = document.createElement("small");
       saveLabel.textContent = trainedSave ? "Proficiência em resistência" : "Sem proficiência em resistência";
       const actions = document.createElement("div");
@@ -1959,7 +1960,7 @@ export async function startApp() {
           " contra CD " + saveDc + ". Resultado informado: " + (savePassed ? "SUCESSO" : "FALHA") + ".");
       }
 
-      if (spell.concentration) {
+      if (spell.concentration && (!spell.attackType || attackHit)) {
         updated = {
           ...updated,
           concentration: {
@@ -1971,7 +1972,7 @@ export async function startApp() {
         };
         lines.push("Você mantém concentração nesta magia; lançar outra magia de concentração substitui esta.");
       } else if (spell.attackType && attackHit === false) {
-        lines.push("Nenhum dano rolado porque o ataque errou.");
+        lines.push("Nenhum dano rolado porque o ataque errou; a concentração desta magia não foi iniciada.");
       }
 
       const plans = getSpellEffectPlans(spell, slotLevel, character.level, modifier);
