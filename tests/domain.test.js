@@ -610,9 +610,9 @@ test("Eladrin mostra Passo Feérico, atributo da CD e estação desde a criaçã
   const start = app.indexOf("  function renderRacialFeatures() {");
   const end = app.indexOf("\n  function renderClassFeatureChoices", start);
   const render = app.slice(start, end);
-  assert.match(render, /const resourceCharacter = \{ level, abilityScores: getFinalAbilityScores\(\) \};/);
-  assert.match(render, /getResourceMaximum\\(resource, level, resourceCharacter\\)/);
-  assert.match(app, /incompleteRaceFeature\\.choice\\.label/);
+  assert.ok(render.includes("const resourceCharacter = { level, abilityScores: getFinalAbilityScores() };"));
+  assert.ok(render.includes("getResourceMaximum(resource, level, resourceCharacter)"));
+  assert.ok(app.includes("incompleteRaceFeature.choice.label"));
 });
 
 test("interface inclui painel de recursos, traços raciais e opção de ritual com consumo zero", async () => {
