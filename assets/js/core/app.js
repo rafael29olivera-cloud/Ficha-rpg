@@ -2342,7 +2342,7 @@ export async function startApp() {
       };
       lines.push("Dano recebido a 0 PV: " + (game.damageCritical.checked ? "duas" : "uma") + " falha(s) adicional(is) no salvamento contra morte.");
     }
-    if (updated.currentHp === 0 && effectiveDamage >= Number(character.maxHp || 0) + beforeHp && effectiveDamage > 0) {
+    if (Number.isInteger(character.maxHp) && character.maxHp > 0 && updated.currentHp === 0 && effectiveDamage >= character.maxHp + beforeHp && effectiveDamage > 0) {
       updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: true };
       lines.push("Dano massivo: o personagem morreu instantaneamente.");
     }
