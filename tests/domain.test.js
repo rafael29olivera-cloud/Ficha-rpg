@@ -1303,3 +1303,29 @@ test("editor usa etapas sequenciais e o modo de jogo não duplica a aba de comba
   assert.match(app, /function setEditorStep\(stepId/);
   assert.match(app, /game\.diceDisclosure\.open = true/);
 });
+
+
+test("todos os elementos consultados pelo aplicativo existem no HTML", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const ids = new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]));
+  const queriedIds = [...app.matchAll(/document\\.querySelector\\("#([^"]+)"\\)/g)].map((match) => match[1]);
+  const missingIds = [...new Set(queriedIds.filter((id) => !ids.has(id)))];
+  assert.deepEqual(missingIds, []);
+  assert.match(html, /id="subrace-field"/);
+  assert.match(html, /id="character-subrace"/);
+  assert.match(html, /id="subrace-hint"/);
+});
+
+test("as classes são apresentadas em cartões selecionáveis com emoji e descrição", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  assert.match(html, /id="class-choice-list"/);
+  assert.match(html, /id="character-class"[^>]*hidden/);
+  assert.match(app, /function renderClassChoices\(\)/);
+  assert.match(app, /button\.setAttribute\("aria-pressed"/);
+  for (const entry of classes.entries) {
+    assert.match(app, new RegExp(entry.id + ': \\{ emoji:'));
+  }
+});
