@@ -255,8 +255,8 @@ export async function startApp() {
       subclass?.name || "",
       background?.name || "Sem antecedente"
     ].filter(Boolean).join(" · ");
-    editorReviewAbilities.textContent = ABILITIES.map(({ id, shortLabel, label }) =>
-      (shortLabel || label || id) + " " + Number(finalScores[id] || 10) +
+    editorReviewAbilities.textContent = ABILITIES.map(({ id, short, label }) =>
+      (short || label || id) + " " + Number(finalScores[id] || 10) +
       " (" + formatModifier(getAbilityModifier(Number(finalScores[id] || 10))) + ")"
     ).join(" · ");
     editorReviewEquipment.textContent = "CA " + (equipmentPreviewACValue.textContent || "10") +
