@@ -2804,6 +2804,21 @@ export async function startApp() {
       .filter(Boolean);
   }
 
+  function syncBackgroundEquipmentDraft() {
+    const background = getSelectedBackground();
+    equipmentDraft = equipmentDraft.filter((entry) => entry.source !== "background");
+    if (equipmentStartMode.value === "standard" && background) {
+      for (const item of getBackgroundStartingItems(background)) {
+        const appended = addEquipmentToInventory({ inventory: equipmentDraft }, item, 1);
+        equipmentDraft = appended.inventory.map((entry, index) =>
+          index === appended.inventory.length - 1
+            ? { ...entry, source: "background", backgroundId: background.id }
+            : entry
+        );
+      }
+    }
+  }
+
   function addEquipmentToDraft(item, quantity = 1, containerId = null, source = "player") {
     if (equipmentStartMode.value === "gold" && source === "player") {
       const cost = Number(item.priceGp || 0) * quantity;
@@ -2914,18 +2929,21 @@ export async function startApp() {
         const usage = getBagOfHoldingUsage(entry, equipmentDraft, catalogs.equipment);
         const load = document.createElement("small");
         load.className = "equipment-container-load";
-        load.textContent = "Conteúdo: " + formatItemWeight(usage.weight) + " / " + usage.maxWeight + " lb" +
-          (entry.itemId === "bag-of-holding" ? " · limite de 64 pés³" : "");
+        load.textContent = "Conteúdo: " + formatItemWeight(usage.weight) + " / " + usage.maxWeight + " lb · volume conhecido: " +
+          usage.volume.toFixed(1).replace(/\.0$/, "") + " / " + usage.maxVolume + " pés³" +
+          (usage.volume === 0 ? " (volumes não cadastrados não são somados)" : "");
         details.append(load);
       }
       row.append(details);
       const actions = document.createElement("div");
       actions.className = "equipment-row-actions";
-      if (["armor", "shield"].includes(item.category)) {
+      const canEquip = ["armor", "shield", "weapon"].includes(item.category) ||
+        (item.category === "magic-item" && Boolean(item.equipmentSlot));
+      if (canEquip) {
         const toggle = document.createElement("button");
         toggle.type = "button";
         toggle.className = "delete-button";
-        toggle.textContent = entry.equipped ? "Desequipar" : "Equipar";
+        toggle.textContent = entry.equipped ? "Guardar" : (item.category === "weapon" || item.equipmentSlot ? "Equipar / empunhar" : "Equipar");
         toggle.addEventListener("click", () => {
           if (entry.equipped) {
             equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instanceId ? { ...value, equipped: false } : value);
@@ -2935,6 +2953,19 @@ export async function startApp() {
           renderEquipmentEditor();
         });
         actions.append(toggle);
+      }
+      if (item.attunement || entry.attunementRequired) {
+        const attune = document.createElement("button");
+        attune.type = "button";
+        attune.className = "delete-button";
+        attune.textContent = entry.attuned ? "Desintonizar" : "Sintonizar";
+        attune.addEventListener("click", () => {
+equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instanceId
+            ? { ...value, attuned: !value.attuned }
+            : value);
+          renderEquipmentEditor();
+        });
+        actions.append(attune);
       }
       const remove = document.createElement("button");
       remove.type = "button";
@@ -3065,18 +3096,21 @@ export async function startApp() {
         const usage = getBagOfHoldingUsage(entry, character.inventory, catalogs.equipment);
         const load = document.createElement("small");
         load.className = "equipment-container-load";
-        load.textContent = "Conteúdo: " + formatItemWeight(usage.weight) + " / " + usage.maxWeight + " lb";
+        load.textContent = "Conteúdo: " + formatItemWeight(usage.weight) + " / " + usage.maxWeight + " lb · volume conhecido: " +
+          usage.volume.toFixed(1).replace(/\.0$/, "") + " / " + usage.maxVolume + " pés³";
         details.append(load);
       }
       row.append(details);
       const actions = document.createElement("div");
       actions.className = "equipment-row-actions";
       const item = getEquipmentItem(entry.itemId) || entry;
-      if (["armor", "shield"].includes(item.category)) {
+      const canEquip = ["armor", "shield", "weapon"].includes(item.category) ||
+        (item.category === "magic-item" && Boolean(item.equipmentSlot));
+      if (canEquip) {
         const toggle = document.createElement("button");
         toggle.type = "button";
         toggle.className = "delete-button";
-        toggle.textContent = entry.equipped ? "Desequipar" : "Equipar";
+        toggle.textContent = entry.equipped ? "Guardar" : (item.category === "weapon" || item.equipmentSlot ? "Equipar / empunhar" : "Equipar");
         toggle.addEventListener("click", () => {
           updateActiveCharacter((active) => ({
             ...active,
@@ -3086,6 +3120,21 @@ export async function startApp() {
           }), entry.equipped ? "Item desequipado." : "Item equipado.");
         });
         actions.append(toggle);
+      }
+      if (item.attunement || entry.attunementRequired) {
+        const attune = document.createElement("button");
+        attune.type = "button";
+        attune.className = "delete-button";
+        attune.textContent = entry.attuned ? "Desintonizar" : "Sintonizar";
+        attune.addEventListener("click", () => {
+updateActiveCharacter((active) => ({
+            ...active,
+            inventory: active.inventory.map((value) => value.instanceId === entry.instanceId
+              ? { ...value, attuned: !value.attuned }
+              : value)
+          }), entry.attuned ? "Sintonização removida." : "Item sintonizado.");
+        });
+        actions.append(attune);
       }
       const remove = document.createElement("button");
       remove.type = "button";
@@ -3198,6 +3247,7 @@ export async function startApp() {
     if (equipmentStartMode.value === "standard") {
       startingGoldInput.value = String(getSelectedBackground()?.startingGold || 0);
     }
+    syncBackgroundEquipmentDraft();
     renderEquipmentEditor();
   });
   racialModeSelect.addEventListener("change", () => {
@@ -3208,6 +3258,7 @@ export async function startApp() {
     startingGoldInput.value = equipmentStartMode.value === "standard"
       ? String(getSelectedBackground()?.startingGold || 0)
       : "0";
+    syncBackgroundEquipmentDraft();
     renderEquipmentEditor();
   });
   rollStartingGoldButton.addEventListener("click", rollClassStartingGold);
@@ -3225,7 +3276,7 @@ export async function startApp() {
         equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, existing.instanceId, catalogs.equipment).inventory;
         renderEquipmentEditor();
       } else {
-        addEquipmentToDraft(item, 1, null, "class-starting");
+        addEquipmentToDraft(item, 1, null, "player");
         const added = equipmentDraft[equipmentDraft.length - 1];
         equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, added.instanceId, catalogs.equipment).inventory;
         renderEquipmentEditor();
@@ -3244,7 +3295,7 @@ export async function startApp() {
         equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, existing.instanceId, catalogs.equipment).inventory;
         renderEquipmentEditor();
       } else {
-        addEquipmentToDraft(item, 1, null, "class-starting");
+        addEquipmentToDraft(item, 1, null, "player");
         const added = equipmentDraft[equipmentDraft.length - 1];
         equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, added.instanceId, catalogs.equipment).inventory;
         renderEquipmentEditor();
@@ -3543,17 +3594,9 @@ export async function startApp() {
       startingGoldInput.focus();
       return;
     }
-    let inventory = equipmentDraft.filter((entry) => entry.source !== "background");
-    if (equipmentStartMode.value === "standard") {
-      for (const itemId of background?.startingEquipment || []) {
-        const item = getEquipmentItem(itemId);
-        if (!item) continue;
-        const appended = addEquipmentToInventory({ inventory }, item, 1);
-        inventory = appended.inventory.map((entry, index) =>
-          index === appended.inventory.length - 1 ? { ...entry, source: "background" } : entry
-        );
-      }
-    }
+    const inventory = equipmentDraft.filter((entry) =>
+      equipmentStartMode.value === "standard" || entry.source !== "background"
+    );
     const classHitDie = parseDie(characterClass?.hitDie);
     const maxHp = classHitDie
       ? calculateMaximumHitPoints({
@@ -3627,6 +3670,7 @@ export async function startApp() {
       attackProfile: previous?.attackProfile || { name: "Ataque desarmado", ability: "strength", proficient: true, damageFormula: "1 + MOD", damageType: "contundente" },
       inventory,
       equipmentMode: equipmentStartMode.value,
+      backgroundEquipmentGenerated: equipmentStartMode.value === "standard",
       gold: startingGold,
       currency: { cp: previous?.currency?.cp || 0, sp: previous?.currency?.sp || 0, ep: previous?.currency?.ep || 0, gp: startingGold, pp: previous?.currency?.pp || 0 },
       size: race?.size || race?.sizeCategory || "Medium",
