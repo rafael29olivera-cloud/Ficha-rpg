@@ -148,7 +148,6 @@ test("progressão de classe libera aumento de atributo nos níveis previstos", a
 });
 
 
-import { completeShortRest } from "../assets/js/domain/resources.js";
 
 test("descanso curto recupera espaços de pacto do Bruxo, mas preserva espaços de conjuradores comuns", () => {
   const warlock = {
