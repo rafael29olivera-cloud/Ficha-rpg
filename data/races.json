@@ -221,6 +221,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "aarakocra-mpmm-traits"
       ]
     },
     {
@@ -246,6 +249,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "aasimar-mpmm-traits"
       ]
     },
     {
@@ -271,6 +277,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "bugbear-mpmm-traits"
       ]
     },
     {
@@ -296,6 +305,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "centaur-mpmm-traits"
       ]
     },
     {
@@ -321,6 +333,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "changeling-mpmm-traits"
       ]
     },
     {
@@ -346,6 +361,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "deep-gnome-mpmm-traits"
       ]
     },
     {
@@ -371,6 +389,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "duergar-mpmm-traits"
       ]
     },
     {
@@ -428,6 +449,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "fairy-mpmm-traits"
       ]
     },
     {
@@ -453,6 +477,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "firbolg-mpmm-traits"
       ]
     },
     {
@@ -478,6 +505,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "genasi-air-mpmm-traits"
       ]
     },
     {
@@ -503,6 +533,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "genasi-earth-mpmm-traits"
       ]
     },
     {
@@ -528,6 +561,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "genasi-fire-mpmm-traits"
       ]
     },
     {
@@ -553,6 +589,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "genasi-water-mpmm-traits"
       ]
     },
     {
@@ -578,6 +617,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "githyanki-mpmm-traits"
       ]
     },
     {
@@ -603,6 +645,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "githzerai-mpmm-traits"
       ]
     },
     {
@@ -628,6 +673,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "goblin-mpmm-traits"
       ]
     },
     {
@@ -653,6 +701,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "goliath-mpmm-traits"
       ]
     },
     {
@@ -678,6 +729,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "harengon-mpmm-traits"
       ]
     },
     {
@@ -703,6 +757,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "hobgoblin-mpmm-traits"
       ]
     },
     {
@@ -728,6 +785,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "kenku-mpmm-traits"
       ]
     },
     {
@@ -753,6 +813,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "kobold-mpmm-traits"
       ]
     },
     {
@@ -778,6 +841,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "lizardfolk-mpmm-traits"
       ]
     },
     {
@@ -803,6 +869,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "minotaur-mpmm-traits"
       ]
     },
     {
@@ -828,6 +897,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "orc-mpmm-traits"
       ]
     },
     {
@@ -853,6 +925,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "satyr-mpmm-traits"
       ]
     },
     {
@@ -878,6 +953,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "sea-elf-mpmm-traits"
       ]
     },
     {
@@ -903,6 +981,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "shadar-kai-mpmm-traits"
       ]
     },
     {
@@ -928,6 +1009,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "shifter-mpmm-traits"
       ]
     },
     {
@@ -953,6 +1037,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "tabaxi-mpmm-traits"
       ]
     },
     {
@@ -978,6 +1065,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "tortle-mpmm-traits"
       ]
     },
     {
@@ -1003,6 +1093,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "triton-mpmm-traits"
       ]
     },
     {
@@ -1028,6 +1121,9 @@
       },
       "tags": [
         "monstros-do-multiverso"
+      ],
+      "featureIds": [
+        "yuan-ti-mpmm-traits"
       ]
     },
     {
