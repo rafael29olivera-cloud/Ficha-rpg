@@ -1796,12 +1796,14 @@ test("Druida não pode usar armadura ou escudo metálico, mas pode usar escudo d
 test("loja filtra por categoria, raridade e proficiência e mostra detalhes do item", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
-  for (const id of ["game-shop-category","game-shop-rarity","game-shop-usable-only","game-shop-item-preview","equipment-only-proficient","equipment-item-preview"]) {
+  for (const id of ["game-shop-category","game-shop-rarity","game-shop-usable-only","game-shop-item-preview","game-shop-results","equipment-only-proficient","equipment-item-preview"]) {
     assert.match(html,new RegExp('id="'+id+'"'));
   }
   assert.match(app,/function getEquipmentProficiencyStatus/);
   assert.match(app,/function renderEquipmentItemPreview/);
   assert.match(app,/function renderGameShopPicker/);
+  assert.match(app,/game\.shopResults\.append\(card\)/);
+  assert.match(app,/game-shop-item-card/);
   assert.match(app,/const total = Math\.round\(price \* quantity \* 100\) \/ 100/);
   assert.match(app,/Proficiente/);
 });
