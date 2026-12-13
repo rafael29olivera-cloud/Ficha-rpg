@@ -16,6 +16,11 @@
       },
       "tags": [
         "dracônico"
+      ],
+      "featureIds": [
+        "dragonborn-draconic-ancestry",
+        "dragonborn-breath-weapon",
+        "dragonborn-damage-resistance"
       ]
     },
     {
@@ -30,6 +35,13 @@
       },
       "tags": [
         "anão"
+      ],
+      "featureIds": [
+        "elf-darkvision",
+        "dwarf-dwarven-resilience",
+        "dwarf-stonecunning",
+        "dwarf-combat-training",
+        "dwarf-tool-proficiency"
       ]
     },
     {
@@ -64,6 +76,10 @@
       },
       "tags": [
         "gnomo"
+      ],
+      "featureIds": [
+        "elf-darkvision",
+        "gnome-cunning"
       ]
     },
     {
@@ -116,6 +132,12 @@
       "tags": [
         "orc",
         "humano"
+      ],
+      "featureIds": [
+        "elf-darkvision",
+        "half-orc-menacing",
+        "half-orc-relentless-endurance",
+        "half-orc-savage-attacks"
       ]
     },
     {
@@ -130,6 +152,11 @@
       },
       "tags": [
         "halfling"
+      ],
+      "featureIds": [
+        "halfling-brave",
+        "halfling-lucky",
+        "halfling-nimbleness"
       ]
     },
     {
@@ -164,6 +191,11 @@
       },
       "tags": [
         "infernal"
+      ],
+      "featureIds": [
+        "elf-darkvision",
+        "tiefling-hellish-resistance",
+        "tiefling-infernal-legacy"
       ]
     },
     {
