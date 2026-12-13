@@ -3806,7 +3806,8 @@ export async function startApp() {
       "very-rare": "Muito raro",
       legendary: "Lendário",
       artifact: "Artefato",
-      "epic-custom": "Épico (personalizado)"
+      "epic-custom": "Épico (personalizado)",
+      custom: "Personalizado / caseiro"
     };
     return labels[rarity] || "Não informado";
   }
