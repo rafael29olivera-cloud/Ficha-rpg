@@ -1556,6 +1556,14 @@ export async function startApp() {
                 const healing = rollDice({ count: 1, sides: 10, modifier: Number(active.level || 1) });
                 updated = applyHealingToCharacter(updated, healing.total);
                 extraResult = "Segundo Fôlego: [d10 " + healing.rolls[0] + " + nível " + active.level + "] = " + healing.total + " PV de cura.";
+              } else if (resource.id === "healing-light") {
+                const charismaModifier = getAbilityModifier(Number(active.abilityScores?.charisma ?? 10));
+                if (count > Math.max(1, charismaModifier)) {
+                  throw new Error("Luz Curativa permite gastar no máximo " + Math.max(1, charismaModifier) + " dados d6 por uso.");
+                }
+                const healing = rollDice({ count, sides: 6, modifier: 0 });
+                updated = applyHealingToCharacter(updated, healing.total);
+                extraResult = "Luz Curativa: [" + healing.rolls.join(" + ") + "] = " + healing.total + " PV restaurados.";
               } else if (resource.id === "lay-on-hands") {
                 updated = applyHealingToCharacter(updated, count);
                 extraResult = "Imposição das Mãos: " + count + " PV restaurados.";
@@ -1750,6 +1758,7 @@ export async function startApp() {
         subclassId: subclass?.id || "",
         level,
         abilityScores,
+        subclassFeatureChoices: { ...subclassFeatureChoices },
         spellSlots: { max: getSpellSlotsForCharacterLevel(characterClass, subclass, level), spent: {} }
       }
     };
@@ -1965,6 +1974,9 @@ export async function startApp() {
       ? ` Bônus de ${selectedSubclass.name}: ${subclassProficiencyDetails.join(", ")}.`
       : "";
     progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}. Testes de resistência: ${(characterClass.savingThrowProficiencyLabels || characterClass.savingThrowProficiencies || []).join(" e ") || "não cadastrados"}. Armaduras: ${(characterClass.armorProficiencies || []).join(", ") || "nenhuma"}. Armas: ${(characterClass.weaponProficiencies || []).join(", ") || "nenhuma"}. Ferramentas: ${(characterClass.toolProficiencies || []).join(", ") || "nenhuma"}.${subclassProficiencySummary}`;
+    if (characterClass.id === "warlock") {
+      progressionHelp.textContent += " Dádiva do Pacto: no nível 3, escolha Corrente, Lâmina, Tomo ou Talismã; essa escolha é separada do Patrono."; 
+    }
     renderResourcePoolSummary(classResourceSummary, characterClass, selectedSubclass, level);
 
     const classFeatures = getUnlockedFeatures(characterClass, level, catalogs.features);
@@ -2827,12 +2839,37 @@ export async function startApp() {
       const description = document.createElement("p");
       description.textContent = feature.description || "Característica cadastrada sem descrição detalhada.";
       card.append(title, description);
+      for (const choice of feature.choices || []) {
+        const selectedId = character.subclassFeatureChoices?.[feature.id + ":" + choice.id];
+        const selected = (choice.options || []).find((option) => option.id === selectedId);
+        if (!selected) continue;
+        const selectedLine = document.createElement("p");
+        selectedLine.className = "resource-rule-note";
+        selectedLine.textContent = (choice.label || choice.name || "Escolha") + ": " + selected.name +
+          (selected.description ? " — " + selected.description : "");
+        card.append(selectedLine);
+      }
       if (feature.source) {
         const source = document.createElement("small");
         source.className = "resource-rule-note";
         source.textContent = feature.source;
         card.append(source);
       }
+      game.featureList.append(card);
+    }
+    const classChoices = getAvailableClassChoices(characterClass, level)
+      .filter((choice) => choice.type === "feature-choice");
+    for (const choice of classChoices) {
+      const selectedId = character.advancementChoices?.[choice.unlockedAtLevel]?.featureChoices?.[choice.id];
+      const selected = (choice.options || []).find((option) => option.id === selectedId);
+      if (!selected) continue;
+      const card = document.createElement("article");
+      card.className = "resource-rule-card feature-library-card";
+      const title = document.createElement("strong");
+      title.textContent = "Nível " + choice.unlockedAtLevel + " · " + choice.name + ": " + selected.name;
+      const description = document.createElement("p");
+      description.textContent = selected.description || "Opção de classe registrada na ficha.";
+      card.append(title, description);
       game.featureList.append(card);
     }
   }
