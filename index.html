@@ -259,6 +259,10 @@
                   <input id="equipment-item-quantity" type="number" min="1" max="999" value="1">
                 </div>
                 <div class="field">
+                  <label for="equipment-item-price-override">Preço por unidade (PO, opcional)</label>
+                  <input id="equipment-item-price-override" type="number" min="0" max="999999" step="0.01" placeholder="Usar valor do catálogo">
+                </div>
+                <div class="field">
                   <label for="equipment-container-select">Guardar em</label>
                   <select id="equipment-container-select"><option value="">Carregar consigo</option></select>
                 </div>
@@ -287,6 +291,10 @@
                   <div class="field">
                     <label for="custom-equipment-weight">Peso (lb)</label>
                     <input id="custom-equipment-weight" type="number" min="0" max="9999" step="0.1" value="0">
+                  </div>
+                  <div class="field">
+                    <label for="custom-equipment-volume">Volume (pés³, opcional)</label>
+                    <input id="custom-equipment-volume" type="number" min="0" max="9999" step="0.1" value="0">
                   </div>
                   <div class="field">
                     <label for="custom-equipment-price">Valor (PO)</label>
