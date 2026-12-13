@@ -2,7 +2,7 @@ import { getAbilityModifier, formatModifier } from "./abilities.js";
 import { getProficiencyBonus } from "./progression.js";
 
 export function getSpellcastingAbility(classEntry, subclassEntry = null) {
-  return classEntry?.spellcasting?.ability || subclassEntry?.spellcastingAbility || null;
+  return classEntry?.spellcasting?.ability || subclassEntry?.spellcasting?.ability || subclassEntry?.spellcastingAbility || null;
 }
 
 export function getSpellcastingStats(character, classEntry, subclassEntry = null) {
