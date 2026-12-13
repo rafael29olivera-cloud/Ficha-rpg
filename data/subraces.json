@@ -153,6 +153,248 @@
       "featureIds": [
         "aasimar-necrotic-shroud"
       ]
+    },
+    {
+      "id": "tiefling-asmodeus",
+      "raceId": "tiefling",
+      "name": "Linhagem de Asmodeus · Livro do Jogador 2014",
+      "source": "Player's Handbook 2014",
+      "description": "A versão clássica do Tiefling, com +2 em Carisma, +1 em Inteligência e Legado Infernal."
+    },
+    {
+      "id": "tiefling-baalzebul",
+      "raceId": "tiefling",
+      "name": "Linhagem de Baalzebul · Mordenkainen's Tome of Foes",
+      "source": "Mordenkainen's Tome of Foes (2018)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy"
+      ],
+      "abilityBonuses": {
+        "charisma": 2,
+        "intelligence": 1
+      },
+      "featureIds": [
+        "tiefling-bloodline-baalzebul"
+      ]
+    },
+    {
+      "id": "tiefling-dispater",
+      "raceId": "tiefling",
+      "name": "Linhagem de Dispater · Mordenkainen's Tome of Foes",
+      "source": "Mordenkainen's Tome of Foes (2018)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy"
+      ],
+      "abilityBonuses": {
+        "charisma": 2,
+        "dexterity": 1
+      },
+      "featureIds": [
+        "tiefling-bloodline-dispater"
+      ]
+    },
+    {
+      "id": "tiefling-fierna",
+      "raceId": "tiefling",
+      "name": "Linhagem de Fierna · Mordenkainen's Tome of Foes",
+      "source": "Mordenkainen's Tome of Foes (2018)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy"
+      ],
+      "abilityBonuses": {
+        "charisma": 2,
+        "wisdom": 1
+      },
+      "featureIds": [
+        "tiefling-bloodline-fierna"
+      ]
+    },
+    {
+      "id": "tiefling-glasya",
+      "raceId": "tiefling",
+      "name": "Linhagem de Glasya · Mordenkainen's Tome of Foes",
+      "source": "Mordenkainen's Tome of Foes (2018)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy"
+      ],
+      "abilityBonuses": {
+        "charisma": 2,
+        "dexterity": 1
+      },
+      "featureIds": [
+        "tiefling-bloodline-glasya"
+      ]
+    },
+    {
+      "id": "tiefling-levistus",
+      "raceId": "tiefling",
+      "name": "Linhagem de Levistus · Mordenkainen's Tome of Foes",
+      "source": "Mordenkainen's Tome of Foes (2018)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy"
+      ],
+      "abilityBonuses": {
+        "charisma": 2,
+        "constitution": 1
+      },
+      "featureIds": [
+        "tiefling-bloodline-levistus"
+      ]
+    },
+    {
+      "id": "tiefling-mammon",
+      "raceId": "tiefling",
+      "name": "Linhagem de Mammon · Mordenkainen's Tome of Foes",
+      "source": "Mordenkainen's Tome of Foes (2018)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy"
+      ],
+      "abilityBonuses": {
+        "charisma": 2,
+        "intelligence": 1
+      },
+      "featureIds": [
+        "tiefling-bloodline-mammon"
+      ]
+    },
+    {
+      "id": "tiefling-mephistopheles",
+      "raceId": "tiefling",
+      "name": "Linhagem de Mefistófeles · Mordenkainen's Tome of Foes",
+      "source": "Mordenkainen's Tome of Foes (2018)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy"
+      ],
+      "abilityBonuses": {
+        "charisma": 2,
+        "intelligence": 1
+      },
+      "featureIds": [
+        "tiefling-bloodline-mephistopheles"
+      ]
+    },
+    {
+      "id": "tiefling-zariel",
+      "raceId": "tiefling",
+      "name": "Linhagem de Zariel · Mordenkainen's Tome of Foes",
+      "source": "Mordenkainen's Tome of Foes (2018)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy"
+      ],
+      "abilityBonuses": {
+        "charisma": 2,
+        "strength": 1
+      },
+      "featureIds": [
+        "tiefling-bloodline-zariel"
+      ]
+    },
+    {
+      "id": "tiefling-abyssal",
+      "raceId": "tiefling",
+      "name": "Legado Abissal · Monsters of the Multiverse",
+      "source": "Mordenkainen Presents: Monsters of the Multiverse (2022)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy",
+        "tiefling-hellish-resistance"
+      ],
+      "choiceBonuses": {
+        "count": 2,
+        "amounts": [
+          2,
+          1
+        ],
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "defaults": [
+          "charisma",
+          "intelligence"
+        ]
+      },
+      "featureIds": [
+        "tiefling-mpmm-abyssal"
+      ]
+    },
+    {
+      "id": "tiefling-chthonic",
+      "raceId": "tiefling",
+      "name": "Legado Ctônico · Monsters of the Multiverse",
+      "source": "Mordenkainen Presents: Monsters of the Multiverse (2022)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy",
+        "tiefling-hellish-resistance"
+      ],
+      "choiceBonuses": {
+        "count": 2,
+        "amounts": [
+          2,
+          1
+        ],
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "defaults": [
+          "charisma",
+          "intelligence"
+        ]
+      },
+      "featureIds": [
+        "tiefling-mpmm-chthonic"
+      ]
+    },
+    {
+      "id": "tiefling-infernal-mpmm",
+      "raceId": "tiefling",
+      "name": "Legado Infernal · Monsters of the Multiverse",
+      "source": "Mordenkainen Presents: Monsters of the Multiverse (2022)",
+      "replacesRaceAbilityBonuses": true,
+      "replacesRaceFeatureIds": [
+        "tiefling-infernal-legacy",
+        "tiefling-hellish-resistance"
+      ],
+      "choiceBonuses": {
+        "count": 2,
+        "amounts": [
+          2,
+          1
+        ],
+        "abilities": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "defaults": [
+          "charisma",
+          "intelligence"
+        ]
+      },
+      "featureIds": [
+        "tiefling-mpmm-infernal"
+      ]
     }
   ],
   "notes": "As 12 sub-raças cadastradas possuem featureIds vinculados a características próprias. As versões antigas de Aasimar de Volo permanecem separadas das opções atualizadas de Monstros do Multiverso."
