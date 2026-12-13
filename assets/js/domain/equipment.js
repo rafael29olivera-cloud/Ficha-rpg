@@ -42,10 +42,10 @@ export function getPermittedArmor(classEntry, equipment = []) {
 export function getCarryingCapacity(character) {
   const strength = Math.max(1, Number(character?.abilityScores?.strength || 10));
   const size = normalize(character?.size || character?.raceSize || "medium");
-  const multiplier = size.includes("gargantuan") ? 8
-    : size.includes("huge") ? 4
-      : size.includes("large") ? 2
-        : size.includes("tiny") ? 0.5 : 1;
+  const multiplier = (size.includes("gargantuan") || size.includes("imenso")) ? 8
+    : (size.includes("huge") || size.includes("enorme")) ? 4
+      : (size.includes("large") || size.includes("grande")) ? 2
+        : (size.includes("tiny") || size.includes("miudo")) ? 0.5 : 1;
   return strength * 15 * multiplier;
 }
 
@@ -168,7 +168,7 @@ export function calculateArmorClass(character, equipment = [], classEntry = null
   if (armor) {
     const dexterityBonus = armor.dexterityCap === null || armor.dexterityCap === undefined
       ? dexterity
-      : Math.min(dexterity, Number(armor.dexterityCap));
+      : Number(armor.dexterityCap) === 0 ? 0 : Math.min(dexterity, Number(armor.dexterityCap));
     base = Number(armor.acBase || 10) + dexterityBonus + magicArmorBonus;
     formula = armor.dexterityCap === 0 ? String(armor.acBase) :
       String(armor.acBase) + " + Destreza" + (Number.isFinite(armor.dexterityCap) ? " (máx. +" + armor.dexterityCap + ")" : "");
