@@ -1,3 +1,6 @@
+
+import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../assets/js/domain/metamagic.js";
+import { rollWildMagicD20, rollWildMagicTable } from "../assets/js/domain/wild-magic.js";
 import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -1832,4 +1835,111 @@ test("a loja do jogo mostra situação de proficiência e resumo de preço antes
   assert.match(app,/Ouro insuficiente/);
   assert.match(app,/unitPrice <= 0/);
   assert.match(html,/id="game-shop-item-preview"/);
+});
+
+
+test("Feiticeiro escolhe Metamagia no 3º, 10º e 17º níveis", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const sorcerer = classes.entries.find((entry) => entry.id === "sorcerer");
+  const milestones = getMetamagicMilestones(sorcerer,20);
+  assert.deepEqual(milestones.map(x=>[x.unlockedAtLevel,x.count]),[[3,2],[10,1],[17,1]]);
+  assert.deepEqual(getMetamagicMilestones(sorcerer,9).map(x=>x.count),[2]);
+  assert.deepEqual(getMetamagicMilestones({id:"barbarian",levels:sorcerer.levels},20),[]);
+  assert.equal(new Set(milestones[0].options.map(x=>x.id)).size,10);
+  assert.equal(milestones[0].options.filter(x=>x.source.startsWith("Tasha")).length,2);
+  assert.ok(milestones[0].options.some(x=>x.id==="empowered-spell"&&x.canCombine));
+  assert.ok(milestones[0].options.some(x=>x.id==="seeking-spell"&&x.canCombine));
+});
+
+test("valida quantidade e impede escolher Metamagia duplicada entre níveis", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const sorcerer = classes.entries.find((entry) => entry.id === "sorcerer");
+  const choices = {
+    3:{metamagicIds:["careful-spell","quickened-spell"]},
+    10:{metamagicIds:["transmuted-spell"]},
+    17:{metamagicIds:["twinned-spell"]}
+  };
+  const result=validateMetamagicSelections(sorcerer,20,choices);
+  assert.equal(result.valid,true);
+  assert.deepEqual(getKnownMetamagicIds(choices),[
+    "careful-spell","quickened-spell","transmuted-spell","twinned-spell"
+  ]);
+  const duplicate={
+    3:{metamagicIds:["careful-spell","quickened-spell"]},
+    10:{metamagicIds:["careful-spell"]}
+  };
+  assert.equal(validateMetamagicSelections(sorcerer,10,duplicate).valid,false);
+  assert.equal(validateMetamagicSelections(sorcerer,3,{3:{metamagicIds:["careful-spell"]}}).valid,false);
+});
+
+test("Metamagia e Pontos de Feitiçaria são integrados no editor e no modo de jogo", async () => {
+  const app=await readFile(new URL("../assets/js/core/app.js",import.meta.url),"utf8");
+  const classes=JSON.parse(await readFile(new URL("../data/classes.json",import.meta.url),"utf8"));
+  const features=JSON.parse(await readFile(new URL("../data/features.json",import.meta.url),"utf8"));
+  const sorcerer=classes.entries.find(x=>x.id==="sorcerer");
+  assert.ok(sorcerer.resourcePools.some(x=>x.id==="sorcery-points"));
+  assert.match(app,/getMetamagicMilestones\(characterClass, level\)/);
+  assert.match(app,/validateMetamagicSelections/);
+  assert.match(app,/metamagicIds:/);
+  assert.match(app,/Usar Metamagia · gastar/);
+  assert.ok(features.entries.find(x=>x.id==="sorcerer-level-3").description.includes("duas opções"));
+});
+
+test("Feiticeiro da Magia Selvagem tem tabela d100, gatilho d20, Marés do Caos e progressão correta", async () => {
+  const features=JSON.parse(await readFile(new URL("../data/features.json",import.meta.url),"utf8"));
+  const subclasses=JSON.parse(await readFile(new URL("../data/subclasses.json",import.meta.url),"utf8"));
+  const surge=features.entries.find(x=>x.id==="wild-magic-level-1");
+  const tides=surge.resource;
+  const rows=surge.wildMagicTable;
+  assert.equal(rows.length,50);
+  assert.equal(rows[0].min,1);
+  assert.equal(rows.at(-1).max,100);
+  assert.equal(rows.every((row,index)=>row.min===index*2+1&&row.max===index*2+2),true);
+  assert.equal(tides.id,"tides-of-chaos");
+  assert.equal(tides.recovery,"long-rest-or-dm-trigger");
+  const wild=subclasses.entries.find(x=>x.id==="wild-magic");
+  const byLevel=new Map(wild.levels.map(group=>[group.level,group.featureIds]));
+  assert.ok(byLevel.get(14).includes("wild-magic-level-14"));
+  assert.ok(byLevel.get(18).includes("wild-magic-level-18"));
+  assert.equal(features.entries.find(x=>x.id==="wild-magic-level-14").name,"Caos Controlado");
+  assert.equal(features.entries.find(x=>x.id==="wild-magic-level-18").name,"Bombardeio de Magia");
+});
+
+test("Bárbaro da Magia Selvagem possui tabela d8 e recursos de Consciência e Magia Fortalecedora", async () => {
+  const features=JSON.parse(await readFile(new URL("../data/features.json",import.meta.url),"utf8"));
+  const wild=features.entries.find(x=>x.id==="wild-magic-barbarian-supp-01");
+  const awareness=features.entries.find(x=>x.id==="wild-magic-barbarian-supp-02");
+  const bolster=features.entries.find(x=>x.id==="wild-magic-barbarian-supp-03");
+  const backlash=features.entries.find(x=>x.id==="wild-magic-barbarian-supp-04");
+  const controlled=features.entries.find(x=>x.id==="wild-magic-barbarian-supp-05");
+  assert.equal(wild.wildMagicTable.length,8);
+  assert.equal(awareness.resource.maximum,"bônus de proficiência");
+  assert.equal(bolster.resource.maximum,"bônus de proficiência");
+  assert.match(bolster.description,/d3/);
+  assert.match(backlash.description,/reação/i);
+  assert.match(controlled.description,/duas vezes/);
+});
+
+test("rolagens de Magia Selvagem respeitam gatilho d20 e tabelas d100/d8", async () => {
+  const features=JSON.parse(await readFile(new URL("../data/features.json",import.meta.url),"utf8"));
+  const sorcererTable=features.entries.find(x=>x.id==="wild-magic-level-1").wildMagicTable;
+  const barbarianTable=features.entries.find(x=>x.id==="wild-magic-barbarian-supp-01").wildMagicTable;
+  assert.deepEqual(rollWildMagicD20(()=>0),{roll:1,triggersSurge:true});
+  assert.deepEqual(rollWildMagicD20(()=>0.95),{roll:20,triggersSurge:false});
+  const sorcerer=rollWildMagicTable(sorcererTable,{sides:100,random:()=>0});
+  assert.equal(sorcerer.rolls[0].roll,1);
+  assert.equal(sorcerer.selected.name,"01–02");
+  const controlledSorcerer=rollWildMagicTable(sorcererTable,{sides:100,controlled:true,random:(()=>{const values=[0,0.1];return()=>values.shift();})()});
+  assert.deepEqual(controlledSorcerer.rolls.map(x=>x.roll),[1,11]);
+  const controlledBarbarian=rollWildMagicTable(barbarianTable,{sides:8,controlled:true,duplicateAllowsAny:true,random:()=>0});
+  assert.equal(controlledBarbarian.mayChooseAny,true);
+  assert.equal(controlledBarbarian.results[0].effect.name,controlledBarbarian.results[1].effect.name);
+});
+
+test("modo de jogo oferece rolagens de Surto da Magia Selvagem para Feiticeiro e Bárbaro", async () => {
+  const app=await readFile(new URL("../assets/js/core/app.js",import.meta.url),"utf8");
+  assert.match(app,/Rolar gatilho de Surto \(d20\)/);
+  assert.match(app,/Rolar tabela de Surto \(d100\)/);
+  assert.match(app,/Entrou em Fúria · rolar Surto \(d8\)/);
+  assert.match(app,/Reação Instável · rolar novo d8/);
 });
