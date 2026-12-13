@@ -178,6 +178,38 @@ input::placeholder { color: #737f94; }
 .asi-ability-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 @media (max-width: 420px) { .asi-ability-row { grid-template-columns: 1fr; } }
 
+.spell-view-tabs {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+  padding:6px;
+  border:1px solid rgba(196,154,98,.22);
+  border-radius:13px;
+  background:rgba(8,12,20,.34);
+}
+.spell-view-tab {
+  min-height:42px;
+  border:1px solid transparent;
+  border-radius:9px;
+  background:transparent;
+  color:var(--muted);
+  font-weight:750;
+  cursor:pointer;
+}
+.spell-view-tab.is-active {
+  border-color:rgba(224,189,137,.3);
+  background:linear-gradient(145deg,rgba(196,154,98,.2),rgba(196,154,98,.07));
+  color:var(--accent-light);
+}
+.spell-subview { display:grid; gap:10px; }
+.spell-subview[hidden] { display:none !important; }
+.spell-section-intro { margin:0; color:var(--muted); font-size:.8rem; line-height:1.5; }
+.spell-section-heading { margin:2px 0 0; color:var(--accent-light); font-size:.9rem; }
+.spell-library-controls { display:grid; grid-template-columns:minmax(0,2fr) minmax(130px,1fr); gap:10px; }
+.spell-library-controls .field { margin:0; }
+.spell-library-summary { display:block; margin-top:5px!important; color:#d0d7e4!important; font-size:.72rem!important; line-height:1.45!important; }
+.spell-detail-effects { padding:9px 10px; border-left:3px solid var(--accent); background:rgba(196,154,98,.07); color:#f0d9b5!important; }
+@media(max-width:520px){.spell-library-controls{grid-template-columns:1fr}}
 .spell-filter-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .spell-filter-grid .field:first-child { grid-column:1 / -1; }
 .spell-detail-card { margin:12px 0; padding:13px; border:1px solid var(--border); border-radius:10px; background:#151a25; }
@@ -352,7 +384,7 @@ input::placeholder { color: #737f94; }
   z-index:50;
   width:min(500px, calc(100vw - 24px));
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(5,minmax(0,1fr));
   gap:5px;
   padding:7px;
   border:1px solid rgba(226,190,139,.24);
@@ -456,7 +488,7 @@ input::placeholder { color: #737f94; }
 @media (min-width:900px) {
   .game-bottom-nav { bottom:16px; }
   .game-quick-dice { bottom:100px; }
-  .game-tab-panel[data-game-panel="home"] .game-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .game-tab-panel[data-game-panel="home"] .game-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media (max-width:560px) {
   #game-dashboard { padding-bottom:105px; }
@@ -584,6 +616,27 @@ input::placeholder { color: #737f94; }
 }
 
 
+.equipment-preview-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:12px 0 16px;
+}
+.equipment-preview-card {
+  display:grid;
+  align-content:start;
+  gap:6px;
+  padding:13px;
+  border:1px solid rgba(196,154,98,.22);
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(196,154,98,.09),rgba(255,255,255,.018));
+}
+.equipment-preview-card .eyebrow { margin:0; }
+.equipment-preview-number { display:flex; align-items:baseline; gap:7px; color:var(--accent-light); font-size:.9rem; font-weight:800; }
+.equipment-preview-number output:first-child { font-size:1.8rem; font-family:Georgia,serif; }
+.equipment-preview-card p { margin:0; }
+#equipment-preview-ac-warnings:empty { display:none; }
+@media(max-width:520px){.equipment-preview-grid{grid-template-columns:1fr}}
 .class-starting-equipment {
   display:grid;
   gap:10px;
