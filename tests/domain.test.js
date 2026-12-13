@@ -1819,6 +1819,8 @@ test("loja filtra por categoria, raridade e proficiência e mostra detalhes do i
   assert.match(app,/function renderGameShopCategoryButtons/);
   assert.match(app,/GAME_SHOP_FAMILIES/);
   assert.match(app,/function getEquipmentCardDetails/);
+  assert.match(app,/Dano base:/);
+  assert.match(app,/Ao acertar, some o modificador do atributo usado no ataque/);
   assert.match(app,/game\.shopResults\.append\(card\)/);
   assert.match(app,/game-shop-item-card/);
   assert.match(app,/const total = Math\.round\(price \* quantity \* 100\) \/ 100/);
@@ -2024,6 +2026,10 @@ test("armas do catálogo mostram família, dado de dano e regra de uma ou duas m
   assert.equal(longsword.versatileDamage,"1d10");
   assert.equal(greataxe.handedness,"two-handed");
   assert.equal(longbow.handedness,"two-handed");
+  assert.equal(longsword.attackType,"melee");
+  assert.equal(longbow.attackType,"ranged");
+  assert.ok(longbow.range);
+  assert.ok(weapons.find(entry => entry.id === "blowgun").range);
 });
 
 test("loja tem preços em PO para itens oficiais e identifica a poção de mana como caseira", async () => {
