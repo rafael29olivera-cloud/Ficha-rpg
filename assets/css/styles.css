@@ -1055,3 +1055,39 @@ input::placeholder { color: #9aa6ad; }
   .class-choice-copy small { font-size:.66rem; }
   .class-choice-check { width:12px; height:12px; }
 }
+
+/* Economy and marketplace in game mode */
+.game-wallet-card { display:grid; gap:12px; }
+.game-gold-balance {
+  align-self:center;
+  color:#315f43;
+  font-family:Georgia,serif;
+  font-size:1.35rem;
+  white-space:nowrap;
+}
+.game-wallet-actions {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:10px;
+}
+.game-wallet-actions .field { margin:0; }
+.game-sale-rate-field { margin:2px 0 0; }
+.game-shop-disclosure .field { margin:8px 0 12px; }
+.game-shop-buy-row {
+  grid-template-columns:90px minmax(0,1fr) auto;
+  margin-top:10px;
+}
+.game-shop-buy-row .field { margin:0; }
+.game-shop-buy-row .button { min-height:43px; }
+.game-shop-disclosure .spell-selection-summary { margin:10px 0 6px; }
+#game-shop-result:empty { display:none; }
+@media(max-width:760px) {
+  .game-shop-buy-row { grid-template-columns:90px minmax(0,1fr); }
+  .game-shop-buy-row > .button { grid-column:1/-1; width:100%; }
+}
+@media(max-width:520px) {
+  .game-wallet-actions { grid-template-columns:1fr; }
+  .game-wallet-actions .button { width:100%; }
+  .game-gold-balance { font-size:1.15rem; }
+}
