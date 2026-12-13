@@ -1126,3 +1126,44 @@ input::placeholder { color: #9aa6ad; }
   #editor-spell-selection-list .spell-library-actions button,
   #game-spellbook-list .spellbook-row-actions button { width:100%; }
 }
+
+
+/* Clear labels for subclass feature type and activation */
+.feature-activation-label {
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  margin:5px 0;
+  padding:3px 7px;
+  border-radius:999px;
+  background:#eef2f4;
+  color:#54656e;
+  font-size:.62rem;
+  font-weight:800;
+  letter-spacing:.045em;
+}
+.feature-activation-label.active {
+  background:#e8f1f7;
+  color:#315f78;
+}
+.feature-activation-label.choice {
+  background:#f3efe5;
+  color:#81621f;
+}
+.progression-feature-line {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:3px 8px;
+  padding:7px 0;
+  border-top:1px solid var(--border-subtle,#e7ecef);
+}
+.progression-feature-line > span,
+.progression-feature-line > .feature-activation-detail {
+  grid-column:1/-1;
+}
+.progression-feature-line > strong { font-size:.84rem; }
+.feature-activation-detail {
+  color:var(--muted);
+  font-size:.72rem;
+  line-height:1.4;
+}
