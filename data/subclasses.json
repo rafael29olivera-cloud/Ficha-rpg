@@ -2857,7 +2857,8 @@
             "ancestral-guardian-supp-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "storm-herald",
@@ -2891,7 +2892,8 @@
             "storm-herald-supp-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "zealot",
@@ -2926,7 +2928,8 @@
             "zealot-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "glamour",
@@ -2955,7 +2958,8 @@
             "glamour-supp-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "swords",
@@ -2985,7 +2989,8 @@
             "swords-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "whispers",
@@ -3014,7 +3019,8 @@
             "whispers-supp-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "forge",
@@ -3055,7 +3061,8 @@
             "forge-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "grave",
@@ -3096,7 +3103,8 @@
             "grave-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "dreams",
@@ -3130,7 +3138,8 @@
             "dreams-supp-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "shepherd",
@@ -3165,7 +3174,8 @@
             "shepherd-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "arcane-archer",
@@ -3201,7 +3211,8 @@
             "arcane-archer-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "cavalier",
@@ -3242,7 +3253,8 @@
             "cavalier-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "samurai",
@@ -3283,7 +3295,8 @@
             "samurai-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "drunken-master",
@@ -3317,7 +3330,8 @@
             "drunken-master-supp-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "kensei",
@@ -3353,7 +3367,8 @@
             "kensei-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "sun-soul",
@@ -3387,7 +3402,8 @@
             "sun-soul-supp-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "conquest",
@@ -3423,7 +3439,8 @@
             "conquest-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "redemption",
@@ -3459,7 +3476,8 @@
             "redemption-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "gloom-stalker",
@@ -3495,7 +3513,8 @@
             "gloom-stalker-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "horizon-walker",
@@ -3531,7 +3550,8 @@
             "horizon-walker-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "monster-slayer",
@@ -3567,7 +3587,8 @@
             "monster-slayer-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "inquisitive",
@@ -3603,7 +3624,8 @@
             "inquisitive-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "mastermind",
@@ -3638,7 +3660,8 @@
             "mastermind-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "scout",
@@ -3673,7 +3696,8 @@
             "scout-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "swashbuckler",
@@ -3708,7 +3732,8 @@
             "swashbuckler-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "divine-soul",
@@ -3743,7 +3768,8 @@
             "divine-soul-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "shadow-magic",
@@ -3778,7 +3804,8 @@
             "shadow-magic-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "storm-sorcery",
@@ -3814,7 +3841,8 @@
             "storm-sorcery-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "war-magic",
@@ -3849,7 +3877,8 @@
             "war-magic-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "beast",
@@ -3883,7 +3912,8 @@
             "beast-supp-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "wild-magic-barbarian",
@@ -3918,7 +3948,8 @@
             "wild-magic-barbarian-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "creation",
@@ -3946,7 +3977,8 @@
             "creation-supp-03"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "eloquence",
@@ -3976,7 +4008,8 @@
             "eloquence-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "order-domain",
@@ -4017,7 +4050,8 @@
             "order-domain-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "peace-domain",
@@ -4058,7 +4092,8 @@
             "peace-domain-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "twilight-domain",
@@ -4100,7 +4135,8 @@
             "twilight-domain-supp-07"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "spores",
@@ -4136,7 +4172,8 @@
             "spores-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "stars",
@@ -4171,7 +4208,8 @@
             "stars-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "wildfire",
@@ -4206,7 +4244,8 @@
             "wildfire-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "psi-warrior",
@@ -4246,7 +4285,8 @@
             "psi-warrior-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "rune-knight",
@@ -4288,7 +4328,8 @@
             "rune-knight-supp-07"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "mercy",
@@ -4324,7 +4365,8 @@
             "mercy-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "astral-self",
@@ -4358,7 +4400,8 @@
             "astral-self-supp-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "glory",
@@ -4394,7 +4437,8 @@
             "glory-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "watchers",
@@ -4430,7 +4474,8 @@
             "watchers-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "fey-wanderer",
@@ -4466,7 +4511,8 @@
             "fey-wanderer-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "swarmkeeper",
@@ -4501,7 +4547,8 @@
             "swarmkeeper-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "phantom",
@@ -4536,7 +4583,8 @@
             "phantom-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "soulknife",
@@ -4571,7 +4619,8 @@
             "soulknife-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "aberrant-mind",
@@ -4607,7 +4656,8 @@
             "aberrant-mind-supp-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "clockwork-soul",
@@ -4642,7 +4692,8 @@
             "clockwork-soul-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "bladesinging",
@@ -4677,7 +4728,8 @@
             "bladesinging-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "scribes",
@@ -4712,7 +4764,8 @@
             "scribes-supp-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     }
   ],
   "notes": "44 subclasses cadastradas; marcos de progressão ampliados até o nível 20 conforme a classe.,Características descritas em resumos; escolhas internas complexas ainda serão detalhadas.,Cavaleiro Arcano e Trapaceiro Arcano usam Inteligência para conjuração; Quatro Elementos usa Sabedoria para CD. Cavaleiro Arcano e Trapaceiro Arcano usam progressão de conjuração de um terço e lista-base de mago no primeiro lote; a escolha individual de magias será automatizada depois."
