@@ -1,3 +1,4 @@
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
@@ -1653,4 +1654,136 @@ test("a interface mostra etiquetas de habilidades ativas, passivas e escolhas", 
   assert.match(app, /feature-activation-label/);
   assert.match(app, /feature\.activationType === "active"/);
   assert.match(app, /feature\.activationType === "choice"/);
+});
+
+
+test("Bruxo recebe Invocações Místicas em quantidade correta nos níveis 2, 5, 7, 9, 12, 15 e 18", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const warlock = classes.entries.find((entry) => entry.id === "warlock");
+  const invocations = features.entries.filter((entry) => entry.featureType === "warlock-invocation");
+  assert.equal(invocations.length, 53);
+  assert.deepEqual(
+    getWarlockInvocationMilestones(warlock, 20).map((entry) => [entry.unlockedAtLevel, entry.count]),
+    [[2,2],[5,1],[7,1],[9,1],[12,1],[15,1],[18,1]]
+  );
+  assert.deepEqual(getWarlockInvocationMilestones(warlock, 4).map((entry) => entry.count), [2]);
+  assert.deepEqual(getWarlockInvocationMilestones({ id:"wizard", levels:warlock.levels }, 20), []);
+});
+
+test("invocações do Bruxo verificam Rajada Mística, nível e Dádiva do Pacto", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const invocations = features.entries.filter((entry) => entry.featureType === "warlock-invocation");
+  const byId = (id) => invocations.find((entry) => entry.id === "warlock-invocation-" + id);
+  assert.equal(isWarlockInvocationEligible(byId("agonizing-blast"), {
+    warlockLevel:2, selectedSpellIds:[]
+  }), false);
+  assert.equal(isWarlockInvocationEligible(byId("agonizing-blast"), {
+    warlockLevel:2, selectedSpellIds:["eldritch-blast"]
+  }), true);
+  assert.equal(isWarlockInvocationEligible(byId("eldritch-spear"), {
+    warlockLevel:2, selectedSpellIds:["eldritch-blast"]
+  }), true);
+  assert.equal(isWarlockInvocationEligible(byId("voice-of-the-chain-master"), {
+    warlockLevel:3, pactBoon:""
+  }), false);
+  assert.equal(isWarlockInvocationEligible(byId("voice-of-the-chain-master"), {
+    warlockLevel:3, pactBoon:"pact-of-chain"
+  }), true);
+  assert.equal(isWarlockInvocationEligible(byId("rebuke-of-the-talisman"), {
+    warlockLevel:2, pactBoon:"pact-of-talisman"
+  }), false);
+  assert.equal(isWarlockInvocationEligible(byId("rebuke-of-the-talisman"), {
+    warlockLevel:3, pactBoon:"pact-of-talisman"
+  }), true);
+  assert.equal(isWarlockInvocationEligible(byId("lifedrinker"), {
+    warlockLevel:11, pactBoon:"pact-of-blade"
+  }), false);
+  assert.equal(isWarlockInvocationEligible(byId("lifedrinker"), {
+    warlockLevel:12, pactBoon:"pact-of-blade"
+  }), true);
+});
+
+test("Bruxo salva invocações por nível e impede repetição ou escolha sem pré-requisito", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const warlock = classes.entries.find((entry) => entry.id === "warlock");
+  const invocations = features.entries.filter((entry) => entry.featureType === "warlock-invocation");
+  const choices = {
+    2: { invocationIds:["warlock-invocation-devils-sight","warlock-invocation-eldritch-mind"] },
+    3: { featureChoices:{"warlock-pact-boon":"pact-of-blade"} },
+    5: { invocationIds:["warlock-invocation-thirsting-blade"] }
+  };
+  const context = { pactBoon:"pact-of-blade", selectedSpellIds:[], subclassIds:[] };
+  const result = validateWarlockInvocationSelections(warlock, 5, choices, invocations, context);
+  assert.equal(result.valid,true);
+  assert.deepEqual(result.selectedIds,[
+    "warlock-invocation-devils-sight",
+    "warlock-invocation-eldritch-mind",
+    "warlock-invocation-thirsting-blade"
+  ]);
+  assert.deepEqual(getKnownWarlockInvocationIds(choices),result.selectedIds);
+  const duplicate = {
+    2:{invocationIds:["warlock-invocation-devils-sight","warlock-invocation-eldritch-mind"]},
+    5:{invocationIds:["warlock-invocation-devils-sight"]}
+  };
+  assert.equal(validateWarlockInvocationSelections(warlock,5,duplicate,invocations,context).valid,false);
+  const invalidPrerequisite = {
+    2:{invocationIds:["warlock-invocation-agonizing-blast","warlock-invocation-eldritch-mind"]}
+  };
+  assert.equal(validateWarlockInvocationSelections(warlock,2,invalidPrerequisite,invocations,context).valid,false);
+});
+
+test("Invocações com recarga têm recursos vinculados ao rastreador de descanso", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const invocations = features.entries.filter((entry) => entry.featureType === "warlock-invocation");
+  for (const id of [
+    "bewitching-whispers","dreadful-word","ghostly-gaze","gift-of-the-depths",
+    "minions-of-chaos","mire-the-mind","sculptor-of-flesh","sign-of-ill-omen",
+    "thief-of-five-fates","tomb-of-levistus","tricksters-escape","undying-servitude",
+    "gift-of-the-protectors","protection-of-the-talisman","rebuke-of-the-talisman"
+  ]) {
+    const invocation = invocations.find((entry) => entry.invocationId === id);
+    assert.ok(invocation?.resource, "contador ausente para " + id);
+    assert.ok(invocation.resource.maximum);
+    assert.ok(invocation.resource.recovery);
+  }
+});
+
+test("catálogo de equipamentos inclui armas, ferramentas e equipamento básico do Livro do Jogador", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const ids = new Set(catalog.entries.map((entry) => entry.id));
+  for (const id of [
+    "padded-armor","chain-mail","plate-armor","shield","wooden-shield",
+    "blowgun","heavy-crossbow","net","healers-kit","climbers-kit",
+    "block-and-tackle","caltrops-20","grappling-hook","spyglass",
+    "alchemists-supplies","carpenters-tools","cartographers-tools",
+    "musical-instrument-dulcimer","musical-instrument-lyre","tent-two-person"
+  ]) assert.ok(ids.has(id),"item ausente do catálogo: "+id);
+  assert.ok(catalog.entries.length >= 214);
+});
+
+test("Druida não pode usar armadura ou escudo metálico, mas pode usar escudo de madeira", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const druid = classes.entries.find((entry) => entry.id === "druid");
+  const chain = catalog.entries.find((entry) => entry.id === "chain-mail");
+  const metalShield = catalog.entries.find((entry) => entry.id === "shield");
+  const woodenShield = catalog.entries.find((entry) => entry.id === "wooden-shield");
+  assert.equal(isArmorAllowedForClass(druid,chain),false);
+  assert.equal(isArmorAllowedForClass(druid,metalShield),false);
+  assert.equal(isArmorAllowedForClass(druid,woodenShield),true);
+});
+
+test("loja filtra por categoria, raridade e proficiência e mostra detalhes do item", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  for (const id of ["game-shop-category","game-shop-rarity","game-shop-usable-only","game-shop-item-preview","equipment-only-proficient","equipment-item-preview"]) {
+    assert.match(html,new RegExp('id="'+id+'"'));
+  }
+  assert.match(app,/function getEquipmentProficiencyStatus/);
+  assert.match(app,/function renderEquipmentItemPreview/);
+  assert.match(app,/function renderGameShopPicker/);
+  assert.match(app,/const total = Math\.round\(price \* quantity \* 100\) \/ 100/);
+  assert.match(app,/Proficiente/);
 });
