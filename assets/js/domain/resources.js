@@ -140,6 +140,7 @@ export function completeShortRest(character) {
 export function completeLongRest(character, now = Date.now()) {
   const currentHp = Number.isInteger(character.currentHp) ? character.currentHp : 0;
   if (character.deathSaves?.dead) throw new Error("Um personagem morto não recebe os benefícios de um descanso longo.");
+  if (currentHp < 1) throw new Error("O personagem precisa ter pelo menos 1 ponto de vida no início do descanso longo.");
   const lastRest = character.lastLongRestAt ? Date.parse(character.lastLongRestAt) : NaN;
   if (Number.isFinite(lastRest) && now - lastRest < 24 * 60 * 60 * 1000) {
     throw new Error("O personagem já recebeu os benefícios de um descanso longo nas últimas 24 horas.");
