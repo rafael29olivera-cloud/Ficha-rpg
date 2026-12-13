@@ -836,8 +836,10 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 3,
-      "description": "Feiticeiro: Metamagia.",
-      "source": "Player's Handbook 2014"
+      "description": "Escolhe duas opções de Metamagia no 3º nível. Aprende mais uma opção no 10º e outra no 17º. Cada uso consome Pontos de Feitiçaria conforme a opção; normalmente só uma opção afeta cada magia, salvo exceções indicadas.",
+      "source": "Player's Handbook 2014",
+      "activationType": "choice",
+      "actionType": "Escolha permanente; uso durante a conjuração"
     },
     {
       "id": "sorcerer-level-4",
@@ -895,12 +897,14 @@
     },
     {
       "id": "sorcerer-level-10",
-      "name": "Metamagia adicional",
+      "name": "Metamagia Adicional",
       "category": "class",
       "classId": "sorcerer",
       "level": 10,
-      "description": "Feiticeiro: Metamagia adicional.",
-      "source": "Player's Handbook 2014"
+      "description": "Escolhe uma opção adicional de Metamagia no 10º nível. As opções já escolhidas permanecem disponíveis.",
+      "source": "Player's Handbook 2014",
+      "activationType": "choice",
+      "actionType": "Escolha permanente; uso durante a conjuração"
     },
     {
       "id": "warlock-level-1",
@@ -3278,12 +3282,14 @@
     },
     {
       "id": "sorcerer-level-17",
-      "name": "Magias de 9º círculo",
+      "name": "Metamagia Adicional",
       "category": "class",
       "classId": "sorcerer",
       "level": 17,
-      "description": "Pode conhecer magias de 9º círculo.",
-      "source": "SRD 5.1"
+      "description": "Escolhe uma quarta opção de Metamagia no 17º nível.",
+      "source": "Player's Handbook 2014",
+      "activationType": "choice",
+      "actionType": "Escolha permanente; uso durante a conjuração"
     },
     {
       "id": "sorcerer-level-18",
