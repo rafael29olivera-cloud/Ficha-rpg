@@ -1781,7 +1781,8 @@ test("catálogo de equipamentos inclui armas, ferramentas e equipamento básico 
     "alchemists-supplies","carpenters-tools","cartographers-tools",
     "musical-instrument-dulcimer","musical-instrument-lyre","tent-two-person"
   ]) assert.ok(ids.has(id),"item ausente do catálogo: "+id);
-  assert.ok(catalog.entries.length >= 214);
+  assert.ok(catalog.entries.length >= 215);
+  assert.ok(ids.has("mana-potion"));
 });
 
 test("Druida não pode usar armadura ou escudo metálico, mas pode usar escudo de madeira", async () => {
@@ -1799,7 +1800,7 @@ test("Druida não pode usar armadura ou escudo metálico, mas pode usar escudo d
 test("loja filtra por categoria, raridade e proficiência e mostra detalhes do item", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
-  for (const id of ["game-shop-category","game-shop-rarity","game-shop-usable-only","game-shop-item-preview","game-shop-results","equipment-only-proficient","equipment-item-preview"]) {
+  for (const id of ["game-shop-categories","game-shop-category","game-shop-family","game-shop-rarity","game-shop-usable-only","game-shop-item-preview","game-shop-results","equipment-only-proficient","equipment-item-preview"]) {
     assert.match(html,new RegExp('id="'+id+'"'));
   }
   assert.match(html,/id="game-shop-usable-only" type="checkbox" checked/);
@@ -1807,6 +1808,9 @@ test("loja filtra por categoria, raridade e proficiência e mostra detalhes do i
   assert.match(app,/function getEquipmentProficiencyStatus/);
   assert.match(app,/function renderEquipmentItemPreview/);
   assert.match(app,/function renderGameShopPicker/);
+  assert.match(app,/function renderGameShopCategoryButtons/);
+  assert.match(app,/GAME_SHOP_FAMILIES/);
+  assert.match(app,/function getEquipmentCardDetails/);
   assert.match(app,/game\.shopResults\.append\(card\)/);
   assert.match(app,/game-shop-item-card/);
   assert.match(app,/const total = Math\.round\(price \* quantity \* 100\) \/ 100/);
@@ -1989,4 +1993,52 @@ test("Poção de Mana fica identificada como item personalizado sem inventar reg
   assert.equal(mana.priceGp,0);
   assert.equal(mana.consumableEffect,"mana");
   assert.match(mana.description,/definidos pelo Mestre/);
+});
+
+
+test("armas do catálogo mostram família, dado de dano e regra de uma ou duas mãos", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const weapons = catalog.entries.filter((entry) => entry.category === "weapon");
+  assert.ok(weapons.length >= 39);
+  for (const weapon of weapons) {
+    assert.ok(weapon.weaponFamily, weapon.id + " sem família de arma");
+    assert.ok(["one-handed","two-handed","versatile"].includes(weapon.handedness), weapon.id + " sem regra de mãos");
+    if (weapon.id !== "net") {
+      assert.ok(weapon.damage, weapon.id + " sem dado de dano");
+      assert.ok(weapon.damageType, weapon.id + " sem tipo de dano");
+    }
+    if (weapon.handedness === "versatile") assert.ok(weapon.versatileDamage, weapon.id + " sem dado versátil de duas mãos");
+  }
+  const longsword = weapons.find((entry) => entry.id === "longsword");
+  const greataxe = weapons.find((entry) => entry.id === "greataxe");
+  const longbow = weapons.find((entry) => entry.id === "longbow");
+  assert.equal(longsword.damage,"1d8");
+  assert.equal(longsword.versatileDamage,"1d10");
+  assert.equal(greataxe.handedness,"two-handed");
+  assert.equal(longbow.handedness,"two-handed");
+});
+
+test("loja tem preços em PO para itens oficiais e identifica a poção de mana como caseira", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const healing = catalog.entries.find((entry) => entry.id === "healing-potion");
+  const mana = catalog.entries.find((entry) => entry.id === "mana-potion");
+  const breastplate = catalog.entries.find((entry) => entry.id === "breastplate");
+  const shield = catalog.entries.find((entry) => entry.id === "shield");
+  assert.equal(healing.priceGp,50);
+  assert.deepEqual(healing.healingDice,{count:2,sides:4,modifier:2});
+  assert.equal(breastplate.priceGp,400);
+  assert.equal(shield.priceGp,10);
+  assert.equal(mana.priceGp,null);
+  assert.match(mana.source,/caseiro/i);
+  assert.match(mana.description,/definidos pelo Mestre/i);
+});
+
+test("compra da loja calcula total em PO, impede saldo negativo e grava o inventário", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app,/const total = Math\.round\(unitPrice \* quantity \* 100\) \/ 100/);
+  assert.match(app,/if \(total > balance\)/);
+  assert.match(app,/gp: Math\.round\(\(balance - total\) \* 100\) \/ 100/);
+  assert.match(app,/addEquipmentToInventory\(character/);
+  assert.match(app,/persistCharacter\(updated\)/);
+  assert.match(app,/function addEarnedGold/);
 });
