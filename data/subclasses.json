@@ -2670,7 +2670,7 @@
           "availableAt": 14,
           "maximum": 1,
           "unit": "uso",
-          "recovery": "short-or-long-rest",
+          "recovery": "long-rest",
           "activation": "Ação; teleporte entre corpos d'água"
         },
         {
