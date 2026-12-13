@@ -427,7 +427,7 @@
     {
       "id": "crossbow-bolts-20",
       "name": "20 virotes de besta",
-      "category": "adventuring",
+      "category": "ammunition",
       "weight": 1.5,
       "priceGp": 1,
       "rarity": "mundane",
@@ -436,7 +436,7 @@
     {
       "id": "arrows-20",
       "name": "20 flechas",
-      "category": "adventuring",
+      "category": "ammunition",
       "weight": 1,
       "priceGp": 1,
       "rarity": "mundane",
@@ -2532,7 +2532,243 @@
       "consumable": true,
       "consumableEffect": "mana",
       "emoji": "🔷",
-      "description": "Poção para recuperar energia mágica. Quantidade recuperada, recurso afetado (espaços de magia ou pontos de classe), limite de uso e preço devem ser definidos pelo Mestre para esta campanha."
+      "description": "Item personalizado, não padronizado pelas regras básicas de D&D 5e 2014. A campanha define se recupera pontos de feitiçaria, espaços de magia ou outro recurso, a quantidade, os limites e o preço."
+    },
+    {
+      "id": "blowgun-needles-50",
+      "name": "50 agulhas de zarabatana",
+      "category": "ammunition",
+      "weight": 1,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "emoji": "🏹"
+    },
+    {
+      "id": "sling-bullets-20",
+      "name": "20 balas de funda",
+      "category": "ammunition",
+      "weight": 1.5,
+      "priceGp": 0.04,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "emoji": "🎯"
+    },
+    {
+      "id": "book",
+      "name": "Livro",
+      "category": "adventuring",
+      "weight": 5,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "sledgehammer",
+      "name": "Marreta",
+      "category": "tool",
+      "weight": 10,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "hourglass",
+      "name": "Ampulheta",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 25,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "piton",
+      "name": "Pitão",
+      "category": "adventuring",
+      "weight": 0.25,
+      "priceGp": 0.05,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "basic-poison",
+      "name": "Veneno básico (frasco)",
+      "category": "consumable",
+      "weight": 0,
+      "priceGp": 100,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Veneno de equipamento de aventura; o uso e os efeitos seguem as regras do item e a adjudicação do Mestre."
+    },
+    {
+      "id": "merchant-scale",
+      "name": "Balança de mercador",
+      "category": "tool",
+      "weight": 3,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "tankard",
+      "name": "Caneca",
+      "category": "container",
+      "weight": 1,
+      "priceGp": 0.02,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "rations-1",
+      "name": "Rações (1 dia)",
+      "category": "consumable",
+      "weight": 2,
+      "priceGp": 0.5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Alimentos secos para um dia de viagem."
+    },
+    {
+      "id": "torch",
+      "name": "Tocha",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 0.01,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "description": "Ilumina uma pequena área por uma hora."
+    },
+    {
+      "id": "arcane-focus-crystal",
+      "name": "Cristal (foco arcano)",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "arcane",
+      "description": "Foco de conjuração para Feiticeiro, Bruxo ou Mago."
+    },
+    {
+      "id": "arcane-focus-orb",
+      "name": "Orbe (foco arcano)",
+      "category": "adventuring",
+      "weight": 3,
+      "priceGp": 20,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "arcane",
+      "description": "Foco de conjuração para Feiticeiro, Bruxo ou Mago."
+    },
+    {
+      "id": "arcane-focus-rod",
+      "name": "Bastão (foco arcano)",
+      "category": "adventuring",
+      "weight": 2,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "arcane",
+      "description": "Foco de conjuração para Feiticeiro, Bruxo ou Mago."
+    },
+    {
+      "id": "arcane-focus-staff",
+      "name": "Cajado (foco arcano)",
+      "category": "adventuring",
+      "weight": 4,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "arcane",
+      "description": "Foco de conjuração para Feiticeiro, Bruxo ou Mago; item separado do bordão usado como arma."
+    },
+    {
+      "id": "arcane-focus-wand",
+      "name": "Varinha (foco arcano)",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "arcane",
+      "description": "Foco de conjuração para Feiticeiro, Bruxo ou Mago."
+    },
+    {
+      "id": "druidic-focus-mistletoe",
+      "name": "Ramo de visco (foco druídico)",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "druidic",
+      "description": "Foco de conjuração druídico."
+    },
+    {
+      "id": "druidic-focus-totem",
+      "name": "Totem (foco druídico)",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 1,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "druidic",
+      "description": "Foco de conjuração druídico."
+    },
+    {
+      "id": "druidic-focus-wooden-staff",
+      "name": "Cajado de madeira (foco druídico)",
+      "category": "adventuring",
+      "weight": 4,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "druidic",
+      "description": "Foco de conjuração druídico; não é a mesma entrada que o bordão de combate."
+    },
+    {
+      "id": "druidic-focus-yew-wand",
+      "name": "Varinha de teixo (foco druídico)",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 10,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "druidic",
+      "description": "Foco de conjuração druídico."
+    },
+    {
+      "id": "holy-symbol-amulet",
+      "name": "Amuleto (símbolo sagrado)",
+      "category": "adventuring",
+      "weight": 1,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "holy",
+      "description": "Símbolo sagrado para foco de conjuração de clérigo ou paladino."
+    },
+    {
+      "id": "holy-symbol-emblem",
+      "name": "Emblema (símbolo sagrado)",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "holy",
+      "description": "Símbolo sagrado que pode ser exibido em escudo ou vestimenta, conforme as regras."
+    },
+    {
+      "id": "holy-symbol-reliquary",
+      "name": "Relicário (símbolo sagrado)",
+      "category": "adventuring",
+      "weight": 2,
+      "priceGp": 5,
+      "rarity": "mundane",
+      "source": "Player's Handbook 2014",
+      "focusType": "holy",
+      "description": "Símbolo sagrado para foco de conjuração de clérigo ou paladino."
     }
   ]
 }
