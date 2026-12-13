@@ -1889,6 +1889,7 @@ export async function startApp() {
             if (savePassed && spell.savingThrowSuccess === "half") total = Math.floor(total / 2);
             if (savePassed && spell.savingThrowSuccess === "none") total = 0;
             if (savePassed && spell.savingThrowSuccess === "other") continue;
+            if (plan.kind === "healing") game.healingAmount.value = String(total);
             lines.push(typeLabel + ": " + plan.formula + (critical ? " (crítico; dados dobrados)" : "") +
               " → " + (rolls.length ? rolls.join(" + ") : "valor fixo") + " = " + total +
               (savePassed && spell.savingThrowSuccess === "half" ? " (metade pelo sucesso na resistência)" : "") + ".");
