@@ -1106,8 +1106,9 @@ export async function startApp() {
     return buildResourceState(character, definitions, character.resourceState || {});
   }
 
-  function resourceRecoveryText(resource) {
-    const recovery = resource?.recovery || "";
+  function resourceRecoveryText(resource, level = 1) {
+    let recovery = resource?.recovery || "";
+    if (resource?.recoveryChangesAt && level >= resource.recoveryChangesAt.level) recovery = resource.recoveryChangesAt.recovery;
     const shared = recovery.startsWith("shared:") ? recovery.slice("shared:".length) : "";
     const labels = {
       "short-rest": "Descanso curto",
@@ -1154,15 +1155,15 @@ export async function startApp() {
       const sharedState = sharedDefinition ? state[sharedDefinition.key] : null;
       const current = state[key];
       if (maximum === null) {
-        details.textContent = "À vontade · " + resourceRecoveryText(resource);
+        details.textContent = "À vontade · " + resourceRecoveryText(resource, level);
       } else if (current) {
-        details.textContent = current.remaining + " / " + current.maximum + " disponíveis · " + current.spent + " gastos · " + resourceRecoveryText(resource);
+        details.textContent = current.remaining + " / " + current.maximum + " disponíveis · " + current.spent + " gastos · " + resourceRecoveryText(resource, level);
       } else if (sharedState) {
-        details.textContent = sharedState.remaining + " / " + sharedState.maximum + " do recurso compartilhado · " + resourceRecoveryText(resource);
+        details.textContent = sharedState.remaining + " / " + sharedState.maximum + " do recurso compartilhado · " + resourceRecoveryText(resource, level);
       } else if (resource.recovery === "spell-slots") {
-        details.textContent = (resource.maximum || "Recurso vinculado") + " · " + resourceRecoveryText(resource);
+        details.textContent = (resource.maximum || "Recurso vinculado") + " · " + resourceRecoveryText(resource, level);
       } else {
-        details.textContent = (maximum || "Uso variável") + " · " + resourceRecoveryText(resource);
+        details.textContent = (maximum || "Uso variável") + " · " + resourceRecoveryText(resource, level);
       }
       card.append(title, details);
       const noteParts = [resource.activation, resource.duration, resource.saveDC ? "CD: " + resource.saveDC : "", resource.cost, resource.effect, resource.notes].filter(Boolean);
