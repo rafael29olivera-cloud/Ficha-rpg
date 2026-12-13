@@ -1883,12 +1883,6 @@ export async function startApp() {
         String(spell.englishName || "").toLocaleLowerCase("en").includes(search))
       .sort((a,b) => a.level - b.level || a.name.localeCompare(b.name, "pt-BR"));
 
-    const spellCount = limits.mode === "known" ? selection.knownSpellIds.length
-      : limits.mode === "prepared" ? selection.preparedSpellIds.filter(id => !autoPrepared.has(id)).length
-      : limits.mode === "spellbook" ? selection.spellbookSpellIds.length : 0;
-    const spellMaximum = limits.mode === "known" ? limits.spells
-      : limits.mode === "prepared" ? limits.prepared
-      : limits.mode === "spellbook" ? limits.spellbook : 0;
     const preparedCount = selection.preparedSpellIds.filter(id => !autoPrepared.has(id)).length;
     const preparedSummary = limits.mode === "spellbook"
       ? "Livro: " + selection.spellbookSpellIds.length + "/" + limits.spellbook + " · Preparadas: " + preparedCount + "/" + limits.prepared
