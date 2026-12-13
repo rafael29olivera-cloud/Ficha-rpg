@@ -1100,12 +1100,7 @@ export async function startApp() {
   }
 
   function getResourceStateForCharacter(character, definitions = getCharacterResourceDefinitions(character)) {
-    const validKeys = new Set(definitions.map((definition) => definition.key));
-    const built = buildResourceState(character, definitions, character.resourceState || {});
-    return Object.fromEntries(
-      Object.entries({ ...built, ...(character.resourceState || {}) })
-        .filter(([key]) => validKeys.has(key))
-    );
+    return buildResourceState(character, definitions, character.resourceState || {});
   }
 
   function resourceRecoveryText(resource) {
@@ -1268,7 +1263,7 @@ export async function startApp() {
     const modifier = getAbilityModifier(Number(character.abilityScores?.[abilityId] ?? 10)) +
       (proficient ? Number(character.proficiencyBonus || getProficiencyBonus(character.level)) : 0) +
       Number(extra.bonus || 0);
-    const dc = getCheckDC();
+    const dc = extra.dc !== undefined ? extra.dc : getCheckDC();
     if (Number.isNaN(dc)) {
       game.checkResult.textContent = "Informe uma CD inteira entre 0 e 100 ou deixe o campo vazio.";
       game.checkResult.className = "result-line error";
