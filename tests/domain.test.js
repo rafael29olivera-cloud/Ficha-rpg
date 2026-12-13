@@ -4,7 +4,7 @@ import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abi
 import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula } from "../assets/js/domain/combat.js";
 import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, restoreSpellSlots, getHitDiceState, rollHitDice, spendSpellSlot, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
-import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection } from "../assets/js/domain/spells.js";
+import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../assets/js/domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem } from "../assets/js/domain/equipment.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
@@ -1272,4 +1272,17 @@ test("Restauração Mística tem um uso por descanso longo no nível 20", async 
   assert.equal(restoration.maximum, 1);
   assert.equal(restoration.recovery, "short-rest-once-per-long-rest");
   assert.equal(restoration.availableAt, 20);
+});
+
+
+test("resumo compacto das magias mostra fórmulas e a forma de resolução", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const fireball = catalog.entries.find((spell) => spell.id === "fireball");
+  const inflict = catalog.entries.find((spell) => spell.id === "inflict-wounds");
+  const healingWord = catalog.entries.find((spell) => spell.id === "healing-word");
+
+  assert.match(getSpellQuickSummary(fireball), /8d6 de dano fogo/);
+  assert.match(getSpellQuickSummary(fireball), /resistência de Destreza/);
+  assert.match(getSpellQuickSummary(inflict), /3d10 de dano necrótico/);
+  assert.match(getSpellQuickSummary(healingWord), /1d4 \\+ mod\\. de conjuração de cura/);
 });
