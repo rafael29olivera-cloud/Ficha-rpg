@@ -4113,7 +4113,7 @@ export async function startApp() {
       tag.textContent = label;
       tags.append(tag);
     };
-    addTag(item.priceGp === null || item.priceGp === undefined ? "Preço a combinar" : formatGold(item.priceGp));
+    addTag(Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "Preço a combinar");
     addTag(formatItemWeight(item.weight || 0));
     addTag(formatRarity(item.rarity));
     const status = getEquipmentProficiencyStatus(item, equipmentClass);
