@@ -1,107 +1,635 @@
-# Ficha RPG
+import test from "node:test";
+import assert from "node:assert/strict";
+import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
+import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
+import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans } from "../assets/js/domain/spells.js";
 
-Projeto de ficha de personagem de D&D 5e 2014, desenvolvido como site estático e organizado em módulos.
+test("calcula modificadores de atributo conforme a regra de 2014", () => {
+  const cases = [[1, -5], [8, -1], [10, 0], [11, 0], [12, 1], [14, 2], [20, 5], [30, 10]];
+  for (const [score, expected] of cases) {
+    assert.equal(getAbilityModifier(score), expected, `pontuação ${score}`);
+  }
+});
 
-## Modos da ficha
+test("valida pontuações inteiras entre 1 e 30", () => {
+  assert.equal(isValidAbilityScore(1), true);
+  assert.equal(isValidAbilityScore(30), true);
+  assert.equal(isValidAbilityScore(0), false);
+  assert.equal(isValidAbilityScore(31), false);
+  assert.equal(isValidAbilityScore(10.5), false);
+  assert.throws(() => getAbilityModifier(0), RangeError);
+});
 
-- **Editar personagem:** cria e altera fichas salvas, compra de atributos, raça, sub-raça, aumentos raciais, classe, dado de vida e PV.
-- **Modo de jogo:** abre um personagem salvo e oferece controle de PV, rolagens, dados de vida, descansos e espaços de magia cadastrados.
+test("retorna o bônus de proficiência correto nos níveis 1 a 20", () => {
+  const expected = [2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6];
+  expected.forEach((bonus, index) => {
+    assert.equal(getProficiencyBonus(index + 1), bonus, `nível ${index + 1}`);
+  });
+  assert.throws(() => getProficiencyBonus(0), RangeError);
+  assert.throws(() => getProficiencyBonus(21), RangeError);
+});
 
-## Estrutura
+test("libera características e escolhas apenas até o nível alcançado", () => {
+  const classEntry = {
+    levels: [
+      { level: 1, featureIds: ["class-start"], choices: [] },
+      { level: 2, featureIds: ["class-growth"], choices: [{ id: "choice-two", prompt: "Escolha uma opção" }] },
+      { level: 5, featureIds: ["class-extra"], choices: [{ id: "choice-five", prompt: "Escolha outra opção" }] }
+    ]
+  };
+  assert.deepEqual(getUnlockedClassFeatureIds(classEntry, 2), ["class-start", "class-growth"]);
+  assert.deepEqual(getAvailableClassChoices(classEntry, 2).map((choice) => choice.id), ["choice-two"]);
+  assert.deepEqual(getUnlockedClassFeatureIds(classEntry, 5), ["class-start", "class-growth", "class-extra"]);
+});
 
-- `index.html`: interface com áreas separadas de edição e jogo.
-- `assets/css/styles.css`: apresentação e responsividade.
-- `assets/js/core/`: carregamento de catálogos, armazenamento e coordenação da aplicação.
-- `assets/js/domain/`: cálculos de atributos, progressão, dados, raças e recursos.
-- `assets/js/ui/`: renderização dos personagens.
-- `data/races.json`: raças-base.
-- `data/subraces.json`: sub-raças vinculadas por `raceId`.
-- `data/classes.json`: classes, dados de vida e estrutura de conjuração/progressão.
-- `data/subclasses.json`: subclasses.
-- `data/features.json`: características reutilizáveis de classes, subclasses e raças.
-- `data/backgrounds.json`: antecedentes e as duas perícias concedidas por cada um.
-- `data/skills.json`: as 18 perícias e seus atributos associados.
-- `data/spells.json`: catálogo SRD 5.1 com 319 magias, seus vínculos de classe/subclasse e fórmulas de dano/cura.
-- `data/rules.json`: regras gerais da edição.
+import { rollDice } from "../assets/js/domain/dice.js";
+import { completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot } from "../assets/js/domain/resources.js";
 
-## Conteúdo cadastrado
+test("rolador valida quantidade e dados e retorna resultados consistentes", () => {
+  const result = rollDice({ count: 4, sides: 6, modifier: 2 });
+  assert.equal(result.rolls.length, 4);
+  assert.ok(result.rolls.every((value) => value >= 1 && value <= 6));
+  assert.equal(result.total, result.diceTotal + 2);
+  assert.throws(() => rollDice({ count: 0, sides: 20 }), RangeError);
+  assert.throws(() => rollDice({ count: 1, sides: 7 }), RangeError);
+});
 
-O catálogo inclui as raças básicas, opções adicionais de suplementos identificadas pela fonte, 13 classes (incluindo Artífice), subclasses e progressões até o nível 20. As características raciais estão sendo conectadas gradualmente: já estão integrados traços de Elfo, Meio-elfo e Eladrin; as demais raças e sub-raças ainda precisam receber seus efeitos específicos.
+test("dados de vida respeitam total, gastos e disponibilidade", () => {
+  const character = {
+    level: 4,
+    abilityScores: { constitution: 14 },
+    maxHp: 40,
+    currentHp: 20,
+    hitDice: { total: 4, spent: 1, die: 8 }
+  };
+  assert.deepEqual(getHitDiceState(character), { total: 4, spent: 1, available: 3, die: 8 });
+  const result = rollHitDice(character, 2);
+  assert.equal(result.character.hitDice.spent, 3);
+  assert.equal(result.rolls.length, 2);
+  assert.ok(result.character.currentHp >= 20 && result.character.currentHp <= 40);
+  assert.throws(() => rollHitDice(character, 4), RangeError);
+});
 
-## Criação de atributos e PV
+test("descanso longo recupera PV, metade dos dados gastos e espaços de magia", () => {
+  const character = {
+    level: 6,
+    currentHp: 9,
+    maxHp: 42,
+    hitDice: { total: 6, spent: 4, die: 10 },
+    spellSlots: { max: { 1: 4, 2: 3 }, spent: { 1: 2, 2: 1 } }
+  };
+  const rested = completeLongRest(character, Date.parse("2026-01-01T12:00:00Z"));
+  assert.equal(rested.currentHp, 42);
+  assert.equal(rested.hitDice.spent, 1);
+  assert.deepEqual(rested.spellSlots.spent, { 1: 0, 2: 0 });
+  assert.throws(
+    () => completeLongRest(rested, Date.parse("2026-01-02T00:00:00Z")),
+    /últimas 24 horas/
+  );
+});
 
-- Compra de pontos oficial: 27 pontos, custos de 8 a 15, começando visualmente com todos os seis atributos em 10.
-- Os aumentos de raça e sub-raça são aplicados depois da compra; o valor final de cada atributo não pode passar de 20.
-- O modo padrão mantém os aumentos definidos na raça/sub-raça; o modo opcional de origem personalizada de Tasha permite redistribuí-los, sem colocar dois aumentos no mesmo atributo.
-- O Humano padrão mantém +1 em cada um dos seis atributos.
-- O dado de vida é definido pela classe e não pode ser selecionado manualmente. Por exemplo, Bárbaro d12; Mago d6.
-- Os PV máximos são calculados automaticamente com o dado da classe e o modificador de Constituição.
+test("descanso longo não pode ser concluído a 0 PV", () => {
+  assert.throws(() => completeLongRest({ level: 1, currentHp: 0, hitDice: { total: 1, spent: 0 } }), /pelo menos 1 ponto de vida/);
+});
 
-## Recursos de jogo
-
-- O dado de vida vem da classe, e o total de dados acompanha o nível do personagem.
-- O PV máximo usa o valor máximo do dado no 1º nível e o valor médio arredondado para cima nos níveis seguintes, somando o modificador de Constituição.
-- Durante descanso curto, o jogador escolhe quantos dados de vida gastar; cada dado recupera o resultado mais o modificador de Constituição, limitado aos PV máximos.
-- Descanso longo restaura os PV máximos, recupera até metade dos dados de vida gastos (mínimo de um) e recupera espaços de magia.
-- Espaços de pacto do Bruxo recuperam no descanso curto; espaços das demais classes conjuradoras recuperam no descanso longo.
-- O rolador de dados aceita quantidade, tipo de dado e modificador.
-
-O catálogo de magias contém 319 entradas do SRD 5.1 (318 com nome localizado e uma ainda com nome original), com filtros por classe/subclasse, círculo e escola, além de metadados de dano, cura, testes de resistência, alcance, componentes, concentração, ritual e escalonamento. O SRD cobre Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago; ainda não inclui a lista de magias do Artífice nem magias de suplementos como Xanathar e Tasha. O modo de jogo calcula CD e ataque mágico pelo atributo da classe/subclasse, permite escolher o espaço gasto e rola automaticamente os dados estruturados. As magias conhecidas/preparadas individualmente e os efeitos completos de cada magia serão desenvolvidos em etapas próprias.
-
-
-## Perícias, proficiências e escolhas de classe
-
-O catálogo `data/skills.json` contém as 18 perícias da edição. Cada antecedente básico cadastrado concede duas perícias. A classe define quantas perícias adicionais o personagem escolhe: Bárbaro 2, Bardo 3, Clérigo 2, Druida 2, Guerreiro 2, Monge 2, Paladino 2, Patrulheiro 3, Ladino 4, Feiticeiro 2, Bruxo 2, Mago 2 e Artífice 2.
-
-O editor registra as escolhas de classe e raça, evita duplicar proficiências recebidas do antecedente e calcula os bônus de cada perícia com o atributo correspondente. A Especialização do Ladino é escolhida nos níveis 1 e 6; a do Bardo, nos níveis 3 e 10. O Ladino também pode escolher Ferramentas de ladrão para Especialização. Os valores calculados aparecem no modo de jogo.
-
-A ficha exibe as proficiências de armaduras, armas, ferramentas e testes de resistência de cada classe. O antecedente já fornece suas duas perícias, mas ferramentas, idiomas, equipamentos e descrições completas dos benefícios dos antecedentes ainda serão completados.
-
-O Bruxo seleciona sua subclasse (Patrono Sobrenatural) no nível 1 e a Dádiva do Pacto no nível 3: Pacto da Corrente, Pacto da Lâmina ou Pacto do Tomo. As Invocações Místicas continuam como escolha pendente.
-
-O Eladrin apresenta Visão no Escuro, Ancestralidade Feérica, Sentidos Aguçados, Transe e Passo Feérico. A ficha registra o atributo usado na CD das estações e permite escolher a estação a partir do nível 3. A aplicação ainda não executa automaticamente todos os efeitos dessas características durante o combate.
-
-**Talentos:** a escolha de talento nos aumentos de atributo ainda é registrada pelo nome digitado. Não existe, neste momento, um catálogo pesquisável e validado de talentos.
-
-## Executar e testar
-
-O projeto usa ES Modules e carrega JSON por `fetch`; deve ser executado por HTTP, não abrindo o HTML diretamente com `file://`.
-
-- Publicado: GitHub Pages.
-- Local: servidor/preview do editor de código.
-
-Com Node.js 22 ou superior, execute `npm test`. O GitHub Actions também verifica a sintaxe dos módulos e executa os testes a cada atualização.
-
-## Salvamento
-
-As fichas ficam inicialmente em `localStorage`, neste navegador/aparelho. Sincronização entre dispositivos exige backend e será uma etapa futura.
-
-## Atribuição de conteúdo
-
-This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
-
-## Manutenção
-
-1. Ler a versão atual antes de alterar qualquer arquivo.
-2. Modificar somente os módulos necessários.
-3. Preservar funcionalidades já implementadas.
-4. Manter conteúdo e regras separados da interface.
-5. Verificar testes e publicação antes de considerar uma etapa concluída.
+test("gastar espaço de magia reduz a disponibilidade do nível correspondente", () => {
+  const character = { spellSlots: { max: { 1: 2 }, spent: { 1: 0 } } };
+  const updated = spendSpellSlot(character, 1);
+  assert.equal(updated.spellSlots.spent[1], 1);
+  assert.throws(() => spendSpellSlot({ spellSlots: { max: { 1: 1 }, spent: { 1: 1 } } }, 1), /Não há espaços/);
+});
 
 
-## Progressão de classes e subclasses
+import { calculateMaximumHitPoints } from "../assets/js/domain/progression.js";
+import { readFile } from "node:fs/promises";
 
-O catálogo agora contém as 13 classes, incluindo o Artífice, com a progressão do nível 1 ao 20. A escolha de subclasse respeita o nível de cada classe na regra de 2014: nível 1 para Clérigo, Feiticeiro e Bruxo; nível 2 para Druida e Mago; nível 3 para as demais classes.
+test("calcula PV máximos com valor médio fixo da classe", () => {
+  assert.equal(calculateMaximumHitPoints({ hitDie: 8, level: 1, constitutionModifier: 2 }), 10);
+  assert.equal(calculateMaximumHitPoints({ hitDie: "d8", level: 5, constitutionModifier: 2 }), 38);
+  assert.equal(calculateMaximumHitPoints({ hitDie: 12, level: 3, constitutionModifier: -1 }), 23);
+  assert.throws(() => calculateMaximumHitPoints({ hitDie: 4, level: 1, constitutionModifier: 0 }), RangeError);
+});
 
-As subclasses são mantidas em `data/subclasses.json`, separadas das características em `data/features.json`. O editor mostra as características desbloqueadas até o nível selecionado e registra as escolhas de aumento de atributo ou talento nos níveis apropriados. O aumento de atributo permite +2 em um atributo ou +1 em dois atributos; a escolha de talento registra o nome escolhido.
+test("catálogos incluem raças SRD, Volo e Monstros do Multiverso, subclasses e 13 classes", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const subraces = JSON.parse(await readFile(new URL("../data/subraces.json", import.meta.url), "utf8"));
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
 
-O catálogo de raças reúne as opções básicas do SRD, opções revisadas de *Monstros do Multiverso* e versões históricas de Volo identificadas separadamente. Elfo, Meio-elfo e Eladrin já exibem características raciais na ficha; os outros traços serão conectados por etapas.
-## Auditoria de recursos, rituais e características
+  assert.equal(races.entries.length, 54);
+  assert.equal(subraces.entries.length, 12);
+  assert.equal(classes.entries.length, 13);
+  assert.equal(subclasses.entries.length, 44);
+  assert.ok(races.entries.some((race) => race.source?.includes("Monstros do Multiverso")));
+  assert.ok(races.entries.some((race) => race.source?.includes("Guia de Volo")));
+  const raceIds = new Set(races.entries.map((race) => race.id));
+  assert.ok(subraces.entries.every((subrace) => raceIds.has(subrace.raceId)));
+  assert.ok(classes.entries.every((entry) => /^d(6|8|10|12)$/.test(entry.hitDie)));
+  assert.ok(classes.entries.every((entry) => entry.levels.length === 20));
+  assert.ok(classes.entries.some((entry) => entry.id === "artificer"));
+  const classIds = new Set(classes.entries.map((entry) => entry.id));
+  const featureIds = new Set(features.entries.map((feature) => feature.id));
+  assert.ok(subclasses.entries.every((entry) => classIds.has(entry.classId)));
+  assert.ok(subclasses.entries.every((entry) => entry.levels.every((level) => level.featureIds.every((id) => featureIds.has(id)))));
+  assert.ok(classes.entries.every((entry) => entry.levels.every((level) => level.featureIds.every((id) => featureIds.has(id)))));
+  assert.equal(classes.entries.find((entry) => entry.id === "cleric").subclassSelectionLevel, 1);
+  assert.equal(classes.entries.find((entry) => entry.id === "druid").subclassSelectionLevel, 2);
+  assert.equal(classes.entries.find((entry) => entry.id === "artificer").subclassSelectionLevel, 3);
+});
 
-Os catálogos de classes e subclasses agora declaram recursos limitados com seus usos por nível, gatilho, duração e recuperação. O editor e o modo de jogo exibem essas regras em painéis separados. Os recursos raciais que têm usos limitados também aparecem junto dos traços raciais.
+test("progressão de classe libera aumento de atributo nos níveis previstos", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const fighter = classes.entries.find((entry) => entry.id === "fighter");
+  const rogue = classes.entries.find((entry) => entry.id === "rogue");
+  assert.deepEqual(fighter.levels.filter((entry) => entry.choices.length).map((entry) => entry.level), [4, 6, 8, 12, 14, 16, 19]);
+  assert.deepEqual(rogue.levels.filter((entry) => entry.choices.length).map((entry) => entry.level), [4, 8, 10, 12, 16, 19]);
+});
 
-O catálogo de magias registra duração, concentração, ritual, tempo de conjuração, alcance, componentes, materiais, custo em PO e indicação de consumo do componente. Para magias rituais, a ficha distingue classes com Ritual Casting e permissões especiais de subclasse; o modo de jogo oferece lançamento ritual sem gastar espaço quando a classe/subclasse permite. A seleção individual de magias conhecidas/preparadas e a checagem automática do livro de magias do Mago ainda precisam ser implementadas.
 
-A escolha de características de subclasse é interativa para as opções cadastradas no catálogo, incluindo Sintonia Totêmica do Guerreiro Totêmico e escolhas do Caçador. Outras escolhas internas ainda precisam ser estruturadas.
+import { completeShortRest } from "../assets/js/domain/resources.js";
 
-A cobertura racial também está em andamento: as características básicas de nove raças e as características específicas das doze sub-raças cadastradas estão vinculadas. As opções de raça de Monstros do Multiverso e Volo que ainda não têm featureIds exigem uma revisão individual; o catálogo não deve ser considerado completo nessa área.
+test("descanso curto recupera espaços de pacto do Bruxo, mas preserva espaços de conjuradores comuns", () => {
+  const warlock = {
+    spellSlots: { max: { 1: 2 }, spent: { 1: 2 }, recovery: "short" }
+  };
+  const wizard = {
+    spellSlots: { max: { 1: 2 }, spent: { 1: 2 }, recovery: "long" }
+  };
+  assert.deepEqual(completeShortRest(warlock).spellSlots.spent, { 1: 0 });
+  assert.deepEqual(completeShortRest(wizard).spellSlots.spent, { 1: 2 });
+});
+
+
+import {
+  POINT_BUY_BUDGET, getPointBuyCost, getPointBuyRemaining,
+  validatePointBuyScores, resolveRacialAbilityBonuses,
+  applyRacialAbilityBonuses, validateFinalAbilityScores
+} from "../assets/js/domain/point-buy.js";
+
+test("compra oficial de atributos usa 27 pontos e custos da tabela de 2014", () => {
+  assert.equal(POINT_BUY_BUDGET, 27);
+  assert.equal(getPointBuyCost(8), 0);
+  assert.equal(getPointBuyCost(13), 5);
+  assert.equal(getPointBuyCost(14), 7);
+  assert.equal(getPointBuyCost(15), 9);
+  const tenAll = { strength: 10, dexterity: 10, constitution: 10, intelligence: 10, wisdom: 10, charisma: 10 };
+  assert.equal(getPointBuyRemaining(tenAll), 15);
+  const standardArray = { strength: 15, dexterity: 14, constitution: 13, intelligence: 12, wisdom: 10, charisma: 8 };
+  assert.deepEqual(validatePointBuyScores(standardArray), { valid: true, spent: 27, remaining: 0 });
+  assert.equal(validatePointBuyScores({ ...tenAll, strength: 16 }).valid, false);
+});
+
+test("aplica bônus raciais fixos somando raça e sub-raça", () => {
+  const dwarf = { id: "dwarf", name: "Anão", abilityBonuses: { constitution: 2 } };
+  const hill = { id: "hill-dwarf", name: "Anão da Colina", abilityBonuses: { wisdom: 1 } };
+  const result = resolveRacialAbilityBonuses(dwarf, hill, "fixed", {});
+  assert.equal(result.valid, true);
+  const finalScores = applyRacialAbilityBonuses(
+    { strength: 10, dexterity: 10, constitution: 10, intelligence: 10, wisdom: 10, charisma: 10 },
+    result.bonuses
+  );
+  assert.equal(finalScores.constitution, 12);
+  assert.equal(finalScores.wisdom, 11);
+});
+
+test("regra de origem personalizada redistribui os aumentos para atributos diferentes", () => {
+  const dwarf = { id: "dwarf", name: "Anão", abilityBonuses: { constitution: 2 } };
+  const hill = { id: "hill-dwarf", name: "Anão da Colina", abilityBonuses: { wisdom: 1 } };
+  const result = resolveRacialAbilityBonuses(dwarf, hill, "tasha", {
+    "dwarf-constitution": "strength",
+    "hill-dwarf-wisdom": "charisma"
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.bonuses.strength, 2);
+  assert.equal(result.bonuses.charisma, 1);
+  assert.equal(result.bonuses.constitution, 0);
+  const duplicate = resolveRacialAbilityBonuses(dwarf, hill, "tasha", {
+    "dwarf-constitution": "strength",
+    "hill-dwarf-wisdom": "strength"
+  });
+  assert.equal(duplicate.valid, false);
+  assert.match(duplicate.reason, /atributo diferente/);
+});
+
+test("Humano mantém +1 nos seis atributos", () => {
+  const human = {
+    id: "human",
+    name: "Humano",
+    abilityBonuses: {
+      strength: 1, dexterity: 1, constitution: 1,
+      intelligence: 1, wisdom: 1, charisma: 1
+    }
+  };
+  const result = resolveRacialAbilityBonuses(human, null, "tasha", {
+    "human-strength": "strength",
+    "human-dexterity": "dexterity",
+    "human-constitution": "constitution",
+    "human-intelligence": "intelligence",
+    "human-wisdom": "wisdom",
+    "human-charisma": "charisma"
+  });
+  assert.equal(result.valid, true);
+  for (const value of Object.values(result.bonuses)) assert.equal(value, 1);
+});
+
+test("atributos finais não podem ultrapassar 20", () => {
+  const scores = { strength: 20, dexterity: 10, constitution: 10, intelligence: 10, wisdom: 10, charisma: 10 };
+  assert.deepEqual(validateFinalAbilityScores(scores), { valid: true });
+  assert.equal(validateFinalAbilityScores({ ...scores, strength: 21 }).valid, false);
+});
+
+
+test("Monstros do Multiverso aceita +2/+1 ou +1 em três atributos diferentes", () => {
+  const aasimar = {
+    id: "aasimar-mpmm",
+    name: "Aasimar",
+    abilityBonuses: {},
+    choiceBonuses: {
+      count: 3,
+      amount: 1,
+      abilities: ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"],
+      allowOneDuplicate: true
+    }
+  };
+  const result = resolveRacialAbilityBonuses(aasimar, null, "fixed", {
+    "aasimar-mpmm-choice-1": "strength",
+    "aasimar-mpmm-choice-2": "strength",
+    "aasimar-mpmm-choice-3": "dexterity"
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.bonuses.strength, 2);
+  assert.equal(result.bonuses.dexterity, 1);
+
+  const invalid = resolveRacialAbilityBonuses(aasimar, null, "fixed", {
+    "aasimar-mpmm-choice-1": "strength",
+    "aasimar-mpmm-choice-2": "strength",
+    "aasimar-mpmm-choice-3": "strength"
+  });
+  assert.equal(invalid.valid, false);
+  assert.match(invalid.reason, /no máximo dois aumentos/);
+});
+
+
+test("Kobold legado de Volo mantém penalidade fixa ou usa bônus personalizado de Tasha", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const kobold = races.entries.find((race) => race.id === "kobold-volo");
+  assert.ok(kobold);
+  const fixed = resolveRacialAbilityBonuses(kobold, null, "fixed", {});
+  assert.equal(fixed.valid, true);
+  assert.equal(fixed.bonuses.strength, -2);
+  assert.equal(fixed.bonuses.dexterity, 2);
+
+  const custom = resolveRacialAbilityBonuses(kobold, null, "tasha", {
+    "kobold-volo-dexterity": "charisma"
+  });
+  assert.equal(custom.valid, true);
+  assert.equal(custom.bonuses.strength, 0);
+  assert.equal(custom.bonuses.dexterity, 0);
+  assert.equal(custom.bonuses.charisma, 2);
+});
+
+
+test("progressão completa das 13 classes alcança o nível 20 e respeita ASIs", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  assert.equal(classes.entries.length, 13);
+  for (const entry of classes.entries) {
+    assert.deepEqual(entry.levels.map((level) => level.level), Array.from({ length: 20 }, (_, i) => i + 1));
+    assert.ok(entry.levels.every((level) => level.featureIds.length > 0));
+    assert.deepEqual(entry.asiLevels, entry.levels.filter((level) => level.choices.some((choice) => choice.type === "ability-score-improvement")).map((level) => level.level));
+  }
+  const mapping = Object.fromEntries(classes.entries.filter((entry) => entry.spellcasting).map((entry) => [entry.id, entry.spellcasting.ability]));
+  assert.deepEqual(mapping, { bard: "charisma", cleric: "wisdom", druid: "wisdom", paladin: "charisma", ranger: "wisdom", sorcerer: "charisma", warlock: "charisma", wizard: "intelligence", artificer: "intelligence" });
+});
+
+test("catálogo expandido contém 319 magias SRD distribuídas do truque ao 9º círculo", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  assert.equal(catalog.entries.length, 319);
+  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 319);
+  assert.deepEqual(
+    Object.fromEntries(Array.from({ length: 10 }, (_, level) => [level, catalog.entries.filter((spell) => spell.level === level).length])),
+    { 0: 24, 1: 49, 2: 54, 3: 42, 4: 31, 5: 37, 6: 31, 7: 20, 8: 16, 9: 15 }
+  );
+  const fireball = catalog.entries.find((spell) => spell.id === "fireball");
+  assert.equal(fireball.level, 3);
+  assert.equal(fireball.savingThrow, "dexterity");
+  assert.equal(fireball.damage.formula, "8d6");
+  assert.equal(fireball.damage.bySlotLevel["4"], "9d6");
+  assert.equal(fireball.damage.bySlotLevel["9"], "14d6");
+  assert.ok(fireball.classes.includes("wizard"));
+  assert.ok(fireball.classes.includes("sorcerer"));
+  assert.equal(catalog.license, "SRD 5.1 — Creative Commons Attribution 4.0 International (CC-BY-4.0)");
+});
+
+
+test("espaços de magia acompanham conjuradores completos, meio-conjuradores e Bruxo", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const find = (id) => classes.entries.find((entry) => entry.id === id).spellcasting.slotsByCharacterLevel;
+  assert.deepEqual(find("wizard")["20"], { "1": 4, "2": 3, "3": 3, "4": 3, "5": 3, "6": 2, "7": 2, "8": 1, "9": 1 });
+  assert.deepEqual(find("paladin")["20"], { "1": 4, "2": 3, "3": 3, "4": 3, "5": 2 });
+  assert.deepEqual(find("artificer")["1"], { "1": 2 });
+  assert.deepEqual(find("artificer")["20"], { "1": 4, "2": 3, "3": 3, "4": 3, "5": 2 });
+  assert.deepEqual(find("warlock")["20"], { "5": 4 });
+});
+
+
+test("fórmulas de magia respeitam o círculo escolhido e modificador de conjuração", () => {
+  const fireball = {
+    level: 3,
+    damageEffects: [{
+      type: "fogo",
+      formula: "8d6",
+      bySlotLevel: { "3": "8d6", "4": "9d6", "5": "10d6", "9": "14d6" }
+    }]
+  };
+  assert.equal(getFormulaAtCastLevel(fireball.damageEffects[0], 7, 10), "10d6");
+  const plans = getSpellEffectPlans(fireball, 7, 10, 4);
+  assert.equal(plans[0].dice[0].count, 10);
+  assert.equal(plans[0].dice[0].sides, 6);
+
+  const cure = { level: 1, healing: { formula: "1d8 + MOD", bySlotLevel: { "1": "1d8 + MOD", "3": "3d8 + MOD" } } };
+  const healingPlans = getSpellEffectPlans(cure, 3, 5, 3);
+  assert.equal(healingPlans[0].formula, "3d8 + MOD");
+  assert.equal(healingPlans[0].dice[0].modifier, 3);
+
+  const magicMissile = { level: 1, damageEffects: [{ type: "força", formula: "3d4 + 3", bySlotLevel: { "1": "3d4 + 3", "2": "4d4 + 4" } }] };
+  const missilePlans = getSpellEffectPlans(magicMissile, 2, 5, 3);
+  assert.equal(missilePlans[0].dice[0].count, 4);
+  assert.equal(missilePlans[0].dice[0].modifier, 4);
+});
+
+test("lista de magias considera classe e subclasse e não mostra círculos acima dos espaços", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const wizard = classes.entries.find((entry) => entry.id === "wizard");
+  const character = {
+    classId: "wizard",
+    level: 5,
+    abilityScores: { intelligence: 18 },
+    spellSlots: { max: { 1: 4, 2: 3, 3: 2 }, spent: { 1: 2, 2: 0, 3: 0 } }
+  };
+  const spells = getSpellsForCharacter(catalog.entries, character);
+  assert.ok(spells.every((spell) => spell.classes.includes("wizard") || spell.subclasses.includes(character.subclassId)));
+  assert.ok(spells.every((spell) => spell.level <= 3));
+  assert.ok(spells.some((spell) => spell.id === "fireball"));
+  assert.deepEqual(getAvailableSpellSlotLevels({ level: 3 }, character.spellSlots), [3]);
+
+  const stats = getSpellcastingStats(character, wizard);
+  assert.equal(stats.ability, "intelligence");
+  assert.equal(stats.saveDc, 15);
+  assert.equal(stats.attackBonus, 7);
+});
+
+test("Cavaleiro Arcano e Trapaceiro Arcano usam magias de mago e slots de conjurador de um terço", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const eldritchKnight = subclasses.entries.find((entry) => entry.id === "eldritch-knight");
+  const arcaneTrickster = subclasses.entries.find((entry) => entry.id === "arcane-trickster");
+  const character = {
+    classId: "fighter",
+    subclassId: "eldritch-knight",
+    level: 7,
+    spellSlots: { max: eldritchKnight.spellcasting.slotsByCharacterLevel["7"], spent: {} }
+  };
+  const spells = getSpellsForCharacter(catalog.entries, character);
+  assert.ok(spells.length > 0);
+  assert.ok(spells.every((spell) => spell.classes.includes("wizard") || spell.subclasses.includes("eldritch-knight")));
+  assert.deepEqual(eldritchKnight.spellcasting.slotsByCharacterLevel["3"], { "1": 2 });
+  assert.deepEqual(eldritchKnight.spellcasting.slotsByCharacterLevel["7"], { "1": 4, "2": 2 });
+  assert.deepEqual(arcaneTrickster.spellcasting.slotsByCharacterLevel["13"], { "1": 4, "2": 3, "3": 2 });
+});
+
+
+test("nomes do catálogo indicam corretamente traduções que ainda não foram revisadas", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 318);
+  assert.equal(catalog.entries.find((spell) => spell.id === "clone").localized, false);
+});
+
+test("lista SRD não inventa magias de Artífice nem de classes não incluídas no SRD", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  assert.ok(catalog.entries.every((spell) => !spell.classes.includes("artificer")));
+  assert.ok(catalog.entries.every((spell) => !spell.classes.includes("barbarian")));
+  assert.ok(catalog.entries.every((spell) => !spell.classes.includes("fighter")));
+});
+
+
+test("classes e antecedentes concedem as quantidades corretas de perícias", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const backgrounds = JSON.parse(await readFile(new URL("../data/backgrounds.json", import.meta.url), "utf8"));
+  const skills = JSON.parse(await readFile(new URL("../data/skills.json", import.meta.url), "utf8"));
+  const expected = {
+    barbarian: 2, bard: 3, cleric: 2, druid: 2, fighter: 2, monk: 2,
+    paladin: 2, ranger: 3, rogue: 4, sorcerer: 2, warlock: 2, wizard: 2, artificer: 2
+  };
+  for (const [id, count] of Object.entries(expected)) {
+    const entry = classes.entries.find((item) => item.id === id);
+    assert.equal(entry.skillChoices.count, count, id);
+    assert.ok(entry.skillChoices.options.every((skillId) => skills.entries.some((skill) => skill.id === skillId)), id);
+  }
+  assert.equal(skills.entries.length, 18);
+  assert.equal(backgrounds.entries.length, 13);
+  assert.ok(backgrounds.entries.every((background) => background.skillProficiencies.length === 2));
+  assert.ok(backgrounds.entries.every((background) => background.skillProficiencies.every((skillId) => skills.entries.some((skill) => skill.id === skillId))));
+});
+
+test("Especialização do Ladino e do Bardo é liberada nos níveis certos", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const rogue = catalog.entries.find((entry) => entry.id === "rogue");
+  const bard = catalog.entries.find((entry) => entry.id === "bard");
+  assert.deepEqual(rogue.expertiseChoices.map(({ level, count }) => [level, count]), [[1, 2], [6, 2]]);
+  assert.deepEqual(bard.expertiseChoices.map(({ level, count }) => [level, count]), [[3, 2], [10, 2]]);
+});
+
+test("Eladrin e Meio-elfo possuem dados das escolhas e características raciais", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const eladrin = races.entries.find((entry) => entry.id === "eladrin-mpmm");
+  const halfElf = races.entries.find((entry) => entry.id === "half-elf");
+  const darkvision = features.entries.find((entry) => entry.id === "elf-darkvision");
+  const feyStep = features.entries.find((entry) => entry.id === "eladrin-fey-step");
+  assert.ok(eladrin.featureIds.includes("elf-darkvision"));
+  assert.ok(eladrin.featureIds.includes("eladrin-fey-step"));
+  assert.ok(eladrin.featureIds.includes("eladrin-trance-mpmm"));
+  assert.ok(!eladrin.featureIds.includes("elf-trance"));
+  assert.match(features.entries.find((entry) => entry.id === "elf-trance").description, /8 horas de sono/);
+  assert.equal(darkvision.effects.darkvision, 60);
+  const abilityChoice = feyStep.choices.find((choice) => choice.id === "eladrinFeyStepAbility");
+  const seasonChoice = feyStep.choices.find((choice) => choice.id === "eladrinSeason");
+  assert.equal(abilityChoice.availableFromLevel, 1);
+  assert.deepEqual(abilityChoice.options.map((option) => option.id), ["intelligence", "wisdom", "charisma"]);
+  assert.equal(seasonChoice.availableFromLevel, 3);
+  assert.deepEqual(seasonChoice.options.map((option) => option.id), ["autumn", "winter", "spring", "summer"]);
+  assert.equal(halfElf.skillChoices.count, 2);
+  assert.equal(halfElf.skillChoices.options, "all");
+});
+
+test("Bruxo escolhe uma das três Dádivas do Pacto no nível 3", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const warlock = classes.entries.find((entry) => entry.id === "warlock");
+  const levelThreeChoice = warlock.levels.find((entry) => entry.level === 3).choices.find((choice) => choice.id === "warlock-pact-boon");
+  assert.equal(levelThreeChoice.required, true);
+  assert.deepEqual(levelThreeChoice.options.map((option) => option.id), ["pact-of-chain", "pact-of-blade", "pact-of-tome"]);
+});
+
+
+test("subclasses aplicam perícias bônus e Especialização própria no nível correto", async () => {
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const skills = JSON.parse(await readFile(new URL("../data/skills.json", import.meta.url), "utf8"));
+  const lore = subclasses.entries.find((entry) => entry.id === "lore");
+  const knowledge = subclasses.entries.find((entry) => entry.id === "knowledge");
+  const nature = subclasses.entries.find((entry) => entry.id === "nature");
+  assert.deepEqual(lore.skillChoices.map((choice) => [choice.level, choice.count, choice.options]), [[3, 3, "all"]]);
+  assert.equal(knowledge.skillChoices[0].level, 1);
+  assert.equal(knowledge.skillChoices[0].count, 2);
+  assert.equal(knowledge.skillChoices[0].expertise, true);
+  assert.deepEqual(knowledge.skillChoices[0].options, ["arcana", "history", "nature", "religion"]);
+  assert.equal(knowledge.languageChoices[0].count, 2);
+  assert.equal(nature.skillChoices[0].count, 1);
+  assert.deepEqual(nature.skillChoices[0].options, ["animal-handling", "nature", "survival"]);
+  for (const subclass of [lore, knowledge, nature]) {
+    for (const choice of subclass.skillChoices) {
+      if (choice.options === "all") continue;
+      assert.ok(choice.options.every((id) => skills.entries.some((skill) => skill.id === id)), subclass.id);
+    }
+  }
+  const bard = classes.entries.find((entry) => entry.id === "bard");
+  const rogue = classes.entries.find((entry) => entry.id === "rogue");
+  assert.deepEqual(bard.expertiseChoices.map((choice) => [choice.level, choice.count]), [[3, 2], [10, 2]]);
+  assert.deepEqual(rogue.expertiseChoices.map((choice) => [choice.level, choice.count]), [[1, 2], [6, 2]]);
+});
+
+test("subclasses registram proficiências de armadura, armas, ferramentas e idiomas", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const find = (id) => catalog.entries.find((entry) => entry.id === id);
+  assert.deepEqual(find("valor").bonusProficiencies, { armor: ["Armaduras médias"], shields: true, weapons: ["Armas marciais"] });
+  assert.deepEqual(find("life").bonusProficiencies.armor, ["Armaduras pesadas"]);
+  assert.deepEqual(find("tempest").bonusProficiencies.weapons, ["Armas marciais"]);
+  assert.ok(find("assassin").bonusProficiencies.tools.includes("Kit de envenenador"));
+  assert.equal(find("battle-master").toolChoices[0].count, 1);
+  assert.equal(find("battle-smith").bonusProficiencies.weapons[0], "Armas marciais");
+});
+
+test("Artífice recebe Especialização em Ferramentas no 6º nível", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const feature = features.entries.find((entry) => entry.id === "artificer-level-6");
+  assert.match(feature.name, /Especialização em Ferramentas/);
+  assert.match(feature.description, /bônus de proficiência é dobrado/);
+});
+
+
+test("recursos de classe e subclasse documentam quantidade, gatilho e recuperação", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  for (const entry of classes.entries) {
+    assert.ok(Array.isArray(entry.resourcePools), entry.id);
+    for (const resource of entry.resourcePools) {
+      assert.ok(resource.name, entry.id);
+      assert.ok(resource.maximum !== undefined, resource.id);
+      assert.ok(resource.recovery, resource.id);
+    }
+  }
+  for (const entry of subclasses.entries) {
+    assert.ok(Array.isArray(entry.resourcePools), entry.id);
+    for (const resource of entry.resourcePools) {
+      assert.ok(resource.name, entry.id);
+      assert.ok(resource.maximum !== undefined, resource.id);
+      assert.ok(resource.recovery, resource.id);
+    }
+  }
+  const cleric = classes.entries.find((entry) => entry.id === "cleric");
+  const channel = cleric.resourcePools.find((resource) => resource.id === "channel-divinity");
+  assert.equal(channel.recovery, "short-or-long-rest");
+  assert.equal(channel.maximum.byLevel.find((entry) => entry.from === 18).value, 3);
+  const bard = classes.entries.find((entry) => entry.id === "bard");
+  const inspiration = bard.resourcePools.find((resource) => resource.id === "bardic-inspiration");
+  assert.equal(inspiration.recovery, "long-rest");
+  assert.equal(inspiration.recoveryChangesAt.recovery, "short-or-long-rest");
+});
+
+test("todas as magias têm dados de duração, concentração, ritual e componentes", async () => {
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  assert.equal(spells.entries.length, 319);
+  for (const spell of spells.entries) {
+    assert.ok(spell.duration, spell.id);
+    assert.ok(spell.castingTime, spell.id);
+    assert.ok(spell.range, spell.id);
+    assert.ok(Array.isArray(spell.components), spell.id);
+    assert.equal(typeof spell.ritual, "boolean", spell.id);
+    assert.equal(typeof spell.concentration, "boolean", spell.id);
+    if (spell.ritual) {
+      assert.ok(spell.ritualCastingTime, spell.id);
+      assert.equal(spell.ritualConsumesSlot, false, spell.id);
+      assert.ok(Array.isArray(spell.ritualAccessClasses), spell.id);
+    }
+    if (spell.concentration) assert.ok(spell.concentrationDuration, spell.id);
+  }
+  const alarm = spells.entries.find((spell) => spell.id === "alarm");
+  assert.equal(alarm.ritual, true);
+  assert.ok(alarm.ritualAccessClasses.includes("wizard"));
+  assert.ok(!alarm.ritualAccessClasses.includes("ranger"));
+  const fireball = spells.entries.find((spell) => spell.id === "fireball");
+  assert.equal(fireball.concentration, false);
+});
+
+test("características raciais e sub-raciais referenciadas existem e têm uso/recarregamento quando limitado", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const subraces = JSON.parse(await readFile(new URL("../data/subraces.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const ids = new Set(features.entries.map((feature) => feature.id));
+  for (const race of races.entries) assert.ok((race.featureIds || []).every((id) => ids.has(id)), race.id);
+  for (const subrace of subraces.entries) assert.ok((subrace.featureIds || []).every((id) => ids.has(id)), subrace.id);
+  const breath = features.entries.find((feature) => feature.id === "dragonborn-breath-weapon");
+  const endurance = features.entries.find((feature) => feature.id === "half-orc-relentless-endurance");
+  assert.equal(breath.resource.recovery, "short-or-long-rest");
+  assert.equal(endurance.resource.recovery, "long-rest");
+  assert.ok(subraces.entries.every((subrace) => (subrace.featureIds || []).length > 0));
+});
+
+test("interface inclui painel de recursos, traços raciais e opção de ritual com consumo zero", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="game-resource-list"/);
+  assert.match(html, /id="game-racial-feature-list"/);
+  assert.match(html, /id="game-spell-ritual"/);
+  assert.match(app, /function renderResourcePoolSummary/);
+  assert.match(app, /function renderGameRacialFeatures/);
+  assert.match(app, /ritual — não gasta espaço/i);
+});
+
+
+test("características de nível alto não usam descrições genéricas sem efeito", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const generic = features.entries.filter((entry) => /recebe a característica de|será detalhada|serão detalhadas/i.test(entry.description || ""));
+  assert.equal(generic.length, 0);
+  const divination = features.entries.find((entry) => entry.id === "divination-level-14");
+  assert.equal(divination.name, "Presságio Maior");
+  assert.match(divination.description, /três d20/);
+});
+
+test("escolhas próprias de subclasses são exibidas como opções estruturadas", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const totem = features.entries.find((entry) => entry.id === "totem-warrior-level-14");
+  const hunter = features.entries.find((entry) => entry.id === "hunter-level-11");
+  const hunterDefense = features.entries.find((entry) => entry.id === "hunter-level-15");
+  assert.deepEqual(totem.choices[0].options.map((option) => option.id), ["bear", "eagle", "wolf"]);
+  assert.deepEqual(hunter.choices[0].options.map((option) => option.id), ["volley", "whirlwind"]);
+  assert.deepEqual(hunterDefense.choices[0].options.map((option) => option.id), ["evasion", "standAgainstTide", "uncannyDodge"]);
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /for \(const feature of subclassFeatures\)/);
+  assert.match(app, /incompleteSubclassFeatureChoice/);
+  assert.match(app, /subclassFeatureChoices: \{ \.\.\.subclassFeatureChoices \}/);
+});
+
+test("descrições de magia mostram concentração, ritual, duração e componentes materiais", async () => {
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const concentrationSpell = spells.entries.find((spell) => spell.concentration);
+  const ritualSpell = spells.entries.find((spell) => spell.ritual);
+  const materialSpell = spells.entries.find((spell) => spell.materialRequired);
+  assert.ok(concentrationSpell.concentrationDuration);
+  assert.ok(ritualSpell.ritualCastingTime);
+  assert.ok(materialSpell.materialComponent);
+  assert.equal(typeof materialSpell.materialConsumed, "boolean");
+  assert.equal(spells.entries.find((spell) => spell.id === "simulacrum").castingTime, "12 horas");
+});
