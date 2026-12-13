@@ -4080,6 +4080,23 @@ export async function startApp() {
     return { applies:false, proficient:null, allowed:true, label:"Sem requisito de proficiência de classe" };
   }
 
+  function getEquipmentEmoji(item) {
+    if (item?.emoji) return item.emoji;
+    return ({armor:"🛡️",shield:"🛡️",weapon:"⚔️",consumable:"🧪",pack:"🎒",container:"🎒",adventuring:"🧭",tool:"🧰",instrument:"🎵",gaming:"🎲",clothing:"👕","magic-item":"✨"})[item?.category] || "📦";
+  }
+
+  function getWeaponHandling(item) {
+    if (!item || item.category !== "weapon") return "";
+    const properties = (item.properties || []).map(value => String(value).toLocaleLowerCase("pt-BR"));
+    const twoHands = properties.includes("duas mãos");
+    const versatile = properties.includes("versátil");
+    const ranged = properties.includes("munição") || properties.includes("alcance");
+    const hands = twoHands ? "Exige duas mãos para atacar" : versatile
+      ? "Uma mão: " + item.damage + " · Duas mãos: " + (item.versatileDamage || "dano versátil não cadastrado")
+      : ranged ? "Arma à distância; confira munição e recarga" : "Pode ser usada com uma mão";
+    return hands;
+  }
+
   function renderEquipmentItemPreview(container, item, equipmentClass) {
     container.replaceChildren();
     if (!item) {
@@ -4087,7 +4104,7 @@ export async function startApp() {
       return;
     }
     const title = document.createElement("strong");
-    title.textContent = item.name;
+    title.textContent = getEquipmentEmoji(item) + " " + item.name;
     const tags = document.createElement("div");
     tags.className = "equipment-preview-tags";
     const addTag = (label, warning = false) => {
@@ -4106,11 +4123,20 @@ export async function startApp() {
       if (item.stealthDisadvantage) addTag("Desvantagem em Furtividade", true);
     }
     if (item.category === "shield") addTag("+" + Number(item.acBonus || 2) + " CA");
-    if (item.category === "weapon" && item.damage) addTag(item.damage + " " + (item.damageType || ""));
+    if (item.category === "weapon" && item.damage) {
+      addTag(item.damage + " " + (item.damageType || ""));
+      if (item.versatileDamage) addTag("Duas mãos: " + item.versatileDamage);
+      for (const property of (item.properties || [])) addTag("Propriedade: " + property);
+    }
+    const handling = document.createElement("p");
+    handling.className = "field-hint";
+    handling.textContent = getWeaponHandling(item);
     const description = document.createElement("p");
     description.className = "field-hint";
     description.textContent = item.description || "Sem descrição adicional cadastrada.";
-    container.append(title, tags, description);
+    container.append(title, tags);
+    if (handling.textContent) container.append(handling);
+    container.append(description);
     if (status.applies && !status.allowed) {
       const warning = document.createElement("p");
       warning.className = "result-line error";
@@ -4456,7 +4482,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       card.setAttribute("role","option");
       card.setAttribute("aria-selected",String(item.id === current));
       const title = document.createElement("strong");
-      title.textContent = item.name;
+      title.textContent = getEquipmentEmoji(item) + " " + item.name;
       const price = document.createElement("small");
       price.className = "game-shop-item-price";
       price.textContent = Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "Preço a combinar";
@@ -4466,7 +4492,9 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
         formatItemWeight(item.weight),
         status.applies ? status.label : "",
         item.category === "armor" ? "CA " + item.acBase : "",
-        item.category === "weapon" && item.damage ? item.damage + " " + (item.damageType || "") : ""
+        item.category === "weapon" && item.damage ? item.damage + " " + (item.damageType || "") : "",
+        item.category === "weapon" && item.versatileDamage ? "2 mãos: " + item.versatileDamage : "",
+        item.category === "weapon" && item.properties?.includes("duas mãos") ? "Exige 2 mãos" : ""
       ].filter(Boolean).join(" · ");
       const select = document.createElement("button");
       select.type = "button";
