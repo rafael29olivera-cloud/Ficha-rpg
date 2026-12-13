@@ -700,7 +700,10 @@ export async function startApp() {
           getResourceRecovery(resource, level),
           resource.activation || "",
           resource.saveDC ? "CD: " + resource.saveDC : "",
-          resource.duration || ""
+          resource.duration || "",
+          Array.isArray(resource.diceByLevel)
+            ? "Dano: " + resource.diceByLevel.map(item => item.to ? item.dice + " (níveis " + item.from + "–" + item.to + ")" : item.dice + " (nível " + item.from + "+)").join("; ")
+            : ""
         ].filter(Boolean).join(" · ");
         card.append(resourceDetails);
         if (resource.notes) {
