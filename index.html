@@ -228,6 +228,7 @@
             <button class="button button-secondary" id="game-edit-button" type="button">Editar ficha</button>
           </div>
 
+          <section class="game-tab-panel" data-game-panel="home">
           <div class="game-grid">
             <section class="resource-card hp-card">
               <p class="eyebrow">PONTOS DE VIDA</p>
@@ -257,10 +258,17 @@
               <p id="game-hit-dice-result" class="result-line" role="status"></p>
             </section>
           </div>
+          </section>
 
+          <section class="game-tab-panel" data-game-panel="abilities" hidden>
           <section class="resource-card rest-card">
             <p class="eyebrow">TRAÇOS RACIAIS</p>
             <div id="game-racial-feature-list" class="class-resource-summary"></div>
+          </section>
+
+          <section class="resource-card rest-card">
+            <p class="eyebrow">HABILIDADES DE CLASSE E SUBCLASSE</p>
+            <div id="game-feature-list" class="class-resource-summary"></div>
           </section>
 
           <section class="resource-card rest-card">
@@ -295,6 +303,9 @@
             <p id="game-check-result" class="result-line" role="status"></p>
           </section>
 
+          </section>
+
+          <section class="game-tab-panel" data-game-panel="combat" hidden>
           <section class="resource-card rest-card">
             <p class="eyebrow">ATAQUE E DANO</p>
             <div class="attack-editor-grid">
@@ -417,9 +428,23 @@
           </section>
 
 
+          </section>
+          <section class="game-tab-panel" data-game-panel="spells" hidden>
           <section class="resource-card" id="game-spellcasting-panel" hidden>
-            <p class="eyebrow">CONJURAÇÃO</p>
+            <p class="eyebrow">GRIMÓRIO</p>
+            <h3>Magias do personagem</h3>
             <p id="game-spellcasting-stats" class="game-muted">Atributo, CD e ataque mágico.</p>
+            <p id="game-spell-selection-summary" class="spell-selection-summary">Os limites de magias serão calculados pela classe e nível.</p>
+            <div class="field">
+              <label for="game-spell-library-search">Adicionar magia ao grimório</label>
+              <input id="game-spell-library-search" type="search" placeholder="Buscar magia pelo nome">
+            </div>
+            <div id="game-spellbook-list" class="spellbook-list"></div>
+            <div id="game-spell-library-list" class="spell-library-list"></div>
+            <div class="spell-cast-divider">
+              <h3>Conjurar uma magia</h3>
+              <p class="game-muted">Somente magias conhecidas, preparadas, sempre preparadas ou rituais válidos aparecem para conjuração.</p>
+            </div>
             <div class="spell-filter-grid">
               <div class="field">
                 <label for="game-spell-search">Buscar magia</label>
@@ -435,7 +460,7 @@
               </div>
             </div>
             <div class="field">
-              <label for="game-spell-select">Magia da lista da classe</label>
+              <label for="game-spell-select">Magia do seu grimório</label>
               <select id="game-spell-select"><option value="">Selecione uma magia</option></select>
             </div>
             <div id="game-spell-detail" class="spell-detail-card">Selecione uma magia para consultar seu resumo e seus dados.</div>
@@ -459,16 +484,18 @@
             </div>
             <button class="button button-primary" id="game-spell-cast" type="button" disabled>Lançar magia</button>
             <p id="game-spell-cast-result" class="result-line" role="status">Selecione uma magia para começar.</p>
-            <p class="game-muted">A lista mostra as magias disponíveis por classe/subclasse e círculo. A seleção de magias realmente conhecidas ou preparadas será uma etapa posterior.</p>
+            <p class="game-muted">A seleção acima limita a conjuração às magias que seu personagem realmente conhece ou mantém preparadas.</p>
           </section>
 
           <section class="resource-card">
             <p class="eyebrow">ESPAÇOS DE MAGIA</p>
             <div id="game-spell-slots" class="spell-slot-list"></div>
-            <p id="game-spell-note" class="game-muted">Os espaços serão exibidos quando uma classe conjuradora e sua progressão forem cadastradas. A integração das magias será ligada a este controle.</p>
+            <p id="game-spell-note" class="game-muted">Os espaços de magia são calculados pela classe e pelo nível.</p>
           </section>
 
-          <section class="resource-card">
+          </section>
+          <section class="game-tab-panel" data-game-panel="combat" hidden>
+          <section class="resource-card" id="game-dice-card">
             <p class="eyebrow">ROLADOR DE DADOS</p>
             <div class="dice-controls">
               <div class="field">
@@ -489,6 +516,15 @@
             <button class="button button-primary" id="dice-roll-button" type="button">Rolar dados</button>
             <p id="dice-roll-result" class="dice-result" role="status">Nenhuma rolagem realizada.</p>
           </section>
+          </section>
+
+          <nav class="game-bottom-nav" aria-label="Atalhos do modo de jogo">
+            <button class="game-nav-button is-active" type="button" data-game-tab="home" aria-selected="true"><span>◉</span><small>Ficha</small></button>
+            <button class="game-nav-button" type="button" data-game-tab="spells" aria-selected="false"><span>✧</span><small>Grimório</small></button>
+            <button class="game-nav-button" type="button" data-game-tab="abilities" aria-selected="false"><span>✦</span><small>Habilidades</small></button>
+            <button class="game-nav-button" type="button" data-game-tab="combat" aria-selected="false"><span>⚔</span><small>Combate</small></button>
+          </nav>
+          <button class="game-quick-dice" id="game-quick-dice" type="button" aria-label="Abrir o rolador de dados">d20</button>
         </div>
       </section>
     </section>
