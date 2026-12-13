@@ -1143,6 +1143,7 @@ export async function startApp() {
         select.addEventListener("change", () => {
           subclassFeatureChoices[key] = select.value;
           updateSelectedDetail();
+          renderEditorSpellSelection();
         });
         field.append(label, select);
         card.append(title, detail, field, selectedDetail);
@@ -1529,7 +1530,9 @@ export async function startApp() {
         const amount = document.createElement("input");
         amount.type = "number";
         amount.min = "1";
-        amount.max = String(spendPool.remaining);
+        amount.max = resource.id === "healing-light"
+          ? String(Math.min(spendPool.remaining, Math.max(1, getAbilityModifier(Number(character.abilityScores?.charisma ?? 10)))))
+          : String(spendPool.remaining);
         amount.value = "1";
         amount.setAttribute("aria-label", "Quantidade a gastar de " + (spendPool.name || resource.name));
         const shortRestOnly = resource.recovery === "short-rest-once-per-long-rest";
