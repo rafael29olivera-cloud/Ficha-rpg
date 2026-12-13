@@ -51,12 +51,20 @@ export function getSpellsForCharacter(spells, character, subclassEntry = null) {
       .filter(entry => Number(character.level || 1) >= Number(entry.level || 1))
       .flatMap(entry => entry.spellIds || [])
   );
+  const expandedSpellIds = new Set(subclassEntry?.expandedSpellIds || []);
+  const selectedSubclassFeatureChoices = character?.subclassFeatureChoices || {};
+  const choiceSpellIds = new Set(
+    Object.entries(subclassEntry?.spellListsByChoice || {})
+      .filter(([choiceId]) => selectedSubclassFeatureChoices["genie-level-1:genie-kind"] === choiceId)
+      .flatMap(([, ids]) => ids || [])
+  );
   return (spells || []).filter((spell) => {
     const belongsToClass = (spell.classes || []).includes(classId);
     const belongsToSubclass = subclassId && (spell.subclasses || []).includes(subclassId);
+    const belongsToExpandedList = expandedSpellIds.has(spell.id) || choiceSpellIds.has(spell.id);
     const usesWizardList = ["eldritch-knight", "arcane-trickster"].includes(subclassId) && (spell.classes || []).includes("wizard");
     const alwaysPrepared = alwaysPreparedIds.has(spell.id);
-    return (belongsToClass || belongsToSubclass || usesWizardList || alwaysPrepared) &&
+    return (belongsToClass || belongsToSubclass || belongsToExpandedList || usesWizardList || alwaysPrepared) &&
       (spell.level === 0 || spell.level <= maxSpellLevel);
   });
 }
