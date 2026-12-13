@@ -106,6 +106,7 @@ export async function startApp() {
     applyHealing: document.querySelector("#game-apply-healing"),
     healingResult: document.querySelector("#game-healing-result"),
     damageCritical: document.querySelector("#game-damage-critical"),
+    damageAdjustment: document.querySelector("#game-damage-adjustment"),
     damageTaken: document.querySelector("#game-damage-taken"),
     damageType: document.querySelector("#game-damage-type"),
     applyDamage: document.querySelector("#game-apply-damage"),
@@ -2296,23 +2297,34 @@ export async function startApp() {
     }
     const damageType = game.damageType.value;
     const beforeHp = Number(character.currentHp || 0);
-    const updated = applyDamageToCharacter(character, amount, damageType);
-    const lines = ["Recebeu " + amount + " de dano " + damageType + ". PV: " + updated.currentHp + "/" + updated.maxHp + "."];
-    if (character.concentration && amount > 0 && updated.currentHp > 0) {
-      const dc = Math.max(10, Math.floor(amount / 2));
+    const adjustment = game.damageAdjustment.value;
+    const effectiveDamage = adjustment === "resistance"
+      ? Math.floor(amount / 2)
+      : adjustment === "vulnerability"
+        ? amount * 2
+        : adjustment === "immunity" ? 0 : amount;
+    const updated = applyDamageToCharacter(character, effectiveDamage, damageType);
+    const adjustmentLabel = adjustment === "resistance" ? " (resistência)" :
+      adjustment === "vulnerability" ? " (vulnerabilidade)" :
+        adjustment === "immunity" ? " (imunidade)" : "";
+    const lines = ["Recebeu " + amount + " de dano " + damageType + adjustmentLabel +
+      (effectiveDamage !== amount ? "; dano aplicado: " + effectiveDamage : "") +
+      ". PV: " + updated.currentHp + "/" + updated.maxHp + "."];
+    if (character.concentration && effectiveDamage > 0 && updated.currentHp > 0) {
+      const dc = Math.max(10, Math.floor(effectiveDamage / 2));
       const result = runAbilityCheck(character, "constitution", "save", { dc });
       if (result) {
         const maintained = result.total >= dc;
         if (!maintained) updated.concentration = null;
         lines.push("Teste de concentração (CD " + dc + "): " + result.total + " — " + (maintained ? "concentração mantida" : "concentração perdida") + ".");
       }
-    } else if (character.concentration && updated.currentHp === 0) {
+    } else if (character.concentration && effectiveDamage > 0 && updated.currentHp === 0) {
       updated.concentration = null;
       lines.push("A concentração terminou porque o personagem ficou inconsciente.");
     }
     if (updated.currentHp === 0 && beforeHp > 0) {
       updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: false };
-    } else if (updated.currentHp === 0 && beforeHp === 0 && amount > 0) {
+    } else if (updated.currentHp === 0 && beforeHp === 0 && effectiveDamage > 0) {
       const previousFailures = Number(character.deathSaves?.failures || 0);
       const failures = previousFailures + (game.damageCritical.checked ? 2 : 1);
       updated.deathSaves = {
@@ -2323,7 +2335,7 @@ export async function startApp() {
       };
       lines.push("Dano recebido a 0 PV: " + (game.damageCritical.checked ? "duas" : "uma") + " falha(s) adicional(is) no salvamento contra morte.");
     }
-    if (updated.currentHp === 0 && amount >= Number(character.maxHp || 0) + beforeHp) {
+    if (updated.currentHp === 0 && effectiveDamage >= Number(character.maxHp || 0) + beforeHp && effectiveDamage > 0) {
       updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: true };
       lines.push("Dano massivo: o personagem morreu instantaneamente.");
     }
