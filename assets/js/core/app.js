@@ -1912,7 +1912,7 @@ export async function startApp() {
     effects.className = "spell-detail-effects";
     effects.textContent = plans.length
       ? plans.map((plan) => (plan.kind === "healing" ? "Cura" : "Dano " + plan.type) + ": " +
-          plan.formula.replace(/\\bMOD\\b/gi, "mod. de conjuração")).join(" · ") +
+          plan.formula.replaceAll("MOD", "mod. de conjuração")).join(" · ") +
         (spell.level > 0 ? " · Lançada no " + slotLevel + "º círculo" : " · Truque")
       : "Sem fórmula automática de dano ou cura cadastrada; consulte a descrição para resolver o efeito.";
 
