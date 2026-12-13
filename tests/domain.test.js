@@ -463,7 +463,7 @@ test("Eladrin e Meio-elfo possuem dados das escolhas e características raciais"
   const seasonChoice = feyStep.choices.find((choice) => choice.id === "eladrinSeason");
   assert.equal(abilityChoice.availableFromLevel, 1);
   assert.deepEqual(abilityChoice.options.map((option) => option.id), ["intelligence", "wisdom", "charisma"]);
-  assert.equal(seasonChoice.availableFromLevel, 3);
+  assert.equal(seasonChoice.availableFromLevel, 1);
   assert.deepEqual(seasonChoice.options.map((option) => option.id), ["autumn", "winter", "spring", "summer"]);
   assert.equal(halfElf.skillChoices.count, 2);
   assert.equal(halfElf.skillChoices.options, "all");
@@ -608,9 +608,9 @@ test("Eladrin mostra Passo Feérico, atributo da CD e estação desde a criaçã
   );
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const start = app.indexOf("  function renderRacialFeatures() {");
-  const end = app.indexOf("\\n  function renderClassFeatureChoices", start);
+  const end = app.indexOf("\n  function renderClassFeatureChoices", start);
   const render = app.slice(start, end);
-  assert.match(render, /const resourceCharacter = \\{ level, abilityScores: getFinalAbilityScores\\(\\) \\};/);
+  assert.match(render, /const resourceCharacter = \{ level, abilityScores: getFinalAbilityScores\(\) \};/);
   assert.match(render, /getResourceMaximum\\(resource, level, resourceCharacter\\)/);
   assert.match(app, /incompleteRaceFeature\\.choice\\.label/);
 });
