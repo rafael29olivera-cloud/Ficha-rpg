@@ -240,7 +240,7 @@
       "damage": "1d8",
       "damageType": "cortante",
       "properties": [
-        "versatil"
+        "versátil"
       ],
       "versatileDamage": "1d10",
       "weaponFamily": "sword",
@@ -290,7 +290,7 @@
       "damage": "1d8",
       "damageType": "contundente",
       "properties": [
-        "versatil"
+        "versátil"
       ],
       "versatileDamage": "1d10",
       "weaponFamily": "bludgeon",
@@ -308,7 +308,7 @@
       "damage": "1d6",
       "damageType": "contundente",
       "properties": [
-        "versatil"
+        "versátil"
       ],
       "versatileDamage": "1d8",
       "weaponFamily": "staff",
@@ -327,7 +327,7 @@
       "damageType": "cortante",
       "properties": [
         "pesada",
-        "duas maos",
+        "duas mãos",
         "duas mãos"
       ],
       "weaponFamily": "axe",
@@ -380,8 +380,8 @@
       "damage": "1d6",
       "damageType": "perfurante",
       "properties": [
-        "municao",
-        "duas maos"
+        "munição",
+        "duas mãos"
       ],
       "weaponFamily": "bow",
       "handedness": "two-handed"
@@ -398,9 +398,9 @@
       "damage": "1d8",
       "damageType": "perfurante",
       "properties": [
-        "municao",
+        "munição",
         "pesada",
-        "duas maos"
+        "duas mãos"
       ],
       "weaponFamily": "bow",
       "handedness": "two-handed"
@@ -417,9 +417,9 @@
       "damage": "1d8",
       "damageType": "perfurante",
       "properties": [
-        "municao",
+        "munição",
         "recarga",
-        "duas maos"
+        "duas mãos"
       ],
       "weaponFamily": "crossbow",
       "handedness": "two-handed"
@@ -1420,7 +1420,7 @@
       "damageType": "perfurante",
       "properties": [
         "arremesso",
-        "versatil"
+        "versátil"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
@@ -1456,7 +1456,7 @@
       "damage": "1d8",
       "damageType": "contundente",
       "properties": [
-        "duas maos"
+        "duas mãos"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
@@ -1473,7 +1473,7 @@
       "damage": "1d4",
       "damageType": "contundente",
       "properties": [
-        "municao"
+        "munição"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
@@ -1490,7 +1490,7 @@
       "damage": "1d6",
       "damageType": "perfurante",
       "properties": [
-        "municao",
+        "munição",
         "leve",
         "recarga"
       ],
@@ -1527,7 +1527,7 @@
       "damage": "1d8",
       "damageType": "cortante",
       "properties": [
-        "versatil"
+        "versátil"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
@@ -1562,7 +1562,7 @@
       "properties": [
         "pesada",
         "alcance",
-        "duas maos",
+        "duas mãos",
         "duas mãos"
       ],
       "rarity": "mundane",
@@ -1581,7 +1581,7 @@
       "damageType": "cortante",
       "properties": [
         "pesada",
-        "duas maos",
+        "duas mãos",
         "duas mãos"
       ],
       "rarity": "mundane",
@@ -1601,7 +1601,7 @@
       "properties": [
         "pesada",
         "alcance",
-        "duas maos",
+        "duas mãos",
         "duas mãos"
       ],
       "rarity": "mundane",
@@ -1638,7 +1638,7 @@
       "damageType": "contundente",
       "properties": [
         "pesada",
-        "duas maos",
+        "duas mãos",
         "duas mãos"
       ],
       "rarity": "mundane",
@@ -1673,7 +1673,7 @@
       "properties": [
         "pesada",
         "alcance",
-        "duas maos",
+        "duas mãos",
         "duas mãos"
       ],
       "rarity": "mundane",
@@ -1692,7 +1692,7 @@
       "damageType": "perfurante",
       "properties": [
         "arremesso",
-        "versatil"
+        "versátil"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
@@ -1832,7 +1832,7 @@
       "damageType": "perfurante",
       "range": "7,5/30 m",
       "properties": [
-        "municao",
+        "munição",
         "recarga"
       ],
       "weaponFamily": "other",
@@ -1851,10 +1851,10 @@
       "damageType": "perfurante",
       "range": "30/120 m",
       "properties": [
-        "municao",
+        "munição",
         "pesada",
         "recarga",
-        "duas maos",
+        "duas mãos",
         "duas mãos"
       ],
       "weaponFamily": "crossbow",
