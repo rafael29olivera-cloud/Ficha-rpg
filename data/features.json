@@ -4413,7 +4413,13 @@
       "description": "Quando rolar na tabela de Surto de Magia Selvagem, role duas vezes e escolha qual dos dois efeitos acontece.",
       "source": "PHB 2014",
       "activationType": "passive",
-      "actionType": "Escolha entre dois resultados da tabela"
+      "actionType": "Escolha entre dois resultados da tabela",
+      "documentation": {
+        "type": "Passiva",
+        "trigger": "Sempre que rolar na tabela d100",
+        "uses": "Rola duas vezes e escolhe um dos resultados",
+        "recovery": "Não se aplica"
+      }
     },
     {
       "id": "wild-magic-level-18",
@@ -4425,7 +4431,13 @@
       "description": "Uma vez por turno, quando um dado de dano de uma magia mostra seu valor máximo, escolha um desses dados, role-o novamente e some o novo resultado ao dano.",
       "source": "PHB 2014",
       "activationType": "passive",
-      "actionType": "Uma vez por turno · gatilho ao obter valor máximo em dado de dano"
+      "actionType": "Uma vez por turno · gatilho ao obter valor máximo em dado de dano",
+      "documentation": {
+        "type": "Passiva",
+        "trigger": "Quando um dado de dano de magia mostra o valor máximo",
+        "uses": "Uma vez por turno",
+        "recovery": "Não se aplica"
+      }
     },
     {
       "id": "archfey-level-14",
@@ -10851,9 +10863,9 @@
       "recovery": "",
       "documentation": {
         "type": "Ativa",
-        "trigger": "Gatilho sem ação adicional",
-        "uses": "Consulte o texto da característica.",
-        "recovery": "Sem recuperação limitada própria"
+        "trigger": "Ao entrar em Fúria",
+        "uses": "Uma rolagem ao entrar em cada Fúria; a partir do nível 14, rola duas vezes e escolhe",
+        "recovery": "Não se aplica"
       },
       "description": "Ao entrar em Fúria, role 1d8 na tabela de Surto Selvagem. Se um efeito exigir resistência, a CD é 8 + bônus de proficiência + modificador de Constituição.",
       "wildMagicTable": [
@@ -10924,7 +10936,7 @@
       "documentation": {
         "type": "Ativa",
         "trigger": "Ação",
-        "uses": "Usos por descanso longo",
+        "uses": "Usos iguais ao bônus de proficiência",
         "recovery": "long-rest"
       },
       "resource": {
@@ -10947,14 +10959,14 @@
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "active",
       "actionType": "Ação · toque",
-      "activation": "Ação bônus",
+      "activation": "Ação · toque",
       "usage": "Usos iguais ao bônus de proficiência",
       "recovery": "long-rest",
       "documentation": {
         "type": "Ativa",
-        "trigger": "Ação bônus",
-        "uses": "Consulte o texto da característica.",
-        "recovery": "Sem recuperação limitada própria"
+        "trigger": "Ação · toque",
+        "uses": "Usos iguais ao bônus de proficiência",
+        "recovery": "long-rest"
       },
       "description": "Como ação, toque uma criatura (incluindo você) e escolha: por 10 minutos ela soma 1d3 a ataques e testes de atributo; ou role 1d3 para restaurar um espaço de magia gasto daquele círculo ou inferior. Uma criatura só recebe a restauração de espaço uma vez por descanso longo.",
       "resource": {
@@ -10983,9 +10995,9 @@
       "recovery": "",
       "documentation": {
         "type": "Ativa",
-        "trigger": "Reação",
-        "uses": "Consulte o texto da característica.",
-        "recovery": "Sem recuperação limitada própria"
+        "trigger": "Reação após sofrer dano ou falhar em resistência enquanto em Fúria",
+        "uses": "Usa sua reação",
+        "recovery": "Não se aplica"
       }
     },
     {
@@ -11004,8 +11016,8 @@
       "recovery": "",
       "documentation": {
         "type": "Passiva",
-        "trigger": "Benefício contínuo",
-        "uses": "Sempre ativa ou no gatilho descrito",
+        "trigger": "Sempre que rolar na tabela d8",
+        "uses": "Rola duas vezes; se os resultados forem iguais, pode escolher qualquer efeito",
         "recovery": "Não se aplica"
       }
     },
