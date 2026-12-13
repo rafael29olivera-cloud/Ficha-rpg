@@ -1,8 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
+import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula } from "../assets/js/domain/combat.js";
+import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
-import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans } from "../assets/js/domain/spells.js";
+import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel } from "../assets/js/domain/spells.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
   const cases = [[1, -5], [8, -1], [10, 0], [11, 0], [12, 1], [14, 2], [20, 5], [30, 10]];
@@ -685,4 +687,115 @@ test("recursos de classe e subclasse têm quantidade máxima e recuperação", a
   assert.equal(bardic.recoveryChangesAt.level, 5);
   const pactMagic = classes.entries.find((entry) => entry.id === "warlock").resourcePools.find((entry) => entry.id === "pact-magic-slots");
   assert.equal(pactMagic.recovery, "short-or-long-rest");
+});
+
+
+test("rolagens de d20 aplicam vantagem e desvantagem e comparam com a CD", () => {
+  for (const mode of ["normal", "advantage", "disadvantage"]) {
+    const result = rollD20Test({ modifier: 3, mode, dc: 15 });
+    assert.ok(result.rolls.length === (mode === "normal" ? 1 : 2));
+    assert.ok(result.natural >= 1 && result.natural <= 20);
+    assert.equal(result.total, result.natural + 3);
+    assert.equal(result.success, result.total >= 15);
+  }
+});
+
+test("ataque natural 1 erra, 20 é crítico e dano crítico dobra apenas os dados", () => {
+  const normal = parseDamageFormula("1d8 + MOD + 2", { modifier: 4 });
+  const critical = parseDamageFormula("1d8 + MOD + 2", { modifier: 4, critical: true });
+  assert.equal(normal.terms[0].count, 1);
+  assert.equal(critical.terms[0].count, 2);
+  assert.equal(critical.flatModifier, 6);
+  const damage = rollDamageFormula("1d8 + MOD + 2", { modifier: 4, critical: true });
+  assert.equal(damage.critical, true);
+  assert.equal(damage.rolls[0].rolls.length, 2);
+  assert.equal(damage.modifier, 6);
+  const attack = rollAttack({ attackBonus: 5, targetAC: 12, mode: "normal" });
+  assert.ok(attack.rolls.length === 1);
+  assert.ok(attack.total >= 6 && attack.total <= 25);
+  assert.equal(attack.hit, attack.natural === 1 ? false : attack.critical ? null : attack.total >= 12);
+});
+
+test("fórmula de dano aceita dano desarmado fixo, dados e modificador", () => {
+  const flat = rollDamageFormula("1 + MOD", { modifier: 3 });
+  assert.equal(flat.total, 4);
+  const mixed = rollDamageFormula("1d8 + 1d6 + MOD", { modifier: 2 });
+  assert.equal(mixed.rolls.length, 2);
+  assert.equal(mixed.total, mixed.diceTotal + 2);
+  assert.throws(() => parseDamageFormula("1d99 + MOD"), RangeError);
+});
+
+test("monta contadores de recursos com máximo por proficiência, atributo e nível", () => {
+  const character = {
+    level: 5, proficiencyBonus: 3,
+    abilityScores: { charisma: 16, wisdom: 14, intelligence: 18 }
+  };
+  assert.equal(resolveResourceMaximum({ maximum: "Bônus de proficiência" }, character), 3);
+  assert.equal(resolveResourceMaximum({ maximumByAbility: "charisma", minimum: 1 }, character), 3);
+  assert.equal(resolveResourceMaximum({ maximumByCharacterLevel: true }, character), 5);
+  const state = buildResourceState(character, [
+    { key: "rage", resource: { id: "rage", name: "Fúria", maximum: 3, recovery: "long-rest" } },
+    { key: "bard", resource: { id: "inspiration", name: "Inspiração", maximumByAbility: "charisma", minimum: 1, recovery: "short-or-long-rest" } }
+  ]);
+  assert.equal(state.rage.remaining, 3);
+  assert.equal(state.bard.maximum, 3);
+  assert.equal(spendResource({ ...character, resourceState: state }, "bard", 2).resourceState.bard.remaining, 1);
+});
+
+test("descanso curto recupera recursos curtos e espaços do Bruxo, mas preserva os de descanso longo", () => {
+  const character = {
+    currentHp: 12, maxHp: 20, level: 5,
+    hitDice: { total: 5, spent: 2, die: 10 },
+    spellSlots: { max: { 3: 2 }, spent: { 3: 2 }, recovery: "short" },
+    resourceState: {
+      ki: { key: "ki", maximum: 5, spent: 3, remaining: 2, recovery: "short-or-long-rest" },
+      portent: { key: "portent", maximum: 2, spent: 1, remaining: 1, recovery: "long-rest" }
+    }
+  };
+  const rested = completeShortRest(character);
+  assert.equal(rested.spellSlots.spent[3], 0);
+  assert.equal(rested.resourceState.ki.remaining, 5);
+  assert.equal(rested.resourceState.portent.remaining, 1);
+  assert.equal(rested.hitDice.spent, 2);
+  assert.equal(rested.currentHp, 12);
+});
+
+test("descanso longo recupera PV, metade dos dados de vida, espaços e recursos", () => {
+  const character = {
+    currentHp: 3, maxHp: 20, level: 6,
+    hitDice: { total: 6, spent: 4, die: 10 },
+    spellSlots: { max: { 1: 4, 2: 3 }, spent: { 1: 2, 2: 3 }, recovery: "long" },
+    resourceState: {
+      ki: { key: "ki", maximum: 6, spent: 4, remaining: 2, recovery: "short-or-long-rest" },
+      rage: { key: "rage", maximum: 4, spent: 2, remaining: 2, recovery: "long-rest" }
+    }
+  };
+  const rested = completeLongRest(character, 100000000);
+  assert.equal(rested.currentHp, 20);
+  assert.equal(rested.hitDice.spent, 1);
+  assert.equal(rested.spellSlots.spent[1], 0);
+  assert.equal(rested.spellSlots.spent[2], 0);
+  assert.equal(rested.resourceState.ki.remaining, 6);
+  assert.equal(rested.resourceState.rage.remaining, 4);
+  assert.throws(() => completeLongRest({ ...character, lastLongRestAt: new Date(99900000).toISOString() }, 100000000), /24 horas/);
+});
+
+test("aplicar dano e cura atualiza PV sem ultrapassar o máximo", () => {
+  const damaged = applyDamageToCharacter({ currentHp: 15, maxHp: 20 }, 7, "fogo");
+  assert.equal(damaged.currentHp, 8);
+  assert.equal(damaged.lastDamageType, "fogo");
+  const healed = applyHealingToCharacter(damaged, 30);
+  assert.equal(healed.currentHp, 20);
+});
+
+test("calcula espaços de magia no nível da classe e do Cavaleiro Arcano", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const wizard = classes.entries.find((entry) => entry.id === "wizard");
+  const warlock = classes.entries.find((entry) => entry.id === "warlock");
+  const fighter = classes.entries.find((entry) => entry.id === "fighter");
+  const knight = subclasses.entries.find((entry) => entry.id === "eldritch-knight");
+  assert.deepEqual(getSpellSlotsForCharacterLevel(wizard, null, 5), { 1: 4, 2: 3, 3: 2 });
+  assert.deepEqual(getSpellSlotsForCharacterLevel(warlock, null, 5), { 3: 2 });
+  assert.deepEqual(getSpellSlotsForCharacterLevel(fighter, knight, 7), { 1: 4, 2: 2 });
 });
