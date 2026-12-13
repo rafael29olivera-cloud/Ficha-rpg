@@ -3440,7 +3440,8 @@ export async function startApp() {
         useButton.addEventListener("click", () => useHealingPotion(entry));
         actions.append(useButton);
       }
-      const unitPrice = Number(entry.priceGp ?? item.priceGp ?? 0);
+      const storedPrice = Number(entry.priceGp || 0);
+      const unitPrice = storedPrice > 0 ? storedPrice : Number(item.priceGp || 0);
       const saleRate = Math.max(0, Math.min(100, Number(game.saleRate.value || 50))) / 100;
       if (unitPrice > 0) {
         const sellButton = document.createElement("button");
