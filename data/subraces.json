@@ -155,5 +155,5 @@
       ]
     }
   ],
-  "notes": "Sub-raças do SRD 5.1 e variantes de Aasimar da versão original de Volo. Cada entrada referencia a raça-base pelo campo raceId."
+  "notes": "As 12 sub-raças cadastradas possuem featureIds vinculados a características próprias. As versões antigas de Aasimar de Volo permanecem separadas das opções atualizadas de Monstros do Multiverso."
 }
