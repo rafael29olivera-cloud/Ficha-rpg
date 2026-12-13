@@ -3929,9 +3929,12 @@ export async function startApp() {
       title.textContent = entry.name + (entry.quantity > 1 ? " × " + entry.quantity : "");
       const meta = document.createElement("small");
       const parent = entry.containerId ? equipmentDraft.find((value) => value.instanceId === entry.containerId) : null;
+      const equipmentClass = getEquipmentClassProfile(getCurrentEditorClass(), getSelectedSubclass());
+      const proficiency = getEquipmentProficiencyStatus(item, equipmentClass);
       meta.textContent = [
         formatRarity(entry.rarity),
         formatItemWeight(entry.weight * entry.quantity),
+        proficiency.applies ? (proficiency.allowed ? "✓ Proficiente" : "⚠ " + proficiency.label) : "",
         entry.equipped ? "Equipado" : "",
         parent ? "Dentro de " + parent.name : ""
       ].filter(Boolean).join(" · ");
@@ -4301,9 +4304,12 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       title.textContent = entry.name + (entry.quantity > 1 ? " × " + entry.quantity : "");
       const parent = (character.inventory || []).find((value) => value.instanceId === entry.containerId);
       const meta = document.createElement("small");
+      const item = getEquipmentItem(entry.itemId) || entry;
+      const proficiency = getEquipmentProficiencyStatus(item, equipmentClass);
       meta.textContent = [
         formatRarity(entry.rarity),
         formatItemWeight(entry.weight * entry.quantity),
+        proficiency.applies ? (proficiency.allowed ? "✓ Proficiente" : "⚠ " + proficiency.label) : "",
         entry.equipped ? "Equipado" : "",
         parent ? "Dentro de " + parent.name : ""
       ].filter(Boolean).join(" · ");
@@ -4320,7 +4326,6 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       row.append(details);
       const actions = document.createElement("div");
       actions.className = "equipment-row-actions";
-      const item = getEquipmentItem(entry.itemId) || entry;
       const canEquip = ["armor", "shield", "weapon"].includes(item.category) ||
         (item.category === "magic-item" && Boolean(item.equipmentSlot));
       if (canEquip) {
