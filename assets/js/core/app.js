@@ -2868,6 +2868,13 @@ export async function startApp() {
       classStartingEquipmentList.append(note);
       return;
     }
+    if (equipmentStartMode.value === "gold") {
+      const note = document.createElement("p");
+      note.className = "empty-state";
+      note.textContent = "Modo de compra por ouro: o pacote inicial da classe não será adicionado. Escolha seus itens no catálogo abaixo.";
+      classStartingEquipmentList.append(note);
+      return;
+    }
     const source = document.createElement("p");
     source.className = "equipment-proficiency-note";
     source.textContent = entry.source + (characterClass.id === "artificer"
@@ -3834,6 +3841,22 @@ updateActiveCharacter((active) => ({
     }
 
     const previous = editingCharacterId ? findCharacter(editingCharacterId) : null;
+    const classEquipmentEntry = getSelectedClassEquipmentEntry();
+    const hasStartedClassEquipmentChoices = Object.values(classEquipmentSelections).some((selection) => Boolean(selection?.optionId));
+    const mustCompleteClassEquipment = equipmentStartMode.value === "standard" && classEquipmentEntry &&
+      (!previous || previous.classEquipmentGenerated || previous.classId !== characterClass?.id || hasStartedClassEquipmentChoices);
+    if (mustCompleteClassEquipment && !isClassEquipmentSelectionComplete(classEquipmentEntry)) {
+      const firstMissing = (classEquipmentEntry.groups || []).find((group) => {
+        const selection = classEquipmentSelections[group.id];
+        const option = group.options?.find((item) => item.id === selection?.optionId);
+        if (!option) return true;
+        return (option.choices || []).some((choice, index) => !selection.choiceItemIds?.[index]);
+      });
+      feedback.textContent = "Complete a escolha de equipamento inicial: " + (firstMissing?.label || "revise as opções da classe") + ".";
+      feedback.className = "feedback error";
+      classStartingEquipmentList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     const startingGold = Number(startingGoldInput.value || 0);
     if (!Number.isFinite(startingGold) || startingGold < 0 || startingGold > 999999) {
       feedback.textContent = "O ouro inicial precisa ser um valor válido entre 0 e 999999 PO.";
@@ -3919,7 +3942,7 @@ updateActiveCharacter((active) => ({
       equipmentMode: equipmentStartMode.value,
       backgroundEquipmentGenerated: equipmentStartMode.value === "standard",
       classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections)),
-      classEquipmentGenerated: equipmentStartMode.value === "standard" && isClassEquipmentSelectionComplete(getSelectedClassEquipmentEntry()),
+      classEquipmentGenerated: equipmentStartMode.value === "standard" && Boolean(classEquipmentEntry) && isClassEquipmentSelectionComplete(classEquipmentEntry),
       gold: startingGold,
       currency: { cp: previous?.currency?.cp || 0, sp: previous?.currency?.sp || 0, ep: previous?.currency?.ep || 0, gp: startingGold, pp: previous?.currency?.pp || 0 },
       size: race?.size || race?.sizeCategory || "Medium",
