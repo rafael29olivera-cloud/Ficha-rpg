@@ -749,15 +749,20 @@ test("descanso curto recupera recursos curtos e espaços do Bruxo, mas preserva 
     currentHp: 12, maxHp: 20, level: 5,
     hitDice: { total: 5, spent: 2, die: 10 },
     spellSlots: { max: { 3: 2 }, spent: { 3: 2 }, recovery: "short" },
+    recoveryActionsUsed: ["arcane-recovery"],
     resourceState: {
       ki: { key: "ki", maximum: 5, spent: 3, remaining: 2, recovery: "short-or-long-rest" },
-      portent: { key: "portent", maximum: 2, spent: 1, remaining: 1, recovery: "long-rest" }
+      portent: { key: "portent", maximum: 2, spent: 1, remaining: 1, recovery: "long-rest" },
+      sorcerous: { key: "sorcerous", maximum: 1, spent: 1, remaining: 0, recovery: "short-rest-once-per-long-rest" }
     }
   };
   const rested = completeShortRest(character);
   assert.equal(rested.spellSlots.spent[3], 0);
   assert.equal(rested.resourceState.ki.remaining, 5);
   assert.equal(rested.resourceState.portent.remaining, 1);
+  assert.equal(rested.resourceState.sorcerous.remaining, 0);
+  assert.deepEqual(rested.recoveryActionsUsed, ["arcane-recovery"]);
+  assert.ok(rested.lastShortRestAt);
   assert.equal(rested.hitDice.spent, 2);
   assert.equal(rested.currentHp, 12);
 });
@@ -765,11 +770,14 @@ test("descanso curto recupera recursos curtos e espaços do Bruxo, mas preserva 
 test("descanso longo recupera PV, metade dos dados de vida, espaços e recursos", () => {
   const character = {
     currentHp: 3, maxHp: 20, level: 6,
+    lastShortRestAt: "2026-01-02T10:00:00.000Z",
+    recoveryActionsUsed: ["arcane-recovery", "natural-recovery"],
     hitDice: { total: 6, spent: 4, die: 10 },
     spellSlots: { max: { 1: 4, 2: 3 }, spent: { 1: 2, 2: 3 }, recovery: "long" },
     resourceState: {
       ki: { key: "ki", maximum: 6, spent: 4, remaining: 2, recovery: "short-or-long-rest" },
-      rage: { key: "rage", maximum: 4, spent: 2, remaining: 2, recovery: "long-rest" }
+      rage: { key: "rage", maximum: 4, spent: 2, remaining: 2, recovery: "long-rest" },
+      sorcerous: { key: "sorcerous", maximum: 1, spent: 1, remaining: 0, recovery: "short-rest-once-per-long-rest" }
     }
   };
   const rested = completeLongRest(character, 100000000);
@@ -779,6 +787,9 @@ test("descanso longo recupera PV, metade dos dados de vida, espaços e recursos"
   assert.equal(rested.spellSlots.spent[2], 0);
   assert.equal(rested.resourceState.ki.remaining, 6);
   assert.equal(rested.resourceState.rage.remaining, 4);
+  assert.equal(rested.resourceState.sorcerous.remaining, 1);
+  assert.deepEqual(rested.recoveryActionsUsed, []);
+  assert.equal(rested.lastShortRestAt, null);
   assert.throws(() => completeLongRest({ ...character, lastLongRestAt: new Date(99900000).toISOString() }, 100000000), /24 horas/);
 });
 
