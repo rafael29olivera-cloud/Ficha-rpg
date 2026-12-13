@@ -1801,39 +1801,89 @@ export async function startApp() {
       game.spellCastResult.textContent = "Escolha um espaço de nível adequado.";
       return;
     }
+    if (spell.attackType && !game.spellTargetAC.value.trim()) {
+      game.spellCastResult.textContent = "Informe a CA do alvo para comparar a jogada de ataque mágico.";
+      game.spellCastResult.className = "result-line error";
+      return;
+    }
     try {
       const modifier = Number(game.spellSelect.dataset.spellcastingModifier || 0);
+      const saveDc = Number(game.spellSelect.dataset.saveDc || 0);
       let updated = character;
-      if (useRitual && !ritualInfo.allowed) throw new Error("Esta classe/subclasse não pode lançar esta magia como ritual.");
-      if (slotLevel > 0) updated = spendSpellSlot(character, slotLevel);
+      if (slotLevel > 0) updated = spendSpellSlot(updated, slotLevel);
       const lines = [
         spell.name + " lançada" + (useRitual ? " como ritual (+10 minutos, sem gastar espaço)." : slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")
       ];
-      if (spell.concentration) lines.push("A magia exige concentração.");
-      const attackBonus = Number(game.spellSelect.dataset.attackBonus || 0);
+      let critical = false;
+      let attackHit = true;
       if (spell.attackType) {
-        const attack = rollDice({ count: 1, sides: 20, modifier: attackBonus });
-        lines.push("Ataque mágico (" + (spell.attackType === "melee-spell" ? "corpo a corpo" : "à distância") + "): d20 " + attack.rolls[0] + " " + (attackBonus >= 0 ? "+" : "−") + " " + Math.abs(attackBonus) + " = " + attack.total + ".");
+        const targetAC = Number(game.spellTargetAC.value);
+        const attackBonus = Number(game.spellSelect.dataset.attackBonus || 0);
+        const attack = rollAttack({ attackBonus, targetAC, mode: getRollMode() });
+        critical = attack.critical;
+        attackHit = attack.hit === true;
+        lines.push("Ataque mágico: d20 [" + attack.rolls.join(", ") + "] " +
+          (attackBonus >= 0 ? "+" : "−") + " " + Math.abs(attackBonus) + " = " + attack.total +
+          " contra CA " + targetAC + ": " + (attackHit ? (critical ? "ACERTO CRÍTICO" : "ACERTO") : "ERRO") + ".");
+      }
+
+      let savePassed = false;
+      let manualSaveResolution = false;
+      if (spell.savingThrow) {
+        const saveLabels = { strength: "Força", dexterity: "Destreza", constitution: "Constituição", intelligence: "Inteligência", wisdom: "Sabedoria", charisma: "Carisma" };
+        savePassed = game.spellSaveOutcome.value === "success";
+        manualSaveResolution = spell.savingThrowSuccess === "other";
+        lines.push("Teste de resistência do alvo: " + (saveLabels[spell.savingThrow] || spell.savingThrow) +
+          " contra CD " + saveDc + ". Resultado informado: " + (savePassed ? "SUCESSO" : "FALHA") + ".");
+      }
+
+      if (spell.concentration) {
+        updated = {
+          ...updated,
+          concentration: {
+            spellId: spell.id,
+            spellName: spell.name,
+            duration: spell.concentrationDuration || spell.duration || "até terminar",
+            startedAt: new Date().toISOString()
+          }
+        };
+        lines.push("Você mantém concentração nesta magia; lançar outra magia de concentração substitui esta.");
+      } else if (spell.attackType && attackHit === false) {
+        lines.push("Nenhum dano rolado porque o ataque errou.");
       }
 
       const plans = getSpellEffectPlans(spell, slotLevel, character.level, modifier);
-      if (plans.length) {
-        for (const plan of plans) {
-          const rolled = plan.dice.map(term => rollDice({ count: term.count, sides: term.sides, modifier: term.modifier }));
-          const total = rolled.reduce((sum, result) => sum + result.total, 0);
-          const rolls = rolled.map(result => result.rolls.join(", ")).join(" | ");
-          const typeLabel = plan.kind === "healing" ? "Cura" : "Dano " + plan.type;
-          lines.push(typeLabel + ": " + plan.formula + " → [" + rolls + "] = " + total + ".");
+      if (!spell.attackType || attackHit) {
+        if (plans.length) {
+          for (const plan of plans) {
+            if (manualSaveResolution) {
+              lines.push("Dano/efeito de " + plan.type + " requer resolução manual para este tipo de resistência.");
+              continue;
+            }
+            let total = plan.flat !== null && plan.flat !== undefined ? Number(plan.flat) : 0;
+            const rolls = [];
+            if (plan.dice?.length) {
+              for (const term of plan.dice) {
+                const count = term.count * (critical && plan.kind === "damage" ? 2 : 1);
+                const rolled = rollDice({ count, sides: term.sides, modifier: term.modifier });
+                total += rolled.total;
+                rolls.push(count + "d" + term.sides + " [" + rolled.rolls.join(", ") + "]");
+              }
+            }
+            const typeLabel = plan.kind === "healing" ? "Cura" : "Dano " + plan.type;
+            if (savePassed && spell.savingThrowSuccess === "half") total = Math.floor(total / 2);
+            if (savePassed && spell.savingThrowSuccess === "none") total = 0;
+            if (savePassed && spell.savingThrowSuccess === "other") continue;
+            lines.push(typeLabel + ": " + plan.formula + (critical ? " (crítico; dados dobrados)" : "") +
+              " → " + (rolls.length ? rolls.join(" + ") : "valor fixo") + " = " + total +
+              (savePassed && spell.savingThrowSuccess === "half" ? " (metade pelo sucesso na resistência)" : "") + ".");
+          }
+        } else {
+          lines.push(spell.description || "Magia sem rolagem automática cadastrada.");
         }
-      } else {
-        lines.push(spell.description || "Magia sem rolagem automática cadastrada.");
       }
-
-      if (spell.savingThrow) {
-        const saveLabels = { strength: "Força", dexterity: "Destreza", constitution: "Constituição", intelligence: "Inteligência", wisdom: "Sabedoria", charisma: "Carisma" };
-        const success = spell.savingThrowSuccess === "half" ? " (metade do dano em sucesso)" :
-          spell.savingThrowSuccess === "none" ? " (nenhum efeito em sucesso)" : "";
-        lines.push("Teste de resistência do alvo: " + (saveLabels[spell.savingThrow] || spell.savingThrow) + " contra CD " + game.spellSelect.dataset.saveDc + success + ".");
+      if (spell.savingThrowSuccess === "other" && spell.savingThrow) {
+        lines.push("A condição de sucesso desta magia tem efeito especial; consulte a descrição e resolva manualmente.");
       }
       if (spell.areaOfEffect) lines.push("Área: " + spell.areaOfEffect.type + ", " + spell.areaOfEffect.sizeMeters + " m.");
       if (persistCharacter(updated)) {
@@ -1845,7 +1895,6 @@ export async function startApp() {
       game.spellCastResult.className = "result-line error";
     }
   }
-
 
   function renderCharacterSkillBonuses(character) {
     game.skillList.replaceChildren();
