@@ -1393,3 +1393,44 @@ test("catálogo registra poções de cura oficiais e valores de referência por 
   assert.equal(prices["bag-of-holding"], 300.5);
   assert.equal(prices["blackrazor"], 0, "artefatos continuam com preço definido pelo Mestre");
 });
+
+
+test("a seleção de magias acontece na edição e respeita o modo da classe", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const rules = JSON.parse(await readFile(new URL("../data/spellcasting-rules.json", import.meta.url), "utf8"));
+  assert.match(html, /id="editor-spell-selection-panel"/);
+  assert.match(html, /id="editor-spell-selection-list"/);
+  assert.match(app, /function renderEditorSpellSelection()/);
+  assert.match(app, /spellSelectionDraft.cantripIds/);
+  assert.match(app, /spellSelectionDraft.spellbookSpellIds/);
+  assert.match(app, /const spellSelection = {/);
+  assert.equal(rules.entries.find((rule) => rule.id === "wizard").mode, "spellbook");
+  assert.equal(rules.entries.find((rule) => rule.id === "cleric").mode, "prepared");
+  assert.equal(rules.entries.find((rule) => rule.id === "bard").mode, "known");
+});
+
+test("o grimório de jogo não duplica gerenciamento e mostra magias por círculo", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /Gerenciar magias|Adicionar ou preparar magias|game-spell-library-list/);
+  assert.match(html, /id="game-spellbook-list"/);
+  assert.match(html, /id="game-spell-casting-controls"/);
+  assert.match(app, /heading.textContent = spellLevel === 0 ? "✨ Truques" : "Círculo " + spellLevel/);
+  assert.match(app, /schoolEmoji/);
+  assert.match(app, /function renderSpellManagement(character)/);
+});
+
+test("poderes raciais ativos aparecem junto das habilidades mágicas e podem aplicar Cura pelas Mãos", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const aasimar = features.entries.find((feature) => feature.id === "aasimar-mpmm-traits");
+  assert.match(html, /id="game-magic-feature-list"/);
+  assert.ok(aasimar.resources.some((resource) => resource.id === "aasimar-healing-hands"));
+  assert.ok(aasimar.resources.some((resource) => resource.id === "aasimar-celestial-revelation"));
+  assert.match(app, /isActiveMagic/);
+  assert.match(app, /resource.id === "aasimar-healing-hands"/);
+  assert.match(app, /resource.id === "healing-hands-volo"/);
+  assert.match(app, /game.magicFeatureList/);
+});
