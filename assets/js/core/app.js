@@ -4546,13 +4546,15 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     if (!item) return [];
     const details = [];
     if (item.category === "weapon") {
-      if (item.damage) details.push("Dano: " + item.damage + " " + (item.damageType || ""));
+      details.push("Tipo: " + (item.attackType === "ranged" ? "à distância" : "corpo a corpo"));
+      if (item.damage) details.push("Dano base: " + item.damage + " " + (item.damageType || ""));
       if (item.handedness === "two-handed") details.push("Uso: duas mãos");
       else if (item.handedness === "versatile" || item.versatileDamage)
         details.push("Uso: 1 mão (" + item.damage + ") ou 2 mãos (" + (item.versatileDamage || "dano não cadastrado") + ")");
       else details.push("Uso: uma mão");
       if (item.properties?.length) details.push("Propriedades: " + item.properties.map(getEquipmentPropertyLabel).join(", "));
       if (item.range) details.push("Alcance: " + item.range);
+      details.push("Ao acertar, some o modificador do atributo usado no ataque (geralmente FOR em corpo a corpo e DES à distância; Acuidade permite escolher FOR ou DES).");
     }
     if (item.category === "armor") {
       details.push("Categoria: " + (({light:"leve",medium:"média",heavy:"pesada"})[item.armorCategory] || "armadura"));
