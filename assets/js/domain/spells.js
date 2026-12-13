@@ -94,22 +94,21 @@ export function parseDiceFormula(formula, spellcastingModifier = 0) {
 
 export function getSpellEffectPlans(spell, slotLevel, characterLevel, spellcastingModifier = 0) {
   const plans = [];
-  for (const effect of spell?.damageEffects || (spell?.damage ? [spell.damage] : [])) {
+  const makePlan = (effect, kind, type) => {
     const formula = getFormulaAtCastLevel(effect, slotLevel, characterLevel);
-    const modifier = effect.addsSpellcastingModifier ? spellcastingModifier : 0;
-    const dice = parseDiceFormula(formula, modifier);
-    if (dice.length || /^\d+$/.test(String(formula))) {
-      plans.push({ kind: "damage", type: effect.type || "mágico", formula, dice, flat: /^\d+$/.test(String(formula)) ? Number(formula) : null });
+    const hasExplicitModifier = /\bMOD\b/i.test(formula);
+    const dice = parseDiceFormula(formula, spellcastingModifier);
+    if (effect.addsSpellcastingModifier && !hasExplicitModifier && dice.length) {
+      dice[0].modifier += spellcastingModifier;
     }
+    const isFlat = /^\d+$/.test(String(formula));
+    const flat = isFlat ? Number(formula) + (effect.addsSpellcastingModifier ? spellcastingModifier : 0) : null;
+    if (dice.length || isFlat) plans.push({ kind, type, formula, dice, flat });
+  };
+  for (const effect of spell?.damageEffects || (spell?.damage ? [spell.damage] : [])) {
+    makePlan(effect, "damage", effect.type || "mágico");
   }
-  if (spell?.healing) {
-    const formula = getFormulaAtCastLevel(spell.healing, slotLevel, characterLevel);
-    const modifier = spell.healing.addsSpellcastingModifier ? spellcastingModifier : 0;
-    const dice = parseDiceFormula(formula, modifier);
-    if (dice.length || /^\d+$/.test(String(formula))) {
-      plans.push({ kind: "healing", type: "cura", formula, dice, flat: /^\d+$/.test(String(formula)) ? Number(formula) : null });
-    }
-  }
+  if (spell?.healing) makePlan(spell.healing, "healing", "cura");
   return plans;
 }
 
