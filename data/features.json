@@ -4653,14 +4653,41 @@
       "raceId": "tiefling",
       "description": "Você conhece o truque Taumaturgia. No 3º nível, pode conjurar Repreensão Infernal uma vez por descanso longo; no 5º nível, pode conjurar Escuridão uma vez por descanso longo. Carisma é seu atributo de conjuração para essas magias.",
       "source": "Player's Handbook 2014",
-      "resource": {
-        "id": "infernal-legacy-spells",
-        "name": "Magias do Legado Infernal",
-        "availableAt": 1,
-        "maximum": "Taumaturgia à vontade; Repreensão Infernal 1/descanso longo no nível 3; Escuridão 1/descanso longo no nível 5",
-        "recovery": "long-rest",
-        "spellcastingAbility": "charisma"
-      }
+      "spellcastingAbility": "charisma",
+      "spellIds": [
+        "thaumaturgy",
+        "hellish-rebuke",
+        "darkness"
+      ],
+      "spellGrantLevels": {
+        "thaumaturgy": 1,
+        "hellish-rebuke": 3,
+        "darkness": 5
+      },
+      "resources": [
+        {
+          "id": "infernal-legacy-hellish-rebuke",
+          "name": "Legado Infernal · Repreensão Infernal",
+          "spellId": "hellish-rebuke",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest",
+          "activation": "Conjuração gratuita, sem gastar espaço de magia",
+          "spellcastingAbility": "charisma",
+          "notes": "Uma vez por descanso longo a partir do 3º nível. Também pode ser conjurada gastando um espaço adequado."
+        },
+        {
+          "id": "infernal-legacy-darkness",
+          "name": "Legado Infernal · Escuridão",
+          "spellId": "darkness",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest",
+          "activation": "Conjuração gratuita, sem gastar espaço de magia",
+          "spellcastingAbility": "charisma",
+          "notes": "Uma vez por descanso longo a partir do 5º nível. Também pode ser conjurada gastando um espaço adequado."
+        }
+      ]
     },
     {
       "id": "dwarf-hill-toughness",
@@ -6291,7 +6318,12 @@
           "spellcastingAbility": "charisma",
           "notes": "A magia pode ser conjurada uma vez por descanso longo a partir do nível indicado."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "thaumaturgy": 1,
+        "ray-of-sickness": 3,
+        "crown-of-madness": 5
+      }
     },
     {
       "id": "tiefling-bloodline-dispater",
@@ -6329,7 +6361,12 @@
           "spellcastingAbility": "charisma",
           "notes": "A magia pode ser conjurada uma vez por descanso longo a partir do nível indicado."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "thaumaturgy": 1,
+        "disguise-self": 3,
+        "detect-thoughts": 5
+      }
     },
     {
       "id": "tiefling-bloodline-fierna",
@@ -6367,7 +6404,12 @@
           "spellcastingAbility": "charisma",
           "notes": "A magia pode ser conjurada uma vez por descanso longo a partir do nível indicado."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "friends": 1,
+        "charm-person": 3,
+        "suggestion": 5
+      }
     },
     {
       "id": "tiefling-bloodline-glasya",
@@ -6405,7 +6447,12 @@
           "spellcastingAbility": "charisma",
           "notes": "A magia pode ser conjurada uma vez por descanso longo a partir do nível indicado."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "minor-illusion": 1,
+        "disguise-self": 3,
+        "invisibility": 5
+      }
     },
     {
       "id": "tiefling-bloodline-levistus",
@@ -6443,7 +6490,12 @@
           "spellcastingAbility": "charisma",
           "notes": "A magia pode ser conjurada uma vez por descanso longo a partir do nível indicado."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "ray-of-frost": 1,
+        "armor-of-agathys": 3,
+        "darkness": 5
+      }
     },
     {
       "id": "tiefling-bloodline-mammon",
@@ -6481,7 +6533,12 @@
           "spellcastingAbility": "charisma",
           "notes": "A magia pode ser conjurada uma vez por descanso longo a partir do nível indicado."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "mage-hand": 1,
+        "floating-disk": 3,
+        "arcane-lock": 5
+      }
     },
     {
       "id": "tiefling-bloodline-mephistopheles",
@@ -6519,7 +6576,12 @@
           "spellcastingAbility": "charisma",
           "notes": "A magia pode ser conjurada uma vez por descanso longo a partir do nível indicado."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "mage-hand": 1,
+        "burning-hands": 3,
+        "flame-blade": 5
+      }
     },
     {
       "id": "tiefling-bloodline-zariel",
@@ -6557,7 +6619,12 @@
           "spellcastingAbility": "charisma",
           "notes": "A magia pode ser conjurada uma vez por descanso longo a partir do nível indicado."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "thaumaturgy": 1,
+        "searing-smite": 3,
+        "branding-smite": 5
+      }
     },
     {
       "id": "tiefling-mpmm-abyssal",
@@ -6615,7 +6682,13 @@
           "activation": "Conjuração gratuita da linhagem (sem gastar espaço de magia)",
           "notes": "Uma vez por descanso longo; pode também usar espaços de magia adequados."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "thaumaturgy": 1,
+        "poison-spray": 1,
+        "ray-of-sickness": 3,
+        "hold-person": 5
+      }
     },
     {
       "id": "tiefling-mpmm-chthonic",
@@ -6673,7 +6746,13 @@
           "activation": "Conjuração gratuita da linhagem (sem gastar espaço de magia)",
           "notes": "Uma vez por descanso longo; pode também usar espaços de magia adequados."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "thaumaturgy": 1,
+        "chill-touch": 1,
+        "false-life": 3,
+        "ray-of-enfeeblement": 5
+      }
     },
     {
       "id": "tiefling-mpmm-infernal",
@@ -6731,7 +6810,24 @@
           "activation": "Conjuração gratuita da linhagem (sem gastar espaço de magia)",
           "notes": "Uma vez por descanso longo; pode também usar espaços de magia adequados."
         }
-      ]
+      ],
+      "spellGrantLevels": {
+        "thaumaturgy": 1,
+        "fire-bolt": 1,
+        "hellish-rebuke": 3,
+        "darkness": 5
+      }
+    },
+    {
+      "id": "tiefling-darkvision",
+      "name": "Visão no Escuro",
+      "category": "race",
+      "raceId": "tiefling",
+      "description": "Você enxerga na penumbra como se fosse luz plena e na escuridão como se fosse penumbra, em um raio de 18 metros (60 pés). Na escuridão, enxerga apenas tons de cinza.",
+      "source": "Player's Handbook 2014",
+      "effects": {
+        "darkvision": 60
+      }
     }
   ],
   "entryFields": {
