@@ -1269,3 +1269,59 @@ input::placeholder { color: #9aa6ad; }
   .game-shop-item-card .game-shop-item-price { grid-column:1/-1; }
   .game-shop-item-card button { grid-column:2; grid-row:1; width:auto; min-width:76px; }
 }
+
+
+/* Sorcerer Metamagic and Wild Magic tools */
+.metamagic-choice-card,
+.wild-magic-controls {
+  display:grid;
+  gap:9px;
+}
+.metamagic-choice-slot,
+.wild-magic-roll-option {
+  display:grid;
+  gap:6px;
+  padding:9px 10px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface, #fff);
+}
+.metamagic-game-card input[type="number"] {
+  width:100%;
+  max-width:110px;
+  min-height:38px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:7px 9px;
+}
+.metamagic-game-card .button,
+.wild-magic-controls .button {
+  width:100%;
+  min-height:38px;
+}
+.wild-magic-controls {
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid var(--border-subtle, #e7ecef);
+}
+.wild-magic-result {
+  display:grid;
+  gap:8px;
+  padding:10px;
+  border:1px solid rgba(108,119,145,.22);
+  border-radius:10px;
+  background:rgba(108,119,145,.055);
+  font-size:.8rem;
+  line-height:1.45;
+}
+.wild-magic-result:empty { display:none; }
+.wild-magic-result > strong { color:var(--text); }
+.wild-magic-result p { margin:0; }
+.wild-magic-result select {
+  width:100%;
+  min-height:38px;
+}
+@media(max-width:520px) {
+  .metamagic-game-card .button,
+  .wild-magic-controls .button { min-height:42px; }
+}
