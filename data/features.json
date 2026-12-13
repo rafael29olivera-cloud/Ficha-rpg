@@ -13563,7 +13563,7 @@
         "maximum": 1,
         "recovery": "long-rest",
         "activation": "Ação · 1 uso",
-        "notes": "A conjuração gratuita de Compulsão é recuperada no descanso longo."
+        "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
       "recovery": "long-rest"
@@ -13646,7 +13646,7 @@
         "maximum": 1,
         "recovery": "long-rest",
         "activation": "Ação · 1 uso",
-        "notes": "A conjuração gratuita de Confusão é recuperada no descanso longo."
+        "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
       "recovery": "long-rest"
@@ -13815,7 +13815,7 @@
         "maximum": 1,
         "recovery": "long-rest",
         "activation": "Ação · 1 uso",
-        "notes": "A conjuração gratuita de Conjurar Elementais é recuperada no descanso longo."
+        "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
       "recovery": "long-rest"
@@ -13843,7 +13843,7 @@
         "maximum": 1,
         "recovery": "long-rest",
         "activation": "Ação · 1 uso",
-        "notes": "A conjuração gratuita de Lentidão é recuperada no descanso longo."
+        "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
       "recovery": "long-rest"
@@ -13942,7 +13942,7 @@
         "maximum": 1,
         "recovery": "long-rest",
         "activation": "Ação · 1 uso",
-        "notes": "A conjuração gratuita de Metamorfose é recuperada no descanso longo."
+        "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
       "recovery": "long-rest"
@@ -13970,7 +13970,7 @@
         "maximum": 1,
         "recovery": "long-rest",
         "activation": "Ação · 1 uso",
-        "notes": "A conjuração gratuita de Rogar Maldição é recuperada no descanso longo."
+        "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
       "recovery": "long-rest"
@@ -13998,7 +13998,7 @@
         "maximum": 1,
         "recovery": "long-rest",
         "activation": "Ação · 1 uso",
-        "notes": "A conjuração gratuita de Perdição é recuperada no descanso longo."
+        "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
       "recovery": "long-rest"
