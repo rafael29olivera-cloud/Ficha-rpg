@@ -163,6 +163,19 @@ export async function startApp() {
     diceResult: document.querySelector("#dice-roll-result")
   };
 
+  const gameTabButtons = [...document.querySelectorAll("[data-game-tab]")];
+  const gameTabPanels = [...document.querySelectorAll("[data-game-panel]")];
+
+  function setGameTab(tab) {
+    activeGameTab = tab;
+    for (const panel of gameTabPanels) panel.hidden = panel.dataset.gamePanel !== tab;
+    for (const button of gameTabButtons) {
+      const selected = button.dataset.gameTab === tab;
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-selected", String(selected));
+    }
+  }
+
   const requiredElements = [
     form, nameInput, levelInput, raceSelect, subraceField, subraceSelect, subraceHint,
     classSelect, backgroundSelect, classResourceSummary, racialFeaturePanel, racialFeatureList, skillChoiceList, skillChoiceSummary, expertiseChoiceList, subclassLanguageChoiceList, subclassToolChoiceList, skillBonusList, classFeatureChoiceList,
@@ -1629,7 +1642,10 @@ export async function startApp() {
     playModeButton.classList.toggle("is-active", isPlay);
     editModeButton.setAttribute("aria-pressed", String(!isPlay));
     playModeButton.setAttribute("aria-pressed", String(isPlay));
-    if (isPlay) renderGame();
+    if (isPlay) {
+      renderGame();
+      setGameTab(activeGameTab);
+    }
   }
 
   function refreshList() {
@@ -1672,6 +1688,7 @@ export async function startApp() {
   function beginPlay(id) {
     selectedCharacterId = id;
     game.select.value = id;
+    activeGameTab = "home";
     setMode("play");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -2352,6 +2369,40 @@ export async function startApp() {
     }
   }
 
+  function renderGameFeatureLibrary(character) {
+    game.featureList.replaceChildren();
+    const characterClass = getSelectedCharacterClass(character);
+    const subclass = getSelectedCharacterSubclass(character);
+    const level = Number(character.level || 1);
+    const features = [
+      ...getUnlockedFeatures(characterClass, level, catalogs.features),
+      ...getUnlockedSubclassFeatures(subclass, level, catalogs.features)
+    ].sort((a, b) => (a.level || 1) - (b.level || 1) || a.name.localeCompare(b.name, "pt-BR"));
+    if (!features.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = "Nenhuma habilidade de classe ou subclasse cadastrada para este nível.";
+      game.featureList.append(empty);
+      return;
+    }
+    for (const feature of features) {
+      const card = document.createElement("article");
+      card.className = "resource-rule-card feature-library-card";
+      const title = document.createElement("strong");
+      title.textContent = "Nível " + (feature.level || 1) + " · " + feature.name;
+      const description = document.createElement("p");
+      description.textContent = feature.description || "Característica cadastrada sem descrição detalhada.";
+      card.append(title, description);
+      if (feature.source) {
+        const source = document.createElement("small");
+        source.className = "resource-rule-note";
+        source.textContent = feature.source;
+        card.append(source);
+      }
+      game.featureList.append(card);
+    }
+  }
+
   function renderGameRacialFeatures(character) {
     game.racialFeatureList.replaceChildren();
     const race = catalogs.races.find(entry => entry.id === character.raceId);
@@ -2672,6 +2723,7 @@ export async function startApp() {
     renderCharacterSkillBonuses(character);
     renderAbilityTestControls(character);
     renderGameRacialFeatures(character);
+    renderGameFeatureLibrary(character);
     renderResourceTracker(character);
     renderAttackProfile(character);
     renderConcentration(character);
@@ -2698,6 +2750,7 @@ export async function startApp() {
     renderSpellSlots(character);
     renderSpellCasting(character);
     updateSpellSlotOptions();
+    setGameTab(activeGameTab);
   }
 
   editModeButton.addEventListener("click", () => setMode("edit"));
@@ -2744,6 +2797,17 @@ export async function startApp() {
   racialModeSelect.addEventListener("change", () => {
     renderRacialBonusControls();
     updateDerivedStats();
+  });
+  for (const button of gameTabButtons) {
+    button.addEventListener("click", () => setGameTab(button.dataset.gameTab));
+  }
+  game.quickDice.addEventListener("click", () => {
+    setGameTab("combat");
+    document.querySelector("#game-dice-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  game.spellLibrarySearch.addEventListener("input", () => {
+    const character = findCharacter(selectedCharacterId);
+    if (character) renderSpellManagement(character);
   });
   game.spellSelect.addEventListener("change", () => { renderSpellDetails(); updateSpellSlotOptions(); });
   game.spellRitual.addEventListener("change", updateSpellSlotOptions);
@@ -2989,6 +3053,12 @@ export async function startApp() {
       slotLevel,
       Math.min(Number(previous?.spellSlots?.spent?.[slotLevel] || 0), Number(maximum || 0))
     ]));
+    const sameCastingIdentity = previous &&
+      previous.classId === (characterClass?.id || "") &&
+      previous.subclassId === (selectedSubclass?.id || "");
+    const spellSelection = sameCastingIdentity
+      ? getCharacterSpellSelection(previous)
+      : { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
     const character = {
       ...(previous || {}),
       id: previous?.id || createId(),
@@ -3023,6 +3093,7 @@ export async function startApp() {
         spent: Math.min(previous?.hitDice?.spent || 0, level),
         die: classHitDie
       },
+      spellSelection,
       spellSlots: {
         max: spellSlotsMax,
         spent: spellSlotsSpent,
@@ -3031,7 +3102,7 @@ export async function startApp() {
       attackProfile: previous?.attackProfile || { name: "Ataque desarmado", ability: "strength", proficient: true, damageFormula: "1 + MOD", damageType: "contundente" },
       resourceState: {},
       createdAt: previous?.createdAt || new Date().toISOString(),
-      schemaVersion: 9
+      schemaVersion: 10
     };
     character.resourceState = buildResourceState(character, getCharacterResourceDefinitions(character), previous?.resourceState || {});
 
