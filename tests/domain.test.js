@@ -1781,14 +1781,15 @@ test("catálogo de equipamentos inclui armas, ferramentas e equipamento básico 
     "alchemists-supplies","carpenters-tools","cartographers-tools",
     "musical-instrument-dulcimer","musical-instrument-lyre","tent-two-person"
   ]) assert.ok(ids.has(id),"item ausente do catálogo: "+id);
-  assert.ok(catalog.entries.length >= 238);
+  assert.ok(catalog.entries.length >= 241);
   assert.ok(ids.has("mana-potion"));
   for (const id of [
     "blowgun-needles-50","sling-bullets-20","ball-bearings-1000","bedroll",
     "mess-kit","arcane-focus-crystal","arcane-focus-orb","arcane-focus-rod",
     "arcane-focus-staff","arcane-focus-wand","druidic-focus-mistletoe",
     "druidic-focus-totem","druidic-focus-wooden-staff","druidic-focus-yew-wand",
-    "holy-symbol-amulet","holy-symbol-emblem","holy-symbol-reliquary"
+    "holy-symbol-amulet","holy-symbol-emblem","holy-symbol-reliquary",
+    "abacus","paper-sheet","parchment-sheet"
   ]) assert.ok(ids.has(id),"equipamento oficial ausente: "+id);
 });
 
