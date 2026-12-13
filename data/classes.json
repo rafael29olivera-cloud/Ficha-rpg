@@ -3427,7 +3427,7 @@
                 {
                   "id": "pact-of-talisman",
                   "name": "Pacto do Talismã",
-                  "description": "Recebe um amuleto que ajuda seu portador em testes de habilidade nos quais não tenha proficiência. Opção adicional apresentada em O Caldeirão de Tudo de Tasha."
+                  "description": "Recebe um amuleto que ajuda seu portador em testes de habilidade nos quais não tenha proficiência. Opção opcional de O Caldeirão de Tudo de Tasha, sujeita à autorização do Mestre."
                 }
               ]
             }
