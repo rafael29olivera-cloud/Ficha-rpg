@@ -2087,8 +2087,7 @@ export async function startApp() {
       return;
     }
 
-    const rule = getCharacterSpellRule(catalogs.spellcastingRules, character);
-    const limits = getSpellSelectionLimits(rule, character);
+    const rule = spellRule;
     game.spellcastingStats.textContent =
       stats.abilityLabel + " " + stats.score + " (" + stats.modifierLabel + ") · CD " + stats.saveDc + " · Ataque mágico " + stats.attackBonusLabel;
     game.spellSelect.dataset.saveDc = String(stats.saveDc);
