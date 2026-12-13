@@ -3235,6 +3235,107 @@ export async function startApp() {
       game.featureList.append(empty);
       return;
     }
+    const appendWildMagicControls = (card, feature) => {
+      if (!Array.isArray(feature.wildMagicTable) || !feature.wildMagicTable.length) return;
+      const controls = document.createElement("div");
+      controls.className = "wild-magic-controls";
+      const resultPanel = document.createElement("div");
+      resultPanel.className = "wild-magic-result";
+      const sorcererWild = feature.id === "wild-magic-level-1";
+      const barbarianWild = feature.id === "wild-magic-barbarian-supp-01";
+      const unstableBacklash = feature.id === "wild-magic-barbarian-supp-04";
+      const sides = sorcererWild ? 100 : 8;
+      const controlled = level >= 14;
+      const appendButton = (label, handler) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button button-secondary wild-magic-button";
+        button.textContent = label;
+        button.addEventListener("click",handler);
+        controls.append(button);
+      };
+      const showEffect = (effect, roll, target) => {
+        const title = document.createElement("strong");
+        title.textContent = "Resultado " + roll + (target ? " · " + target : "") + ": " + (effect.name || "");
+        const description = document.createElement("p");
+        description.textContent = effect.description || "";
+        resultPanel.replaceChildren(title,description);
+      };
+      const handleTableRoll = () => {
+        try {
+          const rolled = rollWildMagicTable(feature.wildMagicTable,{
+            sides,controlled,
+            duplicateAllowsAny:barbarianWild && controlled
+          });
+          resultPanel.replaceChildren();
+          if (rolled.results.length === 1) {
+            showEffect(rolled.selected,rolled.rolls[0].roll,"Surto");
+            return;
+          }
+          const heading = document.createElement("strong");
+          heading.textContent = "Dois resultados rolados · escolha qual efeito acontece";
+          resultPanel.append(heading);
+          rolled.results.forEach((entry,index)=>{
+            const option = document.createElement("div");
+            option.className="wild-magic-roll-option";
+            const textLine=document.createElement("p");
+            textLine.textContent="Dado "+entry.roll+" · "+entry.effect.name+": "+entry.effect.description;
+            const choose=document.createElement("button");
+            choose.type="button";
+            choose.className="button button-secondary";
+            choose.textContent="Escolher resultado "+(index+1);
+            choose.addEventListener("click",()=>showEffect(entry.effect,entry.roll,"Escolhido"));
+            option.append(textLine,choose);
+            resultPanel.append(option);
+          });
+          if(rolled.mayChooseAny){
+            const note=document.createElement("p");
+            note.className="field-hint";
+            note.textContent="Como os dois dados foram iguais, Surto Controlado permite escolher qualquer efeito da tabela.";
+            const select=document.createElement("select");
+            select.setAttribute("aria-label","Escolher qualquer efeito da tabela");
+            for(const entry of feature.wildMagicTable){
+              const option=document.createElement("option");
+              option.value=entry.min;
+              option.textContent=entry.min+" · "+entry.name;
+              select.append(option);
+            }
+            const chooseAny=document.createElement("button");
+            chooseAny.type="button";
+            chooseAny.className="button button-secondary";
+            chooseAny.textContent="Escolher outro efeito da tabela";
+            chooseAny.addEventListener("click",()=>{
+              const effect=feature.wildMagicTable.find(entry=>Number(entry.min)===Number(select.value));
+              if(effect)showEffect(effect,effect.name,"Escolha livre");
+            });
+            resultPanel.append(note,select,chooseAny);
+          }
+        } catch(error) {
+          resultPanel.textContent=error.message;
+          resultPanel.classList.add("error");
+        }
+      };
+      if(sorcererWild){
+        appendButton("Rolar gatilho de Surto (d20)",()=>{
+          const result=rollWildMagicD20();
+          resultPanel.classList.remove("error");
+          resultPanel.replaceChildren();
+          const line=document.createElement("p");
+          line.textContent="d20: "+result.roll+" · "+(result.triggersSurge
+            ? "Resultado 1: o gatilho permite rolar na tabela de Surto de Magia Selvagem."
+            : "Sem surto nesta rolagem. O Mestre decide quando pedir o teste.");
+          resultPanel.append(line);
+        });
+        appendButton(controlled?"Rolar tabela d100 (Caos Controlado: 2 dados)":"Rolar tabela de Surto (d100)",handleTableRoll);
+      }
+      if(barbarianWild){
+        appendButton(controlled?"Entrou em Fúria · rolar 2d8 (Surto Controlado)":"Entrou em Fúria · rolar Surto (d8)",handleTableRoll);
+      }
+      if(unstableBacklash){
+        appendButton(controlled?"Reação Instável · rolar 2d8":"Reação Instável · rolar novo d8",handleTableRoll);
+      }
+      card.append(controls,resultPanel);
+    };
     for (const feature of features) {
       const card = document.createElement("article");
       card.className = "resource-rule-card feature-library-card";
@@ -3275,6 +3376,7 @@ export async function startApp() {
         source.textContent = feature.source;
         card.append(source);
       }
+      appendWildMagicControls(card,feature);
       game.featureList.append(card);
     }
     const classChoices = getAvailableClassChoices(characterClass, level)
