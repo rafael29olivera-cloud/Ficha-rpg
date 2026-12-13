@@ -717,6 +717,7 @@ export async function startApp() {
     racialFeatureList.replaceChildren();
     racialFeaturePanel.hidden = features.length === 0;
     const level = Number(levelInput.value);
+    const resourceCharacter = { level, abilityScores: getFinalAbilityScores() };
     for (const feature of features) {
       const card = document.createElement("article");
       card.className = "racial-feature-card";
@@ -2590,7 +2591,9 @@ export async function startApp() {
     const expectedClassSkills = characterClass?.skillChoices?.count || 0;
     const expectedRaceSkills = getSelectedRace()?.skillChoices?.count || 0;
     const incompleteRaceChoice = expectedRaceSkills > 0 && (skillSelections.raceSkills || []).length !== expectedRaceSkills;
-    const incompleteRaceFeature = getSelectedRaceFeatures().flatMap((feature) => feature.choices || []).find((choice) =>
+    const incompleteRaceFeature = getSelectedRaceFeatures().flatMap((feature) =>
+      (feature.choices || []).map((choice) => ({ feature, choice }))
+    ).find(({ choice }) =>
       (choice.availableFromLevel || 1) <= level && !raceFeatureChoices[choice.id]
     );
     const incompleteASI = asiChoices.find((choice) => {
@@ -2672,7 +2675,7 @@ export async function startApp() {
       return;
     }
     if (incompleteRaceFeature) {
-      feedback.textContent = "Complete a escolha da característica racial antes de salvar.";
+      feedback.textContent = `Escolha uma opção em "${incompleteRaceFeature.feature.name}" — ${incompleteRaceFeature.choice.label || "característica racial"} — antes de salvar.`;
       feedback.className = "feedback error";
       racialFeaturePanel.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
