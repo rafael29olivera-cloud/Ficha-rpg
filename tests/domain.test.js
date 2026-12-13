@@ -1286,3 +1286,20 @@ test("resumo compacto das magias mostra fórmulas e a forma de resolução", asy
   assert.match(getSpellQuickSummary(inflict), /3d10 de dano necrótico/);
   assert.ok(getSpellQuickSummary(healingWord).includes("1d4 + mod. de conjuração de cura"));
 });
+
+
+test("editor usa etapas sequenciais e o modo de jogo não duplica a aba de combate", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const steps = [...html.matchAll(/data-editor-step-panel="([^"]+)"/g)].map((match) => match[1]);
+
+  assert.deepEqual(steps, ["identity", "class", "attributes", "skills", "equipment", "review"]);
+  assert.match(html, /id="editor-previous-step"/);
+  assert.match(html, /id="editor-next-step"/);
+  assert.match(html, /id="editor-review-identity"/);
+  assert.equal((html.match(/data-game-panel="combat"/g) || []).length, 1);
+  assert.match(html, /id="game-dice-disclosure"/);
+  assert.match(html, /data-game-panel="abilities"[\s\S]*?id="game-ability-test-list"/);
+  assert.match(app, /function setEditorStep\(stepId/);
+  assert.match(app, /game\.diceDisclosure\.open = true/);
+});
