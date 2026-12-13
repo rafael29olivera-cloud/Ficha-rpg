@@ -10,7 +10,15 @@
         "insight",
         "religion"
       ],
-      "featureName": "Abrigo dos Fiéis"
+      "featureName": "Abrigo dos Fiéis",
+      "startingGold": 15,
+      "startingEquipment": [
+        "incense-5",
+        "prayer-book",
+        "vestments",
+        "common-clothes",
+        "belt-pouch"
+      ]
     },
     {
       "id": "charlatan",
@@ -20,7 +28,14 @@
         "deception",
         "sleight-of-hand"
       ],
-      "featureName": "Identidade Falsa"
+      "featureName": "Identidade Falsa",
+      "startingGold": 15,
+      "startingEquipment": [
+        "disguise-kit",
+        "gaming-set-cards",
+        "fine-clothes",
+        "belt-pouch"
+      ]
     },
     {
       "id": "criminal",
@@ -30,7 +45,13 @@
         "deception",
         "stealth"
       ],
-      "featureName": "Contato Criminal"
+      "featureName": "Contato Criminal",
+      "startingGold": 15,
+      "startingEquipment": [
+        "crowbar",
+        "common-clothes",
+        "belt-pouch"
+      ]
     },
     {
       "id": "entertainer",
@@ -40,7 +61,14 @@
         "acrobatics",
         "performance"
       ],
-      "featureName": "Pela Demanda Popular"
+      "featureName": "Pela Demanda Popular",
+      "startingGold": 15,
+      "startingEquipment": [
+        "musical-instrument-lute",
+        "admirer-favor",
+        "common-clothes",
+        "belt-pouch"
+      ]
     },
     {
       "id": "folk-hero",
@@ -50,7 +78,15 @@
         "animal-handling",
         "survival"
       ],
-      "featureName": "Hospitalidade Rústica"
+      "featureName": "Hospitalidade Rústica",
+      "startingGold": 10,
+      "startingEquipment": [
+        "artisan-tools",
+        "shovel",
+        "iron-pot",
+        "common-clothes",
+        "belt-pouch"
+      ]
     },
     {
       "id": "guild-artisan",
@@ -60,7 +96,14 @@
         "insight",
         "persuasion"
       ],
-      "featureName": "Membro da Guilda"
+      "featureName": "Membro da Guilda",
+      "startingGold": 15,
+      "startingEquipment": [
+        "artisan-tools",
+        "letter-introduction",
+        "travelers-clothes",
+        "belt-pouch"
+      ]
     },
     {
       "id": "hermit",
@@ -70,7 +113,14 @@
         "medicine",
         "religion"
       ],
-      "featureName": "Descoberta"
+      "featureName": "Descoberta",
+      "startingGold": 5,
+      "startingEquipment": [
+        "scroll-case",
+        "blanket",
+        "common-clothes",
+        "herbalism-kit"
+      ]
     },
     {
       "id": "noble",
@@ -80,7 +130,13 @@
         "history",
         "persuasion"
       ],
-      "featureName": "Posição de Privilégio"
+      "featureName": "Posição de Privilégio",
+      "startingGold": 25,
+      "startingEquipment": [
+        "fine-clothes",
+        "signet-ring",
+        "scroll-pedigree"
+      ]
     },
     {
       "id": "outlander",
@@ -90,7 +146,15 @@
         "athletics",
         "survival"
       ],
-      "featureName": "Errante"
+      "featureName": "Errante",
+      "startingGold": 10,
+      "startingEquipment": [
+        "staff",
+        "hunting-trap",
+        "hunting-trophy",
+        "travelers-clothes",
+        "belt-pouch"
+      ]
     },
     {
       "id": "sage",
@@ -100,7 +164,16 @@
         "arcana",
         "history"
       ],
-      "featureName": "Pesquisador"
+      "featureName": "Pesquisador",
+      "startingGold": 10,
+      "startingEquipment": [
+        "ink-bottle",
+        "quill",
+        "small-knife",
+        "book-lore",
+        "common-clothes",
+        "belt-pouch"
+      ]
     },
     {
       "id": "sailor",
@@ -110,7 +183,15 @@
         "athletics",
         "perception"
       ],
-      "featureName": "Passagem de Navio"
+      "featureName": "Passagem de Navio",
+      "startingGold": 10,
+      "startingEquipment": [
+        "club",
+        "silk-rope-50",
+        "lucky-charm",
+        "common-clothes",
+        "belt-pouch"
+      ]
     },
     {
       "id": "soldier",
@@ -120,7 +201,15 @@
         "athletics",
         "intimidation"
       ],
-      "featureName": "Patente Militar"
+      "featureName": "Patente Militar",
+      "startingGold": 10,
+      "startingEquipment": [
+        "soldiers-insignia",
+        "hunting-trophy",
+        "gaming-set-chess",
+        "common-clothes",
+        "belt-pouch"
+      ]
     },
     {
       "id": "urchin",
@@ -130,8 +219,16 @@
         "sleight-of-hand",
         "stealth"
       ],
-      "featureName": "Segredos da Cidade"
+      "featureName": "Segredos da Cidade",
+      "startingGold": 10,
+      "startingEquipment": [
+        "small-knife",
+        "city-map",
+        "pet-mouse",
+        "common-clothes",
+        "belt-pouch"
+      ]
     }
   ],
-  "notes": "Antecedentes básicos do Player's Handbook 2014. Cada antecedente concede duas perícias; ferramentas, idiomas, equipamento e características narrativas serão detalhados em etapas próprias."
+  "notes": "Antecedentes do Player's Handbook 2014. O pacote inicial e o ouro do antecedente são aplicados no modo de equipamento padrão. A opção de comprar equipamento com ouro substitui os pacotes iniciais."
 }
