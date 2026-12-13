@@ -342,7 +342,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "animal-friendship",
@@ -474,7 +479,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "animate-dead",
@@ -560,7 +570,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "antilife-shell",
@@ -603,7 +618,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "antimagic-field",
@@ -648,7 +668,12 @@
       "materialComponent": "A pinch of powdered iron or iron filings.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "antipathy-sympathy",
@@ -738,7 +763,12 @@
       "materialComponent": "A bit of bat fur.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "arcane-hand",
@@ -779,7 +809,12 @@
       "materialComponent": "An eggshell and a snakeskin glove.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "arcane-lock",
@@ -882,7 +917,12 @@
       "materialComponent": "A miniature platinum sword with a grip and pommel of copper and zinc, worth 250 gp.",
       "materialCostGp": 250,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "arcanists-magic-aura",
@@ -1100,7 +1140,12 @@
       "materialComponent": "A drop of blood.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "banishment",
@@ -1145,7 +1190,12 @@
       "materialComponent": "An item distasteful to the target.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "barkskin",
@@ -1190,7 +1240,12 @@
       "materialComponent": "A handful of oak bark.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "beacon-of-hope",
@@ -1234,7 +1289,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "bestow-curse",
@@ -1278,7 +1338,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "black-tentacles",
@@ -1340,7 +1405,12 @@
       "materialComponent": "A piece of tentacle from a giant octopus or a giant squid",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "blade-barrier",
@@ -1401,7 +1471,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "bless",
@@ -1446,7 +1521,12 @@
       "materialComponent": "A sprinkling of holy water.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "blight",
@@ -1650,7 +1730,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "branding-smite",
@@ -1721,7 +1806,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "burning-hands",
@@ -1878,7 +1968,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "calm-emotions",
@@ -1924,7 +2019,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "chain-lightning",
@@ -2214,7 +2314,12 @@
       "materialComponent": "A focus worth at least 100gp, either a jeweled horn for hearing or a glass eye for seeing.",
       "materialCostGp": 100,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "clone",
@@ -2327,7 +2432,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "color-spray",
@@ -2599,7 +2709,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "cone-of-cold",
@@ -2719,7 +2834,12 @@
       "materialComponent": "Three walnut shells.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "conjure-animals",
@@ -2762,7 +2882,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "conjure-celestial",
@@ -2802,7 +2927,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "conjure-elemental",
@@ -2849,7 +2979,12 @@
       "materialComponent": "Burning incense for air, soft clay for earth, sulfur and phosphorus for fire, or water and sand for water.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "conjure-fey",
@@ -2890,7 +3025,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "conjure-minor-elementals",
@@ -2931,7 +3071,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "conjure-woodland-beings",
@@ -2973,7 +3118,12 @@
       "materialComponent": "One holly berry per creature summoned.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "contact-other-plane",
@@ -3206,7 +3356,12 @@
       "materialComponent": "A drop of water and a pinch of dust.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "control-weather",
@@ -3251,7 +3406,12 @@
       "materialComponent": "Burning incense and bits of earth and wood mixed in water.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "counterspell",
@@ -3579,7 +3739,12 @@
       "materialComponent": "A bit of phosphorus or wychwood, or a glowworm.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "darkness",
@@ -3627,7 +3792,12 @@
       "materialComponent": "Bat fur and a drop of pitch or piece of coal.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "darkvision",
@@ -3833,7 +4003,12 @@
       "materialComponent": "A tiny ball of bat guano and sulfur.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "demiplane",
@@ -3919,7 +4094,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "detect-magic",
@@ -3976,7 +4156,12 @@
       "materialCostGp": null,
       "materialConsumed": false,
       "materialRequired": false,
-      "ritualAccessSubclasses": []
+      "ritualAccessSubclasses": [],
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "detect-poison-and-disease",
@@ -4029,7 +4214,12 @@
       "materialCostGp": null,
       "materialConsumed": false,
       "materialRequired": true,
-      "ritualAccessSubclasses": []
+      "ritualAccessSubclasses": [],
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "detect-thoughts",
@@ -4074,7 +4264,12 @@
       "materialComponent": "A copper coin.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "dimension-door",
@@ -4283,7 +4478,12 @@
       "materialComponent": "Holy water or powdered silver and iron.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "dispel-magic",
@@ -4438,7 +4638,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "divine-word",
@@ -4518,7 +4723,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "dominate-monster",
@@ -4561,7 +4771,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "dominate-person",
@@ -4603,7 +4818,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "dream",
@@ -4752,7 +4972,12 @@
       "materialComponent": "A pinch of dirt, a piece of rock, and a lump of clay.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "eldritch-blast",
@@ -4864,7 +5089,12 @@
       "materialComponent": "Fur or a feather from a beast.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "enlarge-reduce",
@@ -4908,7 +5138,12 @@
       "materialComponent": "A pinch iron powder.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "entangle",
@@ -4953,7 +5188,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "enthrall",
@@ -5084,7 +5324,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "eyebite",
@@ -5127,7 +5372,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "fabricate",
@@ -5211,7 +5461,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "faithful-hound",
@@ -5378,7 +5633,12 @@
       "materialComponent": "A white feather or the heart of a hen.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "feather-fall",
@@ -5657,7 +5917,12 @@
       "materialComponent": "A set of divinatory tools--such as bones, ivory sticks, cards, teeth, or carved runes--worth 100gp and an object from the location you wish to find.",
       "materialCostGp": 100,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "finger-of-death",
@@ -6054,7 +6319,12 @@
       "materialComponent": "Leaf of sumac.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "flame-strike",
@@ -6216,7 +6486,12 @@
       "materialComponent": "A bit of tallow, a pinch of brimstone, and a dusting of powdered iron.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "flesh-to-stone",
@@ -6258,7 +6533,12 @@
       "materialComponent": "A pinch of lime, water, and earth.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "floating-disk",
@@ -6349,7 +6629,12 @@
       "materialComponent": "A wing feather from any bird.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "fog-cloud",
@@ -6397,7 +6682,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "forbiddance",
@@ -6689,7 +6979,12 @@
       "materialComponent": "A bit of gauze and a wisp of smoke.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "gate",
@@ -6732,7 +7027,12 @@
       "materialComponent": "A diamond worth at least 5,000gp.",
       "materialCostGp": 5000,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "geas",
@@ -6863,7 +7163,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "glibness",
@@ -6948,7 +7253,12 @@
       "materialComponent": "A glass or crystal bead that shatters when the spell ends.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "glyph-of-warding",
@@ -7125,7 +7435,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "greater-restoration",
@@ -7316,7 +7631,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "guiding-bolt",
@@ -7440,7 +7760,12 @@
       "materialComponent": "A legume seed.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "hallow",
@@ -7638,7 +7963,12 @@
       "materialComponent": "A shaving of licorice root.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "heal",
@@ -7823,7 +8153,12 @@
       "materialComponent": "A piece of iron and a flame.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "hellish-rebuke",
@@ -7982,7 +8317,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "hideous-laughter",
@@ -8026,7 +8366,12 @@
       "materialComponent": "Tiny tarts and a feather that is waved in the air.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "hold-monster",
@@ -8070,7 +8415,12 @@
       "materialComponent": "A small piece of iron.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "hold-person",
@@ -8119,7 +8469,12 @@
       "materialComponent": "A small, straight piece of iron.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "holy-aura",
@@ -8163,7 +8518,12 @@
       "materialComponent": "A tiny reliquary worth at least 1,000gp containing a sacred relic, such as a scrap of cloth from a saint's robe or a piece of parchment from a religious text.",
       "materialCostGp": 1000,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "hunters-mark",
@@ -8202,7 +8562,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "hypnotic-pattern",
@@ -8247,7 +8612,12 @@
       "materialComponent": "A glowing stick of incense or a crystal vial filled with phosphorescent material.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "ice-storm",
@@ -8537,7 +8907,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "inflict-wounds",
@@ -8687,7 +9062,12 @@
       "materialComponent": "A few grains of sugar, some kernels of grain, and a smear of fat.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "instant-summons",
@@ -8778,7 +9158,12 @@
       "materialComponent": "An eyelash encased in gum arabic.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "irresistible-dance",
@@ -8818,7 +9203,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "jump",
@@ -9042,7 +9432,12 @@
       "materialComponent": "Either a small leather loop or a piece of golden wire bent into a cup shape with a long shank on one end.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "light",
@@ -9262,7 +9657,12 @@
       "materialComponent": "A bit of fur from a bloodhound.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "locate-object",
@@ -9310,7 +9710,12 @@
       "materialComponent": "A forked twig.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "longstrider",
@@ -9703,7 +10108,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "magnificent-mansion",
@@ -9794,7 +10204,12 @@
       "materialComponent": "A bit of fleece.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "mass-cure-wounds",
@@ -10036,7 +10451,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "meld-into-stone",
@@ -10461,7 +10881,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "misty-step",
@@ -10546,7 +10971,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "moonbeam",
@@ -10624,7 +11054,12 @@
       "materialComponent": "Several seeds of any moonseed plant and a piece of opalescent feldspar.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "move-earth",
@@ -10670,7 +11105,12 @@
       "materialComponent": "An iron blade and a small bag containing a mixture of soils--clay, loam, and sand.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "nondetection",
@@ -10760,7 +11200,12 @@
       "materialComponent": "Ashes from a burned leaf of mistletoe and a sprig of spruce.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "passwall",
@@ -10861,7 +11306,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "phantom-steed",
@@ -11191,7 +11641,12 @@
       "materialComponent": "A caterpillar cocoon.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "power-word-kill",
@@ -11677,7 +12132,12 @@
       "materialComponent": "A small replica of you made from materials worth at least 5 gp.",
       "materialCostGp": 5,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "protection-from-energy",
@@ -11724,7 +12184,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "protection-from-evil-and-good",
@@ -11771,7 +12236,12 @@
       "materialComponent": "Holy water or powdered silver and iron, which the spell consumes.",
       "materialCostGp": null,
       "materialConsumed": true,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "protection-from-poison",
@@ -11952,7 +12422,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "ray-of-frost",
@@ -12196,7 +12671,12 @@
       "materialComponent": "A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "resistance",
@@ -12240,7 +12720,12 @@
       "materialComponent": "A miniature cloak.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "resurrection",
@@ -12328,7 +12813,12 @@
       "materialComponent": "A lodestone and iron filings.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "revivify",
@@ -12635,7 +13125,12 @@
       "materialComponent": "A focus worth at least 1,000 gp, such as a crystal ball, a silver mirror, or a font filled with holy water.",
       "materialCostGp": 1000,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "secret-chest",
@@ -12891,7 +13386,12 @@
       "materialComponent": "A jade circlet worth at least 1,500 gp, which you must place on your head before you cast the spell.",
       "materialCostGp": 1500,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "shatter",
@@ -13059,7 +13559,12 @@
       "materialComponent": "A small parchment with a bit of holy text written on it.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "shillelagh",
@@ -13221,7 +13726,12 @@
       "materialCostGp": null,
       "materialConsumed": false,
       "materialRequired": false,
-      "ritualAccessSubclasses": []
+      "ritualAccessSubclasses": [],
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "silent-image",
@@ -13269,7 +13779,12 @@
       "materialComponent": "A bit of fleece.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "simulacrum",
@@ -13425,7 +13940,12 @@
       "materialComponent": "A pinch of dust and a few drops of water.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "slow",
@@ -13473,7 +13993,12 @@
       "materialComponent": "A drop of molasses.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "spare-the-dying",
@@ -13701,7 +14226,12 @@
       "materialComponent": "A drop of bitumen and a spider.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "spike-growth",
@@ -13749,7 +14279,12 @@
       "materialComponent": "Seven sharp thorns or seven small twigs, each sharpened to a point.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "spirit-guardians",
@@ -13792,7 +14327,12 @@
       "materialComponent": "A holy symbol.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "spiritual-weapon",
@@ -13917,7 +14457,12 @@
       "materialComponent": "A rotten egg or several skunk cabbage leaves.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "stone-shape",
@@ -14008,7 +14553,12 @@
       "materialComponent": "Diamond dust worth 100 gp, which the spell consumes.",
       "materialCostGp": 100,
       "materialConsumed": true,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "storm-of-vengeance",
@@ -14069,7 +14619,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "suggestion",
@@ -14114,7 +14669,12 @@
       "materialComponent": "A snake's tongue and either a bit of honeycomb or a drop of sweet oil.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "sunbeam",
@@ -14178,7 +14738,12 @@
       "materialComponent": "A magnifying glass.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "sunburst",
@@ -14332,7 +14897,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "telepathic-bond",
@@ -14808,7 +15378,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "true-polymorph",
@@ -14851,7 +15426,12 @@
       "materialComponent": "A drop of mercury, a dollop of gum arabic, and a wisp of smoke.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "true-resurrection",
@@ -14982,7 +15562,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "unseen-servant",
@@ -15104,7 +15689,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "vicious-mockery",
@@ -15233,7 +15823,12 @@
       "materialComponent": "A small piece of phosphorus.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "wall-of-force",
@@ -15274,7 +15869,12 @@
       "materialComponent": "A pinch of powder made by crushing a clear gemstone.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "wall-of-ice",
@@ -15342,7 +15942,12 @@
       "materialComponent": "A small piece of quartz.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "wall-of-stone",
@@ -15387,7 +15992,12 @@
       "materialComponent": "A small block of granite.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "wall-of-thorns",
@@ -15455,7 +16065,12 @@
       "materialComponent": "A handful of thorns.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "warding-bond",
@@ -15648,7 +16263,12 @@
       "materialComponent": "A bit of spiderweb.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "weird",
@@ -15691,7 +16311,12 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "wind-walk",
@@ -15797,7 +16422,12 @@
       "materialComponent": "A tiny fan and a feather of exotic origin.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano sofrido, o que for maior",
+        "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
+      }
     },
     {
       "id": "wish",
@@ -15928,6 +16558,53 @@
       "materialCostGp": null,
       "materialConsumed": false,
       "materialRequired": false
+    },
+    {
+      "id": "beast-sense",
+      "name": "Sentido Bestial",
+      "englishName": "Beast Sense",
+      "localized": true,
+      "level": 2,
+      "school": "Adivinhação",
+      "classes": [
+        "druid",
+        "ranger"
+      ],
+      "subclasses": [
+        "totem-warrior"
+      ],
+      "castingTime": "1 ação",
+      "range": "Toque",
+      "components": [
+        "S",
+        "M"
+      ],
+      "materialRequired": true,
+      "materialComponent": "um fio de pelo de uma fera",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "duration": "Até 1 hora",
+      "concentration": true,
+      "concentrationDuration": "Até 1 hora",
+      "concentrationCheck": {
+        "ability": "constitution",
+        "dc": "10 ou metade do dano recebido, o que for maior",
+        "endsWhen": "A concentração termina se falhar no teste ou se conjurar outra magia de concentração."
+      },
+      "ritual": true,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "druid"
+      ],
+      "ritualAccessSubclasses": [
+        "totem-warrior"
+      ],
+      "savingThrow": null,
+      "attackType": null,
+      "damageEffects": [],
+      "description": "Você toca uma fera voluntária e percebe o mundo pelos sentidos dela enquanto mantém concentração. Enquanto usa os sentidos da fera, fica cego e surdo em relação ao próprio entorno.",
+      "source": "Player's Handbook 2014 (magia adicional; não integra o SRD 5.1)"
     }
   ],
   "notes": [
