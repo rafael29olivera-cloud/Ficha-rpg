@@ -105,6 +105,7 @@ export async function startApp() {
     healingAmount: document.querySelector("#game-healing-amount"),
     applyHealing: document.querySelector("#game-apply-healing"),
     healingResult: document.querySelector("#game-healing-result"),
+    damageCritical: document.querySelector("#game-damage-critical"),
     damageTaken: document.querySelector("#game-damage-taken"),
     damageType: document.querySelector("#game-damage-type"),
     applyDamage: document.querySelector("#game-apply-damage"),
@@ -2069,7 +2070,7 @@ export async function startApp() {
       ? "Concentrando em " + active.spellName + " · duração: " + active.duration
       : "Nenhuma magia exige concentração no momento.";
     game.endConcentration.disabled = !active;
-    game.deathSave.disabled = Number(character.currentHp) !== 0 || Boolean(character.deathSaves?.dead);
+    game.deathSave.disabled = Number(character.currentHp) !== 0 || Boolean(character.deathSaves?.dead || character.deathSaves?.stable);
     if (character.deathSaves?.dead) {
       game.deathSaveStatus.textContent = "O personagem morreu.";
     } else if (character.deathSaves?.stable) {
@@ -2219,7 +2220,19 @@ export async function startApp() {
       updated.concentration = null;
       lines.push("A concentração terminou porque o personagem ficou inconsciente.");
     }
-    if (updated.currentHp === 0 && beforeHp > 0) updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: false };
+    if (updated.currentHp === 0 && beforeHp > 0) {
+      updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: false };
+    } else if (updated.currentHp === 0 && beforeHp === 0 && amount > 0) {
+      const previousFailures = Number(character.deathSaves?.failures || 0);
+      const failures = previousFailures + (game.damageCritical.checked ? 2 : 1);
+      updated.deathSaves = {
+        successes: Number(character.deathSaves?.successes || 0),
+        failures,
+        stable: false,
+        dead: failures >= 3
+      };
+      lines.push("Dano recebido a 0 PV: " + (game.damageCritical.checked ? "duas" : "uma") + " falha(s) adicional(is) no salvamento contra morte.");
+    }
     if (updated.currentHp === 0 && amount >= Number(character.maxHp || 0) + beforeHp) {
       updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: true };
       lines.push("Dano massivo: o personagem morreu instantaneamente.");
