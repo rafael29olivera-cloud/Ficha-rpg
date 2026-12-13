@@ -327,7 +327,8 @@
       "damageType": "cortante",
       "properties": [
         "pesada",
-        "duas maos"
+        "duas maos",
+        "duas mãos"
       ],
       "weaponFamily": "axe",
       "handedness": "two-handed"
@@ -1561,7 +1562,8 @@
       "properties": [
         "pesada",
         "alcance",
-        "duas maos"
+        "duas maos",
+        "duas mãos"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
@@ -1579,7 +1581,8 @@
       "damageType": "cortante",
       "properties": [
         "pesada",
-        "duas maos"
+        "duas maos",
+        "duas mãos"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
@@ -1598,7 +1601,8 @@
       "properties": [
         "pesada",
         "alcance",
-        "duas maos"
+        "duas maos",
+        "duas mãos"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
@@ -1634,7 +1638,8 @@
       "damageType": "contundente",
       "properties": [
         "pesada",
-        "duas maos"
+        "duas maos",
+        "duas mãos"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
@@ -1668,7 +1673,8 @@
       "properties": [
         "pesada",
         "alcance",
-        "duas maos"
+        "duas maos",
+        "duas mãos"
       ],
       "rarity": "mundane",
       "source": "D&D 5e 2014",
@@ -1847,7 +1853,8 @@
         "municao",
         "pesada",
         "recarga",
-        "duas maos"
+        "duas maos",
+        "duas mãos"
       ],
       "weaponFamily": "crossbow",
       "handedness": "two-handed"
