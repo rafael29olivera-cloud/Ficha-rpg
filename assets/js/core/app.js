@@ -13,6 +13,7 @@ import { rollDice } from "../domain/dice.js";
 import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection } from "../domain/spells.js";
+import { isArmorAllowedForClass, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory } from "../domain/equipment.js";
 
 function createId() {
   return globalThis.crypto?.randomUUID?.() || `character-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -73,6 +74,30 @@ export async function startApp() {
   const saveButton = document.querySelector("#save-character-button");
   const cancelEditButton = document.querySelector("#cancel-edit-button");
   const editorTitle = document.querySelector("#editor-title");
+  const equipmentStartMode = document.querySelector("#equipment-start-mode");
+  const startingGoldInput = document.querySelector("#character-starting-gold");
+  const rollStartingGoldButton = document.querySelector("#roll-starting-gold");
+  const startingGoldNote = document.querySelector("#starting-gold-note");
+  const classArmorProficiency = document.querySelector("#class-armor-proficiency");
+  const backgroundEquipmentSummary = document.querySelector("#background-equipment-summary");
+  const startingArmorSelect = document.querySelector("#starting-armor-select");
+  const startingShieldSelect = document.querySelector("#starting-shield-select");
+  const addStartingArmorButton = document.querySelector("#add-starting-armor");
+  const addStartingShieldButton = document.querySelector("#add-starting-shield");
+  const equipmentCategoryFilter = document.querySelector("#equipment-category-filter");
+  const equipmentRarityFilter = document.querySelector("#equipment-rarity-filter");
+  const equipmentSearch = document.querySelector("#equipment-search");
+  const equipmentItemSelect = document.querySelector("#equipment-item-select");
+  const equipmentItemQuantity = document.querySelector("#equipment-item-quantity");
+  const equipmentContainerSelect = document.querySelector("#equipment-container-select");
+  const addEquipmentButton = document.querySelector("#add-equipment-item");
+  const customEquipmentName = document.querySelector("#custom-equipment-name");
+  const customEquipmentRarity = document.querySelector("#custom-equipment-rarity");
+  const customEquipmentWeight = document.querySelector("#custom-equipment-weight");
+  const customEquipmentPrice = document.querySelector("#custom-equipment-price");
+  const addCustomEquipmentButton = document.querySelector("#add-custom-equipment");
+  const equipmentDraftSummary = document.querySelector("#equipment-draft-summary");
+  const equipmentDraftList = document.querySelector("#equipment-draft-list");
 
   const abilityInputs = Object.fromEntries(ABILITIES.map(({ id }) => [id, document.querySelector(`#ability-${id}`)]));
   const modifierOutputs = Object.fromEntries(ABILITIES.map(({ id }) => [id, document.querySelector(`#modifier-${id}`)]));
@@ -160,7 +185,15 @@ export async function startApp() {
     diceSides: document.querySelector("#dice-sides"),
     diceModifier: document.querySelector("#dice-modifier"),
     diceRoll: document.querySelector("#dice-roll-button"),
-    diceResult: document.querySelector("#dice-roll-result")
+    diceResult: document.querySelector("#dice-roll-result"),
+    acValue: document.querySelector("#game-ac-value"),
+    acFormula: document.querySelector("#game-ac-formula"),
+    acWarnings: document.querySelector("#game-ac-warnings"),
+    carriedWeight: document.querySelector("#game-carried-weight"),
+    carryCapacity: document.querySelector("#game-carry-capacity"),
+    carryStatus: document.querySelector("#game-carry-status"),
+    encumbranceToggle: document.querySelector("#game-encumbrance-toggle"),
+    inventoryList: document.querySelector("#game-inventory-list")
   };
 
   const gameTabButtons = [...document.querySelectorAll("[data-game-tab]")];
@@ -184,7 +217,12 @@ export async function startApp() {
     ...Object.values(pointCostOutputs),
     savedCount, proficiencyOutput, editModeButton, playModeButton, editorView, playView,
     saveButton, cancelEditButton, editorTitle, ...Object.values(abilityInputs),
-    ...Object.values(modifierOutputs), ...Object.values(game)
+    ...Object.values(modifierOutputs), ...Object.values(game),
+    equipmentStartMode, startingGoldInput, rollStartingGoldButton, startingGoldNote, classArmorProficiency,
+    backgroundEquipmentSummary, startingArmorSelect, startingShieldSelect, addStartingArmorButton, addStartingShieldButton,
+    equipmentCategoryFilter, equipmentRarityFilter, equipmentSearch, equipmentItemSelect, equipmentItemQuantity,
+    equipmentContainerSelect, addEquipmentButton, customEquipmentName, customEquipmentRarity, customEquipmentWeight,
+    customEquipmentPrice, addCustomEquipmentButton, equipmentDraftSummary, equipmentDraftList
   ];
   if (requiredElements.some((element) => !element)) {
     throw new Error("A estrutura HTML da ficha está incompleta.");
@@ -202,6 +240,8 @@ export async function startApp() {
   let subclassFeatureChoices = {};
   let skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
   let raceFeatureChoices = {};
+  let equipmentDraft = [];
+  let useVariantEncumbrance = false;
   let availableSpellsForCharacter = [];
   let spellCatalogForCharacter = [];
   let activeGameTab = "home";
