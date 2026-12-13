@@ -10,8 +10,9 @@ import {
   resolveRacialAbilityBonuses, applyRacialAbilityBonuses, validateFinalAbilityScores
 } from "../domain/point-buy.js";
 import { rollDice } from "../domain/dice.js";
-import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot } from "../domain/resources.js";
-import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans } from "../domain/spells.js";
+import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
+import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
+import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel } from "../domain/spells.js";
 
 function createId() {
   return globalThis.crypto?.randomUUID?.() || `character-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -88,6 +89,30 @@ export async function startApp() {
     name: document.querySelector("#game-character-name"),
     summary: document.querySelector("#game-character-summary"),
     skillList: document.querySelector("#game-skill-list"),
+    abilityTestList: document.querySelector("#game-ability-test-list"),
+    rollMode: document.querySelector("#game-roll-mode"),
+    testDC: document.querySelector("#game-test-dc"),
+    checkResult: document.querySelector("#game-check-result"),
+    attackName: document.querySelector("#game-attack-name"),
+    attackAbility: document.querySelector("#game-attack-ability"),
+    attackAC: document.querySelector("#game-attack-ac"),
+    attackDamage: document.querySelector("#game-attack-damage"),
+    attackDamageType: document.querySelector("#game-attack-damage-type"),
+    attackProficient: document.querySelector("#game-attack-proficient"),
+    attackRoll: document.querySelector("#game-attack-roll"),
+    damageRoll: document.querySelector("#game-damage-roll"),
+    attackResult: document.querySelector("#game-attack-result"),
+    damageTaken: document.querySelector("#game-damage-taken"),
+    damageType: document.querySelector("#game-damage-type"),
+    applyDamage: document.querySelector("#game-apply-damage"),
+    endConcentration: document.querySelector("#game-end-concentration"),
+    deathSave: document.querySelector("#game-death-save"),
+    concentrationStatus: document.querySelector("#game-concentration-status"),
+    damageResult: document.querySelector("#game-damage-result"),
+    deathSaveStatus: document.querySelector("#game-death-save-status"),
+    spellTargetControls: document.querySelector("#game-spell-target-controls"),
+    spellTargetAC: document.querySelector("#game-spell-target-ac"),
+    spellSaveOutcome: document.querySelector("#game-spell-save-outcome"),
     racialFeatureList: document.querySelector("#game-racial-feature-list"),
     resourceList: document.querySelector("#game-resource-list"),
     proficiencySummary: document.querySelector("#game-proficiency-summary"),
@@ -152,6 +177,7 @@ export async function startApp() {
   let raceFeatureChoices = {};
   let availableSpellsForCharacter = [];
   let selectedCharacterId = null;
+  let lastWeaponAttack = null;
 
   function findCharacter(id) {
     return characters.find((character) => character.id === id);
@@ -1026,6 +1052,233 @@ export async function startApp() {
       }
       container.append(card);
     }
+  }
+
+  function getSelectedCharacterClass(character) {
+    return catalogs.classes.find((entry) => entry.id === character?.classId) || null;
+  }
+
+  function getSelectedCharacterSubclass(character) {
+    return catalogs.subclasses.find((entry) => entry.id === character?.subclassId && entry.classId === character?.classId) || null;
+  }
+
+  function getCharacterResourceDefinitions(character) {
+    const characterClass = getSelectedCharacterClass(character);
+    const subclass = getSelectedCharacterSubclass(character);
+    const definitions = [];
+    const seen = new Set();
+    const add = (key, resource, owner, kind) => {
+      if (!resource?.id || seen.has(key)) return;
+      seen.add(key);
+      definitions.push({ key, resource, owner, kind, name: resource.name });
+    };
+    for (const resource of characterClass?.resourcePools || []) {
+      add("class:" + characterClass.id + ":" + resource.id, resource, characterClass.name, "class");
+    }
+    for (const resource of subclass?.resourcePools || []) {
+      add("subclass:" + subclass.id + ":" + resource.id, resource, subclass.name, "subclass");
+    }
+    const classFeatureIds = new Set(getUnlockedFeatures(characterClass, Number(character.level), catalogs.features).map((entry) => entry.id));
+    const subclassFeatureIds = new Set(getUnlockedSubclassFeatures(subclass, Number(character.level), catalogs.features).map((entry) => entry.id));
+    const race = catalogs.races.find((entry) => entry.id === character.raceId);
+    const subrace = catalogs.subraces.find((entry) => entry.id === character.subraceId);
+    const racialFeatureIds = new Set([...(race?.featureIds || []), ...(subrace?.featureIds || [])]);
+    for (const feature of catalogs.features) {
+      const isClass = classFeatureIds.has(feature.id);
+      const isSubclass = subclassFeatureIds.has(feature.id);
+      const isRacial = racialFeatureIds.has(feature.id);
+      if (!isClass && !isSubclass && !isRacial) continue;
+      const kind = isRacial ? "racial" : isSubclass ? "subclass" : "class";
+      const owner = kind === "racial" ? (feature.subraceId ? subrace?.name : race?.name) : kind === "subclass" ? subclass?.name : characterClass?.name;
+      const items = [...(feature.resources || []), ...(feature.resource ? [feature.resource] : [])];
+      for (const resource of items) {
+        const ownerKey = kind === "racial" ? "race:" + feature.id : kind + ":" + feature.id;
+        add(ownerKey + ":" + resource.id, resource, owner || feature.name, kind);
+      }
+    }
+    return definitions;
+  }
+
+  function getResourceStateForCharacter(character, definitions = getCharacterResourceDefinitions(character)) {
+    return {
+      ...buildResourceState(character, definitions, character.resourceState || {}),
+      ...(character.resourceState || {})
+    };
+  }
+
+  function resourceRecoveryText(resource) {
+    const recovery = resource?.recovery || "";
+    const shared = recovery.startsWith("shared:") ? recovery.slice("shared:".length) : "";
+    const labels = {
+      "short-rest": "Descanso curto",
+      "long-rest": "Descanso longo",
+      "short-or-long-rest": "Descanso curto ou longo",
+      "short-rest-once-per-long-rest": "Descanso curto (uma vez por descanso longo)",
+      "long-rest-or-spell-slot": "Descanso longo ou gasto de espaço",
+      "long-rest-or-repair": "Descanso longo ou reparo",
+      "long-rest-or-dm-trigger": "Descanso longo ou ativação pelo Mestre",
+      "spell-slots": "Consome espaços de magia",
+      "rage-use": "Depende de um uso de Fúria",
+      "none": "À vontade"
+    };
+    if (shared) return "Compartilha o recurso " + shared;
+    return labels[recovery] || recovery || "Recuperação não cadastrada";
+  }
+
+  function renderResourceTracker(character) {
+    game.resourceList.replaceChildren();
+    const definitions = getCharacterResourceDefinitions(character);
+    const state = getResourceStateForCharacter(character, definitions);
+    const level = Number(character.level);
+    const pools = definitions.filter(({ resource }) => (resource.availableAt || 1) <= level);
+    if (!pools.length) {
+      const note = document.createElement("p");
+      note.className = "field-hint";
+      note.textContent = "Nenhum recurso limitado cadastrado para esta classe, subclasse ou raça.";
+      game.resourceList.append(note);
+      return;
+    }
+    for (const definition of pools) {
+      const { key, resource } = definition;
+      const card = document.createElement("article");
+      card.className = "resource-rule-card";
+      const title = document.createElement("strong");
+      title.textContent = resource.name || definition.name || resource.id;
+      const details = document.createElement("p");
+      const maximum = resolveResourceMaximum(resource, character);
+      const current = state[key];
+      if (maximum === null) {
+        details.textContent = "À vontade · " + resourceRecoveryText(resource);
+      } else if (current) {
+        details.textContent = current.remaining + " / " + current.maximum + " disponíveis · " + current.spent + " gastos · " + resourceRecoveryText(resource);
+      } else if (resource.recovery?.startsWith("shared:")) {
+        details.textContent = resourceRecoveryText(resource) + " · " + (resource.cost || "");
+      } else if (resource.recovery === "rage-use" || resource.recovery === "spell-slots") {
+        details.textContent = (resource.maximum || "Recurso vinculado") + " · " + resourceRecoveryText(resource) + (resource.cost ? " · " + resource.cost : "");
+      } else {
+        details.textContent = (maximum || "Uso variável") + " · " + resourceRecoveryText(resource);
+      }
+      card.append(title, details);
+      const noteParts = [resource.activation, resource.duration, resource.saveDC ? "CD: " + resource.saveDC : "", resource.cost, resource.effect, resource.notes].filter(Boolean);
+      if (noteParts.length) {
+        const note = document.createElement("p");
+        note.className = "resource-rule-note";
+        note.textContent = noteParts.join(" · ");
+        card.append(note);
+      }
+      if (current && current.maximum > 0) {
+        const controls = document.createElement("div");
+        controls.className = "resource-spend-controls";
+        const amount = document.createElement("input");
+        amount.type = "number";
+        amount.min = "1";
+        amount.max = String(current.remaining);
+        amount.value = "1";
+        amount.setAttribute("aria-label", "Quantidade a gastar de " + current.name);
+        amount.disabled = current.remaining <= 0;
+        const spend = document.createElement("button");
+        spend.type = "button";
+        spend.className = "delete-button";
+        spend.textContent = "Gastar";
+        spend.disabled = current.remaining <= 0;
+        spend.addEventListener("click", () => {
+          try {
+            const count = Number(amount.value);
+            updateActiveCharacter((active) => {
+              const freshDefinitions = getCharacterResourceDefinitions(active);
+              const prepared = { ...active, resourceState: getResourceStateForCharacter(active, freshDefinitions) };
+              return spendResource(prepared, key, count, freshDefinitions);
+            }, current.name + ": " + count + " gasto(s).");
+          } catch (error) {
+            game.restResult.textContent = error.message || "Não foi possível gastar este recurso.";
+            game.restResult.className = "result-line error";
+          }
+        });
+        controls.append(amount, spend);
+        card.append(controls);
+      }
+      game.resourceList.append(card);
+    }
+  }
+
+  function getCheckDC() {
+    const value = game.testDC.value.trim();
+    if (!value) return null;
+    const dc = Number(value);
+    return Number.isInteger(dc) && dc >= 0 && dc <= 100 ? dc : NaN;
+  }
+
+  function getRollMode() {
+    return game.rollMode.value || "normal";
+  }
+
+  function formatTestResult(label, result) {
+    const dice = result.rolls.length > 1 ? "[" + result.rolls.join(", ") + "]" : String(result.natural);
+    const dc = result.dc === null ? "" : " · CD " + result.dc + ": " + (result.success ? "SUCESSO" : "FALHA");
+    return label + ": d20 " + dice + " " + (result.modifier >= 0 ? "+" : "−") + " " + Math.abs(result.modifier) + " = " + result.total + dc;
+  }
+
+  function renderAbilityTestControls(character) {
+    game.abilityTestList.replaceChildren();
+    const characterClass = getSelectedCharacterClass(character);
+    const proficientSaves = new Set(characterClass?.savingThrowProficiencies || []);
+    for (const ability of ABILITIES) {
+      const modifier = getAbilityModifier(Number(character.abilityScores?.[ability.id] ?? 10));
+      const trainedSave = proficientSaves.has(ability.id);
+      const card = document.createElement("article");
+      card.className = "ability-test-card";
+      const heading = document.createElement("strong");
+      heading.textContent = ability.label + " " + formatModifier(modifier);
+      const saveLabel = document.createElement("small");
+      saveLabel.textContent = trainedSave ? "Proficiência em resistência" : "Sem proficiência em resistência";
+      const actions = document.createElement("div");
+      actions.className = "ability-test-actions";
+      const testButton = document.createElement("button");
+      testButton.type = "button";
+      testButton.className = "delete-button";
+      testButton.textContent = "Teste";
+      testButton.addEventListener("click", () => runAbilityCheck(character, ability.id, "check"));
+      const saveButton = document.createElement("button");
+      saveButton.type = "button";
+      saveButton.className = "delete-button";
+      saveButton.textContent = "Resistência";
+      saveButton.addEventListener("click", () => runAbilityCheck(character, ability.id, "save"));
+      actions.append(testButton, saveButton);
+      if (ability.id === "dexterity") {
+        const initiative = document.createElement("button");
+        initiative.type = "button";
+        initiative.className = "delete-button";
+        initiative.textContent = "Iniciativa";
+        initiative.addEventListener("click", () => runAbilityCheck(character, ability.id, "initiative"));
+        actions.append(initiative);
+      }
+      card.append(heading, saveLabel, actions);
+      game.abilityTestList.append(card);
+    }
+  }
+
+  function runAbilityCheck(character, abilityId, kind, extra = {}) {
+    const ability = ABILITIES.find((entry) => entry.id === abilityId);
+    if (!ability) return null;
+    const characterClass = getSelectedCharacterClass(character);
+    const trainedSave = (characterClass?.savingThrowProficiencies || []).includes(abilityId);
+    const proficient = kind === "save" && trainedSave;
+    const modifier = getAbilityModifier(Number(character.abilityScores?.[abilityId] ?? 10)) +
+      (proficient ? Number(character.proficiencyBonus || getProficiencyBonus(character.level)) : 0) +
+      Number(extra.bonus || 0);
+    const dc = getCheckDC();
+    if (Number.isNaN(dc)) {
+      game.checkResult.textContent = "Informe uma CD inteira entre 0 e 100 ou deixe o campo vazio.";
+      game.checkResult.className = "result-line error";
+      return null;
+    }
+    const result = rollD20Test({ modifier, mode: getRollMode(), dc });
+    const label = kind === "save" ? "Resistência de " + ability.label :
+      kind === "initiative" ? "Iniciativa" : "Teste de " + ability.label;
+    game.checkResult.textContent = formatTestResult(label, result) + (proficient ? " (inclui proficiência)" : "");
+    game.checkResult.className = "result-line";
+    game.diceResult.textContent = game.checkResult.textContent;
+    return result;
   }
 
   function getSpellRitualAccess(spell, character) {
