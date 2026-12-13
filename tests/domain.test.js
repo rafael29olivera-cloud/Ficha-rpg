@@ -89,8 +89,11 @@ test("descanso longo recupera PV, metade dos dados gastos e espaços de magia", 
   );
 });
 
-test("descanso longo não pode ser concluído a 0 PV", () => {
-  assert.throws(() => completeLongRest({ level: 1, currentHp: 0, hitDice: { total: 1, spent: 0 } }), /pelo menos 1 ponto de vida/);
+test("descanso longo restaura PV mesmo quando o personagem começa a 0 PV, mas não ressuscita um morto", () => {
+  const rested = completeLongRest({ level: 1, currentHp: 0, maxHp: 8, hitDice: { total: 1, spent: 0, die: 8 }, deathSaves: { successes: 1, failures: 2 } }, Date.parse("2026-01-03T12:00:00Z"));
+  assert.equal(rested.currentHp, 8);
+  assert.deepEqual(rested.deathSaves, { successes: 0, failures: 0 });
+  assert.throws(() => completeLongRest({ level: 1, currentHp: 0, maxHp: 8, deathSaves: { dead: true } }, Date.parse("2026-01-04T12:00:00Z")), /morto/);
 });
 
 test("gastar espaço de magia reduz a disponibilidade do nível correspondente", () => {
