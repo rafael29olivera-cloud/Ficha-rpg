@@ -246,6 +246,7 @@ export async function startApp() {
     shopCategory: document.querySelector("#game-shop-category"),
     shopRarity: document.querySelector("#game-shop-rarity"),
     shopUsableOnly: document.querySelector("#game-shop-usable-only"),
+    shopResults: document.querySelector("#game-shop-results"),
     shopItemPreview: document.querySelector("#game-shop-item-preview"),
     shopItemSelect: document.querySelector("#game-shop-item-select"),
     shopQuantity: document.querySelector("#game-shop-quantity"),
@@ -4162,19 +4163,56 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       })
       .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
     game.shopItemSelect.replaceChildren();
+    game.shopResults.replaceChildren();
     const placeholder = document.createElement("option");
     placeholder.value = "";
     placeholder.textContent = items.length ? items.length + " item(ns) — selecione para consultar" : "Nenhum item encontrado";
     game.shopItemSelect.append(placeholder);
     for (const item of items) {
+      const status = getEquipmentProficiencyStatus(item, equipmentClass);
       const option = document.createElement("option");
       option.value = item.id;
-      const status = getEquipmentProficiencyStatus(item, equipmentClass);
       option.textContent = item.name + " · " +
         (Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "preço a definir pelo Mestre") +
         " · " + formatItemWeight(item.weight) +
         (status.applies ? (status.allowed ? " · ✓ proficiente" : " · ⚠ " + status.label) : "");
       game.shopItemSelect.append(option);
+
+      const card = document.createElement("article");
+      card.className = "game-shop-item-card" + (item.id === current ? " is-selected" : "");
+      card.setAttribute("role","option");
+      card.setAttribute("aria-selected",String(item.id === current));
+      const title = document.createElement("strong");
+      title.textContent = item.name;
+      const price = document.createElement("small");
+      price.className = "game-shop-item-price";
+      price.textContent = Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "Preço a combinar";
+      const meta = document.createElement("small");
+      meta.textContent = [
+        formatRarity(item.rarity),
+        formatItemWeight(item.weight),
+        status.applies ? status.label : "",
+        item.category === "armor" ? "CA " + item.acBase : "",
+        item.category === "weapon" && item.damage ? item.damage + " " + (item.damageType || "") : ""
+      ].filter(Boolean).join(" · ");
+      const select = document.createElement("button");
+      select.type = "button";
+      select.className = item.id === current ? "button button-secondary" : "button button-primary";
+      select.textContent = item.id === current ? "Selecionado" : "Selecionar";
+      select.setAttribute("aria-pressed",String(item.id === current));
+      select.addEventListener("click",() => {
+        game.shopItemSelect.value = item.id;
+        updateGameShopSummary(character);
+        renderGameShopPicker(character);
+      });
+      card.append(title,price,meta,select);
+      game.shopResults.append(card);
+    }
+    if (!items.length) {
+      const empty = document.createElement("p");
+      empty.className = "game-shop-empty";
+      empty.textContent = "Nenhum item corresponde aos filtros. Altere a categoria, raridade ou busca.";
+      game.shopResults.append(empty);
     }
     if (items.some((item) => item.id === current)) game.shopItemSelect.value = current;
     updateGameShopSummary(character);
