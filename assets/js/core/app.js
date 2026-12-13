@@ -89,11 +89,13 @@ export async function startApp() {
   const equipmentSearch = document.querySelector("#equipment-search");
   const equipmentItemSelect = document.querySelector("#equipment-item-select");
   const equipmentItemQuantity = document.querySelector("#equipment-item-quantity");
+  const equipmentItemPriceOverride = document.querySelector("#equipment-item-price-override");
   const equipmentContainerSelect = document.querySelector("#equipment-container-select");
   const addEquipmentButton = document.querySelector("#add-equipment-item");
   const customEquipmentName = document.querySelector("#custom-equipment-name");
   const customEquipmentRarity = document.querySelector("#custom-equipment-rarity");
   const customEquipmentWeight = document.querySelector("#custom-equipment-weight");
+  const customEquipmentVolume = document.querySelector("#custom-equipment-volume");
   const customEquipmentPrice = document.querySelector("#custom-equipment-price");
   const addCustomEquipmentButton = document.querySelector("#add-custom-equipment");
   const equipmentDraftSummary = document.querySelector("#equipment-draft-summary");
@@ -220,8 +222,8 @@ export async function startApp() {
     ...Object.values(modifierOutputs), ...Object.values(game),
     equipmentStartMode, startingGoldInput, rollStartingGoldButton, startingGoldNote, classArmorProficiency,
     backgroundEquipmentSummary, startingArmorSelect, startingShieldSelect, addStartingArmorButton, addStartingShieldButton,
-    equipmentCategoryFilter, equipmentRarityFilter, equipmentSearch, equipmentItemSelect, equipmentItemQuantity,
-    equipmentContainerSelect, addEquipmentButton, customEquipmentName, customEquipmentRarity, customEquipmentWeight,
+    equipmentCategoryFilter, equipmentRarityFilter, equipmentSearch, equipmentItemSelect, equipmentItemQuantity, equipmentItemPriceOverride,
+    equipmentContainerSelect, addEquipmentButton, customEquipmentName, customEquipmentRarity, customEquipmentWeight, customEquipmentVolume,
     customEquipmentPrice, addCustomEquipmentButton, equipmentDraftSummary, equipmentDraftList
   ];
   if (requiredElements.some((element) => !element)) {
@@ -2819,14 +2821,19 @@ export async function startApp() {
     }
   }
 
-  function addEquipmentToDraft(item, quantity = 1, containerId = null, source = "player") {
+  function addEquipmentToDraft(item, quantity = 1, containerId = null, source = "player", priceOverride = null) {
+    const itemPrice = priceOverride === null ? Number(item.priceGp || 0) : Number(priceOverride);
     if (equipmentStartMode.value === "gold" && source === "player") {
-      const cost = Number(item.priceGp || 0) * quantity;
+      if (item.magic && itemPrice <= 0) {
+        throw new Error("Este item mágico não tem preço de mercado cadastrado. Informe um preço em PO no campo de compra ou adicione-o como item personalizado.");
+      }
+      const cost = itemPrice * quantity;
       const balance = Math.max(0, Number(startingGoldInput.value || 0));
       if (cost > balance) throw new Error("O personagem não tem ouro suficiente para comprar este item.");
       startingGoldInput.value = String(Math.round((balance - cost) * 100) / 100);
     }
-    const next = addEquipmentToInventory({ inventory: equipmentDraft }, item, quantity, containerId);
+    const pricedItem = priceOverride === null ? item : { ...item, priceGp: itemPrice };
+    const next = addEquipmentToInventory({ inventory: equipmentDraft }, pricedItem, quantity, containerId);
     equipmentDraft = next.inventory.map((entry, index) =>
       index === next.inventory.length - 1 ? { ...entry, source } : entry
     );
@@ -3313,7 +3320,13 @@ updateActiveCharacter((active) => ({
       return;
     }
     try {
-      addEquipmentToDraft(item, Number(equipmentItemQuantity.value), equipmentContainerSelect.value || null);
+      const enteredPrice = equipmentItemPriceOverride.value.trim();
+      const priceOverride = enteredPrice === "" ? null : Number(enteredPrice);
+      if (priceOverride !== null && (!Number.isFinite(priceOverride) || priceOverride < 0)) {
+        throw new Error("Informe um preço válido em PO.");
+      }
+      addEquipmentToDraft(item, Number(equipmentItemQuantity.value), equipmentContainerSelect.value || null, "player", priceOverride);
+      equipmentItemPriceOverride.value = "";
       feedback.textContent = item.name + " adicionado ao inventário.";
       feedback.className = "feedback";
     } catch (error) {
@@ -3324,8 +3337,9 @@ updateActiveCharacter((active) => ({
   addCustomEquipmentButton.addEventListener("click", () => {
     const name = customEquipmentName.value.trim();
     const weight = Number(customEquipmentWeight.value);
+    const volumeFt3 = Number(customEquipmentVolume.value);
     const priceGp = Number(customEquipmentPrice.value);
-    if (!name || !Number.isFinite(weight) || weight < 0 || !Number.isFinite(priceGp) || priceGp < 0) {
+    if (!name || !Number.isFinite(weight) || weight < 0 || !Number.isFinite(volumeFt3) || volumeFt3 < 0 || !Number.isFinite(priceGp) || priceGp < 0) {
       feedback.textContent = "Informe nome, peso e valor válidos para o item personalizado.";
       feedback.className = "feedback error";
       return;
@@ -3335,6 +3349,7 @@ updateActiveCharacter((active) => ({
       name,
       category: "magic-item",
       weight,
+      volumeFt3,
       priceGp,
       rarity: customEquipmentRarity.value,
       magic: customEquipmentRarity.value !== "mundane",
