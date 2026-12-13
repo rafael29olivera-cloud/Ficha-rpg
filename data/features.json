@@ -4784,8 +4784,8 @@
     "prerequisites": "Condições necessárias para receber ou utilizar a característica."
   },
   "notes": [
-    "Resumos próprios de características de classe e subclasse, sem reproduzir texto integral de livros.",
-    "Progressão 1–20 cadastrada; opções internas complexas ainda pendentes.",
-    "Características raciais detalhadas inicialmente para Elfo, Meio-elfo e Eladrin; o restante do catálogo racial ainda será ampliado."
+    "Resumos próprios de características de classe, subclasse e raça, com recursos de uso/recarga estruturados quando aplicável.",
+    "Os resumos de progressão de nível alto foram revisados para remover frases genéricas; escolhas de subclasse já estão disponíveis para Totem, Caçador e outras características específicas.",
+    "A cobertura racial ainda é parcial: as raças básicas SRD e as 12 sub-raças do catálogo têm características vinculadas; opções MPMM/Volo restantes aguardam revisão individual e vínculo de seus traços."
   ]
 }
