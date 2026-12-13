@@ -16612,10 +16612,24 @@
     "Os dados de dano, cura, resistência, duração, componentes, classes e escalonamento foram normalizados para permitir filtros e lançamento.",
     "Magias concedidas por subclasses são marcadas no campo subclasses. Magias adicionais de Artífice e suplementos fora do SRD ficam para lotes posteriores.",
     "Nomes foram traduzidos para português quando há uma forma localizada cadastrada; onde não há tradução no catálogo, o nome original é mantido e marcado como não localizado.",
-    "O SRD 5.1 contém listas para Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago. A lista do Artífice e magias de suplementos (por exemplo, Xanathar e Tasha) será adicionada separadamente com a fonte identificada.",
     "Componentes materiais foram detalhados com descrição de referência, valor em PO quando indicado e indicação se o componente é consumido. A descrição material original pode permanecer em inglês quando não há tradução revisada.",
     "Tempo de conjuração, alcance e duração foram normalizados para português e unidades métricas no catálogo; componentes materiais permanecem com a nota de referência da fonte quando não há tradução revisada.",
-    "Sentido Bestial foi incluída como magia adicional do Player's Handbook 2014 porque é concedida como ritual pelo Buscador Espiritual do Guerreiro Totêmico; por isso, o catálogo contém 319 magias SRD 5.1 mais uma magia adicional."
+    "Sentido Bestial foi incluída como magia adicional do Player's Handbook 2014 porque é concedida como ritual pelo Buscador Espiritual do Guerreiro Totêmico; por isso, o catálogo contém 319 magias SRD 5.1 mais uma magia adicional.",
+    "Catálogo com 320 entradas: 319 magias SRD 5.1 e Sentido Bestial do Player's Handbook 2014, adicionada para suportar o ritual do Guerreiro Totêmico.",
+    "Ritual: 30 entradas; concentração: 127. As classes com Ritual Casting e a condição de magia conhecida, preparada ou no livro são descritas nos metadados da classe.",
+    "A ficha ainda não armazena individualmente magias conhecidas/preparadas nem o conteúdo do Livro de Magias do Mago; portanto, a elegibilidade ritual depende da classe/subclasse, não de uma lista pessoal confirmada."
   ],
-  "license": "SRD 5.1 — Creative Commons Attribution 4.0 International (CC-BY-4.0)"
+  "license": "As entradas SRD 5.1 estão sob CC-BY-4.0; entradas suplementares são identificadas por fonte e contêm apenas resumos próprios.",
+  "sources": [
+    {
+      "name": "SRD 5.1",
+      "count": 319,
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Player's Handbook 2014",
+      "count": 1,
+      "license": "Referência suplementar; resumo próprio de Sentido Bestial"
+    }
+  ]
 }
