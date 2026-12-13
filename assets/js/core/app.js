@@ -125,6 +125,9 @@ export async function startApp() {
     maxHp: document.querySelector("#game-max-hp"),
     hpInput: document.querySelector("#game-hp-input"),
     hpSave: document.querySelector("#game-hp-save"),
+    temporaryHp: document.querySelector("#game-temporary-hp"),
+    temporaryHpInput: document.querySelector("#game-temporary-hp-input"),
+    temporaryHpSave: document.querySelector("#game-temporary-hp-save"),
     hitDice: document.querySelector("#game-hit-dice"),
     hitDiceNote: document.querySelector("#game-hit-dice-note"),
     hitDiceCount: document.querySelector("#game-hit-dice-count"),
@@ -2311,6 +2314,9 @@ export async function startApp() {
     const lines = ["Recebeu " + amount + " de dano " + damageType + adjustmentLabel +
       (effectiveDamage !== amount ? "; dano aplicado: " + effectiveDamage : "") +
       ". PV: " + updated.currentHp + "/" + updated.maxHp + "."];
+    if (updated.damageAbsorbedByTemporaryHp > 0) {
+      lines.push(updated.damageAbsorbedByTemporaryHp + " de dano foram absorvidos pelos PV temporários; restam " + updated.temporaryHp + ".");
+    }
     if (character.concentration && effectiveDamage > 0 && updated.currentHp > 0) {
       const dc = Math.max(10, Math.floor(effectiveDamage / 2));
       const result = runAbilityCheck(character, "constitution", "save", { dc });
@@ -2425,6 +2431,8 @@ export async function startApp() {
     game.maxHp.textContent = Number.isInteger(character.maxHp) ? String(character.maxHp) : "PV máx. não definido";
     game.hpInput.value = Number.isInteger(character.currentHp) ? String(character.currentHp) : "";
     game.hpInput.max = Number.isInteger(character.maxHp) ? String(character.maxHp) : "9999";
+    game.temporaryHp.textContent = String(Math.max(0, Number(character.temporaryHp || 0)));
+    game.temporaryHpInput.value = String(Math.max(0, Number(character.temporaryHp || 0)));
 
     const hitDice = getHitDiceState(character);
     game.hitDice.textContent = `${hitDice.available} / ${hitDice.total}`;
@@ -2808,6 +2816,15 @@ export async function startApp() {
       return;
     }
     updateActiveCharacter((current) => ({ ...current, currentHp: value }), "Pontos de vida atualizados.");
+  });
+  game.temporaryHpSave.addEventListener("click", () => {
+    const value = Number(game.temporaryHpInput.value);
+    if (!Number.isInteger(value) || value < 0 || value > 9999) {
+      game.restResult.textContent = "Informe uma quantidade válida de PV temporários.";
+      game.restResult.className = "result-line error";
+      return;
+    }
+    updateActiveCharacter((current) => ({ ...current, temporaryHp: value }), "PV temporários atualizados. Eles não se acumulam com PV temporários anteriores.");
   });
 
   game.hitDiceRoll.addEventListener("click", () => {
