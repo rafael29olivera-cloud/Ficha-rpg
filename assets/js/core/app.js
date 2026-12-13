@@ -1972,20 +1972,41 @@ export async function startApp() {
         const copy = document.createElement("div");
         copy.append(title, subtitle);
         row.append(copy);
+        const actions = document.createElement("div");
+        actions.className = "spellbook-row-actions";
         const auto = autoPrepared.has(id);
         if (auto) {
           const badge = document.createElement("span");
           badge.className = "spellbook-status";
           badge.textContent = "Sempre preparada";
-          row.append(badge);
-        } else {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "delete-button";
-          button.textContent = limits.mode === "spellbook" && selection.preparedSpellIds.includes(id)
+          actions.append(badge);
+        }
+        const canCast = availableSpellsForCharacter.some((available) => available.id === id);
+        if (canCast) {
+          const castButton = document.createElement("button");
+          castButton.type = "button";
+          castButton.className = "delete-button";
+          castButton.textContent = "Conjurar";
+          castButton.addEventListener("click", () => {
+            game.spellSearch.value = "";
+            game.spellLevelFilter.value = "all";
+            game.spellSchoolFilter.value = "all";
+            renderSpellOptions();
+            game.spellSelect.value = id;
+            renderSpellDetails();
+            updateSpellSlotOptions();
+            document.querySelector("#game-spell-cast-panel")?.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+          actions.append(castButton);
+        }
+        if (!auto) {
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.className = "delete-button";
+          removeButton.textContent = limits.mode === "spellbook" && selection.preparedSpellIds.includes(id)
             ? "Despreparar"
             : "Remover";
-          button.addEventListener("click", () => {
+          removeButton.addEventListener("click", () => {
             const next = {
               cantripIds: selection.cantripIds.filter(value => value !== id),
               knownSpellIds: selection.knownSpellIds.filter(value => value !== id),
@@ -1994,8 +2015,9 @@ export async function startApp() {
             };
             persistSpellSelection(character, next);
           });
-          row.append(button);
+          actions.append(removeButton);
         }
+        row.append(actions);
         section.append(row);
       }
       game.spellbookList.append(section);
