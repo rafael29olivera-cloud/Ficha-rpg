@@ -643,8 +643,9 @@
                   <span>Mostrar apenas equipamentos que meu personagem sabe usar</span>
                 </label>
                 <div class="field">
-                  <label for="game-shop-item-select">Item disponível</label>
-                  <select id="game-shop-item-select"><option value="">Carregando catálogo...</option></select>
+                  <label>Itens encontrados</label>
+                  <div id="game-shop-results" class="game-shop-results" role="listbox" aria-label="Itens disponíveis na loja"></div>
+                  <select id="game-shop-item-select" hidden aria-hidden="true"><option value="">Carregando catálogo...</option></select>
                 </div>
                 <article id="game-shop-item-preview" class="equipment-item-preview">
                   Selecione um item para ver preço, peso, descrição e proficiência.
