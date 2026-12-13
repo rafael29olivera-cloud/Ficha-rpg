@@ -1556,7 +1556,11 @@ export async function startApp() {
     for (const resource of subclass?.resourcePools || []) {
       add("subclass:" + subclass.id + ":" + resource.id, resource, subclass.name, "subclass");
     }
-    const selectedInvocationIds = character.invocationIds || getKnownWarlockInvocationIds(character.advancementChoices || {});
+    const selectedInvocationIds = (character.invocationIds || getKnownWarlockInvocationIds(character.advancementChoices || {}))
+      .filter((id) => {
+        const invocation = catalogs.features.find((entry) => entry.id === id && entry.featureType === "warlock-invocation");
+        return invocation && Number(invocation.minWarlockLevel || invocation.level || 2) <= Number(character.level || 1);
+      });
     const classFeatureIds = new Set([
       ...getUnlockedFeatures(characterClass, Number(character.level), catalogs.features).map((entry) => entry.id),
       ...selectedInvocationIds
@@ -3125,7 +3129,9 @@ export async function startApp() {
     const level = Number(character.level || 1);
     const selectedInvocationIds = character.invocationIds || getKnownWarlockInvocationIds(character.advancementChoices || {});
     const selectedInvocations = catalogs.features.filter((entry) =>
-      entry.featureType === "warlock-invocation" && selectedInvocationIds.includes(entry.id)
+      entry.featureType === "warlock-invocation" &&
+      selectedInvocationIds.includes(entry.id) &&
+      Number(entry.minWarlockLevel || entry.level || 2) <= level
     );
     const features = [
       ...getUnlockedFeatures(characterClass, level, catalogs.features),
@@ -5021,7 +5027,10 @@ updateActiveCharacter((active) => ({
       raceFeatureChoices: { ...raceFeatureChoices },
       racialSpellIds: getSelectedRacialSpellIds(),
       racialSpellcastingAbility: getSelectedRacialSpellcastingAbility(),
-      invocationIds: getKnownWarlockInvocationIds(advancementChoices),
+      invocationIds: characterClass?.id === "warlock"
+        ? getWarlockInvocationMilestones(characterClass, level)
+          .flatMap((milestone) => advancementChoices[milestone.unlockedAtLevel]?.invocationIds || [])
+        : [],
       subclassFeatureChoices: { ...subclassFeatureChoices },
       backgroundId: background?.id || "",
       backgroundName: background?.name || "",
