@@ -681,6 +681,38 @@ export async function startApp() {
     ))];
   }
 
+  function getCharacterRacialFeatures(character) {
+    const race = catalogs.races.find((entry) => entry.id === character?.raceId);
+    const subrace = catalogs.subraces.find((entry) =>
+      entry.id === character?.subraceId && entry.raceId === race?.id
+    ) || (race?.id === "tiefling"
+      ? catalogs.subraces.find((entry) => entry.id === "tiefling-asmodeus")
+      : null);
+    const ids = new Set(getRacialFeatureIds(race, subrace));
+    return catalogs.features.filter((feature) => ids.has(feature.id));
+  }
+
+  function getCharacterRacialSpellIds(character) {
+    const level = Math.max(1, Number(character?.level || 1));
+    return [...new Set(getCharacterRacialFeatures(character).flatMap((feature) =>
+      (feature.spellIds || []).filter((spellId) => level >= Number(feature.spellGrantLevels?.[spellId] || 1))
+    ))];
+  }
+
+  function getCharacterRacialSpellcastingAbility(character) {
+    const feature = getCharacterRacialFeatures(character).find((entry) =>
+      entry.spellcastingAbility || entry.spellcastingAbilityChoiceId ||
+      [...(entry.resources || []), ...(entry.resource ? [entry.resource] : [])].some((resource) => resource.spellcastingAbility)
+    );
+    if (!feature) return "charisma";
+    if (feature.spellcastingAbilityChoiceId) {
+      return character?.raceFeatureChoices?.[feature.spellcastingAbilityChoiceId] || "charisma";
+    }
+    return feature.spellcastingAbility ||
+      [...(feature.resources || []), ...(feature.resource ? [feature.resource] : [])].find((resource) => resource.spellcastingAbility)?.spellcastingAbility ||
+      "charisma";
+  }
+
   function getSelectedRacialSpellcastingAbility() {
     const feature = getSelectedRaceFeatures().find((entry) =>
       entry.spellcastingAbility || entry.spellcastingAbilityChoiceId ||
@@ -704,7 +736,7 @@ export async function startApp() {
   }
 
   function getRacialSpellcastingStats(character) {
-    const ability = character.racialSpellcastingAbility || "charisma";
+    const ability = character.racialSpellcastingAbility || getCharacterRacialSpellcastingAbility(character);
     const score = Number(character.abilityScores?.[ability] || 10);
     const modifier = getAbilityModifier(score);
     const proficiency = Number(character.proficiencyBonus || getProficiencyBonus(character.level || 1));
@@ -1509,7 +1541,7 @@ export async function startApp() {
     const definitions = getCharacterResourceDefinitions(character);
     const state = getResourceStateForCharacter(character, definitions);
     const level = Number(character.level);
-    const pools = definitions.filter(({ resource }) => (resource.availableAt || 1) <= level);
+    const pools = definitions.filter(({ resource }) => (resource.availableAt || 1) <= level && !resource.spellId);
     if (!pools.length) {
       const note = document.createElement("p");
       note.className = "field-hint";
@@ -2475,7 +2507,7 @@ export async function startApp() {
     const subclass = catalogs.subclasses.find(entry => entry.id === character.subclassId);
     const rule = getCharacterSpellRule(catalogs.spellcastingRules, character);
     const limits = getSpellSelectionLimits(rule, character);
-    const racialSpellIds = new Set(character.racialSpellIds || []);
+    const racialSpellIds = new Set(getCharacterRacialSpellIds(character));
     const autoPrepared = new Set([...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds]);
     const preparedCount = selection.preparedSpellIds.filter(id => !autoPrepared.has(id)).length;
     const preparedSummary = limits.mode === "spellbook"
@@ -2540,7 +2572,7 @@ export async function startApp() {
           game.spellSelect.value = spell.id;
           game.spellRitual.checked = false;
           const activeCharacter = findCharacter(selectedCharacterId);
-          const isRacial = Boolean(activeCharacter?.racialSpellIds?.includes(spell.id));
+          const isRacial = Boolean(activeCharacter && getCharacterRacialSpellIds(activeCharacter).includes(spell.id));
           const activeStats = isRacial
             ? getRacialSpellcastingStats(activeCharacter)
             : getSpellcastingStats(activeCharacter,
@@ -2575,7 +2607,7 @@ export async function startApp() {
     const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
     const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId);
     const classStats = getSpellcastingStats(character, characterClass, subclass);
-    const racialSpellIds = new Set(character.racialSpellIds || []);
+    const racialSpellIds = new Set(getCharacterRacialSpellIds(character));
     const stats = classStats || (racialSpellIds.size ? getRacialSpellcastingStats(character) : null);
     spellCatalogForCharacter = stats ? getSpellsForCharacter(catalogs.spells, character, subclass) : [];
     const selection = getCharacterSpellSelection(character);
@@ -4353,7 +4385,7 @@ updateActiveCharacter((active) => ({
     game.spellRitual.checked = false;
     const activeCharacter = findCharacter(selectedCharacterId);
     const selectedSpell = catalogs.spells.find((entry) => entry.id === game.spellSelect.value);
-    const isRacial = Boolean(activeCharacter?.racialSpellIds?.includes(selectedSpell?.id));
+    const isRacial = Boolean(activeCharacter && getCharacterRacialSpellIds(activeCharacter).includes(selectedSpell?.id));
     const activeStats = activeCharacter && (isRacial
       ? getRacialSpellcastingStats(activeCharacter)
       : getSpellcastingStats(activeCharacter,
