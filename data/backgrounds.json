@@ -65,7 +65,7 @@
       "featureName": "Pela Demanda Popular",
       "startingGold": 15,
       "startingEquipment": [
-        "musical-instrument-lute",
+        "bagpipes",
         "admirer-favor",
         "common-clothes",
         "belt-pouch"
@@ -207,7 +207,7 @@
       "startingEquipment": [
         "soldiers-insignia",
         "hunting-trophy",
-        "gaming-set-dice",
+        "gaming-set-chess",
         "common-clothes",
         "belt-pouch"
       ]
