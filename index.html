@@ -112,6 +112,7 @@
               <p class="eyebrow">PROGRESSÃO DE CLASSE</p>
               <h3>Desbloqueios do personagem</h3>
               <p class="field-hint" id="progression-help">Escolha uma classe para consultar os recursos desbloqueados por nível.</p>
+              <div id="class-resource-summary" class="class-resource-summary"></div>
               <div id="asi-choice-list" class="asi-choice-list"></div>
               <div id="class-feature-choice-list" class="feature-choice-list"></div>
               <div id="progression-levels" class="progression-levels"></div>
@@ -252,6 +253,11 @@
           </div>
 
           <section class="resource-card rest-card">
+            <p class="eyebrow">RECURSOS E RECUPERAÇÃO</p>
+            <div id="game-resource-list" class="class-resource-summary"></div>
+          </section>
+
+          <section class="resource-card rest-card">
             <p class="eyebrow">PERÍCIAS DO PERSONAGEM</p>
             <p id="game-proficiency-summary" class="game-muted">Proficiências de armaduras, armas, ferramentas e resistências.</p>
             <div id="game-skill-list" class="skill-bonus-grid"></div>
@@ -289,6 +295,7 @@
               <select id="game-spell-select"><option value="">Selecione uma magia</option></select>
             </div>
             <div id="game-spell-detail" class="spell-detail-card">Selecione uma magia para consultar seu resumo e seus dados.</div>
+            <label class="ritual-toggle"><input id="game-spell-ritual" type="checkbox" disabled> <span>Lançar como ritual (10 minutos adicionais, sem gastar espaço de magia)</span></label>
             <div class="field">
               <label for="game-spell-slot-level">Espaço que será gasto</label>
               <select id="game-spell-slot-level" disabled><option value="">Selecione uma magia primeiro</option></select>
