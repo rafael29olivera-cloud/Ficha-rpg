@@ -1606,7 +1606,7 @@ export async function startApp() {
       appendSpellSlotRecoveryControls(card, resource, character);
       const spendKey = current ? key : sharedState ? sharedDefinition.key : null;
       const spendPool = current || sharedState;
-      if (spendKey && spendPool && spendPool.maximum > 0) {
+      if (spendKey && spendPool && spendPool.maximum > 0 && !resource.spellId) {
         const controls = document.createElement("div");
         controls.className = "resource-spend-controls";
         const amount = document.createElement("input");
