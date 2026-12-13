@@ -474,7 +474,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "containerCapacityLb": 30,
-      "containerCapacityCuFt": 1
+      "containerCapacityCuFt": 1,
+      "volumeFt3": 1
     },
     {
       "id": "bag-of-holding",
@@ -489,7 +490,8 @@
       "containerWeightMode": "fixed",
       "attunement": false,
       "magic": true,
-      "description": "A bolsa pesa 15 lb independentemente do conteúdo. Capacidade máxima de 500 lb e 64 pés cúbicos. Retirar um item exige uma ação."
+      "description": "A bolsa pesa 15 lb independentemente do conteúdo. Capacidade máxima de 500 lb e 64 pés cúbicos. Retirar um item exige uma ação.",
+      "volumeFt3": 0
     },
     {
       "id": "common-clothes",
@@ -527,7 +529,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "containerCapacityLb": 10,
-      "containerCapacityCuFt": 0.1
+      "containerCapacityCuFt": 0.1,
+      "volumeFt3": 0.1
     },
     {
       "id": "incense-5",
@@ -655,7 +658,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "containerCapacityLb": 3,
-      "containerCapacityCuFt": 0.1
+      "containerCapacityCuFt": 0.1,
+      "volumeFt3": 0.1
     },
     {
       "id": "blanket",
@@ -1014,7 +1018,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "containerCapacityLb": 100,
-      "containerCapacityCuFt": 12
+      "containerCapacityCuFt": 12,
+      "volumeFt3": 12
     },
     {
       "id": "lamp",
@@ -1079,7 +1084,8 @@
       "rarity": "mundane",
       "source": "D&D 5e 2014",
       "containerCapacityLb": 5,
-      "containerCapacityCuFt": 0.2
+      "containerCapacityCuFt": 0.2,
+      "volumeFt3": 0.2
     },
     {
       "id": "arcane-focus",
@@ -1178,7 +1184,8 @@
       "damage": "1d8+1",
       "damageType": "cortante",
       "description": "Arma mágica com bônus +1 nas jogadas de ataque e dano.",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "equipmentSlot": "main-hand"
     },
     {
       "id": "cloak-of-protection",
@@ -1191,7 +1198,8 @@
       "attunement": true,
       "acBonus": 1,
       "description": "Concede +1 à CA e aos testes de resistência enquanto vestida.",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "equipmentSlot": "cloak"
     },
     {
       "id": "plate-armor-plus-one",
@@ -1223,7 +1231,8 @@
       "attunement": true,
       "acBonus": 1,
       "description": "Concede +1 à CA e aos testes de resistência enquanto usado.",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "equipmentSlot": "ring"
     },
     {
       "id": "staff-of-power",
@@ -1235,7 +1244,8 @@
       "magic": true,
       "attunement": true,
       "description": "Cajado mágico com propriedades e cargas especiais; consulte a descrição completa do item na mesa.",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "equipmentSlot": "main-hand"
     },
     {
       "id": "vorpal-sword",
@@ -1250,7 +1260,8 @@
       "damage": "1d8",
       "damageType": "cortante",
       "description": "Arma lendária com propriedades especiais contra criaturas suscetíveis.",
-      "source": "D&D 5e 2014"
+      "source": "D&D 5e 2014",
+      "equipmentSlot": "main-hand"
     },
     {
       "id": "blackrazor",
@@ -1265,6 +1276,61 @@
       "damage": "1d8",
       "damageType": "cortante",
       "description": "Artefato senciente; suas propriedades completas dependem da campanha.",
+      "source": "D&D 5e 2014",
+      "equipmentSlot": "main-hand"
+    },
+    {
+      "id": "letter-from-colleague",
+      "name": "Carta de um colega falecido",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "parents-token",
+      "name": "Lembrança dos pais",
+      "category": "adventuring",
+      "weight": 0,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "bagpipes",
+      "name": "Gaita de fole",
+      "category": "instrument",
+      "weight": 6,
+      "priceGp": 30,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "pan-flute",
+      "name": "Flauta de pã",
+      "category": "instrument",
+      "weight": 2,
+      "priceGp": 12,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "shawm",
+      "name": "Charamela",
+      "category": "instrument",
+      "weight": 1,
+      "priceGp": 2,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014"
+    },
+    {
+      "id": "gaming-set-dice",
+      "name": "Conjunto de dados",
+      "category": "gaming",
+      "weight": 0,
+      "priceGp": 0.1,
+      "rarity": "mundane",
       "source": "D&D 5e 2014"
     }
   ]
