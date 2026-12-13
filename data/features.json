@@ -13448,6 +13448,967 @@
         "activation": "Reação",
         "notes": "Uma vez por descanso longo"
       }
+    },
+    {
+      "id": "warlock-invocation-agonizing-blast",
+      "name": "Rajada Agonizante",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "agonizing-blast",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "A cada acerto com Rajada Mística, acrescenta seu modificador de Carisma ao dano.",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "actionType": "Ao acertar com Rajada Mística",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      },
+      "requiresSpellIds": [
+        "eldritch-blast"
+      ]
+    },
+    {
+      "id": "warlock-invocation-armor-of-shadows",
+      "name": "Armadura de Sombras",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "armor-of-shadows",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Pode conjurar Armadura Arcana sobre si mesmo à vontade, sem gastar espaço de magia ou componentes materiais.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-ascendant-step",
+      "name": "Passo Ascendente",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "ascendant-step",
+      "level": 9,
+      "minWarlockLevel": 9,
+      "description": "Pode conjurar Levitação sobre si mesmo à vontade, sem gastar espaço de magia ou componentes materiais.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 9
+      }
+    },
+    {
+      "id": "warlock-invocation-beast-speech",
+      "name": "Voz da Fera",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "beast-speech",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Pode conjurar Falar com Animais à vontade, sem gastar espaço de magia.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-beguiling-influence",
+      "name": "Influência Sedutora",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "beguiling-influence",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Recebe proficiência em Enganação e Persuasão.",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "actionType": "Benefício contínuo",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-bewitching-whispers",
+      "name": "Sussurros Enfeitiçadores",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "bewitching-whispers",
+      "level": 7,
+      "minWarlockLevel": 7,
+      "description": "Pode conjurar Compulsão uma vez sem gastar espaço de magia; recupera o uso após descanso longo.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · 1 uso",
+      "prerequisites": {
+        "minWarlockLevel": 7
+      },
+      "requiresSpellIds": [
+        "compulsion"
+      ]
+    },
+    {
+      "id": "warlock-invocation-book-of-ancient-secrets",
+      "name": "Livro dos Segredos Antigos",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "book-of-ancient-secrets",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Seu Livro das Sombras permite registrar e conjurar rituais de várias listas, desde que cumpra as regras de nível e transcrição.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Transcrição e conjuração ritual",
+      "prerequisites": {
+        "minWarlockLevel": 2,
+        "pactBoon": "pact-of-tome"
+      },
+      "requiresPact": "pact-of-tome"
+    },
+    {
+      "id": "warlock-invocation-chains-of-carceri",
+      "name": "Correntes de Cárceri",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "chains-of-carceri",
+      "level": 15,
+      "minWarlockLevel": 15,
+      "description": "Pode conjurar Imobilizar Monstro à vontade contra celestiais, ínferos e elementais, respeitando as restrições de alvo e duração.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 15,
+        "pactBoon": "pact-of-chain"
+      },
+      "requiresPact": "pact-of-chain"
+    },
+    {
+      "id": "warlock-invocation-devils-sight",
+      "name": "Visão do Diabo",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "devils-sight",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Enxerga normalmente na escuridão, inclusive mágica, a até 36 metros.",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "actionType": "Benefício contínuo",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-dreadful-word",
+      "name": "Palavra Terrível",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "dreadful-word",
+      "level": 7,
+      "minWarlockLevel": 7,
+      "description": "Pode conjurar Confusão uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · 1 uso",
+      "prerequisites": {
+        "minWarlockLevel": 7
+      }
+    },
+    {
+      "id": "warlock-invocation-eldritch-sight",
+      "name": "Visão Mística",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "eldritch-sight",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Pode conjurar Detectar Magia à vontade, sem gastar espaço de magia.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-eldritch-spear",
+      "name": "Lança Mística",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "eldritch-spear",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Aumenta o alcance de Rajada Mística para 90 metros.",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "actionType": "Benefício contínuo",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      },
+      "requiresSpellIds": [
+        "eldritch-blast"
+      ]
+    },
+    {
+      "id": "warlock-invocation-eyes-of-the-rune-keeper",
+      "name": "Olhos do Guardião das Runas",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "eyes-of-the-rune-keeper",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Consegue ler qualquer escrita.",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "actionType": "Benefício contínuo",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-fiendish-vigor",
+      "name": "Vigor Infernal",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "fiendish-vigor",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Pode conjurar Falsa Vida sobre si mesmo à vontade como magia de 1º círculo ou superior, sem gastar espaço.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-gaze-of-two-minds",
+      "name": "Olhar de Duas Mentes",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "gaze-of-two-minds",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Pode tocar um humanoide voluntário e perceber pelos sentidos dele enquanto mantêm distância e concentração.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · vínculo sensorial",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-lifedrinker",
+      "name": "Bebedor de Vida",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "lifedrinker",
+      "level": 12,
+      "minWarlockLevel": 12,
+      "description": "Quando acerta com a arma do pacto, acrescenta dano necrótico igual ao modificador de Carisma.",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "actionType": "Ao acertar com arma do pacto",
+      "prerequisites": {
+        "minWarlockLevel": 12,
+        "pactBoon": "pact-of-blade"
+      },
+      "requiresPact": "pact-of-blade"
+    },
+    {
+      "id": "warlock-invocation-mask-of-many-faces",
+      "name": "Máscara das Muitas Faces",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "mask-of-many-faces",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Pode conjurar Disfarçar-se à vontade, sem gastar espaço de magia.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-master-of-myriad-forms",
+      "name": "Mestre das Mil Formas",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "master-of-myriad-forms",
+      "level": 15,
+      "minWarlockLevel": 15,
+      "description": "Pode conjurar Alterar-se à vontade, sem gastar espaço de magia.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 15
+      }
+    },
+    {
+      "id": "warlock-invocation-minions-of-chaos",
+      "name": "Lacaios do Caos",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "minions-of-chaos",
+      "level": 9,
+      "minWarlockLevel": 9,
+      "description": "Pode conjurar Conjurar Elementais uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · 1 uso",
+      "prerequisites": {
+        "minWarlockLevel": 9
+      }
+    },
+    {
+      "id": "warlock-invocation-mire-the-mind",
+      "name": "Atolar a Mente",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "mire-the-mind",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Pode conjurar Lentidão uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · 1 uso",
+      "prerequisites": {
+        "minWarlockLevel": 5
+      }
+    },
+    {
+      "id": "warlock-invocation-misty-visions",
+      "name": "Visões Nebulosas",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "misty-visions",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Pode conjurar Imagem Silenciosa à vontade, sem gastar espaço de magia ou componentes materiais.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-one-with-shadows",
+      "name": "Um com as Sombras",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "one-with-shadows",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Quando estiver em penumbra ou escuridão, pode ficar invisível até se mover ou realizar uma ação ou reação.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · enquanto imóvel em sombra",
+      "prerequisites": {
+        "minWarlockLevel": 5
+      }
+    },
+    {
+      "id": "warlock-invocation-otherworldly-leap",
+      "name": "Salto Sobrenatural",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "otherworldly-leap",
+      "level": 9,
+      "minWarlockLevel": 9,
+      "description": "Pode conjurar Salto sobre si mesmo à vontade, sem gastar espaço de magia ou componentes materiais.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 9
+      }
+    },
+    {
+      "id": "warlock-invocation-repelling-blast",
+      "name": "Rajada Repulsora",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "repelling-blast",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Quando acerta criatura com Rajada Mística, pode empurrá-la para longe de você.",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "actionType": "Ao acertar com Rajada Mística",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      },
+      "requiresSpellIds": [
+        "eldritch-blast"
+      ]
+    },
+    {
+      "id": "warlock-invocation-sculptor-of-flesh",
+      "name": "Escultor da Carne",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "sculptor-of-flesh",
+      "level": 7,
+      "minWarlockLevel": 7,
+      "description": "Pode conjurar Metamorfose uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · 1 uso",
+      "prerequisites": {
+        "minWarlockLevel": 7
+      }
+    },
+    {
+      "id": "warlock-invocation-sign-of-ill-omen",
+      "name": "Sinal de Mau Presságio",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "sign-of-ill-omen",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Pode conjurar Rogar Maldição uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · 1 uso",
+      "prerequisites": {
+        "minWarlockLevel": 5
+      }
+    },
+    {
+      "id": "warlock-invocation-thief-of-five-fates",
+      "name": "Ladrão dos Cinco Destinos",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "thief-of-five-fates",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Pode conjurar Perdição uma vez sem gastar espaço de magia; recupera após descanso longo.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · 1 uso",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-thirsting-blade",
+      "name": "Lâmina Sedenta",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "thirsting-blade",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Ao realizar a ação Atacar com a arma do pacto, pode atacar duas vezes em vez de uma.",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "actionType": "Ação Atacar",
+      "prerequisites": {
+        "minWarlockLevel": 5,
+        "pactBoon": "pact-of-blade"
+      },
+      "requiresPact": "pact-of-blade"
+    },
+    {
+      "id": "warlock-invocation-visions-of-distant-realms",
+      "name": "Visões de Reinos Distantes",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "visions-of-distant-realms",
+      "level": 15,
+      "minWarlockLevel": 15,
+      "description": "Pode conjurar Olho Arcano à vontade, sem gastar espaço de magia.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação · conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 15
+      }
+    },
+    {
+      "id": "warlock-invocation-voice-of-the-chain-master",
+      "name": "Voz do Mestre da Corrente",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "voice-of-the-chain-master",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Pode comunicar-se telepaticamente com seu familiar e perceber por seus sentidos a grandes distâncias; também permite conjurar através dele.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Vínculo com familiar",
+      "prerequisites": {
+        "minWarlockLevel": 2,
+        "pactBoon": "pact-of-chain"
+      },
+      "requiresPact": "pact-of-chain"
+    },
+    {
+      "id": "warlock-invocation-whispers-of-the-grave",
+      "name": "Sussurros do Túmulo",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "whispers-of-the-grave",
+      "level": 9,
+      "minWarlockLevel": 9,
+      "description": "Pode conjurar Falar com os Mortos à vontade, sem gastar espaço de magia.",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Conjuração à vontade",
+      "prerequisites": {
+        "minWarlockLevel": 9
+      }
+    },
+    {
+      "id": "warlock-invocation-witch-sight",
+      "name": "Visão da Bruxa",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "witch-sight",
+      "level": 15,
+      "minWarlockLevel": 15,
+      "description": "Percebe a verdadeira forma de metamorfos e criaturas ocultas por magia de ilusão ou transformação dentro do alcance.",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "actionType": "Benefício contínuo",
+      "prerequisites": {
+        "minWarlockLevel": 15
+      }
+    },
+    {
+      "id": "warlock-invocation-aspect-of-the-moon",
+      "name": "Aspecto da Lua",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "aspect-of-the-moon",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Não precisa dormir e não pode ser forçado a dormir por magia; pode concluir descanso longo com atividade leve.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "passive",
+      "actionType": "Benefício contínuo",
+      "prerequisites": {
+        "minWarlockLevel": 2,
+        "pactBoon": "pact-of-tome"
+      },
+      "requiresPact": "pact-of-tome"
+    },
+    {
+      "id": "warlock-invocation-cloak-of-flies",
+      "name": "Manto de Moscas",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "cloak-of-flies",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Ação bônus cria uma aura de moscas que concede vantagem em Intimidação e pune inimigos próximos.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "active",
+      "actionType": "Ação bônus · concentração até 1 minuto",
+      "prerequisites": {
+        "minWarlockLevel": 5
+      }
+    },
+    {
+      "id": "warlock-invocation-eldritch-smite",
+      "name": "Golpe Místico",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "eldritch-smite",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Uma vez por turno ao acertar com a arma do pacto, pode gastar espaço de magia de Bruxo para causar dano de força extra e derrubar criaturas de tamanho adequado.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "active",
+      "actionType": "Ao acertar com arma do pacto; gasta espaço de Bruxo",
+      "prerequisites": {
+        "minWarlockLevel": 5,
+        "pactBoon": "pact-of-blade"
+      },
+      "requiresPact": "pact-of-blade"
+    },
+    {
+      "id": "warlock-invocation-ghostly-gaze",
+      "name": "Olhar Fantasmagórico",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "ghostly-gaze",
+      "level": 7,
+      "minWarlockLevel": 7,
+      "description": "Ação permite enxergar através de objetos sólidos por curto período, como se fossem translúcidos.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "active",
+      "actionType": "Ação · duração limitada",
+      "prerequisites": {
+        "minWarlockLevel": 7
+      }
+    },
+    {
+      "id": "warlock-invocation-gift-of-the-depths",
+      "name": "Dádiva das Profundezas",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "gift-of-the-depths",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Pode respirar debaixo d'água, recebe deslocamento de natação e conjura Respirar na Água uma vez sem espaço por descanso longo.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "passive",
+      "actionType": "Benefício contínuo; magia gratuita 1 vez por descanso longo",
+      "prerequisites": {
+        "minWarlockLevel": 5
+      }
+    },
+    {
+      "id": "warlock-invocation-gift-of-the-ever-living-ones",
+      "name": "Dádiva dos Eternos",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "gift-of-the-ever-living-ones",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Quando você recupera PV enquanto seu familiar está a até 30 metros, os dados de cura usados têm seus resultados tratados como máximos.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "passive",
+      "actionType": "Enquanto familiar está próximo",
+      "prerequisites": {
+        "minWarlockLevel": 2,
+        "pactBoon": "pact-of-chain"
+      },
+      "requiresPact": "pact-of-chain"
+    },
+    {
+      "id": "warlock-invocation-grasp-of-hadar",
+      "name": "Agarrão de Hadar",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "grasp-of-hadar",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Uma vez por turno ao acertar uma criatura com Rajada Mística, pode puxá-la para perto de você.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "passive",
+      "actionType": "Ao acertar com Rajada Mística",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      },
+      "requiresSpellIds": [
+        "eldritch-blast"
+      ]
+    },
+    {
+      "id": "warlock-invocation-improved-pact-weapon",
+      "name": "Arma de Pacto Aprimorada",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "improved-pact-weapon",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Sua arma do pacto recebe bônus mágico +1 e pode servir como foco de conjuração; amplia as formas de arma que pode criar.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "passive",
+      "actionType": "Enquanto usar arma do pacto",
+      "prerequisites": {
+        "minWarlockLevel": 2,
+        "pactBoon": "pact-of-blade"
+      },
+      "requiresPact": "pact-of-blade"
+    },
+    {
+      "id": "warlock-invocation-lance-of-lethargy",
+      "name": "Lança da Letargia",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "lance-of-lethargy",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Uma vez por turno ao acertar com Rajada Mística, reduz o deslocamento do alvo.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "passive",
+      "actionType": "Ao acertar com Rajada Mística",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      },
+      "requiresSpellIds": [
+        "eldritch-blast"
+      ]
+    },
+    {
+      "id": "warlock-invocation-maddening-hex",
+      "name": "Maldição Enlouquecedora",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "maddening-hex",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Ação bônus provoca dano psíquico ao alvo sob sua magia Hex ou sob a Maldição da Lâmina Maldita, afetando também criaturas próximas.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "active",
+      "actionType": "Ação bônus · exige Hex ou Maldição da Lâmina Maldita",
+      "prerequisites": {
+        "minWarlockLevel": 5,
+        "requiresAnySpellIds": [
+          "hex"
+        ],
+        "requiresSubclassIds": [
+          "hexblade"
+        ]
+      }
+    },
+    {
+      "id": "warlock-invocation-relentless-hex",
+      "name": "Maldição Implacável",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "relentless-hex",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Pode teleportar-se para perto do alvo sob Hex ou Maldição da Lâmina Maldita, dentro das condições da característica.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "active",
+      "actionType": "Ação bônus · exige Hex ou Maldição da Lâmina Maldita",
+      "prerequisites": {
+        "minWarlockLevel": 5,
+        "requiresAnySpellIds": [
+          "hex"
+        ],
+        "requiresSubclassIds": [
+          "hexblade"
+        ]
+      }
+    },
+    {
+      "id": "warlock-invocation-tomb-of-levistus",
+      "name": "Túmulo de Levistus",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "tomb-of-levistus",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Reação ao sofrer dano envolve você em gelo, concede PV temporários e reduz o dano recebido; depois há uma vulnerabilidade temporária.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "active",
+      "actionType": "Reação · 1 uso por descanso curto ou longo",
+      "prerequisites": {
+        "minWarlockLevel": 5
+      }
+    },
+    {
+      "id": "warlock-invocation-tricksters-escape",
+      "name": "Fuga do Trapaceiro",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "tricksters-escape",
+      "level": 7,
+      "minWarlockLevel": 7,
+      "description": "Pode conjurar Remover Maldição sobre si mesmo uma vez sem espaço por descanso longo.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "active",
+      "actionType": "Ação · 1 uso",
+      "prerequisites": {
+        "minWarlockLevel": 7
+      }
+    },
+    {
+      "id": "warlock-invocation-bond-of-the-talisman",
+      "name": "Elo do Talismã",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "bond-of-the-talisman",
+      "level": 12,
+      "minWarlockLevel": 12,
+      "description": "Enquanto portar o talismã, pode teleportar-se para perto do outro portador ou permitir que ele venha até você, conforme as condições.",
+      "source": "Tasha's Cauldron of Everything",
+      "activationType": "active",
+      "actionType": "Ação bônus · 1 uso por descanso longo",
+      "prerequisites": {
+        "minWarlockLevel": 12,
+        "pactBoon": "pact-of-talisman"
+      },
+      "requiresPact": "pact-of-talisman"
+    },
+    {
+      "id": "warlock-invocation-eldritch-mind",
+      "name": "Mente Mística",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "eldritch-mind",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Recebe vantagem nos testes de Constituição para manter concentração em uma magia.",
+      "source": "Tasha's Cauldron of Everything",
+      "activationType": "passive",
+      "actionType": "Enquanto concentrado",
+      "prerequisites": {
+        "minWarlockLevel": 2
+      }
+    },
+    {
+      "id": "warlock-invocation-far-scribe",
+      "name": "Escriba Distante",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "far-scribe",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Seu Livro das Sombras pode registrar nomes e permitir comunicação com criaturas inscritas em qualquer plano, sob condições.",
+      "source": "Tasha's Cauldron of Everything",
+      "activationType": "active",
+      "actionType": "Registro e comunicação pelo Livro das Sombras",
+      "prerequisites": {
+        "minWarlockLevel": 5,
+        "pactBoon": "pact-of-tome"
+      },
+      "requiresPact": "pact-of-tome"
+    },
+    {
+      "id": "warlock-invocation-gift-of-the-protectors",
+      "name": "Dádiva dos Protetores",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "gift-of-the-protectors",
+      "level": 9,
+      "minWarlockLevel": 9,
+      "description": "Seu Livro das Sombras registra nomes de aliados; uma vez por descanso longo, um aliado registrado pode evitar cair a 0 PV.",
+      "source": "Tasha's Cauldron of Everything",
+      "activationType": "passive",
+      "actionType": "Uma proteção por descanso longo",
+      "prerequisites": {
+        "minWarlockLevel": 9,
+        "pactBoon": "pact-of-tome"
+      },
+      "requiresPact": "pact-of-tome"
+    },
+    {
+      "id": "warlock-invocation-investment-of-the-chain-master",
+      "name": "Investimento do Mestre da Corrente",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "investment-of-the-chain-master",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Aprimora seu familiar: concede voo ou natação, ataques mágicos e opções adicionais de comando e reação.",
+      "source": "Tasha's Cauldron of Everything",
+      "activationType": "passive",
+      "actionType": "Enquanto familiar está ativo",
+      "prerequisites": {
+        "minWarlockLevel": 2,
+        "pactBoon": "pact-of-chain"
+      },
+      "requiresPact": "pact-of-chain"
+    },
+    {
+      "id": "warlock-invocation-protection-of-the-talisman",
+      "name": "Proteção do Talismã",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "protection-of-the-talisman",
+      "level": 7,
+      "minWarlockLevel": 7,
+      "description": "Quando o portador falha em teste de habilidade, pode adicionar 1d4 ao resultado, dentro das condições da dádiva.",
+      "source": "Tasha's Cauldron of Everything",
+      "activationType": "active",
+      "actionType": "Reação ao falhar em teste de habilidade",
+      "prerequisites": {
+        "minWarlockLevel": 7,
+        "pactBoon": "pact-of-talisman"
+      },
+      "requiresPact": "pact-of-talisman"
+    },
+    {
+      "id": "warlock-invocation-rebuke-of-the-talisman",
+      "name": "Repreensão do Talismã",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "rebuke-of-the-talisman",
+      "level": 2,
+      "minWarlockLevel": 2,
+      "description": "Quando um atacante acerta o portador do talismã, pode usar reação para causar dano psíquico e empurrá-lo.",
+      "source": "Tasha's Cauldron of Everything",
+      "activationType": "active",
+      "actionType": "Reação quando o portador é atingido",
+      "prerequisites": {
+        "minWarlockLevel": 2,
+        "pactBoon": "pact-of-talisman"
+      },
+      "requiresPact": "pact-of-talisman"
+    },
+    {
+      "id": "warlock-invocation-undying-servitude",
+      "name": "Servidão Imortal",
+      "category": "class",
+      "classId": "warlock",
+      "featureType": "warlock-invocation",
+      "invocationId": "undying-servitude",
+      "level": 5,
+      "minWarlockLevel": 5,
+      "description": "Pode conjurar Animar Mortos uma vez sem gastar espaço de magia; recupera o uso após descanso longo.",
+      "source": "Tasha's Cauldron of Everything",
+      "activationType": "active",
+      "actionType": "Ação · 1 uso",
+      "prerequisites": {
+        "minWarlockLevel": 5
+      }
     }
   ],
   "entryFields": {
