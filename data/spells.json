@@ -115,7 +115,12 @@
       "healing": null,
       "description": "Causa 4d4 de dano ácido. Exige uma jogada de ataque mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "acid-splash",
@@ -173,7 +178,12 @@
       "healing": null,
       "description": "Causa 1d6 de dano ácido. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "aid",
@@ -222,7 +232,12 @@
       },
       "description": "Restaura 5 pontos de vida.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "alarm",
@@ -260,7 +275,14 @@
       "healing": null,
       "description": "1º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance 9 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "wizard"
+      ]
     },
     {
       "id": "alter-self",
@@ -294,7 +316,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "animal-friendship",
@@ -328,7 +355,12 @@
       "healing": null,
       "description": "1º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "animal-messenger",
@@ -364,7 +396,15 @@
       "healing": null,
       "description": "2º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 9 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "druid"
+      ]
     },
     {
       "id": "animal-shapes",
@@ -395,7 +435,12 @@
       "healing": null,
       "description": "8º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 24 horas",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "animate-dead",
@@ -430,7 +475,12 @@
       "healing": null,
       "description": "3º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance 3 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "animate-objects",
@@ -463,7 +513,12 @@
       "healing": null,
       "description": "5º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "antilife-shell",
@@ -497,7 +552,12 @@
       "healing": null,
       "description": "5º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "antimagic-field",
@@ -533,7 +593,12 @@
       "healing": null,
       "description": "8º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "antipathy-sympathy",
@@ -569,7 +634,12 @@
       "healing": null,
       "description": "8º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "arcane-eye",
@@ -605,7 +675,12 @@
       "healing": null,
       "description": "4º círculo de adivinhação: revela informações, presságios ou localizações. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "arcane-hand",
@@ -637,7 +712,12 @@
       "healing": null,
       "description": "5º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "arcane-lock",
@@ -659,7 +739,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -671,7 +751,12 @@
       "healing": null,
       "description": "2º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "arcane-sword",
@@ -722,7 +807,12 @@
       "healing": null,
       "description": "Causa 3d10 de dano força. Exige uma jogada de ataque mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "arcanists-magic-aura",
@@ -756,7 +846,12 @@
       "healing": null,
       "description": "2º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "astral-projection",
@@ -790,7 +885,12 @@
       "healing": null,
       "description": "9º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance 3 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "augury",
@@ -824,7 +924,14 @@
       "healing": null,
       "description": "2º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "cleric"
+      ]
     },
     {
       "id": "awaken",
@@ -857,7 +964,12 @@
       "healing": null,
       "description": "5º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "bane",
@@ -892,7 +1004,12 @@
       "healing": null,
       "description": "1º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "banishment",
@@ -928,7 +1045,12 @@
       "healing": null,
       "description": "4º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "barkskin",
@@ -964,7 +1086,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "beacon-of-hope",
@@ -999,7 +1126,12 @@
       "healing": null,
       "description": "3º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "bestow-curse",
@@ -1034,7 +1166,12 @@
       "healing": null,
       "description": "3º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "black-tentacles",
@@ -1087,7 +1224,12 @@
       "healing": null,
       "description": "Causa 3d6 de dano concussão. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "blade-barrier",
@@ -1139,7 +1281,12 @@
       "healing": null,
       "description": "Causa 6d10 de dano cortante. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "bless",
@@ -1175,7 +1322,12 @@
       "healing": null,
       "description": "Fortalece aliados, melhorando ataques e testes de resistência.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "blight",
@@ -1239,7 +1391,12 @@
       "healing": null,
       "description": "Causa 8d8 de dano necrótico. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "blindness-deafness",
@@ -1275,7 +1432,12 @@
       "healing": null,
       "description": "2º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "blink",
@@ -1309,7 +1471,12 @@
       "healing": null,
       "description": "3º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "blur",
@@ -1343,7 +1510,12 @@
       "healing": null,
       "description": "2º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "branding-smite",
@@ -1405,7 +1577,12 @@
       "healing": null,
       "description": "Causa 2d6 de dano radiante.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "burning-hands",
@@ -1477,7 +1654,12 @@
       "healing": null,
       "description": "Projeta chamas em cone que causam dano de fogo.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "call-lightning",
@@ -1544,7 +1726,12 @@
       "healing": null,
       "description": "Causa 3d10 de dano elétrico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "calm-emotions",
@@ -1581,7 +1768,12 @@
       "healing": null,
       "description": "2º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "chain-lightning",
@@ -1632,7 +1824,12 @@
       "healing": null,
       "description": "Causa 10d8 de dano elétrico. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "charm-person",
@@ -1669,7 +1866,12 @@
       "healing": null,
       "description": "1º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "chill-touch",
@@ -1692,7 +1894,7 @@
         "V",
         "S"
       ],
-      "duration": "1 round",
+      "duration": "1 rodada",
       "concentration": false,
       "ritual": false,
       "attackType": "ranged-spell",
@@ -1728,7 +1930,12 @@
       "healing": null,
       "description": "Causa 1d8 de dano necrótico. Exige uma jogada de ataque mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "circle-of-death",
@@ -1789,7 +1996,12 @@
       "healing": null,
       "description": "Causa 8d6 de dano necrótico. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "clairvoyance",
@@ -1826,7 +2038,12 @@
       "healing": null,
       "description": "3º círculo de adivinhação: revela informações, presságios ou localizações. Alcance 1 mile. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "clone",
@@ -1858,7 +2075,12 @@
       "healing": null,
       "description": "8º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "cloudkill",
@@ -1921,7 +2143,12 @@
       "healing": null,
       "description": "Causa 5d8 de dano veneno. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "color-spray",
@@ -1944,7 +2171,7 @@
         "S",
         "M"
       ],
-      "duration": "1 round",
+      "duration": "1 rodada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -1959,7 +2186,12 @@
       "healing": null,
       "description": "1º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "command",
@@ -1981,7 +2213,7 @@
       "components": [
         "V"
       ],
-      "duration": "1 round",
+      "duration": "1 rodada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -1993,7 +2225,12 @@
       "healing": null,
       "description": "1º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "commune",
@@ -2027,7 +2264,14 @@
       "healing": null,
       "description": "5º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "cleric"
+      ]
     },
     {
       "id": "commune-with-nature",
@@ -2061,7 +2305,14 @@
       "healing": null,
       "description": "5º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "druid"
+      ]
     },
     {
       "id": "comprehend-languages",
@@ -2098,7 +2349,15 @@
       "healing": null,
       "description": "1º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "wizard"
+      ]
     },
     {
       "id": "compulsion",
@@ -2129,7 +2388,12 @@
       "healing": null,
       "description": "4º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "cone-of-cold",
@@ -2193,7 +2457,12 @@
       "healing": null,
       "description": "Causa 8d8 de dano frio. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "confusion",
@@ -2231,7 +2500,12 @@
       "healing": null,
       "description": "4º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 27.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "conjure-animals",
@@ -2265,7 +2539,12 @@
       "healing": null,
       "description": "3º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "conjure-celestial",
@@ -2296,7 +2575,12 @@
       "healing": null,
       "description": "7º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 27.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "conjure-elemental",
@@ -2334,7 +2618,12 @@
       "healing": null,
       "description": "5º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 27.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "conjure-fey",
@@ -2366,7 +2655,12 @@
       "healing": null,
       "description": "6º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 27.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "conjure-minor-elementals",
@@ -2398,7 +2692,12 @@
       "healing": null,
       "description": "4º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 27.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "conjure-woodland-beings",
@@ -2431,7 +2730,12 @@
       "healing": null,
       "description": "4º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "contact-other-plane",
@@ -2462,7 +2766,14 @@
       "healing": null,
       "description": "5º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "wizard"
+      ]
     },
     {
       "id": "contagion",
@@ -2494,7 +2805,12 @@
       "healing": null,
       "description": "5º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "contingency",
@@ -2526,7 +2842,12 @@
       "healing": null,
       "description": "6º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "continual-flame",
@@ -2549,7 +2870,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -2561,7 +2882,12 @@
       "healing": null,
       "description": "2º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "control-water",
@@ -2616,7 +2942,12 @@
       "healing": null,
       "description": "Causa 2d8 de dano concussão. O alvo faz teste de Força.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "control-weather",
@@ -2652,7 +2983,12 @@
       "healing": null,
       "description": "8º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 8 horas",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "counterspell",
@@ -2684,7 +3020,12 @@
       "healing": null,
       "description": "Tenta interromper uma magia conjurada por outra criatura.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "create-food-and-water",
@@ -2720,7 +3061,12 @@
       "healing": null,
       "description": "3º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "create-undead",
@@ -2754,7 +3100,12 @@
       "healing": null,
       "description": "6º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance 3 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "create-or-destroy-water",
@@ -2792,7 +3143,12 @@
       "healing": null,
       "description": "1º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "creation",
@@ -2828,7 +3184,12 @@
       "healing": null,
       "description": "5º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "cure-wounds",
@@ -2881,7 +3242,12 @@
       },
       "description": "Restaura pontos de vida de uma criatura tocada, somando o modificador de conjuração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "dancing-lights",
@@ -2917,7 +3283,12 @@
       "healing": null,
       "description": "Truque de evocação: manipula energia mágica para produzir efeitos. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "darkness",
@@ -2956,7 +3327,12 @@
       "healing": null,
       "description": "2º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "darkvision",
@@ -2993,7 +3369,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "daylight",
@@ -3034,7 +3415,12 @@
       "healing": null,
       "description": "3º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "death-ward",
@@ -3068,7 +3454,12 @@
       "healing": null,
       "description": "4º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "delayed-blast-fireball",
@@ -3126,7 +3517,12 @@
       "healing": null,
       "description": "Causa 12d6 de dano fogo. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "demiplane",
@@ -3157,7 +3553,12 @@
       "healing": null,
       "description": "8º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "detect-evil-and-good",
@@ -3194,7 +3595,12 @@
       "healing": null,
       "description": "1º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "detect-magic",
@@ -3236,7 +3642,17 @@
       "healing": null,
       "description": "Permite perceber a presença de magia nas proximidades.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "cleric",
+        "druid",
+        "wizard"
+      ]
     },
     {
       "id": "detect-poison-and-disease",
@@ -3276,7 +3692,15 @@
       "healing": null,
       "description": "1º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Exige concentração. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "cleric",
+        "druid"
+      ]
     },
     {
       "id": "detect-thoughts",
@@ -3312,7 +3736,12 @@
       "healing": null,
       "description": "2º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "dimension-door",
@@ -3363,7 +3792,12 @@
       "healing": null,
       "description": "Causa 4d6 de dano força.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "disguise-self",
@@ -3398,7 +3832,12 @@
       "healing": null,
       "description": "1º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "disintegrate",
@@ -3452,7 +3891,12 @@
       "healing": null,
       "description": "Causa 10d6 + 40 de dano força. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "dispel-evil-and-good",
@@ -3485,7 +3929,12 @@
       "healing": null,
       "description": "5º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "dispel-magic",
@@ -3525,7 +3974,12 @@
       "healing": null,
       "description": "Encerra efeitos mágicos ativos sobre uma criatura, objeto ou área.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "divination",
@@ -3559,7 +4013,14 @@
       "healing": null,
       "description": "4º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "druid"
+      ]
     },
     {
       "id": "divine-favor",
@@ -3610,7 +4071,12 @@
       "healing": null,
       "description": "Causa 1d4 de dano radiante.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "divine-word",
@@ -3640,7 +4106,12 @@
       "healing": null,
       "description": "7º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "dominate-beast",
@@ -3672,7 +4143,12 @@
       "healing": null,
       "description": "4º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "dominate-monster",
@@ -3706,7 +4182,12 @@
       "healing": null,
       "description": "8º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "dominate-person",
@@ -3739,7 +4220,12 @@
       "healing": null,
       "description": "5º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "dream",
@@ -3793,7 +4279,12 @@
       "healing": null,
       "description": "Causa 3d6 de dano psíquico. O alvo faz teste de Sabedoria.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "druidcraft",
@@ -3824,7 +4315,12 @@
       "healing": null,
       "description": "Truque de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "earthquake",
@@ -3861,7 +4357,12 @@
       "healing": null,
       "description": "8º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance 152.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "eldritch-blast",
@@ -3918,7 +4419,12 @@
       "healing": null,
       "description": "Dispara raios de força; a quantidade aumenta conforme o nível do personagem.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "enhance-ability",
@@ -3955,7 +4461,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "enlarge-reduce",
@@ -3990,7 +4501,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "entangle",
@@ -4026,7 +4542,12 @@
       "healing": null,
       "description": "1º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 27.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "enthrall",
@@ -4060,7 +4581,12 @@
       "healing": null,
       "description": "2º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "etherealness",
@@ -4095,7 +4621,12 @@
       "healing": null,
       "description": "7º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "expeditious-retreat",
@@ -4130,7 +4661,12 @@
       "healing": null,
       "description": "1º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "eyebite",
@@ -4164,7 +4700,12 @@
       "healing": null,
       "description": "6º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "fabricate",
@@ -4195,7 +4736,12 @@
       "healing": null,
       "description": "4º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 36.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "faerie-fire",
@@ -4230,7 +4776,12 @@
       "healing": null,
       "description": "1º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "faithful-hound",
@@ -4280,7 +4831,12 @@
       "healing": null,
       "description": "Causa 4d8 de dano perfurante. Exige uma jogada de ataque mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "false-life",
@@ -4330,7 +4886,12 @@
       },
       "description": "Restaura 1d4 + 4 pontos de vida.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "fear",
@@ -4370,7 +4931,12 @@
       "healing": null,
       "description": "3º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "feather-fall",
@@ -4405,7 +4971,12 @@
       "healing": null,
       "description": "1º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "feeblemind",
@@ -4458,7 +5029,12 @@
       "healing": null,
       "description": "Causa 4d6 de dano psíquico. O alvo faz teste de Inteligência.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "find-familiar",
@@ -4490,7 +5066,14 @@
       "healing": null,
       "description": "1º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 3 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "wizard"
+      ]
     },
     {
       "id": "find-steed",
@@ -4523,7 +5106,12 @@
       "healing": null,
       "description": "2º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "find-traps",
@@ -4558,7 +5146,12 @@
       "healing": null,
       "description": "2º círculo de adivinhação: revela informações, presságios ou localizações. Alcance 36.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "find-the-path",
@@ -4592,7 +5185,12 @@
       "healing": null,
       "description": "6º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 24 horas",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "finger-of-death",
@@ -4643,7 +5241,12 @@
       "healing": null,
       "description": "Causa 7d8 + 30 de dano necrótico. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "fire-bolt",
@@ -4699,7 +5302,12 @@
       "healing": null,
       "description": "Causa 1d10 de dano fogo. Exige uma jogada de ataque mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "fire-shield",
@@ -4754,7 +5362,12 @@
       "healing": null,
       "description": "Causa 2d8 de dano fogo.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "fire-storm",
@@ -4808,7 +5421,12 @@
       "healing": null,
       "description": "Causa 7d10 de dano fogo. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "fireball",
@@ -4877,7 +5495,12 @@
       "healing": null,
       "description": "Uma explosão de fogo atinge uma área; criaturas afetadas fazem teste de Destreza e sofrem dano de fogo.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "flame-blade",
@@ -4935,7 +5558,12 @@
       "healing": null,
       "description": "Causa 3d6 de dano fogo.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "flame-strike",
@@ -5012,7 +5640,12 @@
       "healing": null,
       "description": "Causa 4d6 de dano fogo. O alvo faz teste de Destreza. Possui efeitos de dano adicionais.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "flaming-sphere",
@@ -5079,7 +5712,12 @@
       "healing": null,
       "description": "Causa 2d6 de dano fogo.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "flesh-to-stone",
@@ -5112,7 +5750,12 @@
       "healing": null,
       "description": "6º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "floating-disk",
@@ -5146,7 +5789,14 @@
       "healing": null,
       "description": "1º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 9 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "wizard"
+      ]
     },
     {
       "id": "fly",
@@ -5182,7 +5832,12 @@
       "healing": null,
       "description": "Concede deslocamento de voo a uma criatura tocada.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "fog-cloud",
@@ -5221,7 +5876,12 @@
       "healing": null,
       "description": "1º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "forbiddance",
@@ -5256,7 +5916,14 @@
       "healing": null,
       "description": "6º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "cleric"
+      ]
     },
     {
       "id": "forcecage",
@@ -5293,7 +5960,12 @@
       "healing": null,
       "description": "7º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance 30.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "foresight",
@@ -5328,7 +6000,12 @@
       "healing": null,
       "description": "9º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "freedom-of-movement",
@@ -5366,7 +6043,12 @@
       "healing": null,
       "description": "4º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "freezing-sphere",
@@ -5419,7 +6101,12 @@
       "healing": null,
       "description": "Causa 10d6 de dano frio. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "gaseous-form",
@@ -5456,7 +6143,12 @@
       "healing": null,
       "description": "3º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "gate",
@@ -5490,7 +6182,12 @@
       "healing": null,
       "description": "9º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "geas",
@@ -5524,7 +6221,12 @@
       "healing": null,
       "description": "5º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "gentle-repose",
@@ -5559,7 +6261,15 @@
       "healing": null,
       "description": "2º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance Toque. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "cleric",
+        "wizard"
+      ]
     },
     {
       "id": "giant-insect",
@@ -5590,7 +6300,12 @@
       "healing": null,
       "description": "4º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "glibness",
@@ -5621,7 +6336,12 @@
       "healing": null,
       "description": "8º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "globe-of-invulnerability",
@@ -5657,7 +6377,12 @@
       "healing": null,
       "description": "6º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "glyph-of-warding",
@@ -5681,7 +6406,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -5693,7 +6418,12 @@
       "healing": null,
       "description": "3º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "goodberry",
@@ -5726,7 +6456,12 @@
       "healing": null,
       "description": "1º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "grease",
@@ -5763,7 +6498,12 @@
       "healing": null,
       "description": "1º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "greater-invisibility",
@@ -5798,7 +6538,12 @@
       "healing": null,
       "description": "4º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "greater-restoration",
@@ -5832,7 +6577,12 @@
       "healing": null,
       "description": "5º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "guardian-of-faith",
@@ -5883,7 +6633,12 @@
       "healing": null,
       "description": "Causa 20 de dano radiante. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "guards-and-wards",
@@ -5919,7 +6674,12 @@
       "healing": null,
       "description": "6º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "guidance",
@@ -5953,7 +6713,12 @@
       "healing": null,
       "description": "Truque de adivinhação: revela informações, presságios ou localizações. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "guiding-bolt",
@@ -5974,7 +6739,7 @@
         "V",
         "S"
       ],
-      "duration": "1 round",
+      "duration": "1 rodada",
       "concentration": false,
       "ritual": false,
       "attackType": "ranged-spell",
@@ -6020,7 +6785,12 @@
       "healing": null,
       "description": "Dispara energia radiante; o próximo ataque contra o alvo recebe vantagem.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "gust-of-wind",
@@ -6059,7 +6829,12 @@
       "healing": null,
       "description": "2º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "hallow",
@@ -6081,7 +6856,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -6096,7 +6871,12 @@
       "healing": null,
       "description": "5º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "hallucinatory-terrain",
@@ -6136,7 +6916,12 @@
       "healing": null,
       "description": "4º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 91.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "harm",
@@ -6185,7 +6970,12 @@
       "healing": null,
       "description": "Causa 14d6 de dano necrótico. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "haste",
@@ -6221,7 +7011,12 @@
       "healing": null,
       "description": "3º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "heal",
@@ -6263,7 +7058,12 @@
       },
       "description": "Restaura 70 pontos de vida.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "healing-word",
@@ -6312,7 +7112,12 @@
       },
       "description": "Restaura PV de uma criatura visível à distância.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "heat-metal",
@@ -6379,7 +7184,12 @@
       "healing": null,
       "description": "Causa 2d8 de dano fogo. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "hellish-rebuke",
@@ -6444,7 +7254,12 @@
       "healing": null,
       "description": "Causa 2d10 de dano fogo. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "heroes-feast",
@@ -6477,7 +7292,12 @@
       "healing": null,
       "description": "6º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "heroism",
@@ -6511,7 +7331,12 @@
       "healing": null,
       "description": "1º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "hideous-laughter",
@@ -6546,7 +7371,12 @@
       "healing": null,
       "description": "1º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "hold-monster",
@@ -6581,7 +7411,12 @@
       "healing": null,
       "description": "5º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 27.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "hold-person",
@@ -6621,7 +7456,12 @@
       "healing": null,
       "description": "Tenta paralisar uma criatura humanoide por meio de um teste de Sabedoria.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "holy-aura",
@@ -6656,7 +7496,12 @@
       "healing": null,
       "description": "8º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "hunters-mark",
@@ -6686,7 +7531,12 @@
       "healing": null,
       "description": "1º círculo de adivinhação: revela informações, presságios ou localizações. Alcance 27.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "hypnotic-pattern",
@@ -6722,7 +7572,12 @@
       "healing": null,
       "description": "3º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "ice-storm",
@@ -6803,7 +7658,12 @@
       "healing": null,
       "description": "Causa 2d8 de dano concussão. O alvo faz teste de Destreza. Possui efeitos de dano adicionais.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "identify",
@@ -6838,7 +7698,15 @@
       "healing": null,
       "description": "Revela propriedades mágicas e características de um objeto ou criatura tocada.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "wizard"
+      ]
     },
     {
       "id": "illusory-script",
@@ -6873,7 +7741,15 @@
       "healing": null,
       "description": "1º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance Toque. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "wizard"
+      ]
     },
     {
       "id": "imprisonment",
@@ -6894,7 +7770,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -6906,7 +7782,12 @@
       "healing": null,
       "description": "9º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "incendiary-cloud",
@@ -6959,7 +7840,12 @@
       "healing": null,
       "description": "Causa 10d8 de dano fogo. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "inflict-wounds",
@@ -7026,7 +7912,12 @@
       "healing": null,
       "description": "Causa 3d10 de dano necrótico. Exige uma jogada de ataque mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "insect-plague",
@@ -7091,7 +7982,12 @@
       "healing": null,
       "description": "Causa 4d10 de dano perfurante. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "instant-summons",
@@ -7111,7 +8007,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": true,
       "attackType": null,
@@ -7123,7 +8019,14 @@
       "healing": null,
       "description": "6º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance Toque. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "wizard"
+      ]
     },
     {
       "id": "invisibility",
@@ -7161,7 +8064,12 @@
       "healing": null,
       "description": "Torna uma criatura invisível durante a duração da magia.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "irresistible-dance",
@@ -7192,7 +8100,12 @@
       "healing": null,
       "description": "6º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "jump",
@@ -7229,7 +8142,12 @@
       "healing": null,
       "description": "1º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "knock",
@@ -7263,7 +8181,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "legend-lore",
@@ -7297,7 +8220,12 @@
       "healing": null,
       "description": "5º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "lesser-restoration",
@@ -7336,7 +8264,12 @@
       "healing": null,
       "description": "2º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "levitate",
@@ -7371,7 +8304,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "light",
@@ -7407,7 +8345,12 @@
       "healing": null,
       "description": "Truque de evocação: manipula energia mágica para produzir efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "lightning-bolt",
@@ -7476,7 +8419,12 @@
       "healing": null,
       "description": "Dispara uma linha de relâmpago que causa dano elétrico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "locate-animals-or-plants",
@@ -7512,7 +8460,15 @@
       "healing": null,
       "description": "2º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "druid"
+      ]
     },
     {
       "id": "locate-creature",
@@ -7551,7 +8507,12 @@
       "healing": null,
       "description": "4º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "locate-object",
@@ -7590,7 +8551,12 @@
       "healing": null,
       "description": "2º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "longstrider",
@@ -7627,7 +8593,12 @@
       "healing": null,
       "description": "1º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "mage-armor",
@@ -7662,7 +8633,12 @@
       "healing": null,
       "description": "Concede proteção mágica a uma criatura que não esteja usando armadura.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "mage-hand",
@@ -7698,7 +8674,12 @@
       "healing": null,
       "description": "Truque de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "magic-circle",
@@ -7738,7 +8719,12 @@
       "healing": null,
       "description": "3º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance 3 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "magic-jar",
@@ -7758,7 +8744,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -7770,7 +8756,12 @@
       "healing": null,
       "description": "6º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "magic-missile",
@@ -7838,7 +8829,12 @@
       "healing": null,
       "description": "Dispara dardos de energia que atingem automaticamente os alvos escolhidos.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "magic-mouth",
@@ -7861,7 +8857,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": true,
       "attackType": null,
@@ -7873,7 +8869,15 @@
       "healing": null,
       "description": "2º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 9 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "wizard"
+      ]
     },
     {
       "id": "magic-weapon",
@@ -7907,7 +8911,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "magnificent-mansion",
@@ -7943,7 +8952,12 @@
       "healing": null,
       "description": "7º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 91.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "major-image",
@@ -7980,7 +8994,12 @@
       "healing": null,
       "description": "3º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "mass-cure-wounds",
@@ -8029,7 +9048,12 @@
       },
       "description": "Restaura 3d8 + mod. de conjuração pontos de vida.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "mass-heal",
@@ -8067,7 +9091,12 @@
       },
       "description": "Restaura 700 pontos de vida.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "mass-healing-word",
@@ -8112,7 +9141,12 @@
       },
       "description": "Restaura 1d4 + mod. de conjuração pontos de vida.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "mass-suggestion",
@@ -8146,7 +9180,12 @@
       "healing": null,
       "description": "6º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "maze",
@@ -8177,7 +9216,12 @@
       "healing": null,
       "description": "8º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "meld-into-stone",
@@ -8211,7 +9255,14 @@
       "healing": null,
       "description": "3º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "cleric"
+      ]
     },
     {
       "id": "mending",
@@ -8249,7 +9300,12 @@
       "healing": null,
       "description": "Truque de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "message",
@@ -8273,7 +9329,7 @@
         "S",
         "M"
       ],
-      "duration": "1 round",
+      "duration": "1 rodada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -8285,7 +9341,12 @@
       "healing": null,
       "description": "Truque de transmutação: altera propriedades, formas ou capacidades. Alcance 36.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "meteor-swarm",
@@ -8347,7 +9408,12 @@
       "healing": null,
       "description": "Causa 20d6 de dano fogo. O alvo faz teste de Destreza. Possui efeitos de dano adicionais.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "mind-blank",
@@ -8379,7 +9445,12 @@
       "healing": null,
       "description": "8º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "minor-illusion",
@@ -8415,7 +9486,12 @@
       "healing": null,
       "description": "Truque de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "mirage-arcane",
@@ -8451,7 +9527,12 @@
       "healing": null,
       "description": "7º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance À vista.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "mirror-image",
@@ -8487,7 +9568,12 @@
       "healing": null,
       "description": "2º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "mislead",
@@ -8518,7 +9604,12 @@
       "healing": null,
       "description": "5º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "misty-step",
@@ -8553,7 +9644,12 @@
       "healing": null,
       "description": "Teleporta o conjurador para um espaço desocupado que possa ver.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "modify-memory",
@@ -8585,7 +9681,12 @@
       "healing": null,
       "description": "5º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "moonbeam",
@@ -8654,7 +9755,12 @@
       "healing": null,
       "description": "Causa 2d10 de dano radiante. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "move-earth",
@@ -8691,7 +9797,12 @@
       "healing": null,
       "description": "6º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 2 horas",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "nondetection",
@@ -8727,7 +9838,12 @@
       "healing": null,
       "description": "3º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "pass-without-trace",
@@ -8763,7 +9879,12 @@
       "healing": null,
       "description": "2º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "passwall",
@@ -8797,7 +9918,12 @@
       "healing": null,
       "description": "5º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "phantasmal-killer",
@@ -8846,7 +9972,12 @@
       "healing": null,
       "description": "Causa 4d10 de dano psíquico. O alvo faz teste de Sabedoria.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "phantom-steed",
@@ -8879,7 +10010,14 @@
       "healing": null,
       "description": "3º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 9 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "wizard"
+      ]
     },
     {
       "id": "planar-ally",
@@ -8910,7 +10048,12 @@
       "healing": null,
       "description": "6º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "planar-binding",
@@ -8945,7 +10088,12 @@
       "healing": null,
       "description": "5º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "plane-shift",
@@ -8981,7 +10129,12 @@
       "healing": null,
       "description": "7º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "plant-growth",
@@ -9017,7 +10170,12 @@
       "healing": null,
       "description": "3º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 45.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "poison-spray",
@@ -9075,7 +10233,12 @@
       "healing": null,
       "description": "Causa 1d12 de dano veneno. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "polymorph",
@@ -9110,7 +10273,12 @@
       "healing": null,
       "description": "4º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "power-word-kill",
@@ -9143,7 +10311,12 @@
       "healing": null,
       "description": "9º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "power-word-stun",
@@ -9176,7 +10349,12 @@
       "healing": null,
       "description": "8º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "prayer-of-healing",
@@ -9222,7 +10400,12 @@
       },
       "description": "Restaura 2d8 + mod. de conjuração pontos de vida.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "prestidigitation",
@@ -9258,7 +10441,12 @@
       "healing": null,
       "description": "Truque de transmutação: altera propriedades, formas ou capacidades. Alcance 3 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "prismatic-spray",
@@ -9311,7 +10499,12 @@
       "healing": null,
       "description": "Causa 10d6 de dano mágico. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "prismatic-wall",
@@ -9345,7 +10538,12 @@
       "healing": null,
       "description": "9º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "private-sanctum",
@@ -9380,7 +10578,12 @@
       "healing": null,
       "description": "4º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance 36.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "produce-flame",
@@ -9437,7 +10640,12 @@
       "healing": null,
       "description": "Causa 1d8 de dano fogo. Exige uma jogada de ataque mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "programmed-illusion",
@@ -9458,7 +10666,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -9473,7 +10681,12 @@
       "healing": null,
       "description": "6º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 36.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "project-image",
@@ -9506,7 +10719,12 @@
       "healing": null,
       "description": "7º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 500 miles. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 24 horas",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "protection-from-energy",
@@ -9544,7 +10762,12 @@
       "healing": null,
       "description": "3º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "protection-from-evil-and-good",
@@ -9582,7 +10805,12 @@
       "healing": null,
       "description": "1º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "protection-from-poison",
@@ -9618,7 +10846,12 @@
       "healing": null,
       "description": "2º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "purify-food-and-drink",
@@ -9653,7 +10886,15 @@
       "healing": null,
       "description": "1º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 3 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "cleric",
+        "druid"
+      ]
     },
     {
       "id": "raise-dead",
@@ -9689,7 +10930,12 @@
       "healing": null,
       "description": "5º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "ray-of-enfeeblement",
@@ -9723,7 +10969,12 @@
       "healing": null,
       "description": "2º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "ray-of-frost",
@@ -9781,7 +11032,12 @@
       "healing": null,
       "description": "Causa 1d8 de dano frio. Exige uma jogada de ataque mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "regenerate",
@@ -9822,7 +11078,12 @@
       },
       "description": "Restaura 4d8 + 15 pontos de vida.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "reincarnate",
@@ -9854,7 +11115,12 @@
       "healing": null,
       "description": "5º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "remove-curse",
@@ -9890,7 +11156,12 @@
       "healing": null,
       "description": "3º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "resilient-sphere",
@@ -9922,7 +11193,12 @@
       "healing": null,
       "description": "4º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "resistance",
@@ -9957,7 +11233,12 @@
       "healing": null,
       "description": "Truque de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "resurrection",
@@ -9990,7 +11271,12 @@
       "healing": null,
       "description": "7º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "reverse-gravity",
@@ -10027,7 +11313,12 @@
       "healing": null,
       "description": "7º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 30.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "revivify",
@@ -10063,7 +11354,12 @@
       "healing": null,
       "description": "Traz uma criatura recentemente morta de volta à vida, com limitações.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "rope-trick",
@@ -10097,7 +11393,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "sacred-flame",
@@ -10154,7 +11455,12 @@
       "healing": null,
       "description": "Uma chama radiante exige teste de Destreza do alvo para evitar o dano.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "sanctuary",
@@ -10189,7 +11495,12 @@
       "healing": null,
       "description": "1º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "scorching-ray",
@@ -10242,7 +11553,12 @@
       "healing": null,
       "description": "Causa 2d6 de dano fogo.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "scrying",
@@ -10280,7 +11596,12 @@
       "healing": null,
       "description": "5º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "secret-chest",
@@ -10312,7 +11633,12 @@
       "healing": null,
       "description": "4º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "see-invisibility",
@@ -10348,7 +11674,12 @@
       "healing": null,
       "description": "2º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "seeming",
@@ -10381,7 +11712,12 @@
       "healing": null,
       "description": "5º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "sending",
@@ -10405,7 +11741,7 @@
         "S",
         "M"
       ],
-      "duration": "1 round",
+      "duration": "1 rodada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -10417,7 +11753,12 @@
       "healing": null,
       "description": "3º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance Ilimitado.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "sequester",
@@ -10437,7 +11778,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -10449,7 +11790,12 @@
       "healing": null,
       "description": "7º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "shapechange",
@@ -10482,7 +11828,12 @@
       "healing": null,
       "description": "9º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "shatter",
@@ -10554,7 +11905,12 @@
       "healing": null,
       "description": "Causa 3d8 de dano trovejante. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "shield",
@@ -10576,7 +11932,7 @@
         "V",
         "S"
       ],
-      "duration": "1 round",
+      "duration": "1 rodada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -10588,7 +11944,12 @@
       "healing": null,
       "description": "Cria uma barreira defensiva imediata e bloqueia Mísseis Mágicos.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "shield-of-faith",
@@ -10623,7 +11984,12 @@
       "healing": null,
       "description": "1º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "shillelagh",
@@ -10657,7 +12023,12 @@
       "healing": null,
       "description": "Truque de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "shocking-grasp",
@@ -10715,7 +12086,12 @@
       "healing": null,
       "description": "Causa 1d8 de dano elétrico. Exige uma jogada de ataque mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "silence",
@@ -10754,7 +12130,15 @@
       "healing": null,
       "description": "2º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 36.5 m. Exige concentração. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "cleric"
+      ]
     },
     {
       "id": "silent-image",
@@ -10793,7 +12177,12 @@
       "healing": null,
       "description": "1º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "simulacrum",
@@ -10813,7 +12202,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -10825,7 +12214,12 @@
       "healing": null,
       "description": "7º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "sleep",
@@ -10882,7 +12276,12 @@
       "healing": null,
       "description": "Causa 5d8 de dano mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "sleet-storm",
@@ -10922,7 +12321,12 @@
       "healing": null,
       "description": "3º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 45.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "slow",
@@ -10961,7 +12365,12 @@
       "healing": null,
       "description": "3º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "spare-the-dying",
@@ -10992,7 +12401,12 @@
       "healing": null,
       "description": "Truque de necromancia: altera vitalidade, morte ou forças espirituais. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "speak-with-animals",
@@ -11027,7 +12441,15 @@
       "healing": null,
       "description": "1º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Pessoal. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "druid"
+      ]
     },
     {
       "id": "speak-with-dead",
@@ -11062,7 +12484,12 @@
       "healing": null,
       "description": "3º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance 3 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "speak-with-plants",
@@ -11100,7 +12527,12 @@
       "healing": null,
       "description": "3º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "spider-climb",
@@ -11137,7 +12569,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "spike-growth",
@@ -11176,7 +12613,12 @@
       "healing": null,
       "description": "2º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 45.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "spirit-guardians",
@@ -11210,7 +12652,12 @@
       "healing": null,
       "description": "3º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "spiritual-weapon",
@@ -11276,7 +12723,12 @@
       "healing": null,
       "description": "Cria uma arma espectral que pode atacar como ação bônus.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "stinking-cloud",
@@ -11317,7 +12769,12 @@
       "healing": null,
       "description": "3º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 27.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "stone-shape",
@@ -11353,7 +12810,12 @@
       "healing": null,
       "description": "4º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "stoneskin",
@@ -11390,7 +12852,12 @@
       "healing": null,
       "description": "4º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "storm-of-vengeance",
@@ -11442,7 +12909,12 @@
       "healing": null,
       "description": "Causa 2d6 de dano trovejante. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "suggestion",
@@ -11478,7 +12950,12 @@
       "healing": null,
       "description": "2º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 8 horas",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "sunbeam",
@@ -11533,7 +13010,12 @@
       "healing": null,
       "description": "Causa 6d8 de dano radiante. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "sunburst",
@@ -11588,7 +13070,12 @@
       "healing": null,
       "description": "Causa 12d6 de dano radiante. O alvo faz teste de Constituição.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "symbol",
@@ -11610,7 +13097,7 @@
         "S",
         "M"
       ],
-      "duration": "Until dispelled",
+      "duration": "Até ser dissipada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -11625,7 +13112,12 @@
       "healing": null,
       "description": "7º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "telekinesis",
@@ -11660,7 +13152,12 @@
       "healing": null,
       "description": "5º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "telepathic-bond",
@@ -11692,7 +13189,14 @@
       "healing": null,
       "description": "5º círculo de adivinhação: revela informações, presságios ou localizações. Alcance 9 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "wizard"
+      ]
     },
     {
       "id": "teleport",
@@ -11727,7 +13231,12 @@
       "healing": null,
       "description": "7º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 3 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "teleportation-circle",
@@ -11748,7 +13257,7 @@
         "V",
         "M"
       ],
-      "duration": "1 round",
+      "duration": "1 rodada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -11763,7 +13272,12 @@
       "healing": null,
       "description": "5º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 3 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "thaumaturgy",
@@ -11795,7 +13309,12 @@
       "healing": null,
       "description": "Truque de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "thunderwave",
@@ -11868,7 +13387,12 @@
       "healing": null,
       "description": "Libera uma onda trovejante que causa dano e empurra criaturas.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "time-stop",
@@ -11899,7 +13423,12 @@
       "healing": null,
       "description": "9º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "tiny-hut",
@@ -11937,7 +13466,15 @@
       "healing": null,
       "description": "3º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance Pessoal. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "wizard"
+      ]
     },
     {
       "id": "tongues",
@@ -11974,7 +13511,12 @@
       "healing": null,
       "description": "3º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "transport-via-plants",
@@ -11993,7 +13535,7 @@
         "V",
         "S"
       ],
-      "duration": "1 round",
+      "duration": "1 rodada",
       "concentration": false,
       "ritual": false,
       "attackType": null,
@@ -12005,7 +13547,12 @@
       "healing": null,
       "description": "6º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 3 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "tree-stride",
@@ -12039,7 +13586,12 @@
       "healing": null,
       "description": "5º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance Pessoal. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "true-polymorph",
@@ -12073,7 +13625,12 @@
       "healing": null,
       "description": "9º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "true-resurrection",
@@ -12106,7 +13663,12 @@
       "healing": null,
       "description": "9º círculo de necromancia: altera vitalidade, morte ou forças espirituais. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "true-seeing",
@@ -12142,7 +13704,12 @@
       "healing": null,
       "description": "6º círculo de adivinhação: revela informações, presságios ou localizações. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "true-strike",
@@ -12177,7 +13744,12 @@
       "healing": null,
       "description": "Truque de adivinhação: revela informações, presságios ou localizações. Alcance 9 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 round",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "unseen-servant",
@@ -12213,7 +13785,15 @@
       "healing": null,
       "description": "1º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 18.5 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "wizard"
+      ]
     },
     {
       "id": "vampiric-touch",
@@ -12277,7 +13857,12 @@
       "healing": null,
       "description": "Causa 3d6 de dano necrótico. Exige uma jogada de ataque mágico.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "vicious-mockery",
@@ -12331,7 +13916,12 @@
       "healing": null,
       "description": "Causa 1d4 de dano psíquico. O alvo faz teste de Sabedoria.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "wall-of-fire",
@@ -12388,7 +13978,12 @@
       "healing": null,
       "description": "Causa 5d8 de dano fogo. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "wall-of-force",
@@ -12420,7 +14015,12 @@
       "healing": null,
       "description": "5º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "wall-of-ice",
@@ -12479,7 +14079,12 @@
       "healing": null,
       "description": "Causa 10d6 de dano frio. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "wall-of-stone",
@@ -12515,7 +14120,12 @@
       "healing": null,
       "description": "5º círculo de evocação: manipula energia mágica para produzir efeitos. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "wall-of-thorns",
@@ -12574,7 +14184,12 @@
       "healing": null,
       "description": "Causa 7d8 de dano perfurante. O alvo faz teste de Destreza.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "warding-bond",
@@ -12608,7 +14223,12 @@
       "healing": null,
       "description": "2º círculo de abjuração: oferece proteção, bloqueia ou encerra efeitos. Alcance Toque.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "water-breathing",
@@ -12646,7 +14266,15 @@
       "healing": null,
       "description": "3º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "druid",
+        "wizard"
+      ]
     },
     {
       "id": "water-walk",
@@ -12684,7 +14312,15 @@
       "healing": null,
       "description": "3º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m. Pode ser conjurada como ritual.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "cleric",
+        "druid"
+      ]
     },
     {
       "id": "web",
@@ -12723,7 +14359,12 @@
       "healing": null,
       "description": "2º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 18.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "weird",
@@ -12757,7 +14398,12 @@
       "healing": null,
       "description": "9º círculo de ilusão: cria imagens, sons ou aparências ilusórias. Alcance 36.5 m. Exige concentração.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "wind-walk",
@@ -12789,7 +14435,12 @@
       "healing": null,
       "description": "6º círculo de transmutação: altera propriedades, formas ou capacidades. Alcance 9 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "wind-wall",
@@ -12845,7 +14496,12 @@
       "healing": null,
       "description": "Causa 3d8 de dano concussão. O alvo faz teste de Força.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "wish",
@@ -12876,7 +14532,12 @@
       "healing": null,
       "description": "9º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance Pessoal.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "word-of-recall",
@@ -12909,7 +14570,12 @@
       "healing": null,
       "description": "6º círculo de conjuração: cria, invoca ou transporta criaturas e objetos. Alcance 1.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "instantaneous",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     },
     {
       "id": "zone-of-truth",
@@ -12948,7 +14614,12 @@
       "healing": null,
       "description": "2º círculo de encantamento: influencia a mente ou o comportamento de criaturas. Alcance 18.5 m.",
       "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)"
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": []
     }
   ],
   "notes": [
