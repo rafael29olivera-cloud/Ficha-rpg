@@ -1284,5 +1284,5 @@ test("resumo compacto das magias mostra fórmulas e a forma de resolução", asy
   assert.match(getSpellQuickSummary(fireball), /8d6 de dano fogo/);
   assert.match(getSpellQuickSummary(fireball), /resistência de Destreza/);
   assert.match(getSpellQuickSummary(inflict), /3d10 de dano necrótico/);
-  assert.match(getSpellQuickSummary(healingWord), /1d4 \\+ mod\\. de conjuração de cura/);
+  assert.ok(getSpellQuickSummary(healingWord).includes("1d4 + mod. de conjuração de cura"));
 });
