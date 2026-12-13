@@ -16576,11 +16576,10 @@
       "castingTime": "1 ação",
       "range": "Toque",
       "components": [
-        "S",
-        "M"
+        "S"
       ],
-      "materialRequired": true,
-      "materialComponent": "um fio de pelo de uma fera",
+      "materialRequired": false,
+      "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
       "duration": "Até 1 hora",
@@ -16603,7 +16602,7 @@
       "savingThrow": null,
       "attackType": null,
       "damageEffects": [],
-      "description": "Você toca uma fera voluntária e percebe o mundo pelos sentidos dela enquanto mantém concentração. Enquanto usa os sentidos da fera, fica cego e surdo em relação ao próprio entorno.",
+      "description": "Você toca uma fera voluntária e passa a perceber o mundo pelos sentidos dela enquanto mantém concentração. Enquanto usa os sentidos da fera, fica cego e surdo em relação ao próprio entorno.",
       "source": "Player's Handbook 2014 (magia adicional; não integra o SRD 5.1)"
     }
   ],
