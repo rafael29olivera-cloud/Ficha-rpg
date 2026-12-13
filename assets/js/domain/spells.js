@@ -53,6 +53,7 @@ export function getSpellsForCharacter(spells, character, subclassEntry = null) {
   );
   const expandedSpellIds = new Set(subclassEntry?.expandedSpellIds || []);
   const bonusCantripIds = new Set(subclassEntry?.bonusCantripIds || []);
+  const racialSpellIds = new Set(character?.racialSpellIds || []);
   const selectedSubclassFeatureChoices = character?.subclassFeatureChoices || {};
   const choiceSpellIds = new Set(
     Object.entries(subclassEntry?.spellListsByChoice || {})
@@ -66,8 +67,9 @@ export function getSpellsForCharacter(spells, character, subclassEntry = null) {
       (spell.level === 0 && bonusCantripIds.has(spell.id));
     const usesWizardList = ["eldritch-knight", "arcane-trickster"].includes(subclassId) && (spell.classes || []).includes("wizard");
     const alwaysPrepared = alwaysPreparedIds.has(spell.id);
-    return (belongsToClass || belongsToSubclass || belongsToExpandedList || usesWizardList || alwaysPrepared) &&
-      (spell.level === 0 || spell.level <= maxSpellLevel);
+    const racialLegacySpell = racialSpellIds.has(spell.id);
+    return (belongsToClass || belongsToSubclass || belongsToExpandedList || usesWizardList || alwaysPrepared || racialLegacySpell) &&
+      (racialLegacySpell || spell.level === 0 || spell.level <= maxSpellLevel);
   });
 }
 
