@@ -76,6 +76,7 @@ export function validateWarlockInvocationSelections(classEntry, level, advanceme
       const eligible = isWarlockInvocationEligible(invocation, {
         ...context,
         warlockLevel: milestone.unlockedAtLevel,
+        pactBoon: milestone.unlockedAtLevel >= 3 ? (context.pactBoon || "") : "",
         knownInvocationIds: [...seen]
       });
       if (!eligible) {
