@@ -696,7 +696,7 @@ export async function startApp() {
         const resourceDetails = document.createElement("small");
         resourceDetails.textContent = [
           resource.name || "Recurso racial",
-          getResourceMaximum(resource, level),
+          getResourceMaximum(resource, level, { level, abilityScores: getFinalAbilityScores() }),
           getResourceRecovery(resource, level),
           resource.activation || "",
           resource.saveDC ? "CD: " + resource.saveDC : "",
@@ -954,7 +954,18 @@ export async function startApp() {
     "none": "Sem gasto de recurso limitado"
   };
 
-  function getResourceMaximum(resource, level) {
+  function getResourceMaximum(resource, level, character = null) {
+    if (Array.isArray(resource.maximumByLevel)) {
+      const entry = resource.maximumByLevel.find(item => level >= item.from && (item.to === undefined || level <= item.to));
+      if (entry) return `${entry.factor * level} PV no reservatório`;
+    }
+    if (resource.maximumByAbility) {
+      const score = Number(character?.abilityScores?.[resource.maximumByAbility] ?? 10);
+      const modifier = getAbilityModifier(score);
+      const maximum = Math.max(resource.minimum || 0, (modifier + (resource.maximumModifierPlus || 0)) * (resource.maximumModifierTimes || 1));
+      return `${maximum} uso(s)`;
+    }
+    if (resource.maximumByCharacterLevel) return `${level} ponto(s)`;
     const maximum = resource.maximum;
     if (maximum && typeof maximum === "object" && Array.isArray(maximum.byLevel)) {
       const entry = maximum.byLevel.find(item => level >= item.from && (item.to === undefined || level <= item.to));
@@ -962,7 +973,9 @@ export async function startApp() {
       return typeof entry.value === "number" ? `${entry.value} usos` : String(entry.value);
     }
     if (typeof maximum === "number") return `${maximum} uso(s)`;
-    return maximum ? String(maximum) : "quantidade variável";
+    const label = maximum ? String(maximum) : "quantidade variável";
+    if (/bônus de proficiência/i.test(label)) return `${getProficiencyBonus(level)} uso(s) (bônus de proficiência)`;
+    return label;
   }
 
   function getResourceRecovery(resource, level) {
@@ -992,7 +1005,7 @@ export async function startApp() {
       const title = document.createElement("strong");
       title.textContent = resource.name;
       const details = document.createElement("p");
-      const parts = [getResourceMaximum(resource, level), getResourceRecovery(resource, level)];
+      const parts = [getResourceMaximum(resource, level, { level, abilityScores: getFinalAbilityScores() }), getResourceRecovery(resource, level)];
       if (resource.activation) parts.push(resource.activation);
       if (resource.duration) parts.push(resource.duration);
       details.textContent = parts.join(" · ");
@@ -1672,7 +1685,7 @@ export async function startApp() {
         status.className = "resource-rule-note";
         status.textContent = [
           resource.name || "Recurso racial",
-          getResourceMaximum(resource, Number(character.level)),
+          getResourceMaximum(resource, Number(character.level), character),
           getResourceRecovery(resource, Number(character.level)),
           resource.activation || "",
           resource.saveDC ? "CD: " + resource.saveDC : "",
