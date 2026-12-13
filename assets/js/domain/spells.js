@@ -1,28 +1,19 @@
 import { getAbilityModifier, formatModifier } from "./abilities.js";
 import { getProficiencyBonus } from "./progression.js";
 
-const ABILITY_LABELS = Object.freeze({
-  strength: "Força",
-  dexterity: "Destreza",
-  constitution: "Constituição",
-  intelligence: "Inteligência",
-  wisdom: "Sabedoria",
-  charisma: "Carisma"
-});
-
 export function getSpellcastingAbility(classEntry, subclassEntry = null) {
   return classEntry?.spellcasting?.ability || subclassEntry?.spellcastingAbility || null;
 }
 
 export function getSpellcastingStats(character, classEntry, subclassEntry = null) {
   const ability = getSpellcastingAbility(classEntry, subclassEntry);
-  if (!ability || !ABILITY_LABELS[ability]) return null;
+  if (!ability) return null;
   const score = Number(character?.abilityScores?.[ability] ?? 10);
   const modifier = getAbilityModifier(score);
   const proficiency = getProficiencyBonus(character?.level || 1);
   return {
     ability,
-    abilityLabel: ABILITY_LABELS[ability],
+    abilityLabel: classEntry?.spellcasting?.abilityLabel || ability,
     score,
     modifier,
     proficiency,
@@ -31,6 +22,17 @@ export function getSpellcastingStats(character, classEntry, subclassEntry = null
     modifierLabel: formatModifier(modifier),
     attackBonusLabel: formatModifier(proficiency + modifier)
   };
+}
+
+export function getSpellSlotsForCharacterLevel(classEntry, subclassEntry, level) {
+  const classCasting = classEntry?.spellcasting;
+  const subclassCasting = subclassEntry?.spellcasting;
+  const byClass = classCasting?.slotsByCharacterLevel?.[String(level)]
+    || classCasting?.slots?.[String(level)];
+  const bySubclass = subclassCasting?.slotsByCharacterLevel?.[String(level)]
+    || subclassCasting?.slots?.[String(level)];
+  const slots = byClass && Object.keys(byClass).length ? byClass : bySubclass;
+  return slots ? Object.fromEntries(Object.entries(slots).map(([slotLevel, count]) => [slotLevel, Number(count)])) : {};
 }
 
 export function getMaximumAvailableSpellLevel(character) {
@@ -85,11 +87,7 @@ export function parseDiceFormula(formula, spellcastingModifier = 0) {
     let modifier = 0;
     if (match[4] === "MOD") modifier = spellcastingModifier;
     else if (match[4]) modifier = Number(match[4]);
-    terms.push({
-      count: Number(match[1]),
-      sides: Number(match[2]),
-      modifier: sign * modifier
-    });
+    terms.push({ count: Number(match[1]), sides: Number(match[2]), modifier: sign * modifier });
   }
   return terms.filter((term) => term.count > 0 && term.count <= 100 && term.sides >= 2 && term.sides <= 100);
 }
@@ -98,13 +96,19 @@ export function getSpellEffectPlans(spell, slotLevel, characterLevel, spellcasti
   const plans = [];
   for (const effect of spell?.damageEffects || (spell?.damage ? [spell.damage] : [])) {
     const formula = getFormulaAtCastLevel(effect, slotLevel, characterLevel);
-    const dice = parseDiceFormula(formula, spellcastingModifier);
-    if (dice.length) plans.push({ kind: "damage", type: effect.type || "mágico", formula, dice });
+    const modifier = effect.addsSpellcastingModifier ? spellcastingModifier : 0;
+    const dice = parseDiceFormula(formula, modifier);
+    if (dice.length || /^\d+$/.test(String(formula))) {
+      plans.push({ kind: "damage", type: effect.type || "mágico", formula, dice, flat: /^\d+$/.test(String(formula)) ? Number(formula) : null });
+    }
   }
   if (spell?.healing) {
     const formula = getFormulaAtCastLevel(spell.healing, slotLevel, characterLevel);
-    const dice = parseDiceFormula(formula, spellcastingModifier);
-    if (dice.length) plans.push({ kind: "healing", type: "cura", formula, dice });
+    const modifier = spell.healing.addsSpellcastingModifier ? spellcastingModifier : 0;
+    const dice = parseDiceFormula(formula, modifier);
+    if (dice.length || /^\d+$/.test(String(formula))) {
+      plans.push({ kind: "healing", type: "cura", formula, dice, flat: /^\d+$/.test(String(formula)) ? Number(formula) : null });
+    }
   }
   return plans;
 }
