@@ -4086,7 +4086,7 @@ export async function startApp() {
   function getEquipmentEmoji(item) {
     if (item?.emoji) return item.emoji;
     if (item?.category === "weapon") return ({sword:"⚔️",bow:"🏹",crossbow:"🎯",axe:"🪓",bludgeon:"🔨",polearm:"🗡️",spear:"🔱",dagger:"🗡️",staff:"🪄",thrown:"🎯",other:"⚔️"})[item.weaponFamily] || "⚔️";
-    return ({armor:"🦺",shield:"🛡️",consumable:"🧪",pack:"🎒",container:"👜",adventuring:"🧭",tool:"🧰",instrument:"🎵",gaming:"🎲",clothing:"🧥","magic-item":"✨"})[item?.category] || "📦";
+    return ({armor:"🦺",shield:"🛡️",consumable:"🧪",ammunition:"🏹",pack:"🎒",container:"👜",adventuring:"🧭",tool:"🧰",instrument:"🎵",gaming:"🎲",clothing:"🧥","magic-item":"✨"})[item?.category] || "📦";
   }
 
   function getWeaponHandling(item) {
@@ -4453,6 +4453,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     { id:"shield", emoji:"🛡️", label:"Escudos" },
     { id:"weapon", emoji:"⚔️", label:"Armas" },
     { id:"consumable", emoji:"🧪", label:"Poções" },
+    { id:"ammunition", emoji:"🏹", label:"Munição" },
     { id:"pack", emoji:"🎒", label:"Mochilas" },
     { id:"container", emoji:"👜", label:"Bolsas" },
     { id:"adventuring", emoji:"🧭", label:"Aventura" },
