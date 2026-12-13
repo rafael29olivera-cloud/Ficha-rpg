@@ -1889,7 +1889,8 @@ test("Feiticeiro da Magia Selvagem tem tabela d100, gatilho d20, Marés do Caos 
   const features=JSON.parse(await readFile(new URL("../data/features.json",import.meta.url),"utf8"));
   const subclasses=JSON.parse(await readFile(new URL("../data/subclasses.json",import.meta.url),"utf8"));
   const surge=features.entries.find(x=>x.id==="wild-magic-level-1");
-  const tides=surge.resource;
+  const wild=subclasses.entries.find(x=>x.id==="wild-magic");
+  const tides=wild.resourcePools.find(x=>x.id==="tides-of-chaos");
   const rows=surge.wildMagicTable;
   assert.equal(rows.length,50);
   assert.equal(rows[0].min,1);
@@ -1902,7 +1903,6 @@ test("Feiticeiro da Magia Selvagem tem tabela d100, gatilho d20, Marés do Caos 
   assert.match(surge.description,/não pode ser afetada por Metamagia/);
   assert.match(surge.description,/não exige concentração/);
   assert.doesNotMatch(surge.description,/uma vez por turno, após conjurar/i);
-  const wild=subclasses.entries.find(x=>x.id==="wild-magic");
   const byLevel=new Map(wild.levels.map(group=>[group.level,group.featureIds]));
   assert.ok(byLevel.get(14).includes("wild-magic-level-14"));
   assert.ok(byLevel.get(18).includes("wild-magic-level-18"));
