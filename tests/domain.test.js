@@ -1420,7 +1420,7 @@ test("o grimório de jogo não duplica gerenciamento e mostra magias por círcul
   assert.match(html, /id="game-spell-casting-controls"/);
   assert.ok(app.includes('heading.textContent = spellLevel === 0 ? "✨ Truques" : "Círculo " + spellLevel'));
   assert.match(app, /schoolEmoji/);
-  assert.match(app, /function renderSpellManagement(character)/);
+  assert.ok(app.includes("function renderSpellManagement(character)"));
 });
 
 test("poderes raciais ativos aparecem junto das habilidades mágicas e podem aplicar Cura pelas Mãos", async () => {
