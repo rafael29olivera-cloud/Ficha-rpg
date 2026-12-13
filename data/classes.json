@@ -217,6 +217,50 @@
       "savingThrowProficiencyLabels": [
         "Força",
         "Constituição"
+      ],
+      "resourcePools": [
+        {
+          "id": "rage",
+          "name": "Fúria",
+          "availableAt": 1,
+          "maximum": {
+            "byLevel": [
+              {
+                "from": 1,
+                "to": 2,
+                "value": 2
+              },
+              {
+                "from": 3,
+                "to": 5,
+                "value": 3
+              },
+              {
+                "from": 6,
+                "to": 11,
+                "value": 4
+              },
+              {
+                "from": 12,
+                "to": 16,
+                "value": 5
+              },
+              {
+                "from": 17,
+                "to": 19,
+                "value": 6
+              },
+              {
+                "from": 20,
+                "value": "ilimitado"
+              }
+            ]
+          },
+          "recovery": "long-rest",
+          "duration": "Até 1 minuto",
+          "activation": "Ação bônus",
+          "notes": "No nível 20, os usos são ilimitados."
+        }
       ]
     },
     {
@@ -577,7 +621,13 @@
         },
         "recovery": "long",
         "ability": "charisma",
-        "abilityLabel": "Carisma"
+        "abilityLabel": "Carisma",
+        "ritualCasting": {
+          "enabled": true,
+          "access": "known",
+          "label": "Magias de Bardo conhecidas",
+          "note": "A magia precisa ter a etiqueta Ritual e estar entre as magias que o Bardo conhece."
+        }
       },
       "subclassSelectionLevel": 3,
       "asiLevels": [
@@ -617,6 +667,22 @@
       "savingThrowProficiencyLabels": [
         "Destreza",
         "Carisma"
+      ],
+      "resourcePools": [
+        {
+          "id": "bardic-inspiration",
+          "name": "Inspiração de Bardo",
+          "availableAt": 1,
+          "maximum": "Modificador de Carisma (mínimo 1)",
+          "recovery": "long-rest",
+          "recoveryChangesAt": {
+            "level": 5,
+            "recovery": "short-or-long-rest"
+          },
+          "duration": "10 minutos para o dado concedido",
+          "activation": "Ação bônus",
+          "notes": "Dado d6; d8 no nível 5, d10 no nível 10 e d12 no nível 15."
+        }
       ]
     },
     {
@@ -964,7 +1030,13 @@
         },
         "recovery": "long",
         "ability": "wisdom",
-        "abilityLabel": "Sabedoria"
+        "abilityLabel": "Sabedoria",
+        "ritualCasting": {
+          "enabled": true,
+          "access": "prepared",
+          "label": "Magias de Clérigo preparadas",
+          "note": "A magia precisa ter a etiqueta Ritual e estar preparada."
+        }
       },
       "subclassSelectionLevel": 1,
       "asiLevels": [
@@ -986,6 +1058,34 @@
       "savingThrowProficiencyLabels": [
         "Sabedoria",
         "Carisma"
+      ],
+      "resourcePools": [
+        {
+          "id": "channel-divinity",
+          "name": "Canalizar Divindade",
+          "availableAt": 2,
+          "maximum": {
+            "byLevel": [
+              {
+                "from": 2,
+                "to": 5,
+                "value": 1
+              },
+              {
+                "from": 6,
+                "to": 17,
+                "value": 2
+              },
+              {
+                "from": 18,
+                "to": 20,
+                "value": 3
+              }
+            ]
+          },
+          "recovery": "short-or-long-rest",
+          "notes": "O mesmo conjunto de usos é compartilhado entre as opções concedidas pelo domínio."
+        }
       ]
     },
     {
@@ -1336,7 +1436,13 @@
         },
         "recovery": "long",
         "ability": "wisdom",
-        "abilityLabel": "Sabedoria"
+        "abilityLabel": "Sabedoria",
+        "ritualCasting": {
+          "enabled": true,
+          "access": "prepared",
+          "label": "Magias de Druida preparadas",
+          "note": "A magia precisa ter a etiqueta Ritual e estar preparada."
+        }
       },
       "subclassSelectionLevel": 2,
       "asiLevels": [
@@ -1369,6 +1475,17 @@
       "savingThrowProficiencyLabels": [
         "Inteligência",
         "Sabedoria"
+      ],
+      "resourcePools": [
+        {
+          "id": "wild-shape",
+          "name": "Forma Selvagem",
+          "availableAt": 2,
+          "maximum": 2,
+          "recovery": "short-or-long-rest",
+          "duration": "Até metade do nível de druida em horas (mínimo 1 hora)",
+          "notes": "No nível 20, Arquidruida torna os usos ilimitados. Círculo da Lua pode gastar espaços de magia para recuperar PV durante a forma."
+        }
       ]
     },
     {
@@ -1600,6 +1717,64 @@
       "savingThrowProficiencyLabels": [
         "Força",
         "Constituição"
+      ],
+      "resourcePools": [
+        {
+          "id": "second-wind",
+          "name": "Segundo Fôlego",
+          "availableAt": 1,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "activation": "Ação bônus",
+          "effect": "Recupera 1d10 + nível de guerreiro em pontos de vida."
+        },
+        {
+          "id": "action-surge",
+          "name": "Surto de Ação",
+          "availableAt": 2,
+          "maximum": {
+            "byLevel": [
+              {
+                "from": 2,
+                "to": 16,
+                "value": 1
+              },
+              {
+                "from": 17,
+                "to": 20,
+                "value": 2
+              }
+            ]
+          },
+          "recovery": "short-or-long-rest",
+          "notes": "No nível 17, ainda pode usar no máximo um Surto de Ação por turno."
+        },
+        {
+          "id": "indomitable",
+          "name": "Indomável",
+          "availableAt": 9,
+          "maximum": {
+            "byLevel": [
+              {
+                "from": 9,
+                "to": 12,
+                "value": 1
+              },
+              {
+                "from": 13,
+                "to": 16,
+                "value": 2
+              },
+              {
+                "from": 17,
+                "to": 20,
+                "value": 3
+              }
+            ]
+          },
+          "recovery": "long-rest",
+          "notes": "Permite repetir um teste de resistência falho e usar o novo resultado."
+        }
       ]
     },
     {
@@ -1814,6 +1989,17 @@
       "savingThrowProficiencyLabels": [
         "Força",
         "Destreza"
+      ],
+      "resourcePools": [
+        {
+          "id": "ki",
+          "name": "Ki",
+          "availableAt": 2,
+          "maximum": "Nível de monge",
+          "recovery": "short-or-long-rest",
+          "saveDC": "8 + bônus de proficiência + modificador de Sabedoria",
+          "notes": "Técnicas do monge e disciplinas do Caminho dos Quatro Elementos consomem Ki conforme a opção."
+        }
       ]
     },
     {
@@ -2112,7 +2298,12 @@
         },
         "recovery": "long",
         "ability": "charisma",
-        "abilityLabel": "Carisma"
+        "abilityLabel": "Carisma",
+        "ritualCasting": {
+          "enabled": false,
+          "access": "none",
+          "note": "A classe não recebe Ritual Casting como característica básica."
+        }
       },
       "subclassSelectionLevel": 3,
       "asiLevels": [
@@ -2134,6 +2325,34 @@
       "savingThrowProficiencyLabels": [
         "Sabedoria",
         "Carisma"
+      ],
+      "resourcePools": [
+        {
+          "id": "divine-sense",
+          "name": "Sentido Divino",
+          "availableAt": 1,
+          "maximum": "1 + modificador de Carisma (mínimo 1)",
+          "recovery": "long-rest",
+          "activation": "Ação",
+          "duration": "Até o fim do próximo turno"
+        },
+        {
+          "id": "lay-on-hands",
+          "name": "Imposição das Mãos",
+          "availableAt": 1,
+          "maximum": "5 × nível de paladino em PV no reservatório",
+          "recovery": "long-rest",
+          "activation": "Ação",
+          "notes": "Gasta pontos do reservatório para curar 1 PV por ponto ou 5 pontos para remover doença ou neutralizar veneno."
+        },
+        {
+          "id": "oath-channel-divinity",
+          "name": "Canalizar Divindade do Juramento",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "short-or-long-rest",
+          "notes": "As opções do Juramento compartilham o mesmo uso."
+        }
       ]
     },
     {
@@ -2434,7 +2653,12 @@
         },
         "recovery": "long",
         "ability": "wisdom",
-        "abilityLabel": "Sabedoria"
+        "abilityLabel": "Sabedoria",
+        "ritualCasting": {
+          "enabled": false,
+          "access": "none",
+          "note": "A classe não recebe Ritual Casting como característica básica."
+        }
       },
       "subclassSelectionLevel": 3,
       "asiLevels": [
@@ -2457,7 +2681,8 @@
       "savingThrowProficiencyLabels": [
         "Força",
         "Destreza"
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "rogue",
@@ -2702,7 +2927,8 @@
       "savingThrowProficiencyLabels": [
         "Destreza",
         "Inteligência"
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "sorcerer",
@@ -3050,7 +3276,12 @@
         },
         "recovery": "long",
         "ability": "charisma",
-        "abilityLabel": "Carisma"
+        "abilityLabel": "Carisma",
+        "ritualCasting": {
+          "enabled": false,
+          "access": "none",
+          "note": "A classe não recebe Ritual Casting como característica básica."
+        }
       },
       "subclassSelectionLevel": 1,
       "asiLevels": [
@@ -3072,6 +3303,24 @@
       "savingThrowProficiencyLabels": [
         "Constituição",
         "Carisma"
+      ],
+      "resourcePools": [
+        {
+          "id": "sorcery-points",
+          "name": "Pontos de Feitiçaria",
+          "availableAt": 2,
+          "maximum": "Nível de feiticeiro",
+          "recovery": "long-rest",
+          "notes": "Alimentam Metamagia e conversão entre pontos de feitiçaria e espaços de magia."
+        },
+        {
+          "id": "sorcerous-restoration",
+          "name": "Restauração Mística",
+          "availableAt": 20,
+          "maximum": 4,
+          "recovery": "short-rest-once-per-long-rest",
+          "notes": "Recupera 4 pontos de feitiçaria ao terminar um descanso curto; depois, precisa concluir um descanso longo antes de usar novamente."
+        }
       ]
     },
     {
@@ -3358,7 +3607,12 @@
         },
         "recovery": "short",
         "ability": "charisma",
-        "abilityLabel": "Carisma"
+        "abilityLabel": "Carisma",
+        "ritualCasting": {
+          "enabled": false,
+          "access": "none",
+          "note": "A classe não recebe Ritual Casting como característica básica."
+        }
       },
       "subclassSelectionLevel": 1,
       "asiLevels": [
@@ -3378,6 +3632,24 @@
       "savingThrowProficiencyLabels": [
         "Sabedoria",
         "Carisma"
+      ],
+      "resourcePools": [
+        {
+          "id": "pact-magic-slots",
+          "name": "Espaços de Magia de Pacto",
+          "availableAt": 1,
+          "maximum": "Tabela do Bruxo: 1–4 espaços, todos do mesmo círculo",
+          "recovery": "short-or-long-rest",
+          "notes": "Todos os espaços de Magia de Pacto são recuperados em descanso curto ou longo. Arcano Místico não usa esses espaços."
+        },
+        {
+          "id": "mystic-arcanum",
+          "name": "Arcano Místico",
+          "availableAt": 11,
+          "maximum": "1 magia de cada círculo: 6º no nível 11, 7º no 13, 8º no 15 e 9º no 17",
+          "recovery": "long-rest",
+          "notes": "Cada magia pode ser conjurada uma vez sem gastar espaço; os usos voltam no descanso longo."
+        }
       ]
     },
     {
@@ -3726,7 +3998,13 @@
         },
         "recovery": "long",
         "ability": "intelligence",
-        "abilityLabel": "Inteligência"
+        "abilityLabel": "Inteligência",
+        "ritualCasting": {
+          "enabled": true,
+          "access": "spellbook",
+          "label": "Magias no Livro de Magias",
+          "note": "A magia precisa ter a etiqueta Ritual e estar no Livro de Magias; não precisa estar preparada."
+        }
       },
       "subclassSelectionLevel": 2,
       "asiLevels": [
@@ -3748,6 +4026,17 @@
       "savingThrowProficiencyLabels": [
         "Inteligência",
         "Sabedoria"
+      ],
+      "resourcePools": [
+        {
+          "id": "arcane-recovery",
+          "name": "Recuperação Arcana",
+          "availableAt": 1,
+          "maximum": "Soma de círculos até metade do nível de mago, arredondada para cima",
+          "recovery": "long-rest",
+          "activation": "Ao terminar um descanso curto",
+          "notes": "Uma vez por dia; não recupera espaços de 6º círculo ou superiores."
+        }
       ]
     },
     {
@@ -4050,7 +4339,13 @@
         },
         "recovery": "long",
         "ability": "intelligence",
-        "abilityLabel": "Inteligência"
+        "abilityLabel": "Inteligência",
+        "ritualCasting": {
+          "enabled": true,
+          "access": "prepared",
+          "label": "Magias de Artífice preparadas",
+          "note": "Regra de Tasha: a magia precisa ter a etiqueta Ritual e estar preparada."
+        }
       },
       "asiLevels": [
         4,
@@ -4075,6 +4370,60 @@
       "savingThrowProficiencyLabels": [
         "Constituição",
         "Inteligência"
+      ],
+      "resourcePools": [
+        {
+          "id": "infusions-active",
+          "name": "Itens Infundidos",
+          "availableAt": 2,
+          "maximum": {
+            "byLevel": [
+              {
+                "from": 2,
+                "to": 5,
+                "value": 2
+              },
+              {
+                "from": 6,
+                "to": 9,
+                "value": 3
+              },
+              {
+                "from": 10,
+                "to": 13,
+                "value": 4
+              },
+              {
+                "from": 14,
+                "to": 17,
+                "value": 5
+              },
+              {
+                "from": 18,
+                "to": 20,
+                "value": 6
+              }
+            ]
+          },
+          "recovery": "long-rest",
+          "notes": "O limite de itens infundidos simultaneamente aumenta por nível; a quantidade de infusões conhecidas é uma coluna separada da tabela da classe."
+        },
+        {
+          "id": "flash-of-genius",
+          "name": "Clarão de Genialidade",
+          "availableAt": 7,
+          "maximum": "Modificador de Inteligência (mínimo 1)",
+          "recovery": "long-rest",
+          "activation": "Reação"
+        },
+        {
+          "id": "spell-storing-item",
+          "name": "Item Armazenador de Magia",
+          "availableAt": 11,
+          "maximum": "2 × modificador de Inteligência (mínimo 2 usos)",
+          "recovery": "long-rest",
+          "notes": "Armazena uma magia de 1º ou 2º círculo da lista de Artífice; cada uso gasta uma carga."
+        }
       ]
     }
   ],
