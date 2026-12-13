@@ -40,6 +40,7 @@ export async function startApp() {
   const subraceSelect = document.querySelector("#character-subrace");
   const subraceHint = document.querySelector("#subrace-hint");
   const classSelect = document.querySelector("#character-class");
+  const classResourceSummary = document.querySelector("#class-resource-summary");
   const backgroundSelect = document.querySelector("#character-background");
   const racialFeaturePanel = document.querySelector("#racial-feature-panel");
   const racialFeatureList = document.querySelector("#racial-feature-list");
@@ -87,6 +88,7 @@ export async function startApp() {
     name: document.querySelector("#game-character-name"),
     summary: document.querySelector("#game-character-summary"),
     skillList: document.querySelector("#game-skill-list"),
+    resourceList: document.querySelector("#game-resource-list"),
     proficiencySummary: document.querySelector("#game-proficiency-summary"),
     currentHp: document.querySelector("#game-current-hp"),
     maxHp: document.querySelector("#game-max-hp"),
@@ -109,6 +111,7 @@ export async function startApp() {
     spellSchoolFilter: document.querySelector("#game-spell-school-filter"),
     spellSelect: document.querySelector("#game-spell-select"),
     spellDetail: document.querySelector("#game-spell-detail"),
+    spellRitual: document.querySelector("#game-spell-ritual"),
     spellSlotSelect: document.querySelector("#game-spell-slot-level"),
     spellCast: document.querySelector("#game-spell-cast"),
     spellCastResult: document.querySelector("#game-spell-cast-result"),
@@ -122,7 +125,7 @@ export async function startApp() {
 
   const requiredElements = [
     form, nameInput, levelInput, raceSelect, subraceField, subraceSelect, subraceHint,
-    classSelect, backgroundSelect, racialFeaturePanel, racialFeatureList, skillChoiceList, skillChoiceSummary, expertiseChoiceList, subclassLanguageChoiceList, subclassToolChoiceList, skillBonusList, classFeatureChoiceList,
+    classSelect, backgroundSelect, classResourceSummary, racialFeaturePanel, racialFeatureList, skillChoiceList, skillChoiceSummary, expertiseChoiceList, subclassLanguageChoiceList, subclassToolChoiceList, skillBonusList, classFeatureChoiceList,
     subclassField, subclassSelect, subclassHint, progressionPanel, progressionHelp, asiChoiceList, progressionLevels, hitDieDisplay, maxHpInput, currentHpInput, feedback, savedContainer,
     pointRemainingOutput, racialModeSelect, racialChoicesContainer, racialBonusSummary,
     ...Object.values(pointCostOutputs),
@@ -872,6 +875,101 @@ export async function startApp() {
     }
   }
 
+
+  const RECOVERY_LABELS = {
+    "short-rest": "Recupera em descanso curto",
+    "long-rest": "Recupera em descanso longo",
+    "short-or-long-rest": "Recupera em descanso curto ou longo",
+    "short-rest-once-per-long-rest": "Uma vez por descanso longo; recarrega após descanso curto",
+    "long-rest-or-spell-slot": "Descanso longo ou gasto de espaço de magia",
+    "long-rest-or-repair": "Descanso longo ou reparo com magia",
+    "long-rest-or-dm-trigger": "Descanso longo ou ativação pelo Mestre",
+    "spell-slots": "Consome espaços de magia",
+    "shared:ki": "Compartilha os pontos de Ki do Monge",
+    "shared:bardic-inspiration": "Compartilha os usos de Inspiração de Bardo",
+    "shared:channel-divinity": "Compartilha os usos de Canalizar Divindade",
+    "rage-use": "Depende de um uso de Fúria",
+    "none": "Sem gasto de recurso limitado"
+  };
+
+  function getResourceMaximum(resource, level) {
+    const maximum = resource.maximum;
+    if (maximum && typeof maximum === "object" && Array.isArray(maximum.byLevel)) {
+      const entry = maximum.byLevel.find(item => level >= item.from && (item.to === undefined || level <= item.to));
+      if (!entry) return "quantidade não definida para este nível";
+      return typeof entry.value === "number" ? `${entry.value} usos` : String(entry.value);
+    }
+    if (typeof maximum === "number") return `${maximum} uso(s)`;
+    return maximum ? String(maximum) : "quantidade variável";
+  }
+
+  function getResourceRecovery(resource, level) {
+    let recovery = resource.recovery;
+    if (resource.recoveryChangesAt && level >= resource.recoveryChangesAt.level) {
+      recovery = resource.recoveryChangesAt.recovery;
+    }
+    return RECOVERY_LABELS[recovery] || recovery || "recuperação não especificada";
+  }
+
+  function renderResourcePoolSummary(container, characterClass, subclass, level) {
+    container.replaceChildren();
+    const resources = [
+      ...(characterClass?.resourcePools || []),
+      ...(subclass?.resourcePools || [])
+    ].filter(resource => (resource.availableAt || 1) <= level);
+    if (!resources.length) {
+      const note = document.createElement("p");
+      note.className = "field-hint";
+      note.textContent = "Nenhum recurso limitado específico cadastrado para esta classe/subclasse neste nível.";
+      container.append(note);
+      return;
+    }
+    for (const resource of resources) {
+      const card = document.createElement("article");
+      card.className = "resource-rule-card";
+      const title = document.createElement("strong");
+      title.textContent = resource.name;
+      const details = document.createElement("p");
+      const parts = [getResourceMaximum(resource, level), getResourceRecovery(resource, level)];
+      if (resource.activation) parts.push(resource.activation);
+      if (resource.duration) parts.push(resource.duration);
+      details.textContent = parts.join(" · ");
+      card.append(title, details);
+      if (resource.cost || resource.effect || resource.notes || resource.saveDC) {
+        const note = document.createElement("p");
+        note.className = "resource-rule-note";
+        note.textContent = [resource.cost, resource.effect, resource.saveDC ? `CD: ${resource.saveDC}` : "", resource.notes].filter(Boolean).join(" ");
+        card.append(note);
+      }
+      container.append(card);
+    }
+  }
+
+  function getSpellRitualAccess(spell, character) {
+    if (!spell?.ritual || !character) return { allowed: false, reason: "Esta magia não possui a etiqueta Ritual." };
+    const characterClass = catalogs.classes.find(item => item.id === character.classId);
+    const subclass = catalogs.subclasses.find(item => item.id === character.subclassId && item.classId === character.classId);
+    const ritualRule = characterClass?.spellcasting?.ritualCasting;
+    if (ritualRule?.enabled && (spell.classes || []).includes(character.classId)) {
+      return {
+        allowed: true,
+        access: ritualRule.access,
+        reason: ritualRule.note || ritualRule.label || "A classe permite conjuração ritual."
+      };
+    }
+    if ((subclass?.ritualCasting?.spells || []).includes(spell.id)) {
+      return {
+        allowed: true,
+        access: "subclass-feature",
+        reason: subclass.ritualCasting.note || `A subclasse ${subclass.name} concede esta conjuração ritual.`
+      };
+    }
+    return {
+      allowed: false,
+      reason: "A magia tem a etiqueta Ritual, mas esta classe/subclasse não possui uma característica que permita conjurá-la como ritual."
+    };
+  }
+
   function renderClassProgression(preserveSelection = true) {
     const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value);
     const level = Number(levelInput.value);
@@ -919,6 +1017,7 @@ export async function startApp() {
       ? ` Bônus de ${selectedSubclass.name}: ${subclassProficiencyDetails.join(", ")}.`
       : "";
     progressionHelp.textContent = `${characterClass.name}: recursos de classe e subclasse liberados até o nível ${level}. Testes de resistência: ${(characterClass.savingThrowProficiencyLabels || characterClass.savingThrowProficiencies || []).join(" e ") || "não cadastrados"}. Armaduras: ${(characterClass.armorProficiencies || []).join(", ") || "nenhuma"}. Armas: ${(characterClass.weaponProficiencies || []).join(", ") || "nenhuma"}. Ferramentas: ${(characterClass.toolProficiencies || []).join(", ") || "nenhuma"}.${subclassProficiencySummary}`;
+    renderResourcePoolSummary(classResourceSummary, characterClass, selectedSubclass, level);
 
     const classFeatures = getUnlockedFeatures(characterClass, level, catalogs.features);
     const subclassFeatures = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features);
@@ -1187,6 +1286,9 @@ export async function startApp() {
   function renderSpellDetails() {
     const spell = catalogs.spells.find((entry) => entry.id === game.spellSelect.value);
     game.spellDetail.replaceChildren();
+    const character = findCharacter(selectedCharacterId);
+    game.spellRitual.checked = false;
+    game.spellRitual.disabled = true;
     if (!spell) {
       game.spellDetail.textContent = "Selecione uma magia para consultar seu resumo e seus dados.";
       return;
@@ -1197,22 +1299,46 @@ export async function startApp() {
     summary.textContent = spell.description || "Sem resumo cadastrado.";
     const metadata = document.createElement("p");
     metadata.className = "game-muted";
+    const durationText = spell.concentration
+      ? "Concentração: " + (spell.concentrationDuration || spell.duration)
+      : "Duração: " + spell.duration;
     const parts = [
       spell.school,
-      spell.castingTime,
-      spell.range,
-      spell.duration,
-      spell.concentration ? "Concentração" : "",
-      spell.ritual ? "Ritual" : "",
-      (spell.components || []).join(", ")
+      "Conjuração: " + spell.castingTime,
+      "Alcance: " + spell.range,
+      durationText,
+      (spell.components || []).length ? "Componentes: " + spell.components.join(", ") : ""
     ].filter(Boolean);
     metadata.textContent = parts.join(" · ");
     const effects = document.createElement("p");
     effects.className = "game-muted";
     const baseDamage = (spell.damageEffects || []).map(effect => effect.formula + " " + effect.type).filter(Boolean);
     const healing = spell.healing && spell.healing.formula ? "Cura: " + spell.healing.formula : "";
-    effects.textContent = baseDamage.concat(healing).filter(Boolean).join(" · ") || "Sem rolagem de dano ou cura cadastrada.";
-    game.spellDetail.append(title, summary, metadata, effects);
+    const material = spell.materialComponent
+      ? "Material: " + spell.materialComponent +
+        (spell.materialCostGp !== null ? " (valor indicado: " + spell.materialCostGp + " PO)" : "") +
+        (spell.materialConsumed ? " — consumido ao conjurar" : "")
+      : "";
+    effects.textContent = baseDamage.concat(healing, material).filter(Boolean).join(" · ") || "Sem rolagem de dano ou cura cadastrada.";
+
+    const ritualInfo = document.createElement("p");
+    ritualInfo.className = "game-muted";
+    if (spell.ritual) {
+      const access = getSpellRitualAccess(spell, character);
+      ritualInfo.textContent = access.allowed
+        ? "Ritual disponível: +10 minutos ao tempo normal e não gasta espaço. " + access.reason
+        : "Tem a etiqueta Ritual, mas não está liberada como ritual para esta classe/subclasse. " + access.reason;
+      game.spellRitual.disabled = !access.allowed || spell.level === 0;
+    } else {
+      ritualInfo.textContent = "Esta magia não possui a etiqueta Ritual.";
+    }
+    const concentrationHelp = document.createElement("p");
+    concentrationHelp.className = "game-muted";
+    concentrationHelp.textContent = spell.concentration
+      ? "Concentração: não é possível manter duas magias de concentração ao mesmo tempo; sofrer dano pode exigir teste de Constituição (CD 10 ou metade do dano, o que for maior)."
+      : "Não exige concentração depois de concluída.";
+
+    game.spellDetail.append(title, summary, metadata, effects, ritualInfo, concentrationHelp);
   }
 
   function renderSpellCasting(character) {
@@ -1224,6 +1350,8 @@ export async function startApp() {
     game.spellSelect.disabled = !stats || availableSpellsForCharacter.length === 0;
     game.spellCast.disabled = true;
     game.spellSlotSelect.disabled = true;
+    game.spellRitual.checked = false;
+    game.spellRitual.disabled = true;
     if (!stats) {
       game.spellcastingStats.textContent = "Esta classe não possui atributo de conjuração cadastrado.";
       availableSpellsForCharacter = [];
@@ -1280,6 +1408,17 @@ export async function startApp() {
       game.spellSlotSelect.disabled = true;
       return;
     }
+    const ritualAccess = getSpellRitualAccess(spell, character);
+    const useRitual = spell.level > 0 && game.spellRitual.checked && ritualAccess.allowed;
+    if (useRitual) {
+      const option = document.createElement("option");
+      option.value = "0";
+      option.textContent = "Lançamento ritual — não gasta espaço";
+      game.spellSlotSelect.append(option);
+      game.spellSlotSelect.disabled = true;
+      game.spellCast.disabled = false;
+      return;
+    }
     if (spell.level === 0) {
       const option = document.createElement("option");
       option.value = "0";
@@ -1311,17 +1450,20 @@ export async function startApp() {
     const character = findCharacter(selectedCharacterId);
     const spell = catalogs.spells.find((entry) => entry.id === game.spellSelect.value);
     if (!character || !spell) return;
-    const slotLevel = spell.level === 0 ? 0 : Number(game.spellSlotSelect.value);
-    if (spell.level > 0 && (!Number.isInteger(slotLevel) || slotLevel < spell.level)) {
+    const ritualInfo = getSpellRitualAccess(spell, character);
+    const useRitual = spell.level > 0 && game.spellRitual.checked && ritualInfo.allowed;
+    const slotLevel = spell.level === 0 || useRitual ? 0 : Number(game.spellSlotSelect.value);
+    if (spell.level > 0 && !useRitual && (!Number.isInteger(slotLevel) || slotLevel < spell.level)) {
       game.spellCastResult.textContent = "Escolha um espaço de nível adequado.";
       return;
     }
     try {
       const modifier = Number(game.spellSelect.dataset.spellcastingModifier || 0);
       let updated = character;
+      if (useRitual && !ritualInfo.allowed) throw new Error("Esta classe/subclasse não pode lançar esta magia como ritual.");
       if (slotLevel > 0) updated = spendSpellSlot(character, slotLevel);
       const lines = [
-        spell.name + " lançada" + (slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")
+        spell.name + " lançada" + (useRitual ? " como ritual (+10 minutos, sem gastar espaço)." : slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")
       ];
       if (spell.concentration) lines.push("A magia exige concentração.");
       const attackBonus = Number(game.spellSelect.dataset.attackBonus || 0);
@@ -1443,6 +1585,9 @@ export async function startApp() {
     const backgroundSummary = character.backgroundName ? ` · ${character.backgroundName}` : "";
     game.summary.textContent = `Nível ${character.level} · ${ancestry} · ${classSummary}${backgroundSummary}`;
     renderCharacterSkillBonuses(character);
+    const gameClass = catalogs.classes.find(entry => entry.id === character.classId);
+    const gameSubclass = catalogs.subclasses.find(entry => entry.id === character.subclassId && entry.classId === character.classId);
+    renderResourcePoolSummary(game.resourceList, gameClass, gameSubclass, Number(character.level));
     game.currentHp.textContent = Number.isInteger(character.currentHp) ? String(character.currentHp) : "—";
     game.maxHp.textContent = Number.isInteger(character.maxHp) ? String(character.maxHp) : "PV máx. não definido";
     game.hpInput.value = Number.isInteger(character.currentHp) ? String(character.currentHp) : "";
@@ -1511,6 +1656,7 @@ export async function startApp() {
     updateDerivedStats();
   });
   game.spellSelect.addEventListener("change", () => { renderSpellDetails(); updateSpellSlotOptions(); });
+  game.spellRitual.addEventListener("change", updateSpellSlotOptions);
   game.spellSearch.addEventListener("input", renderSpellOptions);
   game.spellLevelFilter.addEventListener("change", renderSpellOptions);
   game.spellSchoolFilter.addEventListener("change", renderSpellOptions);
