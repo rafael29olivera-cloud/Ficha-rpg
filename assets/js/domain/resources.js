@@ -158,6 +158,7 @@ export function completeLongRest(character, now = Date.now()) {
   return {
     ...character,
     currentHp: Number.isInteger(character.maxHp) ? character.maxHp : currentHp,
+    temporaryHp: 0,
     hitDice: { total: state.total, spent: state.spent - regained, die: state.die },
     spellSlots: { ...spellSlots, max: spellSlots.max || {}, spent: resetSpellSlots },
     resourceState,
