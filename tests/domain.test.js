@@ -517,3 +517,83 @@ test("Artífice recebe Especialização em Ferramentas no 6º nível", async () 
   assert.match(feature.name, /Especialização em Ferramentas/);
   assert.match(feature.description, /bônus de proficiência é dobrado/);
 });
+
+
+test("recursos de classe e subclasse documentam quantidade, gatilho e recuperação", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  for (const entry of classes.entries) {
+    assert.ok(Array.isArray(entry.resourcePools), entry.id);
+    for (const resource of entry.resourcePools) {
+      assert.ok(resource.name, entry.id);
+      assert.ok(resource.maximum !== undefined, resource.id);
+      assert.ok(resource.recovery, resource.id);
+    }
+  }
+  for (const entry of subclasses.entries) {
+    assert.ok(Array.isArray(entry.resourcePools), entry.id);
+    for (const resource of entry.resourcePools) {
+      assert.ok(resource.name, entry.id);
+      assert.ok(resource.maximum !== undefined, resource.id);
+      assert.ok(resource.recovery, resource.id);
+    }
+  }
+  const cleric = classes.entries.find((entry) => entry.id === "cleric");
+  const channel = cleric.resourcePools.find((resource) => resource.id === "channel-divinity");
+  assert.equal(channel.recovery, "short-or-long-rest");
+  assert.equal(channel.maximum.byLevel.find((entry) => entry.from === 18).value, 3);
+  const bard = classes.entries.find((entry) => entry.id === "bard");
+  const inspiration = bard.resourcePools.find((resource) => resource.id === "bardic-inspiration");
+  assert.equal(inspiration.recovery, "long-rest");
+  assert.equal(inspiration.recoveryChangesAt.recovery, "short-or-long-rest");
+});
+
+test("todas as magias têm dados de duração, concentração, ritual e componentes", async () => {
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  assert.equal(spells.entries.length, 319);
+  for (const spell of spells.entries) {
+    assert.ok(spell.duration, spell.id);
+    assert.ok(spell.castingTime, spell.id);
+    assert.ok(spell.range, spell.id);
+    assert.ok(Array.isArray(spell.components), spell.id);
+    assert.equal(typeof spell.ritual, "boolean", spell.id);
+    assert.equal(typeof spell.concentration, "boolean", spell.id);
+    if (spell.ritual) {
+      assert.ok(spell.ritualCastingTime, spell.id);
+      assert.equal(spell.ritualConsumesSlot, false, spell.id);
+      assert.ok(Array.isArray(spell.ritualAccessClasses), spell.id);
+    }
+    if (spell.concentration) assert.ok(spell.concentrationDuration, spell.id);
+  }
+  const alarm = spells.entries.find((spell) => spell.id === "alarm");
+  assert.equal(alarm.ritual, true);
+  assert.ok(alarm.ritualAccessClasses.includes("wizard"));
+  assert.ok(alarm.ritualAccessClasses.includes("bard"));
+  const fireball = spells.entries.find((spell) => spell.id === "fireball");
+  assert.equal(fireball.concentration, false);
+});
+
+test("características raciais e sub-raciais referenciadas existem e têm uso/recarregamento quando limitado", async () => {
+  const races = JSON.parse(await readFile(new URL("../data/races.json", import.meta.url), "utf8"));
+  const subraces = JSON.parse(await readFile(new URL("../data/subraces.json", import.meta.url), "utf8"));
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const ids = new Set(features.entries.map((feature) => feature.id));
+  for (const race of races.entries) assert.ok((race.featureIds || []).every((id) => ids.has(id)), race.id);
+  for (const subrace of subraces.entries) assert.ok((subrace.featureIds || []).every((id) => ids.has(id)), subrace.id);
+  const breath = features.entries.find((feature) => feature.id === "dragonborn-breath-weapon");
+  const endurance = features.entries.find((feature) => feature.id === "half-orc-relentless-endurance");
+  assert.equal(breath.resource.recovery, "short-or-long-rest");
+  assert.equal(endurance.resource.recovery, "long-rest");
+  assert.ok(subraces.entries.every((subrace) => (subrace.featureIds || []).length > 0));
+});
+
+test("interface inclui painel de recursos, traços raciais e opção de ritual com consumo zero", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="game-resource-list"/);
+  assert.match(html, /id="game-racial-feature-list"/);
+  assert.match(html, /id="game-spell-ritual"/);
+  assert.match(app, /function renderResourcePoolSummary/);
+  assert.match(app, /function renderGameRacialFeatures/);
+  assert.match(app, /Ritual — não gasta espaço/);
+});
