@@ -13,7 +13,7 @@ import { rollDice } from "../domain/dice.js";
 import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection } from "../domain/spells.js";
-import { isArmorAllowedForClass, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory } from "../domain/equipment.js";
+import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory } from "../domain/equipment.js";
 
 function createId() {
   return globalThis.crypto?.randomUUID?.() || `character-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -79,6 +79,7 @@ export async function startApp() {
   const rollStartingGoldButton = document.querySelector("#roll-starting-gold");
   const startingGoldNote = document.querySelector("#starting-gold-note");
   const classArmorProficiency = document.querySelector("#class-armor-proficiency");
+  const classStartingEquipmentList = document.querySelector("#class-starting-equipment-list");
   const backgroundEquipmentSummary = document.querySelector("#background-equipment-summary");
   const startingArmorSelect = document.querySelector("#starting-armor-select");
   const startingShieldSelect = document.querySelector("#starting-shield-select");
@@ -224,7 +225,7 @@ export async function startApp() {
     saveButton, cancelEditButton, editorTitle, ...Object.values(abilityInputs),
     ...Object.values(modifierOutputs), ...Object.values(game),
     equipmentStartMode, startingGoldInput, rollStartingGoldButton, startingGoldNote, classArmorProficiency,
-    backgroundEquipmentSummary, startingArmorSelect, startingShieldSelect, addStartingArmorButton, addStartingShieldButton,
+    backgroundEquipmentSummary, classStartingEquipmentList, startingArmorSelect, startingShieldSelect, addStartingArmorButton, addStartingShieldButton,
     equipmentCategoryFilter, equipmentRarityFilter, equipmentSearch, equipmentItemSelect, equipmentItemQuantity, equipmentItemPriceOverride,
     equipmentContainerSelect, addEquipmentButton, customEquipmentName, customEquipmentRarity, customEquipmentWeight, customEquipmentVolume,
     customEquipmentSlot, customEquipmentACBonus, customEquipmentAttunement, customEquipmentPrice, addCustomEquipmentButton, equipmentDraftSummary, equipmentDraftList
@@ -246,6 +247,7 @@ export async function startApp() {
   let skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
   let raceFeatureChoices = {};
   let equipmentDraft = [];
+  let classEquipmentSelections = {};
   let useVariantEncumbrance = false;
   let availableSpellsForCharacter = [];
   let spellCatalogForCharacter = [];
