@@ -1042,6 +1042,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "aasimar-volo-base"
       ]
     },
     {
@@ -1057,6 +1060,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "bugbear-volo-traits"
       ]
     },
     {
@@ -1072,6 +1078,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "firbolg-volo-traits"
       ]
     },
     {
@@ -1087,6 +1096,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "goblin-volo-traits"
       ]
     },
     {
@@ -1102,6 +1114,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "hobgoblin-volo-traits"
       ]
     },
     {
@@ -1117,6 +1132,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "kenku-volo-traits"
       ]
     },
     {
@@ -1132,6 +1150,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "lizardfolk-volo-traits"
       ]
     },
     {
@@ -1147,6 +1168,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "orc-volo-traits"
       ]
     },
     {
@@ -1162,6 +1186,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "tabaxi-volo-traits"
       ]
     },
     {
@@ -1178,6 +1205,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "triton-volo-traits"
       ]
     },
     {
@@ -1193,6 +1223,9 @@
       },
       "tags": [
         "volos-guide"
+      ],
+      "featureIds": [
+        "yuan-ti-volo-traits"
       ]
     },
     {
@@ -1211,6 +1244,9 @@
       "tags": [
         "volos-guide",
         "legacy"
+      ],
+      "featureIds": [
+        "kobold-volo-traits"
       ]
     }
   ],
