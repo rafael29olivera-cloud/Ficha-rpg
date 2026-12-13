@@ -1091,3 +1091,38 @@ input::placeholder { color: #9aa6ad; }
   .game-wallet-actions .button { width:100%; }
   .game-gold-balance { font-size:1.15rem; }
 }
+
+/* Spell selection during character creation and unified grimoire */
+.editor-spell-selection-panel {
+  display:grid;
+  gap:10px;
+}
+.editor-spell-selection-panel h3 { margin:0; }
+.editor-spell-selection-panel .field { margin:0; }
+#editor-spell-selection-list { display:grid; gap:10px; }
+#editor-spell-selection-list .spellbook-group { background:#f8fafb; }
+#editor-spell-selection-list .spell-library-row { background:#fff; }
+#editor-spell-selection-list .spell-library-summary {
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:.7rem;
+  line-height:1.45;
+}
+#game-spellbook-list { display:grid; gap:10px; }
+#game-spellbook-list .spellbook-group { background:#f8fafb; }
+.game-magic-feature-group { margin-top:12px; }
+.magic-feature-list { display:grid; gap:8px; }
+.magic-feature-list .resource-rule-card { margin:0; }
+#game-spell-casting-controls { display:grid; gap:10px; }
+#game-spell-casting-controls[hidden],
+#editor-spell-selection-panel[hidden],
+#game-spell-search-field[hidden] { display:none!important; }
+@media(max-width:520px) {
+  #editor-spell-selection-list .spell-library-row,
+  #game-spellbook-list .spellbook-row { align-items:flex-start; }
+  #editor-spell-selection-list .spell-library-actions,
+  #game-spellbook-list .spellbook-row-actions { flex-direction:column; align-items:stretch; }
+  #editor-spell-selection-list .spell-library-actions button,
+  #game-spellbook-list .spellbook-row-actions button { width:100%; }
+}
