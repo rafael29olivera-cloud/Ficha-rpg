@@ -1634,9 +1634,17 @@ export async function startApp() {
     game.spellRitual.checked = false;
     game.spellRitual.disabled = true;
     if (!spell) {
+      game.spellTargetControls.hidden = true;
       game.spellDetail.textContent = "Selecione uma magia para consultar seu resumo e seus dados.";
       return;
     }
+    game.spellTargetControls.hidden = !spell.attackType && !spell.savingThrow;
+    const acField = game.spellTargetAC.closest(".field");
+    const saveField = game.spellSaveOutcome.closest(".field");
+    if (acField) acField.hidden = !spell.attackType;
+    if (saveField) saveField.hidden = !spell.savingThrow;
+    game.spellTargetAC.value = "";
+    game.spellSaveOutcome.value = "fail";
     const title = document.createElement("strong");
     title.textContent = spell.name;
     const summary = document.createElement("p");
@@ -1697,6 +1705,7 @@ export async function startApp() {
     game.spellRitual.checked = false;
     game.spellRitual.disabled = true;
     if (!stats) {
+      game.spellTargetControls.hidden = true;
       game.spellcastingStats.textContent = "Esta classe não possui atributo de conjuração cadastrado.";
       availableSpellsForCharacter = [];
       game.spellDetail.textContent = "A conjuração será exibida quando a classe ou subclasse possuir uma lista cadastrada.";
@@ -2246,6 +2255,8 @@ export async function startApp() {
     renderAbilityTestControls(character);
     renderGameRacialFeatures(character);
     renderResourceTracker(character);
+    renderAttackProfile(character);
+    renderConcentration(character);
     game.currentHp.textContent = Number.isInteger(character.currentHp) ? String(character.currentHp) : "—";
     game.maxHp.textContent = Number.isInteger(character.maxHp) ? String(character.maxHp) : "PV máx. não definido";
     game.hpInput.value = Number.isInteger(character.currentHp) ? String(character.currentHp) : "";
@@ -2320,8 +2331,14 @@ export async function startApp() {
   game.spellLevelFilter.addEventListener("change", renderSpellOptions);
   game.spellSchoolFilter.addEventListener("change", renderSpellOptions);
   game.spellCast.addEventListener("click", castSelectedSpell);
+  game.attackRoll.addEventListener("click", performWeaponAttack);
+  game.damageRoll.addEventListener("click", rollLastAttackDamage);
+  game.applyDamage.addEventListener("click", applyDamageToActiveCharacter);
+  game.endConcentration.addEventListener("click", () => updateActiveCharacter((character) => ({ ...character, concentration: null }), "Concentração encerrada."));
+  game.deathSave.addEventListener("click", rollDeathSave);
   game.select.addEventListener("change", () => {
     selectedCharacterId = game.select.value || null;
+    lastWeaponAttack = null;
     renderGame();
   });
   game.editButton.addEventListener("click", () => {
