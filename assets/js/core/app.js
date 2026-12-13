@@ -88,6 +88,7 @@ export async function startApp() {
     name: document.querySelector("#game-character-name"),
     summary: document.querySelector("#game-character-summary"),
     skillList: document.querySelector("#game-skill-list"),
+    racialFeatureList: document.querySelector("#game-racial-feature-list"),
     resourceList: document.querySelector("#game-resource-list"),
     proficiencySummary: document.querySelector("#game-proficiency-summary"),
     currentHp: document.querySelector("#game-current-hp"),
@@ -689,6 +690,23 @@ export async function startApp() {
       const description = document.createElement("p");
       description.textContent = feature.description || "Característica racial cadastrada.";
       card.append(title, description);
+      if (feature.resource) {
+        const resourceDetails = document.createElement("small");
+        const resource = feature.resource;
+        resourceDetails.textContent = [
+          getResourceMaximum(resource, level),
+          getResourceRecovery(resource, level),
+          resource.activation || "",
+          resource.saveDC ? "CD: " + resource.saveDC : "",
+          resource.duration || ""
+        ].filter(Boolean).join(" · ");
+        card.append(resourceDetails);
+        if (resource.notes) {
+          const note = document.createElement("small");
+          note.textContent = resource.notes;
+          card.append(note);
+        }
+      }
       const skillEffects = feature.effects?.skillProficiencies || [];
       if (skillEffects.length) {
         const skillNames = skillEffects.map((id) => catalogs.skills.find((skill) => skill.id === id)?.name || id);
@@ -1570,6 +1588,61 @@ export async function startApp() {
     }
   }
 
+
+  function renderGameRacialFeatures(character) {
+    game.racialFeatureList.replaceChildren();
+    const race = catalogs.races.find(entry => entry.id === character.raceId);
+    const subrace = catalogs.subraces.find(entry => entry.id === character.subraceId);
+    const ids = new Set([...(race?.featureIds || []), ...(subrace?.featureIds || [])]);
+    const features = catalogs.features.filter(feature => ids.has(feature.id));
+    if (!features.length) {
+      const note = document.createElement("p");
+      note.className = "field-hint";
+      note.textContent = "Ainda não há características raciais detalhadas para esta raça/sub-raça no catálogo.";
+      game.racialFeatureList.append(note);
+      return;
+    }
+    for (const feature of features) {
+      const card = document.createElement("article");
+      card.className = "resource-rule-card";
+      const title = document.createElement("strong");
+      title.textContent = feature.name;
+      const description = document.createElement("p");
+      description.textContent = feature.description || "Característica racial cadastrada.";
+      card.append(title, description);
+      for (const choice of feature.choices || []) {
+        const selectedId = character.raceFeatureChoices?.[choice.id];
+        const selected = (choice.options || []).find(option => option.id === selectedId);
+        const line = document.createElement("p");
+        line.className = "resource-rule-note";
+        line.textContent = selected
+          ? (choice.label || "Escolha") + ": " + selected.name + (selected.description ? " — " + selected.description : "")
+          : (choice.label || "Escolha") + ": não selecionada";
+        card.append(line);
+      }
+      if (feature.resource) {
+        const resource = feature.resource;
+        const status = document.createElement("p");
+        status.className = "resource-rule-note";
+        status.textContent = [
+          getResourceMaximum(resource, Number(character.level)),
+          getResourceRecovery(resource, Number(character.level)),
+          resource.activation || "",
+          resource.saveDC ? "CD: " + resource.saveDC : "",
+          resource.duration || ""
+        ].filter(Boolean).join(" · ");
+        card.append(status);
+        if (resource.notes) {
+          const note = document.createElement("p");
+          note.className = "resource-rule-note";
+          note.textContent = resource.notes;
+          card.append(note);
+        }
+      }
+      game.racialFeatureList.append(card);
+    }
+  }
+
   function renderGame() {
     const character = findCharacter(selectedCharacterId);
     if (!character) {
@@ -1585,6 +1658,7 @@ export async function startApp() {
     const backgroundSummary = character.backgroundName ? ` · ${character.backgroundName}` : "";
     game.summary.textContent = `Nível ${character.level} · ${ancestry} · ${classSummary}${backgroundSummary}`;
     renderCharacterSkillBonuses(character);
+    renderGameRacialFeatures(character);
     const gameClass = catalogs.classes.find(entry => entry.id === character.classId);
     const gameSubclass = catalogs.subclasses.find(entry => entry.id === character.subclassId && entry.classId === character.classId);
     renderResourcePoolSummary(game.resourceList, gameClass, gameSubclass, Number(character.level));
