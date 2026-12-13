@@ -12,8 +12,11 @@ const CATALOG_PATHS = {
   classEquipment: "data/class-equipment.json"
 };
 
+const CATALOG_BASE_URL = new URL("../../../", import.meta.url);
+
 async function readCatalog(path) {
-  const response = await fetch(path);
+  const catalogUrl = new URL(path, CATALOG_BASE_URL);
+  const response = await fetch(catalogUrl);
   if (!response.ok) {
     throw new Error(`Falha ao carregar ${path}: HTTP ${response.status}`);
   }
