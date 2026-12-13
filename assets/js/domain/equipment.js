@@ -1,5 +1,5 @@
 const LIGHT_ARMOR = new Set(["light", "light armor", "armaduras leves"]);
-const MEDIUM_ARMOR = new Set(["medium", "medium armor", "armaduras médias", "armaduras medias"]);
+const MEDIUM_ARMOR = new Set(["medium", "medium armor", "armaduras medias"]);
 const HEAVY_ARMOR = new Set(["heavy", "heavy armor", "armaduras pesadas"]);
 const SHIELDS = new Set(["shields", "escudos"]);
 
@@ -228,19 +228,22 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
 }
 
 export function equipInventoryItem(character, instanceId, equipmentCatalog = []) {
+  const target = (character.inventory || []).find((entry) => entry.instanceId === instanceId);
+  const targetItem = itemForInventory(target, equipmentCatalog);
+  if (!target || !["armor", "shield"].includes(targetItem?.category)) {
+    throw new Error("Somente armaduras e escudos podem ser equipados neste controle.");
+  }
   const inventory = (character.inventory || []).map((entry) => {
     const item = itemForInventory(entry, equipmentCatalog);
-    if (!["armor", "shield"].includes(item?.category)) return entry;
-    const sameSlot = item.category === "armor"
-      ? (catalog => catalog.find(x => x.instanceId === instanceId)?.category === "armor")(character.inventory || [])
-      : (catalog => catalog.find(x => x.instanceId === instanceId)?.category === "shield")(character.inventory || []);
-    if (entry.instanceId === instanceId) return { ...entry, equipped: true };
-    return sameSlot ? { ...entry, equipped: false } : entry;
+    if (item?.category !== targetItem.category) return entry;
+    return { ...entry, equipped: entry.instanceId === instanceId };
   });
   return { ...character, inventory };
 }
 
 export function removeEquipmentFromInventory(character, instanceId) {
-  const inventory = (character.inventory || []).filter((entry) => entry.instanceId !== instanceId && entry.containerId !== instanceId);
+  const inventory = (character.inventory || [])
+    .filter((entry) => entry.instanceId !== instanceId)
+    .map((entry) => entry.containerId === instanceId ? { ...entry, containerId: null } : entry);
   return { ...character, inventory };
 }
