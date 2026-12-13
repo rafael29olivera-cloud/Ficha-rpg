@@ -68,10 +68,14 @@
               <input id="character-name" name="name" type="text" maxlength="80" placeholder="Como seu personagem se chama?" required>
             </div>
 
-            <div class="field">
-              <label for="character-class">Classe</label>
-              <select id="character-class" name="classId">
-                <option value="">Carregando catálogo...</option>
+            <div class="field class-choice-field">
+              <p id="class-choice-label" class="class-choice-label">Classe</p>
+              <div id="class-choice-list" class="class-choice-grid" role="group" aria-labelledby="class-choice-label">
+                <p class="empty-state">Carregando classes...</p>
+              </div>
+              <p class="class-choice-instructions">Toque em uma opção para selecionar sua classe. Cada cartão traz um resumo do estilo de jogo.</p>
+              <select id="character-class" name="classId" aria-hidden="true" tabindex="-1" hidden>
+                <option value="">Escolha uma classe</option>
               </select>
             </div>
 
@@ -86,6 +90,14 @@
                   <option value="">Carregando catálogo...</option>
                 </select>
               </div>
+            </div>
+
+            <div class="field" id="subrace-field" hidden>
+              <label for="character-subrace">Sub-raça</label>
+              <select id="character-subrace" name="subraceId" disabled>
+                <option value="">Escolha primeiro uma raça</option>
+              </select>
+              <p class="field-hint" id="subrace-hint">A escolha de sub-raça será exibida quando estiver disponível para a raça selecionada.</p>
             </div>
 
             <div class="field">
