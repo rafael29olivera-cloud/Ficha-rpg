@@ -94,6 +94,9 @@ export async function startApp() {
   const addEquipmentButton = document.querySelector("#add-equipment-item");
   const customEquipmentName = document.querySelector("#custom-equipment-name");
   const customEquipmentRarity = document.querySelector("#custom-equipment-rarity");
+  const customEquipmentSlot = document.querySelector("#custom-equipment-slot");
+  const customEquipmentACBonus = document.querySelector("#custom-equipment-ac-bonus");
+  const customEquipmentAttunement = document.querySelector("#custom-equipment-attunement");
   const customEquipmentWeight = document.querySelector("#custom-equipment-weight");
   const customEquipmentVolume = document.querySelector("#custom-equipment-volume");
   const customEquipmentPrice = document.querySelector("#custom-equipment-price");
@@ -224,7 +227,7 @@ export async function startApp() {
     backgroundEquipmentSummary, startingArmorSelect, startingShieldSelect, addStartingArmorButton, addStartingShieldButton,
     equipmentCategoryFilter, equipmentRarityFilter, equipmentSearch, equipmentItemSelect, equipmentItemQuantity, equipmentItemPriceOverride,
     equipmentContainerSelect, addEquipmentButton, customEquipmentName, customEquipmentRarity, customEquipmentWeight, customEquipmentVolume,
-    customEquipmentPrice, addCustomEquipmentButton, equipmentDraftSummary, equipmentDraftList
+    customEquipmentSlot, customEquipmentACBonus, customEquipmentAttunement, customEquipmentPrice, addCustomEquipmentButton, equipmentDraftSummary, equipmentDraftList
   ];
   if (requiredElements.some((element) => !element)) {
     throw new Error("A estrutura HTML da ficha está incompleta.");
@@ -3382,6 +3385,9 @@ updateActiveCharacter((active) => ({
       priceGp,
       rarity: customEquipmentRarity.value,
       magic: customEquipmentRarity.value !== "mundane",
+      equipmentSlot: customEquipmentSlot.value,
+      acBonus: Number(customEquipmentACBonus.value || 0),
+      attunement: customEquipmentAttunement.checked,
       source: "Homebrew / campanha"
     };
     try {
