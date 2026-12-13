@@ -224,12 +224,19 @@ export function spendSpellSlot(character, spellLevel) {
 export function applyDamageToCharacter(character, amount, damageType = "não especificado") {
   if (!Number.isInteger(amount) || amount < 0) throw new RangeError("O dano deve ser um inteiro não negativo.");
   const currentHp = Number.isInteger(character.currentHp) ? character.currentHp : 0;
-  const nextHp = Math.max(0, currentHp - amount);
+  const temporaryHp = Math.max(0, Number.isInteger(character.temporaryHp) ? character.temporaryHp : 0);
+  const absorbedByTemporaryHp = Math.min(temporaryHp, amount);
+  const hitPointDamage = amount - absorbedByTemporaryHp;
+  const nextTemporaryHp = temporaryHp - absorbedByTemporaryHp;
+  const nextHp = Math.max(0, currentHp - hitPointDamage);
   const reachedZero = currentHp > 0 && nextHp === 0;
   return {
     ...character,
     currentHp: nextHp,
+    temporaryHp: nextTemporaryHp,
     damageTaken: amount,
+    damageAbsorbedByTemporaryHp: absorbedByTemporaryHp,
+    hitPointDamage,
     lastDamageType: damageType,
     deathSaves: nextHp === 0
       ? (reachedZero ? { successes: 0, failures: 0 } : (character.deathSaves || { successes: 0, failures: 0 }))
