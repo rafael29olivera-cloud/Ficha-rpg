@@ -1556,7 +1556,11 @@ export async function startApp() {
     for (const resource of subclass?.resourcePools || []) {
       add("subclass:" + subclass.id + ":" + resource.id, resource, subclass.name, "subclass");
     }
-    const classFeatureIds = new Set(getUnlockedFeatures(characterClass, Number(character.level), catalogs.features).map((entry) => entry.id));
+    const selectedInvocationIds = character.invocationIds || getKnownWarlockInvocationIds(character.advancementChoices || {});
+    const classFeatureIds = new Set([
+      ...getUnlockedFeatures(characterClass, Number(character.level), catalogs.features).map((entry) => entry.id),
+      ...selectedInvocationIds
+    ]);
     const subclassFeatureIds = new Set(getUnlockedSubclassFeatures(subclass, Number(character.level), catalogs.features).map((entry) => entry.id));
     const race = catalogs.races.find((entry) => entry.id === character.raceId);
     const subrace = catalogs.subraces.find((entry) => entry.id === character.subraceId);
