@@ -5033,6 +5033,918 @@
         "activation": "Ação",
         "duration": "Até o fim do próximo turno."
       }
+    },
+    {
+      "id": "aarakocra-mpmm-traits",
+      "name": "Traços de Aarakocra",
+      "category": "race",
+      "raceId": "aarakocra-mpmm",
+      "description": "Voo: deslocamento de voo igual ao deslocamento de caminhada; não pode voar usando armadura média ou pesada. Talons são armas naturais que causam 1d6 + Força de dano cortante. Wind Caller permite conjurar Rajada de Vento a partir do 3º nível.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "aarakocra-gust-of-wind",
+          "name": "Rajada de Vento",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "aarakocraAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aasimar-mpmm-traits",
+      "name": "Traços de Aasimar",
+      "category": "race",
+      "raceId": "aasimar-mpmm",
+      "description": "Visão no Escuro, resistência a dano necrótico e radiante, Cura pelas Mãos (rola d4 em quantidade igual ao bônus de proficiência e cura o total) e o truque Luz. No 3º nível, escolhe uma Revelação Celestial por 1 minuto.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "aasimar-healing-hands",
+          "name": "Cura pelas Mãos",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ação",
+          "effect": "Rola d4 em quantidade igual ao bônus de proficiência e restaura o total."
+        },
+        {
+          "id": "aasimar-celestial-revelation",
+          "name": "Revelação Celestial",
+          "availableAt": 3,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ação",
+          "duration": "1 minuto"
+        }
+      ],
+      "choices": [
+        {
+          "id": "aasimarRevelation",
+          "label": "Revelação Celestial (nível 3)",
+          "availableFromLevel": 3,
+          "options": [
+            {
+              "id": "radiant-soul",
+              "name": "Alma Radiante",
+              "description": "Ganha deslocamento de voo e adiciona dano radiante uma vez por turno."
+            },
+            {
+              "id": "necrotic-shroud",
+              "name": "Manto Necrótico",
+              "description": "Libera energia necrótica; criaturas próximas podem ficar amedrontadas e seus ataques causam dano necrótico adicional."
+            },
+            {
+              "id": "radiant-consumption",
+              "name": "Consumo Radiante",
+              "description": "Emana luz e energia radiante, causando dano a criaturas próximas e também a você."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bugbear-mpmm-traits",
+      "name": "Traços de Bugbear",
+      "category": "race",
+      "raceId": "bugbear-mpmm",
+      "description": "Visão no Escuro, Ancestralidade Feérica, Membros Alongados (alcance corpo a corpo aumenta 1,5 m no seu turno), Constituição Poderosa, Furtividade e Ataque Surpresa: causa 2d6 de dano adicional ao atingir criatura que ainda não agiu no primeiro turno do combate, uma vez por turno.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+    },
+    {
+      "id": "centaur-mpmm-traits",
+      "name": "Traços de Centauro",
+      "category": "race",
+      "raceId": "centaur-mpmm",
+      "description": "Você é Feérico. Investida: após mover 9 m em linha reta até um alvo, pode realizar ataque de cascos como ação bônus. Cascos causam 1d6 + Força de dano contundente; Constituição Equina permite transportar carga e servir como montaria em condições específicas. Sobrevivente Natural concede uma perícia à escolha.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+    },
+    {
+      "id": "changeling-mpmm-traits",
+      "name": "Traços de Metamorfo",
+      "category": "race",
+      "raceId": "changeling-mpmm",
+      "description": "Você é Feérico. Instintos Mutáveis concede duas perícias entre Enganação, Intuição, Intimidação, Atuação e Persuasão. Metamorfo altera aparência e voz, sem mudar tamanho nem estatísticas.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+    },
+    {
+      "id": "deep-gnome-mpmm-traits",
+      "name": "Traços de Gnomo das Profundezas",
+      "category": "race",
+      "raceId": "deep-gnome-mpmm",
+      "description": "Visão no Escuro Superior (36 m), Esperteza Gnômica e Camuflagem Rochosa (vantagem em Furtividade para se esconder em terreno rochoso). Dádiva de Svirfneblin concede Disfarçar-se no 3º nível e Não Detecção no 5º, uma vez cada por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "deep-gnome-disguise",
+          "name": "Disfarçar-se",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "deep-gnome-nondetection",
+          "name": "Não Detecção",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "deepGnomeAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duergar-mpmm-traits",
+      "name": "Traços de Duergar",
+      "category": "race",
+      "raceId": "duergar-mpmm",
+      "description": "Visão no Escuro Superior (36 m), resistência a dano venenoso, vantagem para evitar ou encerrar as condições enfeitiçado e atordoado. Magia Duergar concede Aumentar/Reduzir no 3º nível e Invisibilidade no 5º, uma vez cada por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "duergar-enlarge",
+          "name": "Aumentar/Reduzir",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "duergar-invisibility",
+          "name": "Invisibilidade",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "duergarAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fairy-mpmm-traits",
+      "name": "Traços de Fada",
+      "category": "race",
+      "raceId": "fairy-mpmm",
+      "description": "Você é Feérico e tem voo igual ao deslocamento de caminhada. Magia Feérica concede Druidismo; Fogo das Fadas no 3º nível e Aumentar/Reduzir no 5º, cada magia de círculo uma vez por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "fairy-faerie-fire",
+          "name": "Fogo das Fadas",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "fairy-enlarge",
+          "name": "Aumentar/Reduzir",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "fairyAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firbolg-mpmm-traits",
+      "name": "Traços de Firbolg",
+      "category": "race",
+      "raceId": "firbolg-mpmm",
+      "description": "Você é Feérico. Magia Firbolg concede Detectar Magia e Disfarçar-se, uma vez cada por descanso longo; Passo Oculto permite ficar invisível como ação bônus até o início do próximo turno ou até atacar/conjurar magia, usos iguais ao bônus de proficiência por descanso longo. Fala da Fera e da Folha permite comunicação simples com feras e vegetação.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "firbolg-detect-magic",
+          "name": "Detectar Magia",
+          "availableAt": 1,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "firbolg-disguise",
+          "name": "Disfarçar-se",
+          "availableAt": 1,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "firbolg-hidden-step",
+          "name": "Passo Oculto",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ação bônus",
+          "duration": "Até o início do próximo turno ou até atacar/conjurar magia"
+        }
+      ]
+    },
+    {
+      "id": "genasi-air-mpmm-traits",
+      "name": "Traços de Genasi do Ar",
+      "category": "race",
+      "raceId": "genasi-air-mpmm",
+      "description": "Visão no Escuro, respiração ilimitada e Afinidade com o Vento: conhece Toque Chocante; Levitação no 3º nível e Rajada de Vento no 5º, uma vez cada por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "air-genasi-levitate",
+          "name": "Levitação",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "air-genasi-gust",
+          "name": "Rajada de Vento",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "airGenasiAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genasi-earth-mpmm-traits",
+      "name": "Traços de Genasi da Terra",
+      "category": "race",
+      "raceId": "genasi-earth-mpmm",
+      "description": "Visão no Escuro, Caminhada Terrestre (ignora terreno difícil de terra ou pedra) e União com a Pedra: conhece Proteção contra Lâminas; no 5º nível, Passos sem Pegadas uma vez por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "earth-genasi-pass",
+          "name": "Passos sem Pegadas",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "earthGenasiAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genasi-fire-mpmm-traits",
+      "name": "Traços de Genasi do Fogo",
+      "category": "race",
+      "raceId": "genasi-fire-mpmm",
+      "description": "Visão no Escuro, resistência a fogo e Alcance das Chamas: conhece Criar Chamas; no 3º nível, Mãos Flamejantes uma vez por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "fire-genasi-burning",
+          "name": "Mãos Flamejantes",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "fireGenasiAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genasi-water-mpmm-traits",
+      "name": "Traços de Genasi da Água",
+      "category": "race",
+      "raceId": "genasi-water-mpmm",
+      "description": "Visão no Escuro, resistência a ácido, respira ar e água e tem natação igual à caminhada. Chamado da Onda concede Moldar Água; Criar ou Destruir Água no 3º nível e Caminhar na Água no 5º, uma vez cada por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "water-genasi-create",
+          "name": "Criar ou Destruir Água",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "water-genasi-walk",
+          "name": "Caminhar na Água",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "waterGenasiAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "githyanki-mpmm-traits",
+      "name": "Traços de Githyanki",
+      "category": "race",
+      "raceId": "githyanki-mpmm",
+      "description": "Conhecimento Astral: ao concluir descanso longo, escolhe proficiência temporária em uma perícia ou ferramenta até o próximo descanso longo. Psionismo Githyanki concede Mãos Mágicas; Salto no 3º nível e Passo Nebuloso no 5º, uma vez cada por descanso longo. Resistência a dano psíquico.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "githyanki-jump",
+          "name": "Salto",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "githyanki-misty",
+          "name": "Passo Nebuloso",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "githyankiAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "githzerai-mpmm-traits",
+      "name": "Traços de Githzerai",
+      "category": "race",
+      "raceId": "githzerai-mpmm",
+      "description": "Disciplina Mental: vantagem para evitar ou encerrar enfeitiçado e amedrontado. Psionismo Githzerai concede Mãos Mágicas; Escudo no 3º nível e Detectar Pensamentos no 5º, uma vez cada por descanso longo. Resistência a dano psíquico.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "githzerai-shield",
+          "name": "Escudo",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "githzerai-detect",
+          "name": "Detectar Pensamentos",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "githzeraiAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goblin-mpmm-traits",
+      "name": "Traços de Goblin",
+      "category": "race",
+      "raceId": "goblin-mpmm",
+      "description": "Visão no Escuro, Ancestralidade Feérica e Fuga Ágil (Esconder-se ou Desengajar como ação bônus). Fúria dos Pequenos: ao causar dano a criatura maior, pode adicionar dano igual ao bônus de proficiência; usos iguais ao bônus de proficiência por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "goblin-fury",
+          "name": "Fúria dos Pequenos",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ao causar dano a criatura maior",
+          "effect": "Dano adicional igual ao bônus de proficiência."
+        }
+      ]
+    },
+    {
+      "id": "goliath-mpmm-traits",
+      "name": "Traços de Golias",
+      "category": "race",
+      "raceId": "goliath-mpmm",
+      "description": "Constituição Poderosa e Ancestralidade Gigante: escolha uma herança de gigante, com usos iguais ao bônus de proficiência por descanso longo. Forma Grande no 5º nível permite ficar Grande por 10 minutos, com vantagem em testes de Força e deslocamento aumentado.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "goliath-ancestry",
+          "name": "Ancestralidade Gigante",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest"
+        },
+        {
+          "id": "goliath-large",
+          "name": "Forma Grande",
+          "availableAt": 5,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ação bônus",
+          "duration": "10 minutos"
+        }
+      ],
+      "choices": [
+        {
+          "id": "goliathGiant",
+          "label": "Ancestralidade Gigante",
+          "options": [
+            {
+              "id": "cloud",
+              "name": "Nuvem"
+            },
+            {
+              "id": "fire",
+              "name": "Fogo"
+            },
+            {
+              "id": "frost",
+              "name": "Gelo"
+            },
+            {
+              "id": "hill",
+              "name": "Colina"
+            },
+            {
+              "id": "stone",
+              "name": "Pedra"
+            },
+            {
+              "id": "storm",
+              "name": "Tempestade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harengon-mpmm-traits",
+      "name": "Traços de Harengon",
+      "category": "race",
+      "raceId": "harengon-mpmm",
+      "description": "Gatilho de Lebre adiciona bônus de proficiência à iniciativa; Sentidos Leporinos concede Percepção; Trabalho de Pés Sortudo permite usar reação para adicionar 1d4 a teste de Destreza falho; Salto do Coelho permite saltar como ação bônus sem provocar ataques de oportunidade. Os dois últimos usam bônus de proficiência vezes por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "harengon-lucky",
+          "name": "Trabalho de Pés Sortudo",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest"
+        },
+        {
+          "id": "harengon-hop",
+          "name": "Salto do Coelho",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ação bônus",
+          "effect": "Salta distância baseada no bônus de proficiência sem provocar ataques de oportunidade."
+        }
+      ]
+    },
+    {
+      "id": "hobgoblin-mpmm-traits",
+      "name": "Traços de Hobgoblin",
+      "category": "race",
+      "raceId": "hobgoblin-mpmm",
+      "description": "Ancestralidade Feérica. Dádiva Feérica: pode usar Ajudar como ação bônus um número de vezes igual ao bônus de proficiência por descanso longo e escolhe um benefício adicional. Fortuna dos Muitos permite adicionar bônus pelo número de aliados próximos a um teste falho, bônus de proficiência usos por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "hobgoblin-gift",
+          "name": "Dádiva Feérica",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest"
+        },
+        {
+          "id": "hobgoblin-fortune",
+          "name": "Fortuna dos Muitos",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest"
+        }
+      ]
+    },
+    {
+      "id": "kenku-mpmm-traits",
+      "name": "Traços de Kenku",
+      "category": "race",
+      "raceId": "kenku-mpmm",
+      "description": "Perícia de Duplicação concede duas perícias à escolha entre Acrobacia, Enganação, Furtividade e Prestidigitação. Recordação Kenku permite adicionar bônus de proficiência a teste de perícia no qual já possua proficiência, bônus de proficiência usos por descanso longo. Imitação permite reproduzir sons e vozes.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "kenku-recall",
+          "name": "Recordação Kenku",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest"
+        }
+      ]
+    },
+    {
+      "id": "kobold-mpmm-traits",
+      "name": "Traços de Kobold",
+      "category": "race",
+      "raceId": "kobold-mpmm",
+      "description": "Visão no Escuro e Grito Dracônico: como ação bônus, concede vantagem aos ataques contra inimigos próximos até o início do próximo turno, bônus de proficiência usos por descanso longo. Legado Kobold: escolha Esperteza, Desafio ou Feitiçaria Dracônica.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "kobold-cry",
+          "name": "Grito Dracônico",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ação bônus",
+          "duration": "Até o início do próximo turno"
+        }
+      ],
+      "choices": [
+        {
+          "id": "koboldLegacy",
+          "label": "Legado Kobold",
+          "options": [
+            {
+              "id": "craftiness",
+              "name": "Esperteza"
+            },
+            {
+              "id": "defiance",
+              "name": "Desafio"
+            },
+            {
+              "id": "sorcery",
+              "name": "Feitiçaria Dracônica"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lizardfolk-mpmm-traits",
+      "name": "Traços de Povo-Lagarto",
+      "category": "race",
+      "raceId": "lizardfolk-mpmm",
+      "description": "Mordida natural (1d6 + Força, cortante), prende a respiração por 15 minutos e armadura natural (CA 13 + Destreza). Intuição da Natureza concede duas perícias entre Adestrar Animais, Medicina, Natureza, Percepção, Furtividade e Sobrevivência. Mandíbulas Famintas: ação bônus para morder e receber PV temporários iguais ao bônus de proficiência, bônus de proficiência usos por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "lizardfolk-hungry-jaws",
+          "name": "Mandíbulas Famintas",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ação bônus",
+          "effect": "PV temporários iguais ao bônus de proficiência."
+        }
+      ]
+    },
+    {
+      "id": "minotaur-mpmm-traits",
+      "name": "Traços de Minotauro",
+      "category": "race",
+      "raceId": "minotaur-mpmm",
+      "description": "Chifres naturais (1d6 + Força, perfurante). Investida Górgica permite ataque com chifres como ação bônus após Correr; Chifres Marteladores empurram alvo após acerto; Recordação Labiríntica concede proficiência em História ou Sobrevivência.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+    },
+    {
+      "id": "orc-mpmm-traits",
+      "name": "Traços de Orc",
+      "category": "race",
+      "raceId": "orc-mpmm",
+      "description": "Visão no Escuro e Resistência Implacável: quando cai a 0 PV sem morrer, pode ficar com 1 PV; recupera após descanso longo. Corrida de Adrenalina: como ação bônus, move até seu deslocamento e recebe PV temporários iguais ao bônus de proficiência; usos iguais ao bônus de proficiência por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "orc-endurance",
+          "name": "Resistência Implacável",
+          "availableAt": 1,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "orc-adrenaline",
+          "name": "Corrida de Adrenalina",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ação bônus",
+          "effect": "Movimento adicional e PV temporários iguais ao bônus de proficiência."
+        }
+      ]
+    },
+    {
+      "id": "satyr-mpmm-traits",
+      "name": "Traços de Sátiro",
+      "category": "race",
+      "raceId": "satyr-mpmm",
+      "description": "Você é Feérico e tem Resistência à Magia (vantagem em testes de resistência contra magia). Saltos Alegres adiciona 1d8 à distância de saltos longos e altos. Festeiro concede proficiência em Atuação, Persuasão e um instrumento musical.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+    },
+    {
+      "id": "sea-elf-mpmm-traits",
+      "name": "Traços de Elfo do Mar",
+      "category": "race",
+      "raceId": "sea-elf-mpmm",
+      "description": "Visão no Escuro, Ancestralidade Feérica, deslocamento de natação igual ao de caminhada e respira ar e água. Treinamento Élfico com Armas concede proficiência com lança, tridente, besta leve e rede. Amigo do Mar permite comunicação simples com feras aquáticas.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+    },
+    {
+      "id": "shadar-kai-mpmm-traits",
+      "name": "Traços de Shadar-kai",
+      "category": "race",
+      "raceId": "shadar-kai-mpmm",
+      "description": "Visão no Escuro, Ancestralidade Feérica e Transe. Bênção da Rainha Corvo: ação bônus para teleportar até 9 m e receber resistência a todo dano até o início do próximo turno; usos iguais ao bônus de proficiência por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "shadar-kai-blessing",
+          "name": "Bênção da Rainha Corvo",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ação bônus",
+          "distance": "9 m",
+          "duration": "Até o início do próximo turno"
+        }
+      ]
+    },
+    {
+      "id": "shifter-mpmm-traits",
+      "name": "Traços de Transmorfo",
+      "category": "race",
+      "raceId": "shifter-mpmm",
+      "description": "Instinto Bestial concede uma perícia à escolha entre Acrobacia, Atletismo, Intimidação e Sobrevivência. Visão no Escuro. Transmutação Bestial: ação bônus para assumir forma bestial por 1 minuto e receber PV temporários iguais ao nível + bônus de proficiência; usos iguais ao bônus de proficiência por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "shifter-shifting",
+          "name": "Transmutação Bestial",
+          "availableAt": 1,
+          "maximum": "Bônus de proficiência",
+          "recovery": "long-rest",
+          "activation": "Ação bônus",
+          "duration": "1 minuto",
+          "effect": "PV temporários iguais ao nível + bônus de proficiência."
+        }
+      ],
+      "choices": [
+        {
+          "id": "shifterHeritage",
+          "label": "Herança do Transmorfo",
+          "options": [
+            {
+              "id": "beasthide",
+              "name": "Pele de Fera"
+            },
+            {
+              "id": "longtooth",
+              "name": "Presa Longa"
+            },
+            {
+              "id": "swiftstride",
+              "name": "Passo Rápido"
+            },
+            {
+              "id": "wildhunt",
+              "name": "Caça Selvagem"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tabaxi-mpmm-traits",
+      "name": "Traços de Tabaxi",
+      "category": "race",
+      "raceId": "tabaxi-mpmm",
+      "description": "Visão no Escuro, Agilidade Felina (dobra o deslocamento até o fim do turno; recupera após passar um turno sem se mover), Garras de Gato como arma natural (1d6 + Força, cortante) e talento felino: proficiência em Percepção e Furtividade.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+    },
+    {
+      "id": "tortle-mpmm-traits",
+      "name": "Traços de Tortle",
+      "category": "race",
+      "raceId": "tortle-mpmm",
+      "description": "Garras naturais (1d6 + Força, cortante), prende a respiração por até 1 hora, armadura natural CA 17 e Instinto da Natureza (proficiência em uma perícia de natureza à escolha). Defesa de Casco: ação para recolher-se, ganha +4 CA e vantagem em testes de Força e Constituição, mas deslocamento 0 e fica incapacitado até sair como ação bônus.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+    },
+    {
+      "id": "triton-mpmm-traits",
+      "name": "Traços de Tritão",
+      "category": "race",
+      "raceId": "triton-mpmm",
+      "description": "Deslocamento de natação igual ao de caminhada e respira ar e água. Emissário do Mar permite comunicar ideias simples a feras aquáticas. Guardião das Profundezas concede resistência a frio e adaptações para ambientes aquáticos profundos.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)"
+    },
+    {
+      "id": "yuan-ti-mpmm-traits",
+      "name": "Traços de Sangue Puro Yuan-ti",
+      "category": "race",
+      "raceId": "yuan-ti-mpmm",
+      "description": "Visão no Escuro, resistência a dano venenoso e vantagem em testes de resistência contra magias. Conjuração Inata: conhece Névoa Venenosa; Amizade Animal (apenas serpentes) no 3º nível e Sugestão no 5º, uma vez cada por descanso longo.",
+      "source": "Mordenkainen Apresenta: Monstros do Multiverso (2022)",
+      "resources": [
+        {
+          "id": "yuan-ti-animal-friendship",
+          "name": "Amizade Animal (apenas serpentes)",
+          "availableAt": 3,
+          "maximum": 1,
+          "recovery": "long-rest"
+        },
+        {
+          "id": "yuan-ti-suggestion",
+          "name": "Sugestão",
+          "availableAt": 5,
+          "maximum": 1,
+          "recovery": "long-rest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "yuanTiAbility",
+          "label": "Atributo de conjuração",
+          "options": [
+            {
+              "id": "intelligence",
+              "name": "Inteligência"
+            },
+            {
+              "id": "wisdom",
+              "name": "Sabedoria"
+            },
+            {
+              "id": "charisma",
+              "name": "Carisma"
+            }
+          ]
+        }
+      ]
     }
   ],
   "entryFields": {
