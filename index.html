@@ -60,6 +60,7 @@
             <button type="button" class="editor-step-button" data-editor-step="equipment"><span>05</span><small>Equipamento</small></button>
             <button type="button" class="editor-step-button" data-editor-step="review"><span>06</span><small>Revisão</small></button>
           </nav>
+          <p id="form-feedback" class="feedback editor-feedback" role="status" aria-live="polite"></p>
           <form id="character-form" novalidate>
             <section class="editor-step-panel is-active" data-editor-step-panel="identity" aria-label="Identidade">
             <div class="field">
@@ -403,7 +404,6 @@
             <div class="form-actions">
               <button class="button button-primary" id="save-character-button" type="submit">Salvar personagem</button>
               <button class="button button-secondary" id="cancel-edit-button" type="button" hidden>Cancelar edição</button>
-              <span id="form-feedback" class="feedback" role="status" aria-live="polite"></span>
             </div>
 
             </section>
