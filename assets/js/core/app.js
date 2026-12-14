@@ -14,7 +14,7 @@ import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js"
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../domain/warlock.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationIdsBeforeLevel, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
 import { getFeatEligibilityReasons } from "../domain/feats.js";
 import { getArtificerInfusionMilestones, getKnownInfusionIds, validateInfusionSelections, applyInfusionToInventory, removeInfusionFromInventory, getActiveInfusionLimit, toggleItemAttunement, getAttunementLimit, getSpellStoringItemUses, validateSpellStoringChoice } from "../domain/artificer.js";
@@ -1292,13 +1292,16 @@ export async function startApp() {
         ...(spellSelectionDraft.spellbookSpellIds || [])
       ];
       const subclassIds = subclassSelect.value ? [subclassSelect.value] : [];
+      const invocationOptionRefreshers = [];
+      const refreshAllInvocationOptions = () => {
+        for (const refreshOptions of invocationOptionRefreshers) refreshOptions();
+      };
       for (const milestone of milestones) {
         const unlockedLevel = milestone.unlockedAtLevel;
         const card = document.createElement("article");
         card.className = "feature-choice-card warlock-invocation-card";
         const saved = advancementChoices[unlockedLevel] || {};
         const savedIds = Array.isArray(saved.invocationIds) ? [...saved.invocationIds] : [];
-        const priorIds = getKnownWarlockInvocationIds(advancementChoices, unlockedLevel);
         const title = document.createElement("h4");
         title.textContent = "Nível " + unlockedLevel + " · Invocações Místicas";
         const note = document.createElement("p");
@@ -1317,6 +1320,7 @@ export async function startApp() {
         };
         const refreshOptions = () => {
           const currentPicks = selects.map((select) => select.value).filter(Boolean);
+          const priorIds = getWarlockInvocationIdsBeforeLevel(advancementChoices, unlockedLevel);
           selects.forEach((select, index) => {
             const current = select.value;
             const otherPicks = currentPicks.filter((id, position) => position !== index);
@@ -1329,6 +1333,9 @@ export async function startApp() {
             placeholder.textContent = "Selecione uma invocação";
             select.append(placeholder);
             for (const invocation of sortedInvocations) {
+              // Uma invocação já escolhida em um nível anterior ou em outro espaço
+              // não deve voltar a aparecer como opção neste seletor.
+              if (known.includes(invocation.id) && invocation.id !== current) continue;
               const reasons = getWarlockInvocationEligibilityReasons(invocation, {
                 warlockLevel: unlockedLevel,
                 pactBoon: unlockedLevel >= 3 ? pactBoon : "",
@@ -1352,8 +1359,9 @@ export async function startApp() {
           selects.forEach((_, index) => updateDetail(index));
           const picked = selects.filter((select) => select.value).length;
           note.textContent = "Escolha " + milestone.count + " invocação(ões) nova(s) · " + picked + "/" + milestone.count +
-            " selecionada(s). Requisitos de nível, magia conhecida e Dádiva do Pacto são verificados automaticamente.";
+            " selecionada(s). Invocações já escolhidas em níveis anteriores deixam de aparecer nas próximas listas.";
         };
+        invocationOptionRefreshers.push(refreshOptions);
         for (let index = 0; index < Number(milestone.count || 0); index++) {
           const field = document.createElement("div");
           field.className = "field warlock-invocation-slot";
@@ -1371,7 +1379,7 @@ export async function startApp() {
             if (unique.size !== picks.length) {
               select.value = "";
               note.textContent = "Cada invocação só pode ser escolhida uma vez. Selecione outra opção.";
-              refreshOptions();
+              refreshAllInvocationOptions();
               return;
             }
             const current = advancementChoices[unlockedLevel] || {};
@@ -1379,7 +1387,7 @@ export async function startApp() {
               ...current,
               invocationIds: selects.map((value) => value.value).filter(Boolean)
             };
-            refreshOptions();
+            refreshAllInvocationOptions();
           });
           field.append(label, select, detail);
           card.append(field);
