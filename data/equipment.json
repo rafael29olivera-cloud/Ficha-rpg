@@ -5200,7 +5200,10 @@
       "attunement": true,
       "magicFamily": "class-focus",
       "description": "Foco para Artífice: concede +1 às jogadas de ataque mágico, pode assumir a forma de uma ferramenta de artesão e permite conjurar um truque à escolha por um breve período.",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "artificer"
+      ]
     },
     {
       "weight": 0.5,
@@ -5215,7 +5218,11 @@
       "attunement": true,
       "magicFamily": "class-focus",
       "description": "Foco para Clérigo ou Paladino: concede +1 à CD para evitar suas magias e às jogadas de ataque mágico; também amplia o uso de Canalizar Divindade.",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "cleric",
+        "paladin"
+      ]
     },
     {
       "weight": 0.5,
@@ -5231,7 +5238,10 @@
       "magicFamily": "book",
       "description": "Foco para Mago: concede +1 à CD para evitar suas magias e às jogadas de ataque mágico; ajuda a recuperar espaços de magia durante descanso curto.",
       "equipmentSlot": "book",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "wizard"
+      ]
     },
     {
       "weight": 0.5,
@@ -5263,7 +5273,10 @@
       "attunement": true,
       "magicFamily": "class-focus",
       "description": "Foco para Feiticeiro: concede +1 à CD para evitar suas magias e às jogadas de ataque mágico; pode recuperar pontos de feitiçaria quando usa Dados de Vida.",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "sorcerer"
+      ]
     },
     {
       "weight": 0.5,
@@ -5352,7 +5365,11 @@
       "attackBonus": 1,
       "damageBonus": 1,
       "spellAttackBonus": 1,
-      "spellSaveDcBonus": 1
+      "spellSaveDcBonus": 1,
+      "requiresClassIds": [
+        "druid",
+        "ranger"
+      ]
     },
     {
       "weight": 0.5,
@@ -5384,7 +5401,10 @@
       "magicFamily": "instrument",
       "description": "Foco para Bardo: concede +1 às jogadas de ataque mágico e à CD das magias, além de melhorar a recuperação de Inspiração de Bardo.",
       "equipmentSlot": "instrument",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "bard"
+      ]
     },
     {
       "weight": 0.5,
@@ -5803,7 +5823,10 @@
       "equipmentSlot": "class-focus",
       "spellAttackBonus": 2,
       "spellSaveDcBonus": 2,
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "artificer"
+      ]
     },
     {
       "weight": 0.5,
@@ -5821,7 +5844,10 @@
       "equipmentSlot": "class-focus",
       "spellAttackBonus": 3,
       "spellSaveDcBonus": 3,
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "artificer"
+      ]
     },
     {
       "weight": 0.5,
@@ -5839,7 +5865,11 @@
       "equipmentSlot": "class-focus",
       "spellAttackBonus": 2,
       "spellSaveDcBonus": 2,
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "cleric",
+        "paladin"
+      ]
     },
     {
       "weight": 0.5,
@@ -5857,7 +5887,11 @@
       "equipmentSlot": "class-focus",
       "spellAttackBonus": 3,
       "spellSaveDcBonus": 3,
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "cleric",
+        "paladin"
+      ]
     },
     {
       "weight": 0.5,
@@ -5875,7 +5909,10 @@
       "equipmentSlot": "class-focus",
       "spellAttackBonus": 2,
       "spellSaveDcBonus": 2,
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "wizard"
+      ]
     },
     {
       "weight": 0.5,
@@ -5893,7 +5930,10 @@
       "equipmentSlot": "class-focus",
       "spellAttackBonus": 3,
       "spellSaveDcBonus": 3,
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "wizard"
+      ]
     },
     {
       "weight": 0.5,
@@ -5911,7 +5951,10 @@
       "equipmentSlot": "class-focus",
       "spellAttackBonus": 2,
       "spellSaveDcBonus": 2,
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "sorcerer"
+      ]
     },
     {
       "weight": 0.5,
@@ -5929,7 +5972,10 @@
       "equipmentSlot": "class-focus",
       "spellAttackBonus": 3,
       "spellSaveDcBonus": 3,
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "sorcerer"
+      ]
     },
     {
       "weight": 2,
@@ -5957,7 +6003,11 @@
       "handedness": "one-handed",
       "attackType": "melee",
       "attackBonus": 2,
-      "damageBonus": 2
+      "damageBonus": 2,
+      "requiresClassIds": [
+        "druid",
+        "ranger"
+      ]
     },
     {
       "weight": 2,
@@ -5985,7 +6035,11 @@
       "handedness": "one-handed",
       "attackType": "melee",
       "attackBonus": 3,
-      "damageBonus": 3
+      "damageBonus": 3,
+      "requiresClassIds": [
+        "druid",
+        "ranger"
+      ]
     },
     {
       "weight": 0.5,
@@ -6003,7 +6057,10 @@
       "equipmentSlot": "class-focus",
       "spellAttackBonus": 2,
       "spellSaveDcBonus": 2,
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "bard"
+      ]
     },
     {
       "weight": 0.5,
@@ -6021,7 +6078,10 @@
       "equipmentSlot": "class-focus",
       "spellAttackBonus": 3,
       "spellSaveDcBonus": 3,
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "requiresClassIds": [
+        "bard"
+      ]
     },
     {
       "weight": 0.5,
@@ -10080,7 +10140,7 @@
     {
       "weight": 0,
       "priceGp": 27500.5,
-      "priceNote": "Preço de referência estimado conforme a raridade; valores negociáveis pelo Mestre.",
+      "priceNote": "A bola de cristal básica tem raridade muito rara; as versões superiores são lendárias.",
       "source": "Dungeon Master's Guide 2014",
       "magic": true,
       "id": "dmg-crystal-ball",
