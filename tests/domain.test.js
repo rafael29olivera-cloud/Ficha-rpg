@@ -1853,7 +1853,7 @@ test("a loja do jogo mostra situação de proficiência e o domínio valida pre�
   assert.match(shop,/Ouro insuficiente/);
   assert.match(shop,/total > balance/);
   assert.match(html,/id="game-shop-item-preview"/);
-});;
+});
 
 
 test("Feiticeiro escolhe Metamagia no 3º, 10º e 17º níveis", async () => {
