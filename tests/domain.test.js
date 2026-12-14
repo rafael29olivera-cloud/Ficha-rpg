@@ -2527,3 +2527,52 @@ test("inventário preserva metadados de sintonia e bônus de focos mágicos", as
   assert.deepEqual(entry.requiresClassIds,["warlock"]);
   assert.equal(entry.attunementRestriction,"Bruxo");
 });
+
+
+test("pedras iônicas e tatuagens mágicas podem coexistir no inventário equipado", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const character = { inventory: [
+    {instanceId:"ioun1",itemId:"dmg-ioun-stone-agility",equipped:true},
+    {instanceId:"ioun2",itemId:"dmg-ioun-stone-protection",equipped:false},
+    {instanceId:"tattoo1",itemId:"tasha-illuminators-tattoo",equipped:true},
+    {instanceId:"tattoo2",itemId:"tasha-masquerade-tattoo",equipped:false}
+  ] };
+  const withSecondStone = equipInventoryItem(character,"ioun2",catalog.entries);
+  assert.equal(withSecondStone.inventory.find(x=>x.instanceId==="ioun1").equipped,true);
+  assert.equal(withSecondStone.inventory.find(x=>x.instanceId==="ioun2").equipped,true);
+  const withSecondTattoo = equipInventoryItem(withSecondStone,"tattoo2",catalog.entries);
+  assert.equal(withSecondTattoo.inventory.find(x=>x.instanceId==="tattoo1").equipped,true);
+  assert.equal(withSecondTattoo.inventory.find(x=>x.instanceId==="tattoo2").equipped,true);
+});
+
+test("armas de Volo só aplicam dano psíquico extra quando o portador está sintonizado", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const inventory = await readFile(new URL("../assets/js/domain/equipment.js", import.meta.url), "utf8");
+  const blade = catalog.entries.find(x=>x.englishName==="Mind Blade");
+  const lash = catalog.entries.find(x=>x.englishName==="Mind Lash");
+  assert.equal(blade.conditionalExtraDamageFormula,"2d6");
+  assert.equal(lash.conditionalExtraDamageFormula,"2d4");
+  assert.match(lash.description,/CD 15/);
+  assert.match(app,/entry\.attuned\s*\?/);
+  assert.match(inventory,/conditionalExtraDamageFormula: item\.conditionalExtraDamageFormula/);
+});
+
+test("Mordenkainen's Tome of Foes recebe seus dois itens e Infernal Tack tem fonte correta", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const fromMToF = catalog.entries.filter(x=>x.source==="Mordenkainen's Tome of Foes");
+  assert.ok(fromMToF.some(x=>x.englishName==="Greater Silver Sword"));
+  assert.ok(fromMToF.some(x=>x.englishName==="Infernal Tack"));
+  assert.equal(fromMToF.length,2);
+  assert.equal(catalog.entries.some(x=>x.source==="Mordenkainen Presents: Monsters of the Multiverse" && x.magic),false);
+});
+
+test("Volo inclui as quatro peças mágicas illithid e as adaptações físicas descritas no livro", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const voloMagic = catalog.entries.filter(x=>x.source==="Volo's Guide to Monsters"&&x.magic);
+  const allVolo = catalog.entries.filter(x=>x.source==="Volo's Guide to Monsters");
+  assert.equal(voloMagic.length,4);
+  assert.ok(allVolo.some(x=>x.englishName==="Flensing Claws"&&!x.magic));
+  assert.ok(allVolo.some(x=>x.englishName==="Survival Mantle"&&!x.magic));
+  assert.ok(allVolo.some(x=>x.englishName==="Funerary Brain Jar"&&!x.magic));
+});
