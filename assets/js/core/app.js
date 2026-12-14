@@ -4634,19 +4634,19 @@ export async function startApp() {
         sellButton.className = "delete-button";
         sellButton.textContent = "Vender 1 · " + formatGold(Math.round(unitPrice * saleRate * 100) / 100);
         sellButton.addEventListener("click", () => {
-          const active = findCharacter(selectedCharacterId);
-          if (!active) return;
           try {
-            const sale = sellInventoryItem(active, entry.instanceId, 1, catalogs.equipment,
-              Math.max(0, Math.min(100, Number(game.saleRate.value || 50))) / 100);
-            if (persistCharacter(sale.character)) {
-              game.shopResult.textContent = "Vendido: " + entry.name + " por " + formatGold(sale.proceeds) +
-                ". Saldo: " + formatGold(sale.character.currency.gp) + ".";
-              game.shopResult.className = "result-line";
-            }
-          } catch (error) {
-            game.shopResult.textContent = error.message || "Não foi possível vender este item.";
-            game.shopResult.className = "result-line error";
+            const budget=Number(startingGoldInput.value||0)+backgroundGoldBonus;
+            const sale=sellInventoryItem({inventory:equipmentDraft,currency:{gp:budget}},entry.instanceId,1,catalogs.equipment,
+              Math.max(0,Math.min(100,Number(game.saleRate.value||50)))/100);
+            equipmentDraft=sale.character.inventory;
+            startingGoldInput.value=String(Math.round((Number(startingGoldInput.value||0)+sale.proceeds)*100)/100);
+            renderEquipmentEditor();
+            game.shopResult.textContent="Vendido na edição: "+entry.name+" por "+formatGold(sale.proceeds)+
+              ". Saldo atualizado: "+formatGold(Number(startingGoldInput.value||0)+backgroundGoldBonus)+".";
+            game.shopResult.className="result-line";
+          } catch(error) {
+            game.shopResult.textContent=error.message||"Não foi possível vender este item.";
+            game.shopResult.className="result-line error";
           }
         });
         actions.append(sellButton);
@@ -4655,14 +4655,99 @@ export async function startApp() {
         const attune = document.createElement("button");
         attune.type = "button";
         attune.className = "delete-button";
-        attune.textContent = entry.attuned ? "Desintonizar" : "Sintonizar";
+        const attunedCount = equipmentDraft.filter(value => value.attuned).length;
+        const attunementLimit = getAttunementLimit({classId:classSelect.value,level:Number(levelInput.value)});
+        attune.textContent = entry.attuned ? "Desintonizar" : "Sintonizar (" + attunedCount + "/" + attunementLimit + ")";
         attune.addEventListener("click", () => {
-equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instanceId
-            ? { ...value, attuned: !value.attuned }
-            : value);
-          renderEquipmentEditor();
+          try {
+            const updated = toggleItemAttunement({classId:classSelect.value,level:Number(levelInput.value),inventory:equipmentDraft},
+              entry.instanceId,!entry.attuned);
+            equipmentDraft=updated.inventory;
+            renderEquipmentEditor();
+          } catch(error) {
+            feedback.textContent=error.message || "Não foi possível sintonizar este item.";
+            feedback.className="feedback error";
+          }
         });
         actions.append(attune);
+      }
+      const isBladePact = classSelect.value === "warlock" &&
+        advancementChoices[3]?.featureChoices?.["warlock-pact-boon"] === "pact-of-blade";
+      if (item.category === "weapon" && isBladePact) {
+        const pactButton=document.createElement("button");
+        pactButton.type="button";
+        pactButton.className="delete-button";
+        pactButton.textContent=entry.pactWeapon?"Arma do Pacto ✓":"Definir como Arma do Pacto";
+        pactButton.addEventListener("click",()=>{
+          equipmentDraft=equipmentDraft.map(value=>({...value,pactWeapon:value.instanceId===entry.instanceId?!entry.pactWeapon:false}));
+          renderEquipmentEditor();
+        });
+        actions.append(pactButton);
+      }
+      const knownInfusionIds = classSelect.value === "artificer"
+        ? getKnownInfusionIds(advancementChoices,Number(levelInput.value))
+        : [];
+      const availableInfusions=(catalogs.infusions||[]).filter(infusion=>
+        knownInfusionIds.includes(infusion.id) && (infusion.targetCategories||[]).includes(item.category)
+      );
+      if(classSelect.value==="artificer" && entry.infusionId){
+        const infused=document.createElement("small");
+        infused.className="equipment-container-load";
+        infused.textContent="Infusão ativa: "+(entry.infusion?.name||entry.infusionId)+". "+(entry.infusion?.description||"");
+        details.append(infused);
+        const removeInfusion=document.createElement("button");
+        removeInfusion.type="button";
+        removeInfusion.className="delete-button";
+        removeInfusion.textContent="Remover infusão";
+        removeInfusion.addEventListener("click",()=>{
+          equipmentDraft=removeInfusionFromInventory({inventory:equipmentDraft},entry.instanceId).inventory;
+          renderEquipmentEditor();
+        });
+        actions.append(removeInfusion);
+      } else if(classSelect.value==="artificer" && availableInfusions.length && !item.magic) {
+        const infusionField=document.createElement("div");
+        infusionField.className="field";
+        const infusionSelect=document.createElement("select");
+        infusionSelect.setAttribute("aria-label","Escolher infusão para "+entry.name);
+        const infusionPlaceholder=document.createElement("option");
+        infusionPlaceholder.value="";
+        infusionPlaceholder.textContent="Aplicar uma infusão...";
+        infusionSelect.append(infusionPlaceholder);
+        for(const infusion of availableInfusions){
+          const option=document.createElement("option");
+          option.value=infusion.id;
+          option.textContent=infusion.name;
+          infusionSelect.append(option);
+        }
+        const replicationSelect=document.createElement("select");
+        replicationSelect.hidden=true;
+        for(const optionData of (catalogs.infusions||[]).find(x=>x.id==="replicate-magic-item")?.replicationOptions||[]){
+          const option=document.createElement("option");
+          option.value=optionData.id;
+          option.textContent=optionData.name+" · nível "+optionData.minLevel;
+          replicationSelect.append(option);
+        }
+        infusionSelect.addEventListener("change",()=>{
+          const chosen=availableInfusions.find(x=>x.id===infusionSelect.value);
+          replicationSelect.hidden=!chosen?.effects?.replicateMagicItem;
+        });
+        const applyInfusion=document.createElement("button");
+        applyInfusion.type="button";applyInfusion.className="delete-button";applyInfusion.textContent="Infundir item";
+        applyInfusion.addEventListener("click",()=>{
+          try{
+            const chosen=availableInfusions.find(x=>x.id===infusionSelect.value);
+            if(!chosen)throw new Error("Selecione uma receita de infusão.");
+            const characterDraft={classId:"artificer",level:Number(levelInput.value),artificerInfusionIds:knownInfusionIds,inventory:equipmentDraft};
+            const updated=applyInfusionToInventory(characterDraft,entry.instanceId,chosen,Number(levelInput.value),replicationSelect.value);
+            equipmentDraft=updated.inventory;
+            renderEquipmentEditor();
+          }catch(error){
+            feedback.textContent=error.message||"Não foi possível aplicar a infusão.";
+            feedback.className="feedback error";
+          }
+        });
+        infusionField.append(infusionSelect,replicationSelect,applyInfusion);
+        actions.append(infusionField);
       }
       const remove = document.createElement("button");
       remove.type = "button";
