@@ -38,6 +38,7 @@ export function getWarlockInvocationEligibilityReasons(invocation, context = {},
   const reasons = [];
   const minLevel = Number(prerequisites.minWarlockLevel || invocation.minWarlockLevel || 2);
   if (level < minLevel) reasons.push("Requer Bruxo de nível " + minLevel + " (nível atual: " + level + ").");
+  if (knownIds.has(invocation.id)) reasons.push("Esta invocação já foi escolhida em um nível anterior.");
 
   const requiredPact = prerequisites.pactBoon || invocation.requiresPact || "";
   if (requiredPact && level < 3) {
