@@ -10,7 +10,7 @@ import { buildResourceState, resolveResourceMaximum, spendResource, completeShor
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
 import { getFeatEligibilityReasons } from "../assets/js/domain/feats.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../assets/js/domain/spells.js";
-import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeInventoryQuantity, sellInventoryItem, getAttunedItemCount, getPendingAttunementCount, beginItemAttunement, beginItemAttunementEnd, cancelItemAttunementAction, completeNextItemAttunementAction, buildWeaponAttackProfile } from "../assets/js/domain/equipment.js";
+import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeInventoryQuantity, sellInventoryItem, getAttunedItemCount, getPendingAttunementCount, beginItemAttunement, beginItemAttunementEnd, cancelItemAttunementAction, completeNextItemAttunementAction, buildWeaponAttackProfile, moveInventoryItemToContainer } from "../assets/js/domain/equipment.js";
 import { purchaseShopItem, setShopGoldBalance } from "../assets/js/domain/shop.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
@@ -2053,7 +2053,7 @@ test("loja tem preços em PO para itens oficiais e identifica a poção de mana 
 test("mochila pode ser equipada e mostra uma capacidade interna separada da carga total", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
   const backpack = catalog.find((entry) => entry.id === "backpack");
-  const rope = catalog.find((entry) => entry.id === "rope-hemp");
+  const rope = catalog.find((entry) => entry.id === "hempen-rope-50");
   assert.equal(backpack.equipmentSlot, "back");
   let character = addEquipmentToInventory({ inventory: [] }, backpack, 1);
   const backpackEntry = character.inventory[0];
@@ -2065,6 +2065,27 @@ test("mochila pode ser equipada e mostra uma capacidade interna separada da carg
   assert.equal(usage.weight, rope.weight);
   assert.equal(usage.remainingWeight, 30 - rope.weight);
   assert.equal(calculateCarriedWeight(character, catalog), backpack.weight + rope.weight);
+});
+
+test("inventário permite guardar e retirar itens da mochila sem ultrapassar sua capacidade", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const backpack = catalog.find((entry) => entry.id === "backpack");
+  const rope = catalog.find((entry) => entry.id === "hempen-rope-50");
+  let character = addEquipmentToInventory({ inventory: [] }, backpack, 1);
+  const backpackId = character.inventory[0].instanceId;
+  character = addEquipmentToInventory(character, rope, 1);
+  const ropeId = character.inventory[1].instanceId;
+  character = moveInventoryItemToContainer(character, ropeId, backpackId, catalog);
+  assert.equal(character.inventory.find((entry) => entry.instanceId === ropeId).containerId, backpackId);
+  assert.equal(getBagOfHoldingUsage(character.inventory[0], character.inventory, catalog).weight, rope.weight);
+  assert.equal(calculateCarriedWeight(character, catalog), backpack.weight + rope.weight);
+  character = moveInventoryItemToContainer(character, ropeId, null, catalog);
+  assert.equal(character.inventory.find((entry) => entry.instanceId === ropeId).containerId, null);
+  assert.throws(() => moveInventoryItemToContainer(character, backpackId, backpackId, catalog), /ele mesmo/);
+
+  const oversized = addEquipmentToInventory(character, rope, 3);
+  const oversizedId = oversized.inventory.at(-1).instanceId;
+  assert.throws(() => moveInventoryItemToContainer(oversized, oversizedId, backpackId, catalog), /não comporta esse peso/);
 });
 
 test("arma equipada gera perfil automático de ataque com atributo, proficiência e dano", async () => {
@@ -2130,15 +2151,17 @@ test("sintonização limita três itens, exige um descanso curto focado por item
   }
   const instances = character.inventory.map((entry) => entry.instanceId);
   character = beginItemAttunement(character, instances[0]);
-  character = beginItemAttunement(character, instances[1]);
+  assert.throws(() => beginItemAttunement(character, instances[1]), /já tem uma ação de sintonização pendente/);
   assert.equal(getAttunedItemCount(character), 0);
-  assert.equal(getPendingAttunementCount(character), 2);
+  assert.equal(getPendingAttunementCount(character), 1);
 
   let completed = completeNextItemAttunementAction(character);
   character = completed.character;
   assert.equal(completed.action, "attune");
   assert.equal(getAttunedItemCount(character), 1);
-  assert.equal(getPendingAttunementCount(character), 1);
+  assert.equal(getPendingAttunementCount(character), 0);
+
+  character = beginItemAttunement(character, instances[1]);
   completed = completeNextItemAttunementAction(character);
   character = completed.character;
   assert.equal(getAttunedItemCount(character), 2);
