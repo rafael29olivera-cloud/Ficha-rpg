@@ -57,3 +57,16 @@ A vitrine de equipamentos fica na etapa **Equipamento** do editor. O Mestre defi
 ## Invocações Místicas do Bruxo
 
 A seleção apresenta opções com efeitos e requisitos. Invocações cujos pré-requisitos ainda não foram cumpridos continuam visíveis como bloqueadas e explicam o requisito pendente (nível, magia conhecida ou Dádiva do Pacto). Opções já selecionadas em outro marco de nível são excluídas das escolhas futuras. Transações de compras e escolhas anteriores são mantidas ao reabrir fichas existentes.
+
+
+## Inventário e equipamento durante o jogo
+
+A etapa **Equipamento** da edição é a vitrine de compras e gestão da carteira. O seletor antigo de pacotes/armaduras manuais ficou oculto para evitar um segundo fluxo de aquisição. O Mestre informa o orçamento inicial e pode somar PO ganhos posteriormente; cada compra desconta a carteira e adiciona uma transação ao rascunho. O saldo, as transações e o inventário são salvos juntos ao salvar a ficha.
+
+Na aba **Equipamentos** do modo de jogo, a loja não aparece. A ficha lista apenas o inventário existente e permite equipar/desequipar itens que tenham um slot de equipamento. Escudos e armaduras atualizam a CA; mochilas e recipientes mostram sua capacidade interna, carga ocupada e espaço restante. Itens podem ser guardados em recipientes ou retirados deles; limites de peso/volume e a restrição de não aninhar bolsas extradimensionais são verificados.
+
+Armas equipadas ficam disponíveis no seletor de ataque. A seleção preenche nome, atributo, proficiência, alcance, dado e tipo de dano, e a rolagem de ataque usa esses dados. Armas de acuidade escolhem automaticamente o maior modificador entre Força e Destreza; armas à distância usam Destreza. Bruxos com Pacto da Lâmina podem marcar uma arma do inventário como **Arma do Pacto**. Para Bruxos da Lâmina Maldita, a arma de pacto usa Carisma na jogada e no dano.
+
+## Ressonância / sintonização de itens mágicos
+
+Itens que exigem sintonização podem iniciar uma ação de ressonância e concluir ao fim de um descanso curto dedicado exclusivamente àquele item. Uma ação pendente por vez é permitida; o personagem pode manter até três sintonizações ativas. O descanso curto seguinte pode encerrar voluntariamente uma sintonização (exceto para item amaldiçoado), liberando espaço para outra. A ficha mostra o contador ativo e as ações pendentes.
