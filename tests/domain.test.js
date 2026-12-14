@@ -1807,28 +1807,20 @@ test("Druida não pode usar armadura ou escudo metálico, mas pode usar escudo d
   assert.equal(isArmorAllowedForClass(druid,woodenShield),true);
 });
 
-test("loja filtra por categoria, raridade e proficiência e mostra detalhes do item", async () => {
+test("a vitrine de equipamentos no editor filtra categorias, proficiência e detalhes", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
-  for (const id of ["game-shop-categories","game-shop-category","game-shop-family","game-shop-rarity","game-shop-usable-only","game-shop-item-preview","game-shop-results","equipment-only-proficient","equipment-item-preview"]) {
-    assert.match(html,new RegExp('id="'+id+'"'));
+  for (const id of ["equipment-shop-categories","equipment-shop-results","equipment-category-filter","equipment-rarity-filter","equipment-only-proficient","equipment-item-preview","equipment-item-select"]) {
+    assert.ok(html.includes('id="' + id + '"'), id + " ausente da loja de edição");
   }
-  assert.match(html,/id="game-shop-usable-only" type="checkbox"/);
-  assert.match(html,/id="equipment-only-proficient" type="checkbox"/);
+  assert.doesNotMatch(html, /id="game-shop-categories"|id="game-shop-results"/);
   assert.match(app,/function getEquipmentProficiencyStatus/);
   assert.match(app,/function renderEquipmentItemPreview/);
-  assert.match(app,/function renderGameShopPicker/);
-  assert.match(app,/function renderGameShopCategoryButtons/);
-  assert.match(app,/GAME_SHOP_FAMILIES/);
-  assert.match(app,/function getEquipmentCardDetails/);
-  assert.match(app,/Dano base:/);
-  assert.match(app,/Ao acertar, some o modificador do atributo usado no ataque/);
-  assert.match(app,/game\.shopResults\.append\(card\)/);
-  assert.match(app,/game-shop-item-card/);
-  assert.match(app,/const total = Math\.round\(price \* quantity \* 100\) \/ 100/);
-  assert.match(app,/Proficiente/);
+  assert.match(app,/function renderEquipmentShopCategoryButtons/);
+  assert.match(app,/function purchaseEditorShopItem/);
+  assert.match(app,/equipmentShopResults\.append\(card\)/);
+  assert.match(app,/getEquipmentCardDetails\(item\)/);
 });
-
 
 test("as 54 invocações do Bruxo têm fonte, descrição, classificação e requisitos estruturados", async () => {
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
@@ -1848,18 +1840,16 @@ test("a loja fica na edição da ficha e mostra elegibilidade antes da compra", 
   const shop = await readFile(new URL("../assets/js/domain/shop.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /data-editor-step-panel="equipment"/);
+  assert.ok(html.includes("Saldo disponível para compras (PO)"));
   assert.match(html, /id="equipment-shop-categories"/);
   assert.match(html, /id="equipment-shop-results"/);
-  assert.match(html, /Saldo disponível para compras \(PO\)/);
-  assert.doesNotMatch(html, /id="game-shop-categories"/);
-  assert.doesNotMatch(html, /id="game-gold-balance-set"/);
+  assert.doesNotMatch(html, /id="game-shop-categories"|id="game-gold-balance-set"/);
   assert.match(app, /getEquipmentProficiencyStatus\(item, equipmentClass\)/);
   assert.match(app, /function purchaseEditorShopItem/);
-  assert.match(app, /shopTransactions: JSON\.parse\(JSON\.stringify\(shopTransactionsDraft\)\)/);
+  assert.ok(app.includes("shopTransactions: JSON.parse(JSON.stringify(shopTransactionsDraft))"));
   assert.match(shop, /Ouro insuficiente/);
   assert.match(shop, /total > balance/);
 });
-
 
 test("Feiticeiro escolhe Metamagia no 3º, 10º e 17º níveis", async () => {
   const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
@@ -1986,12 +1976,12 @@ test("Marés do Caos tem um único contador e pode ser restaurada quando o Mestr
 });
 
 
-test("loja identifica as categorias da vitrine e mostra propriedades e empunhadura das armas", async () => {
+test("catálogo da loja exibe categorias e propriedades dos itens", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
-  for (const id of ["shield","armor","weapon","consumable","magic-item"]) {
-    assert.match(html,new RegExp('value="' + id + '">'));
+  for (const category of ["armor","shield","melee-weapon","ranged-weapon","consumable","magic-item","mount","vehicle"]) {
+    assert.ok(html.includes('value="' + category + '"'), "Categoria ausente: " + category);
   }
   assert.match(app,/function getEquipmentEmoji/);
   assert.match(app,/function getWeaponHandling/);
@@ -2063,19 +2053,16 @@ test("a vitrine e as compras pertencem ao editor e preservam carteira, inventár
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /id="equipment-shop-categories"/);
-  assert.match(html, /Saldo disponível para compras \(PO\)/);
+  assert.ok(html.includes("Saldo disponível para compras (PO)"));
   assert.doesNotMatch(html, /id="game-shop-categories"|id="game-gold-balance-set"/);
   assert.match(app, /function isShopItemInCategory/);
   assert.match(app, /function renderEquipmentShopCategoryButtons/);
   assert.match(app, /function purchaseEditorShopItem/);
-  assert.match(app, /purchaseShopItem\\(\\{/);
-  assert.match(app, /shopTransactionsDraft = updated\\.shopTransactions/);
-  assert.match(app, /shopTransactions: JSON\.parse\(JSON\.stringify\(shopTransactionsDraft\)\)/);
+  assert.ok(app.includes("purchaseShopItem({"));
+  assert.ok(app.includes("shopTransactionsDraft = updated.shopTransactions"));
+  assert.ok(app.includes("shopTransactions: JSON.parse(JSON.stringify(shopTransactionsDraft))"));
   assert.doesNotMatch(app, /function buyGameItem|function setGameGoldBalance/);
 });
-
-
-
 
 test("talentos são selecionáveis por ID, respeitam pré-requisitos e aplicam efeitos automáticos", async () => {
   const feats = JSON.parse(await readFile(new URL("../data/feats.json", import.meta.url), "utf8")).entries;
@@ -2195,6 +2182,7 @@ test("Invocações Místicas já escolhidas saem das opções futuras e requisit
   const blocked = getWarlockInvocationOptions([agonizing], {
     warlockLevel: 2,
     selectedSpellIds: [],
+    spellCatalog: [{ id: "eldritch-blast", name: "Rajada Mística" }],
     knownInvocationIds: []
   });
   assert.equal(blocked[0].available, false);
