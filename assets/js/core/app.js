@@ -1276,14 +1276,13 @@ export async function startApp() {
         ...(spellSelectionDraft.spellbookSpellIds || [])
       ];
       const subclassIds = subclassSelect.value ? [subclassSelect.value] : [];
+      const refreshWarlockInvocationLists = [];
       for (const milestone of milestones) {
         const unlockedLevel = milestone.unlockedAtLevel;
         const card = document.createElement("article");
         card.className = "feature-choice-card warlock-invocation-card";
         const saved = advancementChoices[unlockedLevel] || {};
         const savedIds = Array.isArray(saved.invocationIds) ? [...saved.invocationIds] : [];
-        const selectedInOtherLevels = getKnownWarlockInvocationIds(advancementChoices, unlockedLevel);
-        const priorIds = getKnownWarlockInvocationIdsBeforeLevel(advancementChoices, unlockedLevel);
         const title = document.createElement("h4");
         title.textContent = "Nível " + unlockedLevel + " · Invocações Místicas";
         const note = document.createElement("p");
@@ -1300,6 +1299,8 @@ export async function startApp() {
             : "Selecione uma invocação para consultar seu efeito e os requisitos.";
         };
         const refreshOptions = () => {
+          const selectedInOtherLevels = getKnownWarlockInvocationIds(advancementChoices, unlockedLevel);
+          const priorIds = getKnownWarlockInvocationIdsBeforeLevel(advancementChoices, unlockedLevel);
           const currentPicks = selects.map((select) => select.value).filter(Boolean);
           selects.forEach((select, index) => {
             const current = select.value;
@@ -1310,6 +1311,7 @@ export async function startApp() {
               warlockLevel: unlockedLevel,
               pactBoon: unlockedLevel >= 3 ? pactBoon : "",
               selectedSpellIds,
+              spellCatalog: catalogs.spells,
               subclassIds,
               knownInvocationIds: knownForPrerequisites,
               invocationCatalog
@@ -1336,6 +1338,7 @@ export async function startApp() {
                   warlockLevel: unlockedLevel,
                   pactBoon: unlockedLevel >= 3 ? pactBoon : "",
                   selectedSpellIds,
+                  spellCatalog: catalogs.spells,
                   subclassIds,
                   knownInvocationIds: knownForPrerequisites,
                   invocationCatalog
@@ -1356,6 +1359,7 @@ export async function startApp() {
           note.textContent = "Escolha " + milestone.count + " invocação(ões) nova(s) · " + picked + "/" + milestone.count +
             " selecionada(s). Opções sem requisito aparecem bloqueadas com o motivo; escolhas de outros níveis não se repetem.";
         };
+        refreshWarlockInvocationLists.push(refreshOptions);
         for (let index = 0; index < Number(milestone.count || 0); index++) {
           const field = document.createElement("div");
           field.className = "field warlock-invocation-slot";
@@ -1381,7 +1385,7 @@ export async function startApp() {
               ...current,
               invocationIds: selects.map((value) => value.value).filter(Boolean)
             };
-            refreshOptions();
+            refreshWarlockInvocationLists.forEach((refresh) => refresh());
           });
           field.append(label, select, detail);
           card.append(field);
