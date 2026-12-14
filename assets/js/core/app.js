@@ -263,6 +263,7 @@ export async function startApp() {
     goldReward: document.querySelector("#game-gold-reward"),
     goldBalanceInput: document.querySelector("#game-gold-balance-input"),
     goldBalanceSet: document.querySelector("#game-gold-balance-set"),
+    shopHistory: document.querySelector("#game-shop-history"),
     goldAdd: document.querySelector("#game-gold-add"),
     saleRate: document.querySelector("#game-sale-rate"),
     shopResult: document.querySelector("#game-shop-result")
@@ -4955,6 +4956,30 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     }
   }
 
+  function renderGameShopHistory(character) {
+    game.shopHistory.replaceChildren();
+    const transactions = [...(character.shopTransactions || [])].slice(-20).reverse();
+    if (!transactions.length) {
+      game.shopHistory.textContent = "Nenhuma transação registrada.";
+      return;
+    }
+    for (const transaction of transactions) {
+      const row = document.createElement("p");
+      row.className = "game-muted";
+      if (transaction.type === "purchase") {
+        row.textContent = "Compra · " + transaction.quantity + " × " + transaction.itemName +
+          " · " + formatGold(transaction.total) +
+          (transaction.priceSource === "custom-dm" ? " · preço personalizado do Mestre" : " · preço do catálogo") +
+          " · " + new Date(transaction.createdAt).toLocaleString("pt-BR");
+      } else {
+        row.textContent = "Ajuste do Mestre · " + formatGold(transaction.previousBalance) +
+          " → " + formatGold(transaction.newBalance) + " · " +
+          new Date(transaction.createdAt).toLocaleString("pt-BR");
+      }
+      game.shopHistory.append(row);
+    }
+  }
+
   function renderGameEquipment(character) {
     const characterClass = getSelectedCharacterClass(character);
     const subclass = getSelectedCharacterSubclass(character);
@@ -4976,6 +5001,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     game.carryStatus.textContent = encumbrance.message + " Peso das moedas incluído (50 moedas = 1 lb).";
     game.encumbranceToggle.checked = useVariantEncumbrance;
     game.goldBalance.textContent = formatGold(character.currency?.gp ?? character.gold ?? 0);
+    renderGameShopHistory(character);
     renderGameShopPicker(character);
     game.inventoryList.replaceChildren();
     for (const entry of character.inventory || []) {
