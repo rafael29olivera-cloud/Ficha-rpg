@@ -417,9 +417,11 @@ test("nomes do catálogo indicam corretamente traduções que ainda não foram r
   assert.equal(catalog.entries.find((spell) => spell.id === "clone").localized, false);
 });
 
-test("lista SRD não inventa magias de Artífice nem de classes não incluídas no SRD", async () => {
+test("catálogo de magias inclui lista do Artífice e não inventa magias para classes não incluídas no SRD", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.ok(catalog.entries.every((spell) => !spell.classes.includes("artificer")));
+  assert.ok(catalog.entries.filter((spell) => spell.classes.includes("artificer")).length >= 90);
+  assert.ok(catalog.entries.some((spell) => spell.id === "thorn-whip" && spell.classes.includes("artificer")));
+  assert.ok(catalog.entries.some((spell) => spell.id === "absorb-elements" && spell.classes.includes("artificer")));
   assert.ok(catalog.entries.every((spell) => !spell.classes.includes("barbarian")));
   assert.ok(catalog.entries.every((spell) => !spell.classes.includes("fighter")));
 });
