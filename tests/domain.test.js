@@ -2352,3 +2352,58 @@ test("loja separa poções, óleos, elixires, anéis, botas e cinturões e aplic
   assert.match(app, /item.priceNote/);
   assert.match(app, /item.englishName/);
 });
+
+
+test("catálogo amplia bônus mágicos para armas e armaduras de várias categorias", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const entries = catalog.entries;
+  assert.ok(entries.length >= 570);
+  assert.ok(entries.filter((item) => item.magic).length >= 340);
+  const baseWeapons = entries.filter((item) => item.category === "weapon" && item.source === "D&D 5e 2014" && !item.magic);
+  for (const base of baseWeapons) {
+    for (const bonus of [1,2,3]) {
+      const expectedId = base.id === "longsword" && bonus === 1
+        ? "sword-plus-one"
+        : "magic-" + base.id + "-plus-" + bonus;
+      const variant = entries.find((item) => item.id === expectedId);
+      assert.ok(variant, "Variante mágica ausente: " + expectedId);
+      assert.equal(variant.attackBonus, bonus);
+      assert.equal(variant.damageBonus, bonus);
+    }
+  }
+  const baseArmors = entries.filter((item) => item.category === "armor" && item.source === "D&D 5e 2014" && !item.magic);
+  for (const base of baseArmors) {
+    for (const bonus of [1,2,3]) {
+      const variant = entries.find((item) => item.id === base.id + "-magic-plus-" + bonus);
+      assert.ok(variant, "Variante de armadura mágica ausente: " + base.id + " +" + bonus);
+      assert.equal(variant.magicAcBonus, bonus);
+    }
+  }
+});
+
+test("Braceletes de Defesa concedem +2 CA somente sem armadura, escudo e com sintonia", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const bracers = catalog.entries.find((item) => item.id === "bracers-defense");
+  assert.equal(bracers.attunement, true);
+  assert.equal(bracers.acBonus, 2);
+  assert.equal(bracers.acBonusRequiresNoArmorOrShield, true);
+  const unarmored = calculateArmorClass({
+    abilityScores: { dexterity: 10 },
+    inventory: [{ instanceId: "bracers", itemId: "bracers-defense", equipped: true, attuned: true }]
+  }, catalog.entries, { id: "fighter" });
+  assert.equal(unarmored.value, 12);
+  const wearingArmor = calculateArmorClass({
+    abilityScores: { dexterity: 10 },
+    inventory: [
+      { instanceId: "plate", itemId: "plate-armor", equipped: true },
+      { instanceId: "bracers", itemId: "bracers-defense", equipped: true, attuned: true }
+    ]
+  }, catalog.entries, { id: "fighter" });
+  assert.equal(wearingArmor.value, 18);
+});
+
+test("dano total salvo inclui bônus fixos de armas mágicas", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /const totalDamage = result\.total \+ Number\(attack\.flatDamageBonus \|\| 0\)/);
+  assert.match(app, /damageTotal: totalDamage/);
+});
