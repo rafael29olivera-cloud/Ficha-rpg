@@ -5259,7 +5259,7 @@
     },
     {
       "weight": 2,
-      "priceGp": 1,
+      "priceGp": 300.5,
       "id": "tasha-moon-sickle-1",
       "name": "Foice Lunar +1",
       "englishName": "Moon Sickle +1",
@@ -5396,7 +5396,7 @@
     },
     {
       "weight": 4,
-      "priceGp": 5,
+      "priceGp": 2750.5,
       "id": "tasha-devotees-censer-1",
       "name": "Incensário do Devoto +1",
       "englishName": "Devotee's Censer +1",
@@ -5863,7 +5863,7 @@
     },
     {
       "weight": 2,
-      "priceGp": 1,
+      "priceGp": 2750.5,
       "id": "tasha-moon-sickle-2",
       "name": "Foice Lunar +2",
       "englishName": "Moon Sickle +2",
@@ -5891,7 +5891,7 @@
     },
     {
       "weight": 2,
-      "priceGp": 1,
+      "priceGp": 27500.5,
       "id": "tasha-moon-sickle-3",
       "name": "Foice Lunar +3",
       "englishName": "Moon Sickle +3",
