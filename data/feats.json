@@ -1,0 +1,506 @@
+{
+  "entries": [
+    {
+      "id": "actor",
+      "name": "Ator",
+      "category": "Social",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você é hábil em imitar outras pessoas e sons. Recebe +1 em Carisma, tem vantagem em Enganação e Atuação ao se passar por outra pessoa e consegue reproduzir fala ou sons que ouviu.",
+      "effectSummary": "+1 Carisma; vantagem em certos testes de Enganação e Atuação; imitação de voz e sons.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "charisma"
+        ]
+      }
+    },
+    {
+      "id": "alert",
+      "name": "Alerta",
+      "category": "Exploração",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você está sempre atento ao perigo. Recebe +5 na iniciativa, não pode ser surpreendido enquanto estiver consciente e criaturas escondidas não ganham vantagem nos ataques contra você apenas por estarem fora de vista.",
+      "effectSummary": "+5 na iniciativa; proteção contra surpresa e ataques de inimigos que você não vê.",
+      "automaticEffects": {
+        "initiativeBonus": 5
+      }
+    },
+    {
+      "id": "athlete",
+      "name": "Atleta",
+      "category": "Exploração",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Seu treinamento físico melhora sua agilidade. Recebe +1 em Força ou Destreza, levantar-se do chão custa apenas 1,5 m de deslocamento e escalar não consome movimento adicional.",
+      "effectSummary": "+1 Força ou Destreza; levantar-se e escalar ficam mais fáceis.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "strength",
+          "dexterity"
+        ]
+      }
+    },
+    {
+      "id": "charger",
+      "name": "Investida",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação bônus após Disparada",
+      "description": "Quando usa a ação Disparada, pode aproveitar o impulso para realizar um ataque corpo a corpo com arma ou tentar empurrar uma criatura como ação bônus. Se avançar pelo menos 3 m em linha reta antes, o ataque causa dano extra ou o empurrão fica mais forte.",
+      "effectSummary": "Converte a Disparada em um ataque ou empurrão como ação bônus."
+    },
+    {
+      "id": "crossbow-expert",
+      "name": "Especialista em Besta",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você domina bestas em combate próximo. Ignora a propriedade de recarga, não sofre desvantagem por atacar a curta distância com ataques à distância e pode fazer um ataque adicional com besta de mão após atacar com arma de uma mão.",
+      "effectSummary": "Melhora o uso de bestas, inclusive em combate corpo a corpo."
+    },
+    {
+      "id": "defensive-duelist",
+      "name": "Duelista Defensivo",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Reação quando é atingido por ataque corpo a corpo",
+      "prerequisiteText": "Proficiência com pelo menos uma arma de acuidade.",
+      "description": "Enquanto empunha uma arma de acuidade com a qual é proficiente, você pode usar sua reação para somar o bônus de proficiência à CA contra um ataque corpo a corpo que o atingiria.",
+      "effectSummary": "Usa a reação para aumentar temporariamente a CA contra um ataque corpo a corpo."
+    },
+    {
+      "id": "dual-wielder",
+      "name": "Combate com Duas Armas",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você luta com uma arma corpo a corpo em cada mão. Recebe +1 na CA enquanto empunha as duas, pode usar combate com duas armas mesmo com armas de uma mão que não sejam leves e pode sacar ou guardar duas armas de uma mão ao mesmo tempo.",
+      "effectSummary": "+1 CA enquanto empunha duas armas corpo a corpo; amplia o combate com duas armas."
+    },
+    {
+      "id": "dungeon-delver",
+      "name": "Explorador de Masmorras",
+      "category": "Exploração",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você é hábil em encontrar e evitar armadilhas e passagens secretas. Tem vantagem em testes para percebê-las, em testes de resistência contra armadilhas e resistência ao dano causado por elas.",
+      "effectSummary": "Vantagem para detectar armadilhas/passagens secretas e proteção contra armadilhas."
+    },
+    {
+      "id": "durable",
+      "name": "Durável",
+      "category": "Sobrevivência",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Seu corpo recupera-se com eficiência. Recebe +1 em Constituição e, ao gastar Dados de Vida durante um descanso, cada dado recupera no mínimo o dobro do seu modificador de Constituição (mínimo de 2 PV).",
+      "effectSummary": "+1 Constituição; melhora a recuperação com Dados de Vida.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "constitution"
+        ]
+      }
+    },
+    {
+      "id": "elemental-adept",
+      "name": "Adepto Elemental",
+      "category": "Magia",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "prerequisiteText": "Capacidade de conjurar pelo menos uma magia.",
+      "repeatable": true,
+      "description": "Escolha ácido, frio, fogo, eletricidade ou trovão. Suas magias desse tipo ignoram resistência ao dano escolhido, e resultados 1 nos dados de dano dessas magias podem ser tratados como 2.",
+      "effectSummary": "Especializa suas magias em um tipo de dano; pode ser escolhido novamente para outro tipo."
+    },
+    {
+      "id": "grappler",
+      "name": "Agarrador",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação para imobilizar uma criatura agarrada",
+      "description": "Você é especialista em agarrões. Tem vantagem nas jogadas de ataque contra criaturas que está agarrando e pode tentar imobilizar uma criatura agarrada, deixando ambos restringidos enquanto o agarrão durar.",
+      "effectSummary": "Melhora ataques contra criaturas agarradas e permite imobilizá-las."
+    },
+    {
+      "id": "great-weapon-master",
+      "name": "Mestre em Armas Grandes",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Escolha antes de um ataque; ataque bônus após crítico ou reduzir criatura a 0 PV",
+      "description": "Você aproveita o peso das armas pesadas. Pode sofrer -5 na jogada de ataque para receber +10 no dano e pode fazer um ataque corpo a corpo adicional como ação bônus após um acerto crítico ou ao reduzir uma criatura a 0 PV com arma corpo a corpo.",
+      "effectSummary": "Permite trocar precisão por +10 de dano e realizar ataque bônus em situações específicas."
+    },
+    {
+      "id": "healer",
+      "name": "Curandeiro",
+      "category": "Suporte",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação usando um kit de curandeiro",
+      "description": "Você usa kits de curandeiro com eficiência. Pode estabilizar alguém sem magia e restaurar PV com um kit; cada criatura só pode receber essa cura do talento uma vez por descanso curto ou longo.",
+      "effectSummary": "Estabiliza e cura aliados usando kit de curandeiro."
+    },
+    {
+      "id": "heavily-armored",
+      "name": "Armadura Pesada",
+      "category": "Defesa",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "prerequisiteText": "Proficiência com armaduras médias.",
+      "description": "Você treinou para usar armaduras pesadas e recebe proficiência com elas. Também recebe +1 em Força.",
+      "effectSummary": "+1 Força e proficiência com armaduras pesadas.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "strength"
+        ]
+      }
+    },
+    {
+      "id": "heavy-armor-master",
+      "name": "Mestre em Armadura Pesada",
+      "category": "Defesa",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "prerequisiteText": "Proficiência com armaduras pesadas.",
+      "description": "Você domina a proteção de armaduras pesadas. Recebe +1 em Força e reduz em 3 o dano contundente, cortante e perfurante não mágico recebido enquanto usa armadura pesada.",
+      "effectSummary": "+1 Força; reduz em 3 certos danos não mágicos usando armadura pesada.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "strength"
+        ]
+      }
+    },
+    {
+      "id": "inspiring-leader",
+      "name": "Líder Inspirador",
+      "category": "Suporte",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "10 minutos de discurso; recupera após descanso curto ou longo",
+      "description": "Você fortalece seus companheiros com palavras e exemplos. Após falar por 10 minutos, até seis criaturas que possam ouvi-lo recebem PV temporários iguais ao seu nível + modificador de Carisma. Receber esse benefício novamente exige descanso curto ou longo.",
+      "effectSummary": "Concede PV temporários a até seis aliados; +1 Carisma.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "charisma"
+        ]
+      }
+    },
+    {
+      "id": "keen-mind",
+      "name": "Mente Aguçada",
+      "category": "Exploração",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Sua memória e orientação são excepcionais. Recebe +1 em Inteligência, sabe sempre o norte, estima o tempo até o próximo nascer ou pôr do sol e recorda com precisão o que viu ou ouviu no último mês.",
+      "effectSummary": "+1 Inteligência; orientação e memória muito precisas.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "intelligence"
+        ]
+      }
+    },
+    {
+      "id": "lightly-armored",
+      "name": "Armadura Leve",
+      "category": "Defesa",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você treinou para usar armaduras leves e recebe proficiência com elas. Também recebe +1 em Força ou Destreza.",
+      "effectSummary": "+1 Força ou Destreza e proficiência com armaduras leves.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "strength",
+          "dexterity"
+        ]
+      }
+    },
+    {
+      "id": "linguist",
+      "name": "Linguista",
+      "category": "Exploração",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você estuda idiomas e códigos. Recebe +1 em Inteligência, aprende três idiomas à sua escolha e consegue criar cifras escritas que outras criaturas só decifram com esforço.",
+      "effectSummary": "+1 Inteligência; aprende três idiomas e cria cifras.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "intelligence"
+        ]
+      }
+    },
+    {
+      "id": "lucky",
+      "name": "Sortudo",
+      "category": "Sorte",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Gasta 1 ponto de sorte; recupera todos após descanso longo",
+      "description": "Você recebe três pontos de sorte por descanso longo. Pode gastar um ponto para rolar um d20 adicional em um ataque, teste ou resistência seu, ou para interferir em um ataque feito contra você, escolhendo qual resultado será usado conforme as regras do talento.",
+      "effectSummary": "Três pontos de sorte por descanso longo para influenciar jogadas de d20."
+    },
+    {
+      "id": "mage-slayer",
+      "name": "Matador de Magos",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Reação quando criatura próxima conjura magia",
+      "description": "Você pressiona conjuradores em combate. Pode fazer um ataque como reação quando uma criatura a até 1,5 m conjura magia e tem vantagem em testes de resistência contra magias conjuradas por criaturas próximas.",
+      "effectSummary": "Ataca conjuradores próximos e resiste melhor às magias deles."
+    },
+    {
+      "id": "magic-initiate",
+      "name": "Iniciado em Magia",
+      "category": "Magia",
+      "source": "Player's Handbook 2014",
+      "activationType": "choice",
+      "actionType": "Duas magias de truque e uma magia de 1º círculo",
+      "description": "Escolha uma classe conjuradora. Aprenda dois truques e uma magia de 1º círculo da lista dessa classe; a magia de 1º círculo pode ser conjurada uma vez sem gastar espaço após descanso longo.",
+      "effectSummary": "Aprende dois truques e uma magia de 1º círculo de uma classe."
+    },
+    {
+      "id": "martial-adept",
+      "name": "Adepto Marcial",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Manobras consomem dado de superioridade; recupera após descanso curto ou longo",
+      "description": "Você aprende duas manobras da classe guerreiro Mestre de Batalha e recebe um dado de superioridade d6 para usá-las. O dado gasto volta após descanso curto ou longo.",
+      "effectSummary": "Aprende duas manobras e recebe um dado de superioridade d6."
+    },
+    {
+      "id": "medium-armor-master",
+      "name": "Mestre de Armadura Média",
+      "category": "Defesa",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "prerequisiteText": "Proficiência com armaduras médias.",
+      "description": "Você usa armaduras médias sem perder mobilidade. Pode somar até +3 do modificador de Destreza à CA (em vez de +2) e não sofre desvantagem em Furtividade por usar armadura média.",
+      "effectSummary": "Melhora o limite de Destreza na CA e remove a desvantagem em Furtividade com armadura média."
+    },
+    {
+      "id": "mobile",
+      "name": "Móvel",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Sua velocidade aumenta em 3 m. Ao usar Disparada, terreno difícil não custa movimento adicional durante o turno; depois de atacar uma criatura corpo a corpo, ela não pode fazer ataque de oportunidade contra você naquele turno.",
+      "effectSummary": "+3 m de deslocamento e maior mobilidade para sair do alcance de inimigos."
+    },
+    {
+      "id": "moderately-armored",
+      "name": "Armadura Média",
+      "category": "Defesa",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "prerequisiteText": "Proficiência com armaduras leves.",
+      "description": "Você treinou para usar armaduras médias e escudos, recebendo proficiência com ambos. Também recebe +1 em Força ou Destreza.",
+      "effectSummary": "+1 Força ou Destreza; proficiência com armaduras médias e escudos.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "strength",
+          "dexterity"
+        ]
+      }
+    },
+    {
+      "id": "mounted-combatant",
+      "name": "Combatente Montado",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você domina o combate sobre montarias. Tem vantagem contra criaturas menores que sua montaria, pode redirecionar ataques contra ela para si e melhora sua proteção contra efeitos que exigem testes de Destreza.",
+      "effectSummary": "Melhora ataques e defesa quando está montado."
+    },
+    {
+      "id": "observant",
+      "name": "Observador",
+      "category": "Exploração",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você percebe detalhes que outros ignoram. Recebe +1 em Inteligência ou Sabedoria, consegue ler lábios e recebe +5 em Percepção passiva e Investigação passiva.",
+      "effectSummary": "+1 Inteligência ou Sabedoria; leitura labial e +5 nas Percepções passivas.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "intelligence",
+          "wisdom"
+        ]
+      }
+    },
+    {
+      "id": "polearm-master",
+      "name": "Mestre em Hastes",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ataque bônus com a outra extremidade e ataque de oportunidade ao entrar no alcance",
+      "description": "Você domina armas de haste. Pode atacar com a outra extremidade de certas armas como ação bônus e fazer um ataque de oportunidade quando uma criatura entra no alcance que você controla com elas.",
+      "effectSummary": "Ataque bônus e ataque de oportunidade ao entrar no alcance com armas de haste."
+    },
+    {
+      "id": "resilient",
+      "name": "Resiliente",
+      "category": "Defesa",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Escolha um atributo. Recebe +1 nesse atributo e ganha proficiência em testes de resistência que usem o atributo escolhido.",
+      "effectSummary": "+1 em um atributo à escolha e proficiência no teste de resistência correspondente.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ]
+      }
+    },
+    {
+      "id": "ritual-caster",
+      "name": "Conjurador Ritualista",
+      "category": "Magia",
+      "source": "Player's Handbook 2014",
+      "activationType": "choice",
+      "prerequisiteText": "Inteligência ou Sabedoria 13 ou maior.",
+      "description": "Escolha uma classe conjuradora e receba um livro de rituais com duas magias de 1º círculo dessa lista que tenham a etiqueta Ritual. Você pode copiar outros rituais para o livro conforme as regras do talento.",
+      "effectSummary": "Aprende e registra magias com a etiqueta Ritual sem gastar espaços de magia."
+    },
+    {
+      "id": "savage-attacker",
+      "name": "Atacante Selvagem",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Uma vez por turno, ao rolar o dano de um ataque com arma corpo a corpo, você pode rolar novamente os dados de dano e escolher qual resultado usar.",
+      "effectSummary": "Uma vez por turno, permite escolher entre duas rolagens de dano corpo a corpo."
+    },
+    {
+      "id": "sentinel",
+      "name": "Sentinela",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Reação ao provocar ataque de oportunidade ou atacar um aliado próximo",
+      "description": "Você pune inimigos que tentam passar por você. Acertar um ataque de oportunidade reduz o deslocamento do alvo a 0; criaturas não evitam seus ataques de oportunidade apenas usando Desengajar; e você pode reagir quando um inimigo próximo ataca outra criatura.",
+      "effectSummary": "Controla o deslocamento dos inimigos e protege aliados com ataques de reação."
+    },
+    {
+      "id": "sharpshooter",
+      "name": "Atirador de Elite",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Seus ataques à distância são mais precisos. Ataques em longo alcance não sofrem desvantagem, seus ataques ignoram meia cobertura e cobertura de três quartos e você pode sofrer -5 no ataque para causar +10 de dano.",
+      "effectSummary": "Ignora parte da cobertura, reduz a penalidade de longo alcance e permite +10 de dano por -5 no ataque."
+    },
+    {
+      "id": "shield-master",
+      "name": "Mestre de Escudo",
+      "category": "Defesa",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação bônus após a ação Atacar; reação em teste de resistência de Destreza",
+      "description": "Você usa o escudo para atacar e se defender. Pode tentar empurrar uma criatura como ação bônus após Atacar; recebe benefícios em testes de resistência de Destreza contra efeitos que tenham você como único alvo e pode usar a reação para reduzir a zero o dano de certos efeitos.",
+      "effectSummary": "Empurra inimigos com escudo e melhora sua defesa em testes de Destreza."
+    },
+    {
+      "id": "skilled",
+      "name": "Habilidoso",
+      "category": "Geral",
+      "source": "Player's Handbook 2014",
+      "activationType": "choice",
+      "description": "Você ganha proficiência em três perícias ou ferramentas à sua escolha.",
+      "effectSummary": "Escolhe três novas proficiências em perícias ou ferramentas."
+    },
+    {
+      "id": "skulker",
+      "name": "Furtivo",
+      "category": "Exploração",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você se esconde com facilidade. Pode tentar se esconder quando está levemente obscurecido, errar um ataque à distância sem revelar sua posição e enxergar melhor em penumbra.",
+      "effectSummary": "Facilita esconder-se e atacar à distância sem revelar a posição."
+    },
+    {
+      "id": "spell-sniper",
+      "name": "Atirador de Magias",
+      "category": "Magia",
+      "source": "Player's Handbook 2014",
+      "activationType": "choice",
+      "prerequisiteText": "Capacidade de conjurar pelo menos uma magia.",
+      "description": "O alcance de suas magias que exigem jogada de ataque dobra, seus ataques mágicos à distância ignoram meia cobertura e cobertura de três quartos, e você aprende um truque com jogada de ataque de uma lista à sua escolha.",
+      "effectSummary": "Dobra o alcance de ataques mágicos, ignora cobertura parcial e aprende um truque."
+    },
+    {
+      "id": "tavern-brawler",
+      "name": "Brigão de Taverna",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "active",
+      "actionType": "Ação bônus para agarrar após acertar ataque desarmado ou com arma improvisada",
+      "description": "Você é perigoso em brigas improvisadas. Recebe +1 em Força ou Constituição, proficiência com armas improvisadas, dado d4 para dano desarmado e pode tentar agarrar como ação bônus após acertar com ataque desarmado ou arma improvisada.",
+      "effectSummary": "+1 Força ou Constituição; melhora ataques desarmados e permite agarrar como ação bônus.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "strength",
+          "constitution"
+        ]
+      }
+    },
+    {
+      "id": "tough",
+      "name": "Robusto",
+      "category": "Sobrevivência",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Seu máximo de pontos de vida aumenta em 2 para cada nível que possui. O benefício também é aplicado retroativamente aos níveis já alcançados.",
+      "effectSummary": "+2 PV máximos por nível; o aumento é retroativo.",
+      "automaticEffects": {
+        "maxHpPerLevelBonus": 2
+      }
+    },
+    {
+      "id": "war-caster",
+      "name": "Conjurador de Guerra",
+      "category": "Magia",
+      "source": "Player's Handbook 2014",
+      "activationType": "passive",
+      "description": "Você mantém a concentração com mais facilidade após sofrer dano, pode realizar componentes somáticos mesmo com armas ou escudo nas mãos e pode conjurar uma magia como ataque de oportunidade quando ela tiver apenas você como alvo.",
+      "effectSummary": "Vantagem para manter concentração; componentes somáticos com mãos ocupadas; magia como ataque de oportunidade."
+    },
+    {
+      "id": "weapon-master",
+      "name": "Mestre em Armas",
+      "category": "Combate",
+      "source": "Player's Handbook 2014",
+      "activationType": "choice",
+      "description": "Recebe proficiência com quatro armas à sua escolha e +1 em Força ou Destreza.",
+      "effectSummary": "Proficiência com quatro armas; +1 Força ou Destreza.",
+      "abilityScoreIncrease": {
+        "amount": 1,
+        "options": [
+          "strength",
+          "dexterity"
+        ]
+      }
+    }
+  ]
+}
