@@ -210,8 +210,8 @@
             <section class="editor-step-panel" data-editor-step-panel="equipment" hidden aria-label="Equipamento">
             <section class="panel subpanel equipment-creation-panel" id="equipment-creation-panel">
               <p class="eyebrow">EQUIPAMENTO INICIAL</p>
-              <h3>Armaduras, armas, itens e ouro</h3>
-              <p class="field-hint">A lista de armaduras e escudos será filtrada pelas proficiências da sua classe. O antecedente concede seu pacote de equipamento automaticamente no modo padrão.</p>
+              <h3>Loja e inventário</h3>
+              <p class="field-hint">Adicione PO ao saldo da loja e compre os equipamentos do personagem. Os itens comprados aparecem no inventário abaixo para equipar, guardar e administrar.</p>
               <p id="class-armor-proficiency" class="equipment-proficiency-note">Escolha uma classe para ver quais armaduras e escudos pode usar.</p>
               <div class="equipment-preview-grid">
                 <article class="equipment-preview-card">
@@ -226,7 +226,7 @@
                   <p class="game-muted">Capacidade normal: 15 × Força, ajustada pelo tamanho.</p>
                 </article>
               </div>
-              <details class="editor-disclosure" open>
+              <details class="editor-disclosure" open hidden>
                 <summary>Pacote inicial da classe</summary>
                 <div class="editor-disclosure-content">
               <section class="class-starting-equipment">
@@ -241,7 +241,7 @@
               </section>
                 </div>
               </details>
-              <details class="editor-disclosure">
+              <details class="editor-disclosure" hidden>
                 <summary>Ouro inicial e pacote do antecedente</summary>
                 <div class="editor-disclosure-content">
               <div class="field-row">
@@ -249,7 +249,7 @@
                   <label for="equipment-start-mode">Método de equipamento inicial</label>
                   <select id="equipment-start-mode">
                     <option value="standard">Pacotes da classe + antecedente + itens escolhidos</option>
-                    <option value="gold">Ouro inicial / orçamento da campanha e compras</option>
+                    <option value="gold" selected>Compras pela loja</option>
                   </select>
                 </div>
                 <div class="field">
@@ -269,6 +269,20 @@
               <details class="editor-disclosure game-shop-disclosure" open>
               <summary>Loja de equipamentos · Comprar com seu ouro</summary>
               <div class="disclosure-content">
+                <section class="game-shop-wallet" aria-label="Saldo da loja">
+                  <div class="game-shop-wallet-current">
+                    <p class="eyebrow">SALDO DISPONÍVEL</p>
+                    <strong id="game-shop-gold-balance">0 PO</strong>
+                    <p class="field-hint">O saldo diminui automaticamente a cada compra.</p>
+                  </div>
+                  <div class="game-shop-wallet-add">
+                    <div class="field">
+                      <label for="game-shop-gold-add-amount">Adicionar PO à loja</label>
+                      <input id="game-shop-gold-add-amount" type="number" min="0.01" max="999999" step="0.01" placeholder="Ex.: 250">
+                    </div>
+                    <button class="button button-primary" id="game-shop-gold-add-button" type="button">Adicionar PO</button>
+                  </div>
+                </section>
                 <div id="game-shop-categories" class="game-shop-categories" aria-label="Categorias do mercado"></div>
                 <div class="equipment-catalog-filters game-shop-filters">
                   <select id="game-shop-category" hidden aria-hidden="true">
@@ -339,7 +353,7 @@
                 <p class="field-hint">Itens personalizados ou sem preço cadastrado — como a Poção de Mana caseira — podem receber um valor negociado pelo Mestre no campo de preço. A compra desconta o ouro e coloca o item no inventário.</p>
               </div>
             </details>
-<details class="editor-disclosure">
+<details class="editor-disclosure" hidden>
                 <summary>Armadura e escudo</summary>
                 <div class="editor-disclosure-content">
               <div class="equipment-selection-grid">
@@ -357,7 +371,7 @@
                 </div>
               </details>
 
-              <details class="editor-disclosure">
+              <details class="editor-disclosure" hidden>
                 <summary>Buscar itens no catálogo</summary>
                 <div class="editor-disclosure-content">
               <div class="equipment-catalog-filters">
@@ -426,7 +440,7 @@
               </article>
                 </div>
               </details>
-              <details class="editor-disclosure">
+              <details class="editor-disclosure" hidden>
                 <summary>Criar item personalizado</summary>
                 <div class="editor-disclosure-content">
               <div class="equipment-custom-panel">
@@ -491,8 +505,8 @@
               </div>
                 </div>
               </details>
-              <details class="editor-disclosure">
-                <summary>Itens selecionados</summary>
+              <details class="editor-disclosure" open>
+                <summary>Inventário comprado</summary>
                 <div class="editor-disclosure-content">
                   <p id="equipment-draft-summary" class="spell-selection-summary">Peso carregado: 0 lb.</p>
                   <div id="equipment-draft-list" class="equipment-inventory-list"></div>
