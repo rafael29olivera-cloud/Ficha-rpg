@@ -1843,15 +1843,17 @@ test("as 54 invocações do Bruxo têm fonte, descrição, classificação e req
   }
 });
 
-test("a loja do jogo mostra situação de proficiência e resumo de preço antes da compra", async () => {
+test("a loja do jogo mostra situação de proficiência e o domínio valida preço e saldo antes da compra", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const shop = await readFile(new URL("../assets/js/domain/shop.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(app,/game\.shopUsableOnly\.checked/);
-  assert.match(app,/getEquipmentProficiencyStatus\(item, equipmentClass\)/);
-  assert.match(app,/Ouro insuficiente/);
+  assert.match(app,/game\\.shopUsableOnly\\.checked/);
+  assert.match(app,/getEquipmentProficiencyStatus\\(item, equipmentClass\\)/);
   assert.match(app,/unitPrice <= 0/);
+  assert.match(shop,/Ouro insuficiente/);
+  assert.match(shop,/total > balance/);
   assert.match(html,/id="game-shop-item-preview"/);
-});
+});;
 
 
 test("Feiticeiro escolhe Metamagia no 3º, 10º e 17º níveis", async () => {
