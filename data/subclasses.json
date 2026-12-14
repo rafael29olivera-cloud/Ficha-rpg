@@ -2242,6 +2242,43 @@
           "recovery": "long-rest-or-spell-slot",
           "notes": "O elixir gratuito tem efeito aleatório; espaços podem ser gastos para criar elixires adicionais."
         }
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 3,
+          "spellIds": [
+            "healing-word",
+            "ray-of-sickness"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "flaming-sphere",
+            "acid-arrow"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "gaseous-form",
+            "mass-healing-word"
+          ]
+        },
+        {
+          "level": 13,
+          "spellIds": [
+            "blight",
+            "death-ward"
+          ]
+        },
+        {
+          "level": 17,
+          "spellIds": [
+            "cloudkill",
+            "raise-dead"
+          ]
+        }
       ]
     },
     {
@@ -2288,6 +2325,43 @@
           "availableAt": 3,
           "maximum": "Escolhe Guardião ou Infiltrador; pode trocar ao concluir descanso curto ou longo",
           "recovery": "short-or-long-rest"
+        }
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 3,
+          "spellIds": [
+            "magic-missile",
+            "thunderwave"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "mirror-image",
+            "shatter"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "hypnotic-pattern",
+            "lightning-bolt"
+          ]
+        },
+        {
+          "level": 13,
+          "spellIds": [
+            "fire-shield",
+            "greater-invisibility"
+          ]
+        },
+        {
+          "level": 17,
+          "spellIds": [
+            "passwall",
+            "wall-of-force"
+          ]
         }
       ]
     },
@@ -2337,6 +2411,43 @@
           "recovery": "long-rest-or-spell-slot",
           "duration": "1 hora",
           "notes": "Só pode manter um canhão ativo de cada vez."
+        }
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 3,
+          "spellIds": [
+            "shield",
+            "thunderwave"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "scorching-ray",
+            "shatter"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "fireball",
+            "wind-wall"
+          ]
+        },
+        {
+          "level": 13,
+          "spellIds": [
+            "ice-storm",
+            "wall-of-fire"
+          ]
+        },
+        {
+          "level": 17,
+          "spellIds": [
+            "cone-of-cold",
+            "wall-of-force"
+          ]
         }
       ]
     },
@@ -2388,6 +2499,43 @@
           "maximum": 1,
           "recovery": "long-rest-or-repair",
           "notes": "Pode reconstruí-lo ao concluir descanso longo; também pode usar uma ação e espaço de magia para restaurá-lo, conforme a característica."
+        }
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 3,
+          "spellIds": [
+            "heroism",
+            "shield"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "branding-smite",
+            "warding-bond"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "aura-of-vitality",
+            "conjure-barrage"
+          ]
+        },
+        {
+          "level": 13,
+          "spellIds": [
+            "aura-of-purity",
+            "fire-shield"
+          ]
+        },
+        {
+          "level": 17,
+          "spellIds": [
+            "banishing-smite",
+            "mass-cure-wounds"
+          ]
         }
       ]
     },
