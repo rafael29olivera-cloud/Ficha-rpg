@@ -14,7 +14,7 @@ import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js"
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, getAttunedItemCount, getPendingAttunementCount, beginItemAttunement, beginItemAttunementEnd, cancelItemAttunementAction, completeNextItemAttunementAction, moveInventoryItemToContainer, buildWeaponAttackProfile } from "../domain/equipment.js";
-import { purchaseShopItem } from "../domain/shop.js";
+import { purchaseShopItem, setShopGoldBalance } from "../domain/shop.js";
 import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getKnownWarlockInvocationIdsBeforeLevel, getWarlockInvocationOptions, getWarlockInvocationEligibilityReasons, validateWarlockInvocationSelections } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
 import { getFeatEligibilityReasons } from "../domain/feats.js";
@@ -128,6 +128,8 @@ export async function startApp() {
   const equipmentShopResults = document.querySelector("#equipment-shop-results");
   const equipmentShopSummary = document.querySelector("#equipment-shop-summary");
   const equipmentShopResult = document.querySelector("#equipment-shop-result");
+  const editorGoldAddAmount = document.querySelector("#editor-gold-add-amount");
+  const editorGoldAddButton = document.querySelector("#editor-gold-add-button");
   const equipmentRarityFilter = document.querySelector("#equipment-rarity-filter");
   const equipmentSearch = document.querySelector("#equipment-search");
   const equipmentOnlyProficient = document.querySelector("#equipment-only-proficient");
@@ -350,6 +352,7 @@ export async function startApp() {
     equipmentStartMode, startingGoldInput, rollStartingGoldButton, startingGoldNote, classArmorProficiency,
     backgroundEquipmentSummary, classStartingEquipmentList, startingArmorSelect, startingShieldSelect, addStartingArmorButton, addStartingShieldButton,
     equipmentCategoryFilter, equipmentShopCategories, equipmentShopResults, equipmentShopSummary, equipmentShopResult,
+    editorGoldAddAmount, editorGoldAddButton,
     equipmentRarityFilter, equipmentSearch, equipmentItemSelect, equipmentItemQuantity, equipmentItemPriceOverride,
     equipmentContainerSelect, addEquipmentButton, customEquipmentName, customEquipmentRarity, customEquipmentWeight, customEquipmentVolume,
     customEquipmentSlot, customEquipmentACBonus, customEquipmentAttunement, customEquipmentPrice, addCustomEquipmentButton, equipmentDraftSummary, equipmentDraftList,
@@ -4804,6 +4807,44 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       (total <= balance ? " · Após a compra: " + formatGold(remaining) : " · Faltam " + formatGold(total - balance) + ".");
   }
 
+  function addEditorGold() {
+    const rawAmount = editorGoldAddAmount.value.trim();
+    const amount = Number(rawAmount);
+    const currentBalance = Math.max(0, Number(startingGoldInput.value || 0) + backgroundGoldBonus);
+    if (rawAmount === "" || !Number.isFinite(amount) || amount <= 0 ||
+        amount > 99999999 || currentBalance + amount > 99999999) {
+      equipmentShopResult.textContent = "Informe uma quantidade positiva e válida de PO para adicionar à carteira.";
+      equipmentShopResult.className = "result-line error";
+      return;
+    }
+    const newBalance = Math.round((currentBalance + amount) * 100) / 100;
+    if (!window.confirm("Adicionar " + formatGold(amount) + " à ficha? O saldo passará de " +
+        formatGold(currentBalance) + " para " + formatGold(newBalance) + ".")) return;
+    try {
+      const updated = setShopGoldBalance({
+        id: editingCharacterId || "new-character-draft",
+        currency: { gp: currentBalance },
+        gold: currentBalance,
+        shopTransactions: shopTransactionsDraft
+      }, newBalance, {
+        transactionId: "editor-addition-" + Date.now(),
+        now: new Date().toISOString(),
+        note: "PO adicionados pelo Mestre durante a edição"
+      });
+      startingGoldInput.value = String(updated.currency.gp);
+      shopTransactionsDraft = updated.shopTransactions;
+      backgroundGoldBonus = 0;
+      editorGoldAddAmount.value = "";
+      equipmentShopResult.textContent = formatGold(amount) + " adicionados à carteira. Saldo disponível: " +
+        formatGold(updated.currency.gp) + ". Será gravado quando a ficha for salva.";
+      equipmentShopResult.className = "result-line";
+      updateEquipmentShopSummary();
+    } catch (error) {
+      equipmentShopResult.textContent = error.message || "Não foi possível adicionar PO à ficha.";
+      equipmentShopResult.className = "result-line error";
+    }
+  }
+
   function purchaseEditorShopItem() {
     const item = getEquipmentItem(equipmentItemSelect.value);
     const quantity = Number(equipmentItemQuantity.value);
@@ -5278,6 +5319,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       feedback.className = "feedback error";
     }
   });
+  editorGoldAddButton.addEventListener("click", addEditorGold);
   addEquipmentButton.addEventListener("click", purchaseEditorShopItem);
   addCustomEquipmentButton.addEventListener("click", () => {
     const name = customEquipmentName.value.trim();
