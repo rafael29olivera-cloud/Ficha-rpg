@@ -413,7 +413,7 @@ test("Cavaleiro Arcano e Trapaceiro Arcano usam magias de mago e slots de conjur
 
 test("nomes do catálogo indicam corretamente traduções que ainda não foram revisadas", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 324);
+  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 349);
   assert.equal(catalog.entries.find((spell) => spell.id === "clone").localized, false);
 });
 
@@ -565,7 +565,7 @@ test("recursos de classe e subclasse documentam quantidade, gatilho e recuperaç
 
 test("todas as magias têm dados de duração, concentração, ritual e componentes", async () => {
   const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(spells.entries.length, 325);
+  assert.equal(spells.entries.length, 350);
   for (const spell of spells.entries) {
     assert.ok(spell.duration, spell.id);
     assert.ok(spell.castingTime, spell.id);
@@ -2101,7 +2101,7 @@ test("Artífice tem lista de magias própria e descrições operacionais das car
   const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8")).entries;
   const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8")).entries;
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries;
-  const rules = JSON.parse(await readFile(new URL("../data/spellcasting-rules.json", import.meta.url), "utf8")).rules;
+  const rules = JSON.parse(await readFile(new URL("../data/spellcasting-rules.json", import.meta.url), "utf8")).entries;
   const artificer = classes.find((entry) => entry.id === "artificer");
   const artificerSpells = spells.filter((spell) => (spell.classes || []).includes("artificer"));
   const rule = rules.find((entry) => entry.id === "artificer");
@@ -2116,4 +2116,11 @@ test("Artífice tem lista de magias própria e descrições operacionais das car
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   assert.match(app, /Lista do Artífice/);
   assert.match(app, /characterClass.id === "artificer" && eligibleSpells.length === 0/);
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(html.indexOf('id="game-shop-categories"') < html.indexOf('data-editor-step-panel="review"'));
+  assert.ok(html.indexOf('id="game-inventory-list"') > html.indexOf('data-game-panel="equipment"'));
+  assert.match(app, /function buyGameItem/);
+  assert.match(app, /equipmentDraft = added.inventory/);
+  assert.match(app, /function getEquippedWeaponProfile/);
+  assert.match(app, /toggleItemAttunement/);
 });
