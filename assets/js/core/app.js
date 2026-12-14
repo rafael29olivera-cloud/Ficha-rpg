@@ -3969,7 +3969,9 @@ export async function startApp() {
     const infusionAttack=Number(infusion.attackBonusAt10&&Number(character.level)>=10?infusion.attackBonusAt10:infusion.attackBonus||0);
     const infusionDamage=Number(infusion.damageBonusAt10&&Number(character.level)>=10?infusion.damageBonusAt10:infusion.damageBonus||0);
     const improvedPact=Boolean(entry.pactWeapon && (character.invocationIds||[]).includes("warlock-invocation-improved-pact-weapon"));
-    const hasExistingMagicBonus=Number(item.attackBonus||0)>0||infusionAttack>0;
+    const itemAttackBonus=Number(item.attackBonus||0);
+    const itemDamageBonus=Number(item.damageBonus||0);
+    const hasExistingMagicBonus=Boolean(item.magic)||itemAttackBonus>0||itemDamageBonus>0||infusionAttack>0||infusionDamage>0;
     const pactBonus=improvedPact&&!hasExistingMagicBonus?1:0;
     const damage=item.handedness==="versatile"&&handMode==="two"&&item.versatileDamage?item.versatileDamage:(item.damage||"1");
     const modifierFormula=damage+" + MOD";
@@ -3980,8 +3982,8 @@ export async function startApp() {
       proficient:entry.pactWeapon||isWeaponProficient(getEquipmentClassProfile(getSelectedCharacterClass(character),getSelectedCharacterSubclass(character)),item),
       damageFormula:modifierFormula,
       damageType:item.damageType||"perfurante",
-      flatAttackBonus:infusionAttack+pactBonus,
-      flatDamageBonus:infusionDamage+pactBonus,
+      flatAttackBonus:itemAttackBonus+infusionAttack+pactBonus,
+      flatDamageBonus:itemDamageBonus+infusionDamage+pactBonus,
       handedness:handMode,
       pactWeapon:Boolean(entry.pactWeapon),
       range:item.range||""
@@ -4724,6 +4726,7 @@ export async function startApp() {
         formatItemWeight(entry.weight * entry.quantity),
         proficiency.applies ? (proficiency.allowed ? "✓ Proficiente" : "⚠ " + proficiency.label) : "",
         entry.equipped ? "Equipado" : "",
+        entry.attuned ? "Sintonizado" : "",
         parent ? "Dentro de " + parent.name : ""
       ].filter(Boolean).join(" · ");
       details.append(title, meta);
@@ -4757,7 +4760,7 @@ export async function startApp() {
         });
         actions.append(toggle);
       }
-      if (entry.consumableEffect === "healing" && entry.healingDice) {
+      if ((entry.consumableEffect === "healing" || item.consumableEffect === "healing") && (entry.healingDice || item.healingDice)) {
         const useButton = document.createElement("button");
         useButton.type = "button";
         useButton.className = "delete-button";
@@ -4765,6 +4768,14 @@ export async function startApp() {
         useButton.disabled = Number(character.currentHp || 0) >= Number(character.maxHp || 0);
         useButton.title = useButton.disabled ? "Os pontos de vida já estão completos." : "Consumir uma unidade e aplicar a cura automaticamente.";
         useButton.addEventListener("click", () => useHealingPotion(entry));
+        actions.append(useButton);
+      } else if (item.consumable === true) {
+        const useButton = document.createElement("button");
+        useButton.type = "button";
+        useButton.className = "delete-button";
+        useButton.textContent = "Consumir";
+        useButton.title = "Consome uma unidade e mostra o efeito cadastrado para aplicação na mesa.";
+        useButton.addEventListener("click", () => useGeneralConsumable(entry));
         actions.append(useButton);
       }
       const storedPrice = Number(entry.priceGp || 0);
@@ -5068,8 +5079,18 @@ export async function startApp() {
       {id:"heavy",label:"Armaduras pesadas",emoji:"🛡️"}
     ],
     consumable: [
-      {id:"healing",label:"Poções de cura",emoji:"❤️"},{id:"mana",label:"Poções de mana (caseiras)",emoji:"🔷"},
-      {id:"other",label:"Outros consumíveis",emoji:"🧪"}
+      {id:"healing",label:"Poções de cura",emoji:"❤️"},{id:"potion",label:"Outras poções mágicas",emoji:"🧪"},
+      {id:"oil",label:"Óleos mágicos",emoji:"🫗"},{id:"elixir",label:"Elixires",emoji:"✨"},
+      {id:"mana",label:"Poções de mana (caseiras)",emoji:"🔷"},{id:"poison",label:"Venenos",emoji:"☠️"},
+      {id:"other",label:"Outros consumíveis",emoji:"🧴"}
+    ],
+    "magic-item": [
+      {id:"boots",label:"Botas e calçados",emoji:"🥾"},{id:"ring",label:"Anéis",emoji:"💍"},
+      {id:"belt",label:"Cinturões",emoji:"🧷"},{id:"cloak",label:"Capas e mantos",emoji:"🧥"},
+      {id:"amulet",label:"Amuletos e joias",emoji:"📿"},{id:"tattoo",label:"Tatuagens mágicas",emoji:"🌀"},
+      {id:"book",label:"Livros e grimórios",emoji:"📚"},{id:"class-focus",label:"Focos de classe",emoji:"🔮"},
+      {id:"instrument",label:"Instrumentos mágicos",emoji:"🎼"},{id:"wand",label:"Varinhas e cajados",emoji:"🪄"},
+      {id:"wondrous",label:"Outros itens maravilhosos",emoji:"✨"},{id:"artifact",label:"Artefatos",emoji:"💠"}
     ]
   };
 
@@ -5108,7 +5129,9 @@ export async function startApp() {
     const all = document.createElement("option");
     all.value = "all";
     all.textContent = category === "weapon" ? "Todas as armas" :
-      category === "armor" ? "Todos os tipos de armadura" : "Todos os consumíveis";
+      category === "armor" ? "Todos os tipos de armadura" :
+        category === "magic-item" ? "Todos os itens mágicos" :
+          category === "consumable" ? "Todos os consumíveis" : "Todos os tipos";
     game.shopFamily.append(all);
     for (const entry of options) {
       const option = document.createElement("option");
@@ -5153,7 +5176,14 @@ export async function startApp() {
     }
     if (item.category === "shield") details.push("Bônus de CA: +" + Number(item.acBonus || 2));
     if (item.healingDice) details.push("Cura: " + item.healingDice.count + "d" + item.healingDice.sides + (item.healingDice.modifier ? " + " + item.healingDice.modifier : "") + " PV");
-    if (item.consumableType === "mana") details.push("Poção caseira: efeito e preço negociados com o Mestre");
+    if (item.consumableType === "mana" || item.consumableEffect === "mana") details.push("Poção caseira: efeito e preço negociados com o Mestre");
+    if (item.attunement) details.push("Exige sintonia");
+    if (item.attackBonus) details.push("Ataque +" + item.attackBonus);
+    if (item.damageBonus) details.push("Dano +" + item.damageBonus);
+    if (item.magicAcBonus) details.push("CA +" + item.magicAcBonus + " mágico");
+    if (item.acBonus && item.category === "magic-item") details.push("CA +" + item.acBonus);
+    if (item.englishName) details.push("Nome original: " + item.englishName);
+    if (item.source) details.push(item.source);
     return details;
   }
 
@@ -5171,12 +5201,23 @@ export async function startApp() {
     const items = catalogs.equipment
       .filter((item) => {
         const status = getEquipmentProficiencyStatus(item, equipmentClass);
-        return (!search || item.name.toLocaleLowerCase("pt-BR").includes(search)) &&
+        const searchable = [item.name, item.englishName, ...(item.searchTerms || [])]
+          .filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
+        const consumableFamilyMatches = family === "all" ||
+          (family === "healing" && Boolean(item.healingDice)) ||
+          (family === "potion" && item.consumableType === "potion") ||
+          (family === "oil" && item.consumableType === "oil") ||
+          (family === "elixir" && item.consumableType === "elixir") ||
+          (family === "mana" && (item.consumableType === "mana" || item.consumableEffect === "mana")) ||
+          (family === "poison" && (item.consumableType === "poison" || /veneno|poison/i.test(item.id + " " + item.name))) ||
+          (family === "other" && !["potion","oil","elixir","poison","mana"].includes(item.consumableType || "") && !item.healingDice);
+        return (!search || searchable.includes(search)) &&
           (category === "all" || item.category === category) &&
           (rarity === "all" || item.rarity === rarity) &&
           (family === "all" || (category === "weapon" && item.weaponFamily === family) ||
             (category === "armor" && item.armorCategory === family) ||
-            (category === "consumable" && (item.consumableType || item.consumableEffect || "other") === family)) &&
+            (category === "consumable" && consumableFamilyMatches) ||
+            (category === "magic-item" && (item.magicFamily || "wondrous") === family)) &&
           (!game.shopUsableOnly.checked || !status.applies || status.allowed);
       })
       .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
@@ -5323,6 +5364,25 @@ export async function startApp() {
       game.equipmentResult.textContent = "Recebidos " + formatGold(amount) + ". Novo saldo: " + formatGold(currency.gp) + ".";
       game.equipmentResult.className = "result-line";
       game.goldReward.value = "";
+    }
+  }
+
+  function useGeneralConsumable(entry) {
+    const character = findCharacter(selectedCharacterId);
+    const currentEntry = character?.inventory?.find((item) => item.instanceId === entry.instanceId);
+    const item = getEquipmentItem(entry.itemId) || entry;
+    if (!character || !currentEntry || item.consumable !== true) return;
+    try {
+      const reduced = removeInventoryQuantity(character, entry.instanceId, 1);
+      if (persistCharacter(reduced)) {
+        game.shopResult.textContent = currentEntry.name + " consumido. Efeito cadastrado: " +
+          (item.description || "consulte a descrição do item") +
+          " O efeito foi registrado para aplicação na mesa; apenas poções de cura aplicam PV automaticamente.";
+        game.shopResult.className = "result-line";
+      }
+    } catch (error) {
+      game.shopResult.textContent = error.message || "Não foi possível consumir este item.";
+      game.shopResult.className = "result-line error";
     }
   }
 
