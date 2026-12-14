@@ -13,7 +13,7 @@ import { rollDice } from "../domain/dice.js";
 import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
-import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, getAttunedItemCount, getPendingAttunementCount, beginItemAttunement, beginItemAttunementEnd, cancelItemAttunementAction, completeNextItemAttunementAction } from "../domain/equipment.js";
+import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, getAttunedItemCount, getPendingAttunementCount, beginItemAttunement, beginItemAttunementEnd, cancelItemAttunementAction, completeNextItemAttunementAction, buildWeaponAttackProfile } from "../domain/equipment.js";
 import { purchaseShopItem } from "../domain/shop.js";
 import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getKnownWarlockInvocationIdsBeforeLevel, getWarlockInvocationOptions, getWarlockInvocationEligibilityReasons, validateWarlockInvocationSelections } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
@@ -3743,40 +3743,17 @@ export async function startApp() {
   }
 
   function getWeaponAttackProfile(character, inventoryEntry) {
-    if (!character || !inventoryEntry) return null;
-    const item = getEquipmentItem(inventoryEntry.itemId) || inventoryEntry.snapshot || inventoryEntry;
-    if (item.category !== "weapon") return null;
-    const characterClass = getSelectedCharacterClass(character);
-    const subclass = getSelectedCharacterSubclass(character);
-    const equipmentClass = getEquipmentClassProfile(characterClass, subclass);
-    const properties = (item.properties || []).map((property) => String(property).toLocaleLowerCase("pt-BR"));
-    const finesse = properties.some((property) => property.includes("acuidade") || property.includes("finesse"));
-    const strengthModifier = getAbilityModifier(Number(character.abilityScores?.strength ?? 10));
-    const dexterityModifier = getAbilityModifier(Number(character.abilityScores?.dexterity ?? 10));
-    const hexbladePactWeapon = subclass?.id === "hexblade" &&
-      Number(character.level || 1) >= 3 &&
-      inventoryEntry.pactWeapon === true &&
-      hasWarlockBladePact(character);
-    const ability = hexbladePactWeapon
-      ? "charisma"
-      : item.attackType === "ranged"
-        ? "dexterity"
-        : finesse && dexterityModifier > strengthModifier
-          ? "dexterity"
-          : "strength";
-    return {
-      name: item.name + (inventoryEntry.pactWeapon ? " · Arma do Pacto" : ""),
-      ability,
-      proficient: isWeaponProficient(equipmentClass, item),
-      damageFormula: (item.damage || "1") + " + MOD",
-      damageType: item.damageType || "contundente",
-      weaponInstanceId: inventoryEntry.instanceId,
-      pactWeapon: inventoryEntry.pactWeapon === true,
-      attackBonus: Number(item.attackBonus || item.magicAttackBonus || 0),
-      damageBonus: Number(item.damageBonus || item.magicDamageBonus || 0),
-      range: item.range || "",
-      weaponName: item.name
-    };
+    const characterClass = getEquipmentClassProfile(
+      getSelectedCharacterClass(character),
+      getSelectedCharacterSubclass(character)
+    );
+    return buildWeaponAttackProfile(
+      character,
+      inventoryEntry,
+      catalogs.equipment,
+      characterClass,
+      getSelectedCharacterSubclass(character)
+    );
   }
 
   function applyAttackProfileToControls(profile) {
