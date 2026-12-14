@@ -300,12 +300,20 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
     attunement: Boolean(item.attunement),
     attunementRequired: Boolean(item.attunement),
     attuned: false,
+    attunementPendingAction: null,
     magic: Boolean(item.magic),
     consumable: Boolean(item.consumable),
     consumableEffect: item.consumableEffect || "",
     healingDice: item.healingDice ? { ...item.healingDice } : null,
     description: item.description || "",
     weaponGroup: item.weaponGroup || "",
+    weaponFamily: item.weaponFamily || "",
+    attackType: item.attackType || "",
+    handedness: item.handedness || "",
+    versatileDamage: item.versatileDamage || "",
+    properties: Array.isArray(item.properties) ? [...item.properties] : [],
+    range: item.range || "",
+    pactWeapon: false,
     damage: item.damage || "",
     damageType: item.damageType || ""
   });
@@ -333,8 +341,7 @@ export function equipInventoryItem(character, instanceId, equipmentCatalog = [])
   const item = itemForInventory(target, equipmentCatalog);
   if (!target || !item) throw new Error("O item não foi encontrado no inventário.");
   const category = item.category;
-  const canEquip = ["armor", "shield", "weapon"].includes(category) ||
-    (category === "magic-item" && Boolean(item.equipmentSlot));
+  const canEquip = ["armor", "shield", "weapon"].includes(category) || Boolean(item.equipmentSlot);
   if (!canEquip) throw new Error("Este item não possui um espaço de equipamento.");
   if (["armor", "shield"].includes(category)) {
     return {
@@ -361,6 +368,98 @@ export function equipInventoryItem(character, instanceId, equipmentCatalog = [])
     inventory: inventory.map((entry) =>
       entry.instanceId === instanceId ? { ...entry, equipped: true } : entry
     )
+  };
+}
+
+export function getAttunedItemCount(character) {
+  return (character?.inventory || []).filter((entry) => entry.attuned === true).length;
+}
+
+export function getPendingAttunementCount(character) {
+  return (character?.inventory || []).filter((entry) => entry.attunementPendingAction).length;
+}
+
+export function beginItemAttunement(character, instanceId) {
+  const inventory = [...(character.inventory || [])];
+  const target = inventory.find((entry) => entry.instanceId === instanceId);
+  const item = itemForInventory(target, []);
+  if (!target || !item) throw new Error("O item não foi encontrado no inventário.");
+  if (!(item.attunement || target.attunementRequired)) throw new Error("Este item não exige sintonização.");
+  if (target.attuned) throw new Error("Este item já está sintonizado.");
+  if (target.attunementPendingAction) throw new Error("Este item já possui uma ação de sintonização pendente.");
+  const activeCount = getAttunedItemCount(character);
+  const pendingAttunements = inventory.filter((entry) => entry.attunementPendingAction === "attune").length;
+  if (activeCount + pendingAttunements >= 3) {
+    throw new Error("Limite de três itens sintonizados. Encerre uma sintonização antes de iniciar outra.");
+  }
+  if (inventory.some((entry) => entry.instanceId !== instanceId &&
+      entry.itemId === target.itemId && (entry.attuned || entry.attunementPendingAction === "attune"))) {
+    throw new Error("Você não pode sintonizar duas cópias do mesmo item ao mesmo tempo.");
+  }
+  return {
+    ...character,
+    inventory: inventory.map((entry) => entry.instanceId === instanceId
+      ? { ...entry, attunementPendingAction: "attune" }
+      : entry)
+  };
+}
+
+export function beginItemAttunementEnd(character, instanceId) {
+  const inventory = [...(character.inventory || [])];
+  const target = inventory.find((entry) => entry.instanceId === instanceId);
+  if (!target) throw new Error("O item não foi encontrado no inventário.");
+  if (!target.attuned) throw new Error("Este item não está sintonizado.");
+  if (target.attunementPendingAction) throw new Error("Este item já possui uma ação de sintonização pendente.");
+  return {
+    ...character,
+    inventory: inventory.map((entry) => entry.instanceId === instanceId
+      ? { ...entry, attunementPendingAction: "end" }
+      : entry)
+  };
+}
+
+export function cancelItemAttunementAction(character, instanceId) {
+  const inventory = [...(character.inventory || [])];
+  if (!inventory.some((entry) => entry.instanceId === instanceId)) {
+    throw new Error("O item não foi encontrado no inventário.");
+  }
+  return {
+    ...character,
+    inventory: inventory.map((entry) => entry.instanceId === instanceId
+      ? { ...entry, attunementPendingAction: null }
+      : entry)
+  };
+}
+
+/**
+ * Conclui no máximo uma ação de sintonização ao fim de um descanso curto.
+ * Pela regra de 2014, cada item exige seu próprio descanso curto focado.
+ */
+export function completeNextItemAttunementAction(character) {
+  const inventory = [...(character.inventory || [])];
+  const pending = inventory.find((entry) => entry.attunementPendingAction);
+  if (!pending) return { character, completedItem: null, action: null };
+  const action = pending.attunementPendingAction;
+  if (action === "attune") {
+    if (getAttunedItemCount(character) >= 3) {
+      throw new Error("O personagem já possui três itens sintonizados. Encerre uma sintonização primeiro.");
+    }
+    if (inventory.some((entry) => entry.instanceId !== pending.instanceId &&
+        entry.itemId === pending.itemId && entry.attuned)) {
+      throw new Error("Outra cópia deste item já está sintonizada.");
+    }
+  }
+  const nextInventory = inventory.map((entry) => entry.instanceId === pending.instanceId
+    ? {
+        ...entry,
+        attuned: action === "attune",
+        attunementPendingAction: null
+      }
+    : entry);
+  return {
+    character: { ...character, inventory: nextInventory },
+    completedItem: pending.name || pending.itemId,
+    action
   };
 }
 
