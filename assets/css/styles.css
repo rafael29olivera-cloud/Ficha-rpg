@@ -1082,6 +1082,36 @@ input::placeholder { color: #9aa6ad; }
 .game-shop-buy-row .button { min-height:43px; }
 .game-shop-disclosure .spell-selection-summary { margin:10px 0 6px; }
 #game-shop-result:empty { display:none; }
+
+.game-shop-wallet {
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(220px,1.15fr);
+  align-items:end;
+  gap:14px;
+  margin:0 0 14px;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface-soft);
+}
+.game-shop-wallet-current .eyebrow { margin-bottom:5px; }
+.game-shop-wallet-current strong {
+  display:block;
+  color:var(--accent-light);
+  font-size:1.45rem;
+  font-weight:850;
+  letter-spacing:-.02em;
+}
+.game-shop-wallet-current .field-hint { margin:6px 0 0; padding:0; border:0; background:transparent; }
+.game-shop-wallet-add { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:9px; }
+.game-shop-wallet-add .field { min-width:0; margin:0; }
+.game-shop-wallet-add .button { min-height:47px; }
+@media(max-width:600px) {
+  .game-shop-wallet { grid-template-columns:1fr; }
+  .game-shop-wallet-add { grid-template-columns:1fr; }
+  .game-shop-wallet-add .button { width:100%; }
+}
+
 @media(max-width:760px) {
   .game-shop-buy-row { grid-template-columns:90px minmax(0,1fr); }
   .game-shop-buy-row > .button { grid-column:1/-1; width:100%; }
