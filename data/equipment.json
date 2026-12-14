@@ -2848,6 +2848,166 @@
       "priceGp": 0.01,
       "rarity": "mundane",
       "source": "Player's Handbook 2014"
+    },
+    {
+      "id": "donkey-mule",
+      "name": "Mula",
+      "category": "mount",
+      "priceGp": 8,
+      "weight": 420,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Animal de carga terrestre."
+    },
+    {
+      "id": "riding-horse",
+      "name": "Cavalo de montaria",
+      "category": "mount",
+      "priceGp": 75,
+      "weight": 480,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Montaria comum para deslocamento."
+    },
+    {
+      "id": "warhorse",
+      "name": "Cavalo de guerra",
+      "category": "mount",
+      "priceGp": 400,
+      "weight": 540,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Montaria treinada para combate."
+    },
+    {
+      "id": "pony",
+      "name": "Pônei",
+      "category": "mount",
+      "priceGp": 30,
+      "weight": 225,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Montaria pequena."
+    },
+    {
+      "id": "camel",
+      "name": "Camelo",
+      "category": "mount",
+      "priceGp": 50,
+      "weight": 480,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Montaria adaptada a ambientes áridos."
+    },
+    {
+      "id": "mastiff",
+      "name": "Mastim",
+      "category": "mount",
+      "priceGp": 25,
+      "weight": 195,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Cão treinado que pode servir como montaria para criatura pequena, conforme o Mestre."
+    },
+    {
+      "id": "elephant",
+      "name": "Elefante",
+      "category": "mount",
+      "priceGp": 200,
+      "weight": 1320,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Animal de grande porte usado como montaria ou carga."
+    },
+    {
+      "id": "cart",
+      "name": "Carroça",
+      "category": "vehicle",
+      "priceGp": 15,
+      "weight": 200,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Veículo terrestre de tração animal."
+    },
+    {
+      "id": "carriage",
+      "name": "Carruagem",
+      "category": "vehicle",
+      "priceGp": 100,
+      "weight": 600,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Veículo terrestre fechado de transporte."
+    },
+    {
+      "id": "chariot",
+      "name": "Bigas",
+      "category": "vehicle",
+      "priceGp": 250,
+      "weight": 100,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Veículo leve de combate ou transporte."
+    },
+    {
+      "id": "wagon",
+      "name": "Vagão de carga",
+      "category": "vehicle",
+      "priceGp": 35,
+      "weight": 400,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Veículo terrestre para transporte de carga."
+    },
+    {
+      "id": "rowboat",
+      "name": "Barco a remo",
+      "category": "vehicle",
+      "priceGp": 50,
+      "weight": 100,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Embarcação pequena movida a remos."
+    },
+    {
+      "id": "keelboat",
+      "name": "Barco de quilha",
+      "category": "vehicle",
+      "priceGp": 3000,
+      "weight": 10000,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Embarcação à vela."
+    },
+    {
+      "id": "sailing-ship",
+      "name": "Navio à vela",
+      "category": "vehicle",
+      "priceGp": 10000,
+      "weight": 20000,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Embarcação de navegação marítima."
+    },
+    {
+      "id": "longship",
+      "name": "Dracar",
+      "category": "vehicle",
+      "priceGp": 10000,
+      "weight": 20000,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Navio longo usado para transporte e incursões."
+    },
+    {
+      "id": "galley",
+      "name": "Galé",
+      "category": "vehicle",
+      "priceGp": 30000,
+      "weight": 40000,
+      "rarity": "mundane",
+      "source": "D&D 5e 2014 · Livro do Jogador",
+      "description": "Grande embarcação a remo e vela."
     }
   ]
 }
