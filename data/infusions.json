@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "ruleset": "D&D 5e 2014 / Tasha's Cauldron of Everything",
+  "entries": [
+    {
+      "id": "armor-of-magical-strength",
+      "name": "Armadura da Força Mágica",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 2,
+      "targetCategories": [
+        "armor"
+      ],
+      "requiresNonmagical": true,
+      "description": "A armadura recebe 6 cargas. Quando você faz um teste de Força ou um teste de resistência de Força, pode gastar uma carga para adicionar seu modificador de Inteligência ao resultado. Recupera 1d6 cargas ao amanhecer.",
+      "effects": {
+        "strengthCheckBonus": "intelligence",
+        "charges": 6
+      }
+    },
+    {
+      "id": "boots-of-the-winding-path",
+      "name": "Botas do Caminho Sinuoso",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 6,
+      "targetCategories": [
+        "adventuring",
+        "clothing"
+      ],
+      "requiresNonmagical": true,
+      "description": "Enquanto estiver usando as botas, pode usar uma ação bônus para teleportar-se até 4,5 m para um espaço desocupado que tenha ocupado neste turno.",
+      "effects": {
+        "teleportFeet": 15,
+        "activation": "bonus-action"
+      }
+    },
+    {
+      "id": "enhanced-arcane-focus",
+      "name": "Foco Arcano Aprimorado",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 2,
+      "targetCategories": [
+        "adventuring",
+        "tool"
+      ],
+      "requiresNonmagical": true,
+      "description": "Um foco arcano (bastão, varinha, cajado, cristal ou orbe) recebe +1 nas jogadas de ataque mágico. O bônus aumenta para +2 no nível 10 de Artífice.",
+      "effects": {
+        "spellAttackBonus": 1,
+        "spellAttackBonusAt10": 2
+      }
+    },
+    {
+      "id": "enhanced-defense",
+      "name": "Defesa Aprimorada",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 2,
+      "targetCategories": [
+        "armor",
+        "shield"
+      ],
+      "requiresNonmagical": true,
+      "description": "A armadura ou escudo recebe +1 na CA enquanto infundido; o bônus aumenta para +2 no nível 10 de Artífice.",
+      "effects": {
+        "acBonus": 1,
+        "acBonusAt10": 2
+      }
+    },
+    {
+      "id": "enhanced-weapon",
+      "name": "Arma Aprimorada",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 2,
+      "targetCategories": [
+        "weapon"
+      ],
+      "requiresNonmagical": true,
+      "description": "A arma recebe +1 nas jogadas de ataque e dano; o bônus aumenta para +2 no nível 10 de Artífice.",
+      "effects": {
+        "attackBonus": 1,
+        "damageBonus": 1,
+        "attackBonusAt10": 2,
+        "damageBonusAt10": 2
+      }
+    },
+    {
+      "id": "homunculus-servant",
+      "name": "Servo Homúnculo",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 6,
+      "targetCategories": [
+        "adventuring",
+        "tool"
+      ],
+      "requiresNonmagical": true,
+      "description": "Infunde uma pedra ou objeto adequado para criar um servo homúnculo minúsculo. Ele age após você e pode atacar ou executar tarefas; você o comanda com ação bônus. Se destruído, pode ser recriado infundindo novamente um objeto.",
+      "effects": {
+        "createsCompanion": "homunculus-servant"
+      }
+    },
+    {
+      "id": "mind-sharpener",
+      "name": "Afiador Mental",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 2,
+      "targetCategories": [
+        "armor",
+        "clothing"
+      ],
+      "requiresNonmagical": true,
+      "description": "O item recebe 4 cargas. Quando você falha em um teste de resistência de Constituição para manter concentração, pode usar reação e gastar 1 carga para transformar a falha em sucesso. Recupera 1d4 cargas ao amanhecer.",
+      "effects": {
+        "concentrationSaveCharges": 4
+      }
+    },
+    {
+      "id": "radiant-weapon",
+      "name": "Arma Radiante",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 6,
+      "targetCategories": [
+        "weapon"
+      ],
+      "requiresNonmagical": true,
+      "description": "A arma recebe +1 nas jogadas de ataque e dano e emite luz. Possui cargas para cegar criaturas próximas com uma reação quando você é atingido.",
+      "effects": {
+        "attackBonus": 1,
+        "damageBonus": 1,
+        "radiantWeapon": true,
+        "charges": 4
+      }
+    },
+    {
+      "id": "repeating-shot",
+      "name": "Disparo Repetitivo",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 2,
+      "targetCategories": [
+        "weapon"
+      ],
+      "requiresNonmagical": true,
+      "description": "Uma arma com a propriedade munição recebe +1 nas jogadas de ataque e dano, ignora a propriedade recarga e cria sua própria munição mágica quando disparada.",
+      "effects": {
+        "attackBonus": 1,
+        "damageBonus": 1,
+        "ignoresLoading": true,
+        "createsAmmunition": true
+      }
+    },
+    {
+      "id": "repulsion-shield",
+      "name": "Escudo de Repulsão",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 6,
+      "targetCategories": [
+        "shield"
+      ],
+      "requiresNonmagical": true,
+      "description": "O escudo recebe +1 na CA. Quando uma criatura acerta você com um ataque corpo a corpo, pode usar reação e gastar uma carga para empurrá-la até 4,5 m. Recupera 1d4 cargas ao amanhecer.",
+      "effects": {
+        "acBonus": 1,
+        "charges": 4,
+        "pushReactionFeet": 15
+      }
+    },
+    {
+      "id": "returning-weapon",
+      "name": "Arma Retornante",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 2,
+      "targetCategories": [
+        "weapon"
+      ],
+      "requiresNonmagical": true,
+      "description": "A arma recebe +1 nas jogadas de ataque e dano e retorna à sua mão imediatamente depois de ser usada em um ataque à distância para arremessá-la.",
+      "effects": {
+        "attackBonus": 1,
+        "damageBonus": 1,
+        "returnsAfterThrownAttack": true
+      }
+    },
+    {
+      "id": "replicate-magic-item",
+      "name": "Replicar Item Mágico",
+      "source": "Tasha's Cauldron of Everything",
+      "minLevel": 2,
+      "targetCategories": [
+        "adventuring",
+        "container",
+        "tool",
+        "clothing"
+      ],
+      "requiresNonmagical": true,
+      "description": "Escolha uma receita de item mágico disponível para seu nível. A infusão transforma um objeto adequado nesse item; cada receita só pode ser escolhida uma vez por Artífice, e a infusão conta no limite de itens ativos.",
+      "effects": {
+        "replicateMagicItem": true
+      },
+      "replicationOptions": [
+        {
+          "id": "bag-of-holding",
+          "name": "Bolsa de Armazenamento",
+          "minLevel": 2
+        },
+        {
+          "id": "cap-of-water-breathing",
+          "name": "Capuz de Respiração Aquática",
+          "minLevel": 2
+        },
+        {
+          "id": "goggles-of-night",
+          "name": "Óculos da Noite",
+          "minLevel": 2
+        },
+        {
+          "id": "rope-of-climbing",
+          "name": "Corda de Escalada",
+          "minLevel": 2
+        },
+        {
+          "id": "sending-stones",
+          "name": "Pedras de Mensagem",
+          "minLevel": 2
+        },
+        {
+          "id": "wand-of-secrets",
+          "name": "Varinha de Segredos",
+          "minLevel": 2
+        },
+        {
+          "id": "alchemy-jug",
+          "name": "Jarro de Alquimia",
+          "minLevel": 6
+        },
+        {
+          "id": "boots-of-elvenkind",
+          "name": "Botas Élficas",
+          "minLevel": 6
+        },
+        {
+          "id": "cloak-of-elvenkind",
+          "name": "Capa Élfica",
+          "minLevel": 6
+        },
+        {
+          "id": "cloak-of-the-manta-ray",
+          "name": "Capa da Raia",
+          "minLevel": 6
+        },
+        {
+          "id": "eyes-of-the-eagle",
+          "name": "Olhos da Águia",
+          "minLevel": 6
+        },
+        {
+          "id": "gloves-of-thievery",
+          "name": "Luvas de Ladinagem",
+          "minLevel": 6
+        },
+        {
+          "id": "lantern-of-revealing",
+          "name": "Lanterna da Revelação",
+          "minLevel": 6
+        },
+        {
+          "id": "ring-of-water-walking",
+          "name": "Anel de Caminhar sobre as Águas",
+          "minLevel": 6
+        },
+        {
+          "id": "winged-boots",
+          "name": "Botas Aladas",
+          "minLevel": 10
+        },
+        {
+          "id": "ring-of-protection",
+          "name": "Anel de Proteção",
+          "minLevel": 14
+        }
+      ]
+    }
+  ]
+}
