@@ -3327,15 +3327,24 @@ export async function startApp() {
     renderSpellDetails();
   }
 
-  function castSelectedSpell() {
+  function castSelectedSpell(options = {}) {
     const character = findCharacter(selectedCharacterId);
     const spell = catalogs.spells.find((entry) => entry.id === game.spellSelect.value);
     if (!character || !spell) return;
     const ritualInfo = getSpellRitualAccess(spell, character);
     const useRitual = spell.level > 0 && game.spellRitual.checked && ritualInfo.allowed;
     const useRacialFree = spell.level > 0 && game.spellSlotSelect.value === "racial-free";
-    const slotLevel = spell.level === 0 || useRitual || useRacialFree ? 0 : Number(game.spellSlotSelect.value);
-    if (spell.level > 0 && !useRitual && !useRacialFree && (!Number.isInteger(slotLevel) || slotLevel < spell.level)) {
+    const storedItem = options.storedItemId
+      ? character.spellStoringItem?.itemInstanceId === options.storedItemId ? character.spellStoringItem : null
+      : null;
+    const useStoredItem = Boolean(storedItem);
+    const slotLevel = spell.level === 0 || useRitual || useRacialFree || useStoredItem ? 0 : Number(game.spellSlotSelect.value);
+    if (useStoredItem && (!storedItem.remaining || storedItem.spellId !== spell.id)) {
+      game.spellCastResult.textContent = "O item não tem cargas restantes para esta magia.";
+      game.spellCastResult.className = "result-line error";
+      return;
+    }
+    if (spell.level > 0 && !useRitual && !useRacialFree && !useStoredItem && (!Number.isInteger(slotLevel) || slotLevel < spell.level)) {
       game.spellCastResult.textContent = "Escolha um espaço de nível adequado.";
       return;
     }
@@ -3349,7 +3358,15 @@ export async function startApp() {
       const saveDc = Number(game.spellSelect.dataset.saveDc || 0);
       let updated = character;
       let racialGrant = null;
-      if (useRacialFree) {
+      if (useStoredItem) {
+        updated = {
+          ...character,
+          spellStoringItem: {
+            ...storedItem,
+            remaining: Math.max(0,Number(storedItem.remaining||0)-1)
+          }
+        };
+      } else if (useRacialFree) {
         racialGrant = getCharacterRacialSpellResource(character, spell.id);
         if (!racialGrant?.state?.remaining) throw new Error("O uso gratuito desta magia racial já foi gasto até o próximo descanso longo.");
         const prepared = {
@@ -3362,7 +3379,8 @@ export async function startApp() {
       }
       const lines = [
         spell.name + " lançada" +
-          (useRitual ? " como ritual (+10 minutos, sem gastar espaço)." :
+          (useStoredItem ? " pelo Item Armazenador de Magia (carga do objeto; sem gastar espaço)." :
+           useRitual ? " como ritual (+10 minutos, sem gastar espaço)." :
            useRacialFree ? " pelo legado racial, sem gastar espaço de magia." :
            slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")
       ];
@@ -3404,7 +3422,7 @@ export async function startApp() {
         lines.push("Nenhum dano rolado porque o ataque errou; a concentração desta magia não foi iniciada.");
       }
 
-      const plans = getSpellEffectPlans(spell, useRacialFree ? spell.level : slotLevel, character.level, modifier);
+      const plans = getSpellEffectPlans(spell, useRacialFree || useStoredItem ? spell.level : slotLevel, character.level, modifier);
       if (!spell.attackType || attackHit) {
         if (plans.length) {
           for (const plan of plans) {
@@ -3447,6 +3465,23 @@ export async function startApp() {
       game.spellCastResult.textContent = error.message || "Não foi possível lançar a magia.";
       game.spellCastResult.className = "result-line error";
     }
+  }
+
+  function useStoredSpellItem(entry) {
+    const character=findCharacter(selectedCharacterId);
+    const stored=character?.spellStoringItem;
+    if(!character || !stored || stored.itemInstanceId!==entry.instanceId || Number(stored.remaining||0)<=0) return;
+    const spell=catalogs.spells.find(item=>item.id===stored.spellId);
+    if(!spell) return;
+    if(![...game.spellSelect.options].some(option=>option.value===spell.id)){
+      const option=document.createElement("option");
+      option.value=spell.id;option.textContent=spell.name+" · Item Armazenador";
+      game.spellSelect.append(option);
+    }
+    game.spellSelect.value=spell.id;
+    game.spellRitual.checked=false;
+    game.spellSlotSelect.value=String(spell.level);
+    castSelectedSpell({storedItemId:entry.instanceId});
   }
 
   function renderCharacterSkillBonuses(character) {
