@@ -1345,7 +1345,8 @@
         "sorcerer",
         "warlock",
         "wizard"
-      ]
+      ],
+      "acBonus": 2
     },
     {
       "id": "vorpal-sword",
@@ -4250,7 +4251,7 @@
       "weight": 0.5,
       "priceGp": 2750.5,
       "id": "potion-giant-strength-frost",
-      "name": "Poção de Força do Gigante da Gelo",
+      "name": "Poção de Força do Gigante do Gelo",
       "englishName": "Potion of Frost Giant Strength",
       "category": "consumable",
       "rarity": "rare",
@@ -4282,7 +4283,7 @@
       "weight": 0.5,
       "priceGp": 2750.5,
       "id": "potion-giant-strength-fire",
-      "name": "Poção de Força do Gigante da Fogo",
+      "name": "Poção de Força do Gigante do Fogo",
       "englishName": "Potion of Fire Giant Strength",
       "category": "consumable",
       "rarity": "rare",
@@ -9831,7 +9832,13 @@
       "rarity": "legendary",
       "attunement": false,
       "magicFamily": "vehicle",
-      "description": "Veículo mágico em forma de crustáceo, feito de ferro e capaz de acomodar duas criaturas Médias. Possui dez alavancas que controlam locomoção, iluminação, pinças, janelas e profundidade; é resistente à pressão e pode operar debaixo d'água."
+      "description": "Veículo mágico em forma de crustáceo, feito de ferro e capaz de acomodar duas criaturas Médias. Possui dez alavancas que controlam locomoção, iluminação, pinças, janelas e profundidade; é resistente à pressão e pode operar debaixo d'água.",
+      "searchTerms": [
+        "Apparatus of the Crab",
+        "Apparatus of Kwalish",
+        "Aparato do Caranguejo",
+        "Aparato de Kwalish"
+      ]
     },
     {
       "weight": 0,
@@ -12841,7 +12848,10 @@
       "equipmentSlot": "rod",
       "spellAttackBonus": 1,
       "spellSaveDcBonus": 1,
-      "attunementRestriction": "Bruxo"
+      "attunementRestriction": "Bruxo",
+      "requiresClassIds": [
+        "warlock"
+      ]
     },
     {
       "weight": 0,
@@ -12878,7 +12888,10 @@
       "equipmentSlot": "rod",
       "spellAttackBonus": 2,
       "spellSaveDcBonus": 2,
-      "attunementRestriction": "Bruxo"
+      "attunementRestriction": "Bruxo",
+      "requiresClassIds": [
+        "warlock"
+      ]
     },
     {
       "weight": 0,
@@ -12915,7 +12928,10 @@
       "equipmentSlot": "rod",
       "spellAttackBonus": 3,
       "spellSaveDcBonus": 3,
-      "attunementRestriction": "Bruxo"
+      "attunementRestriction": "Bruxo",
+      "requiresClassIds": [
+        "warlock"
+      ]
     },
     {
       "weight": 0,
@@ -12952,7 +12968,11 @@
       "equipmentSlot": "instrument",
       "summonedBerserkers": "2d4 + 2",
       "activation": "action",
-      "cooldownDays": 7
+      "cooldownDays": 7,
+      "searchTerms": [
+        "Horn of Valhalla",
+        "Trompa de Valhalla"
+      ]
     },
     {
       "weight": 0,
@@ -12971,7 +12991,11 @@
       "equipmentSlot": "instrument",
       "summonedBerserkers": "3d4 + 3",
       "activation": "action",
-      "cooldownDays": 7
+      "cooldownDays": 7,
+      "searchTerms": [
+        "Horn of Valhalla",
+        "Trompa de Valhalla"
+      ]
     },
     {
       "weight": 0,
@@ -12990,7 +13014,11 @@
       "equipmentSlot": "instrument",
       "summonedBerserkers": "4d4 + 4",
       "activation": "action",
-      "cooldownDays": 7
+      "cooldownDays": 7,
+      "searchTerms": [
+        "Horn of Valhalla",
+        "Trompa de Valhalla"
+      ]
     },
     {
       "weight": 0,
@@ -13009,7 +13037,11 @@
       "equipmentSlot": "instrument",
       "summonedBerserkers": "5d4 + 5",
       "activation": "action",
-      "cooldownDays": 7
+      "cooldownDays": 7,
+      "searchTerms": [
+        "Horn of Valhalla",
+        "Trompa de Valhalla"
+      ]
     },
     {
       "weight": 0,
