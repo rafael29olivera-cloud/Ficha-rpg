@@ -374,8 +374,8 @@ export function equipInventoryItem(character, instanceId, equipmentCatalog = [])
       })
     };
   }
-  if (item.equipmentSlot === "ring") {
-    // Anéis ocupam dedos diferentes; equipar um não deve desequipar os outros.
+  if (["ring", "ioun-stone", "tattoo"].includes(item.equipmentSlot)) {
+    // Estes itens podem coexistir sem ocupar um único espaço exclusivo.
     return {
       ...character,
       inventory: inventory.map((entry) =>
