@@ -135,7 +135,8 @@
       "school": "Conjuração",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -202,7 +203,8 @@
       "school": "Abjuração",
       "classes": [
         "cleric",
-        "paladin"
+        "paladin",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -260,7 +262,8 @@
       "school": "Abjuração",
       "classes": [
         "ranger",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -310,7 +313,8 @@
       "school": "Transmutação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -540,7 +544,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -729,7 +734,8 @@
       "school": "Adivinhação",
       "classes": [
         "cleric",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -824,7 +830,8 @@
       "level": 2,
       "school": "Abjuração",
       "classes": [
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -1655,7 +1662,8 @@
       "school": "Transmutação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -1698,7 +1706,8 @@
       "school": "Ilusão",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -3259,7 +3268,8 @@
       "school": "Evocação",
       "classes": [
         "cleric",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -3464,7 +3474,8 @@
       "classes": [
         "cleric",
         "druid",
-        "paladin"
+        "paladin",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -3598,7 +3609,8 @@
       "school": "Ilusão",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 minuto",
@@ -3646,7 +3658,8 @@
         "cleric",
         "druid",
         "paladin",
-        "ranger"
+        "ranger",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -3706,7 +3719,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -3810,7 +3824,8 @@
         "druid",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -4115,7 +4130,8 @@
         "paladin",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -4341,7 +4357,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -4499,7 +4516,8 @@
         "paladin",
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -5056,7 +5074,8 @@
         "bard",
         "cleric",
         "druid",
-        "sorcerer"
+        "sorcerer",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5105,7 +5124,8 @@
       "school": "Transmutação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5292,7 +5312,8 @@
       "classes": [
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5387,7 +5408,8 @@
       "level": 4,
       "school": "Transmutação",
       "classes": [
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "10 minutos",
@@ -5427,7 +5449,8 @@
       "level": 1,
       "school": "Evocação",
       "classes": [
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5536,7 +5559,8 @@
       "school": "Necromancia",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5650,7 +5674,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5993,7 +6018,8 @@
       "school": "Evocação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -6596,7 +6622,8 @@
       "classes": [
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -6837,7 +6864,8 @@
         "bard",
         "cleric",
         "druid",
-        "ranger"
+        "ranger",
+        "artificer"
       ],
       "subclasses": [
         "land",
@@ -7270,7 +7298,8 @@
       "classes": [
         "bard",
         "cleric",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -7355,7 +7384,8 @@
       "level": 1,
       "school": "Conjuração",
       "classes": [
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -7452,7 +7482,8 @@
       "classes": [
         "bard",
         "cleric",
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -7599,7 +7630,8 @@
       "school": "Adivinhação",
       "classes": [
         "cleric",
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -7929,7 +7961,8 @@
       "school": "Transmutação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -8088,7 +8121,8 @@
       "school": "Transmutação",
       "classes": [
         "bard",
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -8718,7 +8752,8 @@
       "school": "Adivinhação",
       "classes": [
         "bard",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -9124,7 +9159,8 @@
         "bard",
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -9221,7 +9257,8 @@
         "druid",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -9354,7 +9391,8 @@
         "cleric",
         "druid",
         "paladin",
-        "ranger"
+        "ranger",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -9399,7 +9437,8 @@
       "school": "Transmutação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -9450,7 +9489,8 @@
         "bard",
         "cleric",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -9728,7 +9768,8 @@
         "bard",
         "druid",
         "ranger",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -9818,7 +9859,8 @@
         "bard",
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -10028,7 +10070,8 @@
       "school": "Ilusão",
       "classes": [
         "bard",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -10076,7 +10119,8 @@
       "school": "Transmutação",
       "classes": [
         "paladin",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -10516,7 +10560,8 @@
         "bard",
         "druid",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -10561,7 +10606,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -11543,7 +11589,8 @@
         "sorcerer",
         "warlock",
         "wizard",
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -11798,7 +11845,8 @@
         "bard",
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12151,7 +12199,8 @@
         "druid",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -12254,7 +12303,8 @@
         "cleric",
         "druid",
         "paladin",
-        "ranger"
+        "ranger",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12298,7 +12348,8 @@
       "classes": [
         "cleric",
         "druid",
-        "paladin"
+        "paladin",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12438,7 +12489,8 @@
       "school": "Evocação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12687,7 +12739,8 @@
       "school": "Abjuração",
       "classes": [
         "cleric",
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12829,7 +12882,8 @@
       "school": "Conjuração",
       "classes": [
         "cleric",
-        "paladin"
+        "paladin",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -12873,7 +12927,8 @@
       "level": 2,
       "school": "Transmutação",
       "classes": [
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12982,7 +13037,8 @@
       "level": 1,
       "school": "Abjuração",
       "classes": [
-        "cleric"
+        "cleric",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -13183,7 +13239,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -13618,7 +13675,8 @@
       "school": "Evocação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -14008,7 +14066,8 @@
       "level": 0,
       "school": "Necromancia",
       "classes": [
-        "cleric"
+        "cleric",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -14192,7 +14251,8 @@
       "classes": [
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -14474,7 +14534,8 @@
       "classes": [
         "cleric",
         "druid",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "land"
@@ -14520,7 +14581,8 @@
         "druid",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "land"
@@ -15959,7 +16021,8 @@
       "classes": [
         "druid",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "land"
@@ -16126,7 +16189,8 @@
         "druid",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -16177,7 +16241,8 @@
         "cleric",
         "druid",
         "ranger",
-        "sorcerer"
+        "sorcerer",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -16226,7 +16291,8 @@
       "school": "Conjuração",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -16830,6 +16896,1254 @@
       "materialCostGp": null,
       "materialConsumed": false,
       "materialRequired": false
+    },
+    {
+      "id": "booming-blade",
+      "name": "Lâmina Trovejante",
+      "englishName": "Booming Blade",
+      "localized": true,
+      "level": 0,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Ataque com arma corpo a corpo; o alvo recebe dano trovejante adicional e pode sofrer mais dano se se mover voluntariamente.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "create-bonfire",
+      "name": "Criar Fogueira",
+      "englishName": "Create Bonfire",
+      "localized": true,
+      "level": 0,
+      "school": "Conjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Cria uma fogueira mágica; criaturas que entrem nela ou comecem o turno nela fazem salvaguarda de Destreza ou sofrem dano de fogo.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "frostbite",
+      "name": "Congelamento",
+      "englishName": "Frostbite",
+      "localized": true,
+      "level": 0,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "O alvo faz salvaguarda de Constituição; em falha, sofre dano de frio e tem desvantagem no próximo ataque com arma.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "green-flame-blade",
+      "name": "Lâmina de Chama Verde",
+      "englishName": "Green-Flame Blade",
+      "localized": true,
+      "level": 0,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Ataque com arma corpo a corpo; em acerto, fogo mágico pode saltar do alvo para outra criatura próxima.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "lightning-lure",
+      "name": "Atração Relampejante",
+      "englishName": "Lightning Lure",
+      "localized": true,
+      "level": 0,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "O alvo faz salvaguarda de Força; em falha, é puxado em sua direção e pode sofrer dano elétrico.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "magic-stone",
+      "name": "Pedra Mágica",
+      "englishName": "Magic Stone",
+      "localized": true,
+      "level": 0,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Imbui até três pedrinhas; podem ser arremessadas ou disparadas com funda usando seu modificador de conjuração.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "sword-burst",
+      "name": "Explosão de Espadas",
+      "englishName": "Sword Burst",
+      "localized": true,
+      "level": 0,
+      "school": "Conjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Lâminas espectrais atingem criaturas próximas que falharem em salvaguarda de Destreza.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "thorn-whip",
+      "name": "Chicote de Espinhos",
+      "englishName": "Thorn Whip",
+      "localized": true,
+      "level": 0,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Ataque mágico corpo a corpo causa dano perfurante e pode puxar um alvo Grande ou menor.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "thunderclap",
+      "name": "Estrondo",
+      "englishName": "Thunderclap",
+      "localized": true,
+      "level": 0,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Um estrondo audível à distância causa dano trovejante a criaturas próximas que falharem em salvaguarda de Constituição.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "absorb-elements",
+      "name": "Absorver Elementos",
+      "englishName": "Absorb Elements",
+      "localized": true,
+      "level": 1,
+      "school": "Abjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Como reação ao sofrer dano elemental, ganha resistência a esse tipo e fortalece o próximo ataque corpo a corpo.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "catapult",
+      "name": "Catapulta",
+      "englishName": "Catapult",
+      "localized": true,
+      "level": 1,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Arremessa um objeto em linha; criaturas na trajetória podem fazer salvaguarda de Destreza para evitar dano contundente.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "snare",
+      "name": "Laço",
+      "englishName": "Snare",
+      "localized": true,
+      "level": 1,
+      "school": "Abjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Prepara uma armadilha mágica que pode prender e restringir a primeira criatura que entrar na área.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "tashas-caustic-brew",
+      "name": "Poção Cáustica de Tasha",
+      "englishName": "Tasha's Caustic Brew",
+      "localized": true,
+      "level": 1,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Projeta ácido em uma linha; alvos que falharem em salvaguarda ficam cobertos e sofrem dano até remover o ácido.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "pyrotechnics",
+      "name": "Pirotecnia",
+      "englishName": "Pyrotechnics",
+      "localized": true,
+      "level": 2,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Transforma uma chama não mágica em fogos que podem cegar ou em fumaça que obscurece a área.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "skywrite",
+      "name": "Escrever no Céu",
+      "englishName": "Skywrite",
+      "localized": true,
+      "level": 2,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": true,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Molda nuvens para formar palavras ou símbolos visíveis no céu; pode ser conjurada como ritual.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": "Tempo normal + 10 minutos",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "artificer"
+      ],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "catnap",
+      "name": "Soneca",
+      "englishName": "Catnap",
+      "localized": true,
+      "level": 3,
+      "school": "Encantamento",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Até três criaturas voluntárias dormem por 10 minutos e recebem os benefícios de um descanso curto se não forem despertadas.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "elemental-weapon",
+      "name": "Arma Elemental",
+      "englishName": "Elemental Weapon",
+      "localized": true,
+      "level": 3,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Uma arma não mágica torna-se mágica, recebe bônus de ataque/dano e dano elemental adicional.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "flame-arrows",
+      "name": "Flechas Flamejantes",
+      "englishName": "Flame Arrows",
+      "localized": true,
+      "level": 3,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Imbui até doze munições com fogo, acrescentando dano ígneo quando acertam.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "intellect-fortress",
+      "name": "Fortaleza Intelectual",
+      "englishName": "Intellect Fortress",
+      "localized": true,
+      "level": 3,
+      "school": "Abjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Protege uma criatura contra efeitos mentais, concedendo resistência psíquica e vantagem em salvaguardas mentais.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "tiny-servant",
+      "name": "Servo Minúsculo",
+      "englishName": "Tiny Servant",
+      "localized": true,
+      "level": 3,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Anima um objeto Minúsculo não mágico, que se torna um servo capaz de obedecer comandos simples.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "elemental-bane",
+      "name": "Maldição Elemental",
+      "englishName": "Elemental Bane",
+      "localized": true,
+      "level": 4,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "O alvo pode perder resistência a um tipo elemental escolhido e sofrer dano adicional desse tipo.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "leomunds-secret-chest",
+      "name": "Baú Secreto de Leomund",
+      "englishName": "Leomund's Secret Chest",
+      "localized": true,
+      "level": 4,
+      "school": "Conjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Esconde um baú e seu conteúdo em espaço extradimensional e permite recuperá-lo por uma réplica.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "mordenkainens-faithful-hound",
+      "name": "Cão Fiel de Mordenkainen",
+      "englishName": "Mordenkainen's Faithful Hound",
+      "localized": true,
+      "level": 4,
+      "school": "Conjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Invoca um cão espectral que vigia uma área, alerta sobre intrusos e pode atacá-los.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "mordenkainens-private-sanctum",
+      "name": "Santuário Particular de Mordenkainen",
+      "englishName": "Mordenkainen's Private Sanctum",
+      "localized": true,
+      "level": 4,
+      "school": "Abjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Protege uma área contra espionagem e determinados efeitos de teletransporte, viagem planar, som ou visão.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "otilukes-resilient-sphere",
+      "name": "Esfera Resiliente de Otiluke",
+      "englishName": "Otiluke's Resilient Sphere",
+      "localized": true,
+      "level": 4,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Cria uma esfera de força que pode aprisionar uma criatura ou objeto e impede a passagem de matéria e efeitos.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "summon-construct",
+      "name": "Invocar Constructo",
+      "englishName": "Summon Construct",
+      "localized": true,
+      "level": 4,
+      "school": "Conjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Invoca um constructo aliado; a forma de argila, metal ou pedra altera suas características.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "bigbys-hand",
+      "name": "Mão de Bigby",
+      "englishName": "Bigby's Hand",
+      "localized": true,
+      "level": 5,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Cria uma mão mágica capaz de golpear, empurrar, agarrar, bloquear ataques ou transportar criaturas.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "skill-empowerment",
+      "name": "Potencializar Perícia",
+      "englishName": "Skill Empowerment",
+      "localized": true,
+      "level": 5,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Concede especialização temporária em uma perícia na qual o alvo já seja proficiente.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "transmute-rock",
+      "name": "Transmutar Rocha",
+      "englishName": "Transmute Rock",
+      "localized": true,
+      "level": 5,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Transforma pedra em lama ou lama em pedra, alterando o terreno e podendo prender criaturas.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "aura-of-vitality",
+      "name": "Aura de Vitalidade",
+      "englishName": "Aura of Vitality",
+      "localized": true,
+      "level": 3,
+      "school": "Evocação",
+      "classes": [],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Cria uma aura curativa; uma ação bônus em seus turnos pode restaurar PV de uma criatura na área.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "conjure-barrage",
+      "name": "Conjurar Barragem",
+      "englishName": "Conjure Barrage",
+      "localized": true,
+      "level": 3,
+      "school": "Conjuração",
+      "classes": [],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Projéteis mágicos atingem criaturas em um cone; os alvos fazem salvaguarda de Destreza para reduzir o dano.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "aura-of-purity",
+      "name": "Aura de Pureza",
+      "englishName": "Aura of Purity",
+      "localized": true,
+      "level": 4,
+      "school": "Abjuração",
+      "classes": [],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Uma aura protege aliados próximos contra doenças e condições debilitantes, concedendo vantagem nas salvaguardas pertinentes.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
+    },
+    {
+      "id": "banishing-smite",
+      "name": "Golpe Banidor",
+      "englishName": "Banishing Smite",
+      "localized": true,
+      "level": 5,
+      "school": "Abjuração",
+      "classes": [],
+      "subclasses": [],
+      "castingTime": "Consulte a descrição da magia",
+      "range": "Conforme a descrição",
+      "components": [],
+      "duration": "Conforme a descrição",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "O próximo ataque com arma causa dano de força adicional e pode banir temporariamente um alvo com poucos PV.",
+      "source": "Tasha's Cauldron of Everything — lista de magias do Artífice 2014",
+      "sourceReference": "Artificer Spell List (legacy 2014)",
+      "durationType": "special",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false,
+      "automation": "manual-resolution"
     }
   ],
   "notes": [
