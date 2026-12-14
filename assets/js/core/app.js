@@ -4732,7 +4732,9 @@ export async function startApp() {
           replicationSelect.hidden=!chosen?.effects?.replicateMagicItem;
         });
         const applyInfusion=document.createElement("button");
-        applyInfusion.type="button";applyInfusion.className="delete-button";applyInfusion.textContent="Infundir item";
+        applyInfusion.type="button";
+        applyInfusion.className="delete-button";
+        applyInfusion.textContent="Infundir item";
         applyInfusion.addEventListener("click",()=>{
           try{
             const chosen=availableInfusions.find(x=>x.id===infusionSelect.value);
