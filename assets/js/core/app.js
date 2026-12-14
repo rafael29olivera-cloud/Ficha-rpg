@@ -3974,7 +3974,10 @@ export async function startApp() {
     const hasExistingMagicBonus=itemAttackBonus>0||itemDamageBonus>0||infusionAttack>0||infusionDamage>0;
     const pactBonus=improvedPact&&!hasExistingMagicBonus?1:0;
     const damage=item.handedness==="versatile"&&handMode==="two"&&item.versatileDamage?item.versatileDamage:(item.damage||"1");
-    const modifierFormula=damage+" + MOD";
+    const conditionalExtraDamage=entry.attuned
+      ? String(entry.conditionalExtraDamageFormula||item.conditionalExtraDamageFormula||"").trim()
+      : "";
+    const modifierFormula=damage+(conditionalExtraDamage? " + "+conditionalExtraDamage:"")+" + MOD";
     return {
       name:entry.name||item.name,
       itemInstanceId:entry.instanceId,
