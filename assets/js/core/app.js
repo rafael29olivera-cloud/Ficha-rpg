@@ -1487,7 +1487,7 @@ export async function startApp() {
         const note=document.createElement("p");
         note.className="field-hint";
         note.textContent="Escolha um objeto não mágico que você possa segurar e uma magia de Artífice de 1º ou 2º círculo com tempo de conjuração de 1 ação. O objeto guarda uma magia por vez e recebe "+getSpellStoringItemUses(getAbilityModifier(Number(getFinalAbilityScores().intelligence||10)))+" usos.";
-        const saved=advancementChoices[11]?.spellStoring || {};
+        const saved=advancementChoices[11]?.spellStoring || findCharacter(editingCharacterId)?.spellStoringItem || {};
         const itemField=document.createElement("div");
         itemField.className="field";
         const itemLabel=document.createElement("label");
@@ -1498,7 +1498,8 @@ export async function startApp() {
         itemSelect.append(itemPlaceholder);
         const eligibleItems=equipmentDraft.filter(entry=>{
           const item=getEquipmentItem(entry.itemId)||entry;
-          return !item.magic && item.category!=="magic-item";
+          return !item.magic && item.category!=="magic-item" &&
+            (item.category==="weapon" || item.category==="tool" || item.focusType || item.artificerFocus);
         });
         for(const entry of eligibleItems){
           const option=document.createElement("option");
@@ -5831,7 +5832,8 @@ export async function startApp() {
       ? validateInfusionSelections(level,advancementChoices,catalogs.infusions||[])
       : {valid:true,errors:[]};
     const incompleteInfusionChoice = infusionValidation.valid ? null : infusionValidation.errors[0];
-    const spellStoringDraft = advancementChoices[11]?.spellStoring || {};
+    const existingStoredItem = findCharacter(editingCharacterId)?.spellStoringItem || {};
+    const spellStoringDraft = advancementChoices[11]?.spellStoring || existingStoredItem;
     const hasSpellStoringDraft = Boolean(spellStoringDraft.itemInstanceId || spellStoringDraft.spellId);
     const spellStoringItem = equipmentDraft.find(entry=>entry.instanceId===spellStoringDraft.itemInstanceId);
     const spellStoringSpell = catalogs.spells.find(entry=>entry.id===spellStoringDraft.spellId);
@@ -6165,7 +6167,7 @@ export async function startApp() {
                 ? Math.min(Number(previous.spellStoringItem.remaining||0),getSpellStoringItemUses(getAbilityModifier(abilityScores.intelligence)))
                 : getSpellStoringItemUses(getAbilityModifier(abilityScores.intelligence))
           }
-        : (previous?.spellStoringItem || null),
+        : null,
       subclassFeatureChoices: { ...subclassFeatureChoices },
       backgroundId: background?.id || "",
       backgroundName: background?.name || "",
