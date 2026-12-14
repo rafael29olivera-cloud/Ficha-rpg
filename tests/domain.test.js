@@ -2147,3 +2147,35 @@ test("editor de equipamentos usa somente a loja para compras, saldo recarregáve
   assert.match(app, /shopGoldAddButton\.addEventListener\("click", addShopGold\)/);
   assert.match(app, /equipmentStartMode\.value = "gold"/);
 });
+
+
+test("invocações do Bruxo ficam visíveis mas bloqueadas até cumprir todos os pré-requisitos", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries
+    .filter((entry) => entry.featureType === "warlock-invocation");
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const byId = (id) => features.find((entry) => entry.id === "warlock-invocation-" + id);
+  for (const id of ["agonizing-blast", "repelling-blast", "eldritch-spear"]) {
+    assert.deepEqual(byId(id).requiresSpellIds, ["eldritch-blast"]);
+    assert.match(getWarlockInvocationEligibilityReasons(byId(id), {
+      warlockLevel: 2, selectedSpellIds: []
+    }, features).join(" "), /Rajada Mística/);
+    assert.equal(isWarlockInvocationEligible(byId(id), {
+      warlockLevel: 2, selectedSpellIds: ["eldritch-blast"]
+    }), true);
+  }
+  assert.match(app, /getWarlockInvocationEligibilityReasons/);
+  assert.match(app, /option\\.disabled = reasons\\.length > 0/);
+});
+
+test("invocação já escolhida em nível anterior não pode ser escolhida novamente", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries
+    .filter((entry) => entry.featureType === "warlock-invocation");
+  const invocation = features.find((entry) => entry.id === "warlock-invocation-devils-sight");
+  const reasons = getWarlockInvocationEligibilityReasons(invocation, {
+    warlockLevel: 5, knownInvocationIds: [invocation.id]
+  }, features);
+  assert.ok(reasons.some((reason) => /nível anterior/.test(reason)));
+  assert.equal(isWarlockInvocationEligible(invocation, {
+    warlockLevel: 5, knownInvocationIds: [invocation.id]
+  }), false);
+});
