@@ -1,7 +1,7 @@
 
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../assets/js/domain/metamagic.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../assets/js/domain/wild-magic.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
