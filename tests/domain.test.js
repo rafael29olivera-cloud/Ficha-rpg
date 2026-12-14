@@ -1,7 +1,7 @@
 
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../assets/js/domain/metamagic.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../assets/js/domain/wild-magic.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getKnownWarlockInvocationIdsBeforeLevel, getWarlockInvocationOptions, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
@@ -1843,16 +1843,21 @@ test("as 54 invocações do Bruxo têm fonte, descrição, classificação e req
   }
 });
 
-test("a loja do jogo mostra situação de proficiência e o domínio valida preço e saldo antes da compra", async () => {
+test("a loja fica na edição da ficha e mostra elegibilidade antes da compra", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const shop = await readFile(new URL("../assets/js/domain/shop.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(app,/game\.shopUsableOnly\.checked/);
-  assert.match(app,/getEquipmentProficiencyStatus\(item, equipmentClass\)/);
-  assert.match(app,/unitPrice <= 0/);
-  assert.match(shop,/Ouro insuficiente/);
-  assert.match(shop,/total > balance/);
-  assert.match(html,/id="game-shop-item-preview"/);
+  assert.match(html, /data-editor-step-panel="equipment"/);
+  assert.match(html, /id="equipment-shop-categories"/);
+  assert.match(html, /id="equipment-shop-results"/);
+  assert.match(html, /Saldo disponível para compras \\(PO\\)/);
+  assert.doesNotMatch(html, /id="game-shop-categories"/);
+  assert.doesNotMatch(html, /id="game-gold-balance-set"/);
+  assert.match(app, /getEquipmentProficiencyStatus\\(item, equipmentClass\\)/);
+  assert.match(app, /function purchaseEditorShopItem/);
+  assert.match(app, /shopTransactions: JSON\\.parse\\(JSON\\.stringify\\(shopTransactionsDraft\\)\\)/);
+  assert.match(shop, /Ouro insuficiente/);
+  assert.match(shop, /total > balance/);
 });
 
 
@@ -2058,11 +2063,11 @@ test("loja apresenta vitrine permanente por categorias e adiciona PO sem substit
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /LOJA DE EQUIPAMENTOS/);
-  assert.match(html, /id="game-shop-categories"/);
-  assert.match(html, /Quantidade de PO definida pelo Mestre para adicionar/);
+  assert.match(html, /id="equipment-shop-categories"/);
+  assert.match(html, /Saldo disponível para compras \\(PO\\)/);
   assert.match(html, /Adicionar PO/);
   assert.doesNotMatch(html, /Mercado e compras/);
-  assert.doesNotMatch(html, /game-gold-reward|game-gold-add/);
+  assert.doesNotMatch(html, /id="game-shop-categories"|id="game-gold-balance-set"/);
   assert.match(app, /function isShopItemInCategory/);
   assert.match(app, /id:"melee-weapon", emoji:"⚔️"/);
   assert.match(app, /id:"ranged-weapon", emoji:"🏹"/);
@@ -2176,6 +2181,33 @@ test("requisitos das invocações de Rajada Mística exigem conhecer a magia cor
     assert.ok(invocation, id + " ausente");
     assert.ok(invocation.requiresSpellIds.includes("eldritch-blast"), id + " sem requisito de Rajada Mística");
   }
+});
+
+test("Invocações Místicas já escolhidas saem das opções futuras e requisitos pendentes ficam identificados", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries;
+  const catalog = features.filter((entry) => entry.featureType === "warlock-invocation");
+  const prior = { 2: { invocationIds: ["warlock-invocation-agonizing-blast", "warlock-invocation-devils-sight"] } };
+  const priorIds = getKnownWarlockInvocationIdsBeforeLevel(prior, 5);
+  assert.deepEqual([...priorIds].sort(), ["warlock-invocation-agonizing-blast", "warlock-invocation-devils-sight"].sort());
+  const options = getWarlockInvocationOptions(catalog, {
+    warlockLevel: 5,
+    pactBoon: "",
+    selectedSpellIds: [],
+    knownInvocationIds: priorIds
+  }, priorIds);
+  assert.ok(!options.some((row) => row.invocation.id === "warlock-invocation-agonizing-blast"));
+  const agonizing = catalog.find((entry) => entry.id === "warlock-invocation-agonizing-blast");
+  const blocked = getWarlockInvocationOptions([agonizing], {
+    warlockLevel: 2,
+    selectedSpellIds: [],
+    knownInvocationIds: []
+  });
+  assert.equal(blocked[0].available, false);
+  assert.ok(blocked[0].reasons.some((reason) => /Rajada Mística/.test(reason)));
+  const repelling = catalog.find((entry) => entry.id === "warlock-invocation-repelling-blast");
+  assert.match(agonizing.description, /modificador de Carisma/);
+  assert.match(catalog.find((entry) => entry.id === "warlock-invocation-eldritch-spear").description, /300 pés \\(90 m\\)/);
+  assert.match(repelling.description, /10 pés \\(3 m\\)/);
 });
 
 test("Dádiva do Pacto do Bruxo é liberada no nível 3 e Caminho da Magia Selvagem é o caminho bárbaro de Tasha", async () => {
