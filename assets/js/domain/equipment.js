@@ -205,6 +205,7 @@ export function calculateArmorClass(character, equipment = [], classEntry = null
     const item = resolve(entry);
     if (item.category !== "magic-item" || Number(item.acBonus || 0) <= 0) return sum;
     if (item.attunement && !entry.attuned) return sum;
+    if (item.acBonusRequiresNoArmorOrShield && (armorEntry || shieldEntry)) return sum;
     return sum + Number(item.acBonus || 0);
   }, 0);
   const magicArmorBonus = Number(armor?.magicAcBonus || 0);
