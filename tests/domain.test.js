@@ -2145,3 +2145,36 @@ test("catálogo e loja apresentam montarias e veículos como categorias própria
   assert.match(html, /<option value="mount">Montarias<\/option>/);
   assert.match(html, /<option value="vehicle">Veículos<\/option>/);
 });
+
+
+test("requisitos das invocações de Rajada Mística exigem conhecer a magia correspondente", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  assert.ok(spells.entries.some(spell => spell.id === "eldritch-blast"));
+  for (const id of [
+    "warlock-invocation-agonizing-blast",
+    "warlock-invocation-eldritch-spear",
+    "warlock-invocation-repelling-blast",
+    "warlock-invocation-grasp-of-hadar",
+    "warlock-invocation-lance-of-lethargy"
+  ]) {
+    const invocation = features.entries.find(entry => entry.id === id);
+    assert.ok(invocation, id + " ausente");
+    assert.ok(invocation.requiresSpellIds.includes("eldritch-blast"), id + " sem requisito de Rajada Mística");
+  }
+});
+
+test("Dádiva do Pacto do Bruxo é liberada no nível 3 e Caminho da Magia Selvagem é o caminho bárbaro de Tasha", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const warlock = classes.entries.find(entry => entry.id === "warlock");
+  const boon = warlock.levels.find(entry => entry.level === 3).choices.find(choice => choice.choiceKey === "pactBoon");
+  assert.ok(boon.options.some(option => option.id === "pact-of-blade"));
+  assert.ok(boon.options.some(option => option.id === "pact-of-chain"));
+  assert.ok(boon.options.some(option => option.id === "pact-of-tome"));
+  assert.ok(boon.options.some(option => option.id === "pact-of-talisman" && /Tasha/i.test(option.description)));
+  const wild = subclasses.entries.find(entry => entry.id === "wild-magic-barbarian");
+  assert.equal(wild.classId, "barbarian");
+  assert.equal(wild.selectionLevel, 3);
+  assert.deepEqual(wild.levels.map(entry => entry.level), [3, 6, 10, 14]);
+});
