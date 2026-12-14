@@ -1572,3 +1572,33 @@ input::placeholder { color: #9aa6ad; }
   .equipment-shop-item-emoji { width:26px; height:26px; }
   .editor-shop-buy-row { grid-template-columns:1fr; }
 }
+
+
+/* Inventário próprio em jogo, equipamento e organização por recipientes */
+.game-owned-equipment { display:grid; gap:12px; }
+.equipment-inventory-row.is-equipped {
+  border-color:var(--accent);
+  background:rgba(75,125,146,.08);
+}
+.equipment-container-assignment {
+  display:grid;
+  gap:4px;
+  min-width:150px;
+  color:var(--muted);
+  font-size:.72rem;
+}
+.equipment-container-assignment select {
+  min-width:0;
+  width:100%;
+}
+.game-owned-equipment .equipment-inventory-row {
+  align-items:start;
+}
+@media(max-width:520px) {
+  .game-owned-equipment .equipment-row-actions {
+    display:grid;
+    grid-template-columns:1fr;
+    width:100%;
+  }
+  .equipment-container-assignment { min-width:100%; }
+}
