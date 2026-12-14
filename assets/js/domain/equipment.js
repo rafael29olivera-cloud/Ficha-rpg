@@ -498,6 +498,61 @@ export function completeNextItemAttunementAction(character) {
   };
 }
 
+export function moveInventoryItemToContainer(character, instanceId, containerId = null, equipmentCatalog = []) {
+  const inventory = [...(character.inventory || [])];
+  const target = inventory.find((entry) => entry.instanceId === instanceId);
+  if (!target) throw new Error("O item não foi encontrado no inventário.");
+  if (containerId === instanceId) throw new Error("Um recipiente não pode ser guardado dentro dele mesmo.");
+  if (containerId && !inventory.some((entry) => entry.instanceId === containerId)) {
+    throw new Error("O recipiente selecionado não existe no inventário.");
+  }
+
+  const resolve = (entry) => itemForInventory(entry, equipmentCatalog);
+  if (containerId) {
+    const destination = inventory.find((entry) => entry.instanceId === containerId);
+    const destinationItem = resolve(destination);
+    const capacity = Number(destination?.containerCapacityLb || destinationItem?.containerCapacityLb || 0);
+    const volume = Number(destination?.containerCapacityCuFt || destinationItem?.containerCapacityCuFt || 0);
+    if (capacity <= 0 && volume <= 0) throw new Error("Este item não é um recipiente com capacidade de armazenamento.");
+
+    let ancestorId = containerId;
+    const visited = new Set();
+    while (ancestorId && !visited.has(ancestorId)) {
+      if (ancestorId === instanceId) throw new Error("Não é possível guardar um recipiente dentro dele mesmo ou de um descendente.");
+      visited.add(ancestorId);
+      const ancestor = inventory.find((entry) => entry.instanceId === ancestorId);
+      ancestorId = ancestor?.containerId || null;
+    }
+
+    const targetItem = resolve(target);
+    const destinationIsFixed = (destinationItem?.containerWeightMode || destination?.containerWeightMode) === "fixed";
+    const targetIsFixed = (targetItem?.containerWeightMode || target?.containerWeightMode) === "fixed";
+    if (destinationIsFixed && targetIsFixed) {
+      throw new Error("Não é possível colocar uma Bolsa de Armazenamento dentro de outra dimensão extradimensional.");
+    }
+  }
+
+  const movedInventory = inventory.map((entry) => entry.instanceId === instanceId
+    ? { ...entry, containerId: containerId || null }
+    : entry);
+  if (containerId) {
+    let ancestorId = containerId;
+    const visited = new Set();
+    while (ancestorId && !visited.has(ancestorId)) {
+      visited.add(ancestorId);
+      const ancestor = movedInventory.find((entry) => entry.instanceId === ancestorId);
+      const ancestorItem = resolve(ancestor);
+      const maxWeight = Number(ancestor?.containerCapacityLb || ancestorItem?.containerCapacityLb || 0);
+      const maxVolume = Number(ancestor?.containerCapacityCuFt || ancestorItem?.containerCapacityCuFt || 0);
+      const load = getContainerLoad(ancestor, movedInventory, equipmentCatalog);
+      if (maxWeight > 0 && load.weight > maxWeight) throw new Error("Esse recipiente não comporta esse peso.");
+      if (maxVolume > 0 && load.volume > maxVolume) throw new Error("Esse recipiente não comporta esse volume.");
+      ancestorId = ancestor?.containerId || null;
+    }
+  }
+  return { ...character, inventory: movedInventory };
+}
+
 export function removeEquipmentFromInventory(character, instanceId) {
   const inventory = (character.inventory || [])
     .filter((entry) => entry.instanceId !== instanceId)
