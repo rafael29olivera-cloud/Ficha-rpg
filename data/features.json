@@ -2524,7 +2524,7 @@
       "classId": "artificer",
       "subclassId": "alchemist",
       "level": 3,
-      "description": "Cria elixires mágicos com efeitos variados.",
+      "description": "Você recebe proficiência com suprimentos de alquimista. Ao concluir um descanso longo, usando esses suprimentos, pode criar um Elixir Experimental em um frasco vazio. Role 1d6 para determinar o efeito ou escolha o efeito se gastar um espaço de magia; cada elixir dura até ser usado ou até o próximo descanso longo. Uma criatura bebe o elixir ou usa uma ação para administrá-lo a outra.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -2534,7 +2534,7 @@
       "classId": "artificer",
       "subclassId": "alchemist",
       "level": 5,
-      "description": "Aprimora dano e cura de certas magias usando ferramentas alquímicas.",
+      "description": "Quando conjura uma magia usando seus suprimentos de alquimista como foco, recebe bônus em uma rolagem de dano de ácido, fogo, necrótico ou veneno, ou em uma rolagem de cura. O bônus é igual ao seu modificador de Inteligência.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -2544,7 +2544,7 @@
       "classId": "artificer",
       "subclassId": "armorer",
       "level": 3,
-      "description": "Transforma uma armadura em equipamento mágico especializado.",
+      "description": "Você transforma uma armadura que esteja vestindo em Armadura Arcana. Ela funciona como foco para suas magias de Artífice, não exige Força mínima e não pode ser removida contra sua vontade. Escolha o modelo Guardião (ataques de trovão que marcam alvos e ajudam a proteger aliados) ou Infiltrador (ataques de relâmpago e mobilidade furtiva).",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -2564,7 +2564,7 @@
       "classId": "artificer",
       "subclassId": "artillerist",
       "level": 3,
-      "description": "Constrói um canhão mágico com diferentes modos de disparo.",
+      "description": "Usando ferramentas de entalhador ou ferreiro, cria um Canhão Místico de tamanho Pequeno ou Minúsculo em espaço desocupado. Escolha Flamífero (cone de fogo), Balista de Força (projétil que causa dano e empurra) ou Protetor (concede PV temporários). Pode comandá-lo com ação bônus; dura 1 hora, até ser destruído ou até criar outro.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -2584,7 +2584,7 @@
       "classId": "artificer",
       "subclassId": "battle-smith",
       "level": 3,
-      "description": "Luta com inteligência e constrói um companheiro mecânico.",
+      "description": "Você recebe proficiência com armas marciais. Quando ataca com arma mágica, pode usar Inteligência no lugar de Força ou Destreza. Constrói um Defensor de Aço que age no seu turno e pode atacar ou proteger aliados; você o comanda com ação bônus.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -2603,7 +2603,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 1,
-      "description": "Artífice: Bugiganga Mágica e Conjuração.",
+      "description": "Você lança magias de Artífice usando Inteligência e ferramentas ou um foco apropriado. Aprende truques e prepara uma quantidade de magias igual ao seu modificador de Inteligência + metade do seu nível de Artífice (mínimo 1). Pode conjurar como ritual uma magia da lista do Artífice que tenha a etiqueta Ritual e esteja preparada. Bugiganga Mágica: ao concluir um descanso longo, pode criar um pequeno objeto mágico não consumível com um efeito simples e limitado, conforme a característica.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -2612,7 +2612,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 2,
-      "description": "Artífice: Infundir Item.",
+      "description": "Aprende infusões mágicas e escolhe quatro receitas conhecidas. Ao concluir um descanso longo, pode tocar objetos não mágicos e aplicar infusões conhecidas. Cada infusão só pode estar ativa em um objeto por vez; um objeto não pode receber duas infusões. O limite de objetos infundidos simultaneamente é 2 nos níveis 2–5, 3 nos níveis 6–9, 4 nos níveis 10–13, 5 nos níveis 14–17 e 6 a partir do nível 18. Ao ganhar níveis de Artífice, aprende mais infusões e pode substituir uma receita conhecida. Se ultrapassar o limite, as infusões mais antigas deixam de funcionar.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -2621,7 +2621,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 3,
-      "description": "Artífice: Especialista Artífice e Ferramenta Certa para o Trabalho.",
+      "description": "Escolha uma Especialização de Artífice. Ela concede características adicionais nos níveis indicados. Ferramenta Certa para o Trabalho: ao concluir um descanso longo, pode criar um conjunto de ferramentas de artesão em espaço desocupado, desde que tenha ferramentas adequadas para isso; o conjunto desaparece quando esta característica é usada novamente.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -2648,7 +2648,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 6,
-      "description": "Seu bônus de proficiência é dobrado em qualquer teste de habilidade que use uma proficiência com ferramenta. Você também aprende duas infusões adicionais.",
+      "description": "Seu bônus de proficiência é dobrado em testes de habilidade que usem uma proficiência com ferramenta. Você também aprende duas infusões adicionais.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -2657,7 +2657,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 7,
-      "description": "Artífice: Clarão de Genialidade.",
+      "description": "Quando você ou outra criatura que possa ver a até 9 m faz um teste de habilidade ou teste de resistência, pode usar sua reação e gastar um uso para adicionar seu modificador de Inteligência ao resultado. Usos: modificador de Inteligência (mínimo 1), recuperados no descanso longo.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -2684,7 +2684,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 10,
-      "description": "Artífice: Adepto de Itens Mágicos.",
+      "description": "Você pode sintonizar até quatro itens mágicos ao mesmo tempo. Criar um item mágico comum ou incomum leva um quarto do tempo normal e custa metade do ouro habitual.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -3815,7 +3815,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 11,
-      "description": "Armazena uma magia de até 2º círculo em um objeto para usos posteriores.",
+      "description": "Ao concluir um descanso longo, escolha um objeto que possa segurar — como arma simples/marcial ou foco de conjuração — e armazene nele uma única magia de 1º ou 2º círculo da lista do Artífice que tenha tempo de conjuração de 1 ação. Não precisa manter a magia preparada, mas ela deve ser conhecida pela lista do Artífice. Uma criatura segurando o objeto pode usar uma ação para produzir o efeito da magia, usando seu modificador de Inteligência. O objeto concede usos iguais a 2 × seu modificador de Inteligência (mínimo 2), sem gastar espaços de magia. Cada uso gasta uma carga. Só existe uma magia armazenada por objeto; armazenar outra magia substitui a anterior. O efeito usa concentração normalmente, mantida por quem ativou a magia.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -3842,7 +3842,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 14,
-      "description": "Pode sintonizar até cinco itens mágicos e ignora vários requisitos de sintonização.",
+      "description": "Você pode sintonizar até cinco itens mágicos ao mesmo tempo. Ignora requisitos de classe, raça, nível e magia para sintonizar ou usar itens mágicos.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -3878,7 +3878,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 18,
-      "description": "Pode sintonizar até seis itens mágicos.",
+      "description": "Você pode sintonizar até seis itens mágicos ao mesmo tempo.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -3896,7 +3896,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 20,
-      "description": "Recebe bônus em testes de resistência por item sintonizado e pode encerrar uma sintonização para evitar cair a 0 PV.",
+      "description": "Recebe +1 em todos os testes de resistência para cada item mágico ao qual está sintonizado (até o limite permitido). Quando seria reduzido a 0 PV, pode usar sua reação para encerrar uma infusão em um objeto a até 1,5 m e ficar com 1 PV.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
