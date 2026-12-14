@@ -63,6 +63,41 @@ export function isWeaponProficient(classEntry, item) {
   );
 }
 
+export function buildWeaponAttackProfile(character, inventoryEntry, equipmentCatalog = [], classEntry = null, subclass = null) {
+  if (!character || !inventoryEntry) return null;
+  const item = itemForInventory(inventoryEntry, equipmentCatalog);
+  if (item?.category !== "weapon") return null;
+  const strength = Number(character.abilityScores?.strength ?? 10);
+  const dexterity = Number(character.abilityScores?.dexterity ?? 10);
+  const modifier = (score) => Math.floor((score - 10) / 2);
+  const properties = (item.properties || []).map((property) => normalize(property));
+  const finesse = properties.some((property) => property.includes("acuidade") || property.includes("finesse"));
+  const hexbladePactWeapon = subclass?.id === "hexblade" &&
+    Number(character.level || 1) >= 3 &&
+    inventoryEntry.pactWeapon === true &&
+    character.advancementChoices?.[3]?.featureChoices?.["warlock-pact-boon"] === "pact-of-blade";
+  const ability = hexbladePactWeapon
+    ? "charisma"
+    : item.attackType === "ranged"
+      ? "dexterity"
+      : finesse && modifier(dexterity) > modifier(strength)
+        ? "dexterity"
+        : "strength";
+  return {
+    name: item.name + (inventoryEntry.pactWeapon ? " · Arma do Pacto" : ""),
+    ability,
+    proficient: isWeaponProficient(classEntry, item),
+    damageFormula: (item.damage || "1") + " + MOD",
+    damageType: item.damageType || "contundente",
+    weaponInstanceId: inventoryEntry.instanceId,
+    pactWeapon: inventoryEntry.pactWeapon === true,
+    attackBonus: Number(item.attackBonus || item.magicAttackBonus || 0),
+    damageBonus: Number(item.damageBonus || item.magicDamageBonus || 0),
+    range: item.range || "",
+    weaponName: item.name
+  };
+}
+
 export function getPermittedArmor(classEntry, equipment = []) {
   return (equipment || []).filter((item) =>
     ["armor", "shield"].includes(item.category) && isArmorAllowedForClass(classEntry, item)
