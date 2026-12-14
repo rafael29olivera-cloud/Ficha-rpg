@@ -2091,4 +2091,6 @@ test("editor apresenta seleção de talentos com descrição, requisito e atribu
   assert.doesNotMatch(app, /Digite o nome do talento escolhido/);
   assert.match(app, /getFeatAutomaticBonus\("maxHpPerLevelBonus", level\)/);
   assert.match(app, /getFeatAutomaticBonus\("initiativeBonus"/);
+  assert.match(app, /const selectedFeats = Object.entries\(character\.advancementChoices/);
+  assert.match(app, /Talento · /);
 });
