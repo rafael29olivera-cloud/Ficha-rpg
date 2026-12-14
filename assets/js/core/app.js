@@ -397,6 +397,7 @@ export async function startApp() {
   let availableSpellsForCharacter = [];
   let spellCatalogForCharacter = [];
   let spellSelectionDraft = { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
+  let refreshWarlockInvocationOptions = () => {};
   let backgroundGoldBonus = 0;
   let activeGameTab = "home";
   let activeEditorStep = "identity";
@@ -1296,6 +1297,7 @@ export async function startApp() {
       const refreshAllInvocationOptions = () => {
         for (const refreshOptions of invocationOptionRefreshers) refreshOptions();
       };
+      refreshWarlockInvocationOptions = refreshAllInvocationOptions;
       for (const milestone of milestones) {
         const unlockedLevel = milestone.unlockedAtLevel;
         const card = document.createElement("article");
@@ -2613,6 +2615,8 @@ export async function startApp() {
       empty.textContent = "Não há magias disponíveis para a classe, subclasse e nível selecionados.";
       editorSpellSelectionList.append(empty);
     }
+    // Aprender/remover um truque ou magia também pode liberar invocações do Bruxo.
+    refreshWarlockInvocationOptions();
   }
 
   function renderClassProgression(preserveSelection = true) {
