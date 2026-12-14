@@ -1374,7 +1374,7 @@ export async function startApp() {
           select.addEventListener("change", () => {
             const picks = selects.map((value) => value.value).filter(Boolean);
             const unique = new Set(picks);
-            if (unique.size !== picks.length || selectedInOtherLevels.includes(select.value)) {
+            if (unique.size !== picks.length || getKnownWarlockInvocationIds(advancementChoices, unlockedLevel).includes(select.value)) {
               select.value = "";
               note.textContent = "Esta Invocação Mística já foi escolhida em outro nível ou espaço. Selecione outra.";
               refreshOptions();
