@@ -3971,7 +3971,7 @@ export async function startApp() {
     const improvedPact=Boolean(entry.pactWeapon && (character.invocationIds||[]).includes("warlock-invocation-improved-pact-weapon"));
     const itemAttackBonus=Number(item.attackBonus||0);
     const itemDamageBonus=Number(item.damageBonus||0);
-    const hasExistingMagicBonus=Boolean(item.magic)||itemAttackBonus>0||itemDamageBonus>0||infusionAttack>0||infusionDamage>0;
+    const hasExistingMagicBonus=itemAttackBonus>0||itemDamageBonus>0||infusionAttack>0||infusionDamage>0;
     const pactBonus=improvedPact&&!hasExistingMagicBonus?1:0;
     const damage=item.handedness==="versatile"&&handMode==="two"&&item.versatileDamage?item.versatileDamage:(item.damage||"1");
     const modifierFormula=damage+" + MOD";
@@ -4617,6 +4617,12 @@ export async function startApp() {
     container.append(title, tags);
     if (handling.textContent) container.append(handling);
     container.append(description);
+    if (item.priceNote) {
+      const priceNote = document.createElement("p");
+      priceNote.className = "field-hint";
+      priceNote.textContent = item.priceNote;
+      container.append(priceNote);
+    }
     if (status.applies && !status.allowed) {
       const warning = document.createElement("p");
       warning.className = "result-line error";
