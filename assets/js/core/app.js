@@ -4713,8 +4713,8 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     game.shopFamily.replaceChildren();
     const all = document.createElement("option");
     all.value = "all";
-    all.textContent = category === "weapon" ? "Todas as armas" :
-      category === "armor" ? "Todos os tipos de armadura" : "Todos os consumíveis";
+    all.textContent = familyCategory === "weapon" ? "Todas as armas" :
+      familyCategory === "armor" ? "Todos os tipos de armadura" : "Todos os consumíveis";
     game.shopFamily.append(all);
     for (const entry of options) {
       const option = document.createElement("option");
