@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { applyFeatureDetails } from "../assets/js/domain/feature-details.js";
+import { getSpellsForCharacter } from "../assets/js/domain/spells.js";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
 const normalize = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -90,4 +91,31 @@ test("a aplicação das explicações preserva identidade, ativação e caracter
   assert.equal(updated[0].name,"Infundir Item");
   assert.equal(updated[0].activationType,"active");
   assert.equal(updated[1].description,"texto original");
+});
+
+
+test("o filtro real do motor disponibiliza as 95 magias do Artífice e as 10 sempre preparadas de cada especialização", async () => {
+  const catalog = await readJson("../data/spells.json");
+  const classes = await readJson("../data/classes.json");
+  const subclasses = await readJson("../data/subclasses.json");
+  const artificer = classes.entries.find(entry => entry.id === "artificer");
+  const character = {
+    classId: "artificer",
+    level: 20,
+    abilityScores: { intelligence: 20 },
+    spellSlots: { max: artificer.spellcasting.slotsByCharacterLevel["20"], spent: {} }
+  };
+  const baseSpells = getSpellsForCharacter(catalog.entries, character);
+  assert.equal(baseSpells.length, 95);
+  assert.equal(baseSpells.filter(spell => spell.classes.includes("artificer")).length, 95);
+
+  for (const subclassId of ["alchemist","armorer","artillerist","battle-smith"]) {
+    const subclass = subclasses.entries.find(entry => entry.id === subclassId);
+    const available = getSpellsForCharacter(catalog.entries, { ...character, subclassId }, subclass);
+    const alwaysPrepared = subclass.alwaysPreparedSpells.flatMap(row => row.spellIds);
+    for (const spellId of alwaysPrepared) {
+      assert.ok(available.some(spell => spell.id === spellId), subclassId + " não disponibilizou " + spellId);
+    }
+    assert.equal(available.length, 105, subclassId + " deve mostrar 95 magias básicas e 10 sempre preparadas");
+  }
 });
