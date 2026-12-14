@@ -525,7 +525,8 @@
       "source": "D&D 5e 2014",
       "containerCapacityLb": 30,
       "containerCapacityCuFt": 1,
-      "volumeFt3": 1
+      "volumeFt3": 1,
+      "equipmentSlot": "back"
     },
     {
       "id": "bag-of-holding",
