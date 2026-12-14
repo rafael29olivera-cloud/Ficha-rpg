@@ -2096,3 +2096,24 @@ test("editor apresenta seleção de talentos com descrição, requisito e atribu
   assert.match(app, /const selectedFeats = Object.entries\(character\.advancementChoices/);
   assert.match(app, /Talento · /);
 });
+
+test("Artífice tem lista de magias própria e descrições operacionais das características", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8")).entries;
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8")).entries;
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries;
+  const rules = JSON.parse(await readFile(new URL("../data/spellcasting-rules.json", import.meta.url), "utf8")).rules;
+  const artificer = classes.find((entry) => entry.id === "artificer");
+  const artificerSpells = spells.filter((spell) => (spell.classes || []).includes("artificer"));
+  const rule = rules.find((entry) => entry.id === "artificer");
+  assert.equal(artificer.spellcasting.ability, "intelligence");
+  assert.equal(rule.mode, "prepared");
+  assert.ok(artificerSpells.length >= 80);
+  assert.ok(artificerSpells.some((spell) => spell.level === 0));
+  assert.ok(artificerSpells.some((spell) => spell.level === 5));
+  assert.match(features.find((entry) => entry.id === "artificer-level-2").description, /objeto não mágico/);
+  assert.match(features.find((entry) => entry.id === "artificer-level-11").description, /UMA magia/);
+  assert.match(features.find((entry) => entry.id === "artificer-level-11").description, /2 × seu modificador de Inteligência/);
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /Lista do Artífice/);
+  assert.match(app, /characterClass.id === "artificer" && eligibleSpells.length === 0/);
+});
