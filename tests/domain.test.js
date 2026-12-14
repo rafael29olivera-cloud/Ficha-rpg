@@ -941,17 +941,20 @@ test("proficiências de armas filtram escolhas de equipamento inicial", async ()
   assert.equal(isWeaponProficient(getClass("rogue"), getItem("hand-crossbow")), true);
 });
 
-test("criador separa pacote de classe, pacote de antecedente e modo de compra por ouro", async () => {
+test("edição de equipamentos usa a vitrine de compras e não concede pacotes automaticamente", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /id="class-starting-equipment-list"/);
-  assert.match(html, /value="standard"/);
-  assert.match(html, /value="gold"/);
-  assert.ok(app.includes("function syncClassStartingEquipmentDraft()"));
-  assert.ok(app.includes("function syncBackgroundEquipmentDraft()"));
-  assert.ok(app.includes("classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections))"));
-  assert.ok(app.includes("classEquipmentGenerated: equipmentStartMode.value === \"standard\""));
-  assert.ok(app.includes("mustCompleteClassEquipment"));
+  const editorPanel = html.slice(html.indexOf('data-editor-step-panel="equipment"'), html.indexOf('data-editor-step-panel="review"'));
+  assert.match(editorPanel, /id="equipment-shop-categories"/);
+  assert.match(editorPanel, /id="character-starting-gold"/);
+  assert.match(editorPanel, /value="gold" selected/);
+  assert.doesNotMatch(editorPanel, /value="standard"/);
+  assert.match(app, /const inventory = \[\.\.\.equipmentDraft\]/);
+  assert.match(app, /function purchaseEditorShopItem/);
+  assert.match(app, /function syncClassStartingEquipmentDraft\(\) \{\s*\/\/ O fluxo de aquisição agora é exclusivamente a vitrine de compras do editor/);
+  assert.match(app, /function syncBackgroundEquipmentDraft\(\) \{\s*\/\/ Equipamento de antecedente também é adquirido pela vitrine/);
+  assert.match(app, /backgroundEquipmentGenerated: false/);
+  assert.match(app, /classEquipmentGenerated: false/);
 });
 
 test("pacotes iniciais por classe incluem opções e itens válidos para todas as classes", async () => {
@@ -1002,16 +1005,15 @@ test("proficiências de armas filtram escolhas do equipamento inicial", async ()
   assert.equal(isWeaponProficient(warDomainProfile, getItem("warhammer")), true);
 });
 
-test("criador separa pacote de classe, pacote de antecedente e modo de compra com ouro", async () => {
+test("edição preserva o inventário existente e mantém apenas o modo de compra por PO", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /id="class-starting-equipment-list"/);
-  assert.match(html, /value="standard"/);
-  assert.match(html, /value="gold"/);
-  assert.ok(app.includes("function syncClassStartingEquipmentDraft()"));
-  assert.ok(app.includes("function syncBackgroundEquipmentDraft()"));
-  assert.ok(app.includes("classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections))"));
-  assert.ok(app.includes("mustCompleteClassEquipment"));
+  assert.match(html, /id="equipment-start-mode"/);
+  assert.match(html, /value="gold" selected/);
+  assert.doesNotMatch(html, /value="standard"/);
+  assert.match(app, /equipmentStartMode\.value = "gold"/);
+  assert.match(app, /const inventory = \[\.\.\.equipmentDraft\]/);
+  assert.match(app, /equipmentDraft = JSON\.parse\(JSON\.stringify\(character\.inventory \|\| \[\]\)\)/);
 });
 
 test("características de nível alto não usam descrições genéricas sem efeito", async () => {
