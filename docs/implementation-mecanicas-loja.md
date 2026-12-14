@@ -48,3 +48,12 @@ Esta branch contém alterações isoladas de compra, carteira e catálogo de mon
 A interface do mercado foi reorganizada para funcionar como uma vitrine fixa, sem recolher as categorias dentro de “Mercado e compras”. A carteira aparece primeiro, com um único campo para o Mestre adicionar PO ao saldo existente (operação cumulativa, sem sobrescrever moedas já acumuladas). Logo abaixo, as categorias permanecem visíveis em cartões com emoji e contagem de itens.
 
 Ao tocar em uma categoria, a lista daquela seção mostra diretamente os produtos e preços. Armas corpo a corpo e à distância têm cartões próprios. Os itens que o personagem pode usar são ordenados primeiro; os detalhes mostram proficiência/restrições. Busca e filtros avançados permanecem disponíveis sem ocupar a tela principal. Quantidade, cotação personalizada e botão de compra ficam abaixo da lista, mantendo a validação transacional existente.
+
+
+## Compra e ajustes no modo de edição
+
+A vitrine de equipamentos fica na etapa **Equipamento** do editor. O Mestre define o saldo/orçamento em PO nessa etapa; as compras adicionam itens ao rascunho do inventário, descontam o saldo e registram transações no mesmo rascunho. Inventário, carteira e histórico só são persistidos juntos quando a ficha é salva. No modo de jogo, a carteira e o histórico ficam apenas para consulta.
+
+## Invocações Místicas do Bruxo
+
+A seleção apresenta opções com efeitos e requisitos. Invocações cujos pré-requisitos ainda não foram cumpridos continuam visíveis como bloqueadas e explicam o requisito pendente (nível, magia conhecida ou Dádiva do Pacto). Opções já selecionadas em outro marco de nível são excluídas das escolhas futuras. Transações de compras e escolhas anteriores são mantidas ao reabrir fichas existentes.
