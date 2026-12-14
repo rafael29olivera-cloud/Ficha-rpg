@@ -2,8 +2,9 @@
   "schemaVersion": 3,
   "catalog": "Magias D&D 5e 2014 — 319 entradas SRD 5.1 + Sentido Bestial (PHB 2014)",
   "ruleset": "D&D 5e 2014",
-  "total": 320,
+  "total": 350,
   "classes": [
+    "artificer",
     "bard",
     "cleric",
     "druid",
@@ -135,7 +136,8 @@
       "school": "Conjuração",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -202,7 +204,8 @@
       "school": "Abjuração",
       "classes": [
         "cleric",
-        "paladin"
+        "paladin",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -260,7 +263,8 @@
       "school": "Abjuração",
       "classes": [
         "ranger",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -310,7 +314,8 @@
       "school": "Transmutação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -540,7 +545,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -729,7 +735,8 @@
       "school": "Adivinhação",
       "classes": [
         "cleric",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -824,7 +831,8 @@
       "level": 2,
       "school": "Abjuração",
       "classes": [
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -1655,7 +1663,8 @@
       "school": "Transmutação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -1698,7 +1707,8 @@
       "school": "Ilusão",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -3259,7 +3269,8 @@
       "school": "Evocação",
       "classes": [
         "cleric",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -3464,7 +3475,8 @@
       "classes": [
         "cleric",
         "druid",
-        "paladin"
+        "paladin",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -3598,7 +3610,8 @@
       "school": "Ilusão",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 minuto",
@@ -3646,7 +3659,8 @@
         "cleric",
         "druid",
         "paladin",
-        "ranger"
+        "ranger",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -3706,7 +3720,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -3810,7 +3825,8 @@
         "druid",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -4115,7 +4131,8 @@
         "paladin",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -4341,7 +4358,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -4499,7 +4517,8 @@
         "paladin",
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -5056,7 +5075,8 @@
         "bard",
         "cleric",
         "druid",
-        "sorcerer"
+        "sorcerer",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5105,7 +5125,8 @@
       "school": "Transmutação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5292,7 +5313,8 @@
       "classes": [
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5387,7 +5409,8 @@
       "level": 4,
       "school": "Transmutação",
       "classes": [
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "10 minutos",
@@ -5427,7 +5450,8 @@
       "level": 1,
       "school": "Evocação",
       "classes": [
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5536,7 +5560,8 @@
       "school": "Necromancia",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5650,7 +5675,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -5993,7 +6019,8 @@
       "school": "Evocação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -6596,7 +6623,8 @@
       "classes": [
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -6837,7 +6865,8 @@
         "bard",
         "cleric",
         "druid",
-        "ranger"
+        "ranger",
+        "artificer"
       ],
       "subclasses": [
         "land",
@@ -6945,7 +6974,8 @@
       "classes": [
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -7270,7 +7300,8 @@
       "classes": [
         "bard",
         "cleric",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -7355,7 +7386,8 @@
       "level": 1,
       "school": "Conjuração",
       "classes": [
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -7452,7 +7484,8 @@
       "classes": [
         "bard",
         "cleric",
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -7599,7 +7632,8 @@
       "school": "Adivinhação",
       "classes": [
         "cleric",
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -7929,7 +7963,8 @@
       "school": "Transmutação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -8088,7 +8123,8 @@
       "school": "Transmutação",
       "classes": [
         "bard",
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -8718,7 +8754,8 @@
       "school": "Adivinhação",
       "classes": [
         "bard",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -9124,7 +9161,8 @@
         "bard",
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -9221,7 +9259,8 @@
         "druid",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -9354,7 +9393,8 @@
         "cleric",
         "druid",
         "paladin",
-        "ranger"
+        "ranger",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -9399,7 +9439,8 @@
       "school": "Transmutação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -9450,7 +9491,8 @@
         "bard",
         "cleric",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -9728,7 +9770,8 @@
         "bard",
         "druid",
         "ranger",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -9818,7 +9861,8 @@
         "bard",
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -10028,7 +10072,8 @@
       "school": "Ilusão",
       "classes": [
         "bard",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -10076,7 +10121,8 @@
       "school": "Transmutação",
       "classes": [
         "paladin",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -10516,7 +10562,8 @@
         "bard",
         "druid",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -10561,7 +10608,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -11543,7 +11591,8 @@
         "sorcerer",
         "warlock",
         "wizard",
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -11798,7 +11847,8 @@
         "bard",
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12151,7 +12201,8 @@
         "druid",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -12254,7 +12305,8 @@
         "cleric",
         "druid",
         "paladin",
-        "ranger"
+        "ranger",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12298,7 +12350,8 @@
       "classes": [
         "cleric",
         "druid",
-        "paladin"
+        "paladin",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12438,7 +12491,8 @@
       "school": "Evocação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12687,7 +12741,8 @@
       "school": "Abjuração",
       "classes": [
         "cleric",
-        "druid"
+        "druid",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12829,7 +12884,8 @@
       "school": "Conjuração",
       "classes": [
         "cleric",
-        "paladin"
+        "paladin",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -12873,7 +12929,8 @@
       "level": 2,
       "school": "Transmutação",
       "classes": [
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -12982,7 +13039,8 @@
       "level": 1,
       "school": "Abjuração",
       "classes": [
-        "cleric"
+        "cleric",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -13183,7 +13241,8 @@
       "classes": [
         "bard",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -13618,7 +13677,8 @@
       "school": "Evocação",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore"
@@ -14008,7 +14068,8 @@
       "level": 0,
       "school": "Necromancia",
       "classes": [
-        "cleric"
+        "cleric",
+        "artificer"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -14192,7 +14253,8 @@
       "classes": [
         "sorcerer",
         "warlock",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -14474,7 +14536,8 @@
       "classes": [
         "cleric",
         "druid",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "land"
@@ -14520,7 +14583,8 @@
         "druid",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "land"
@@ -15959,7 +16023,8 @@
       "classes": [
         "druid",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "land"
@@ -16126,7 +16191,8 @@
         "druid",
         "ranger",
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -16177,7 +16243,8 @@
         "cleric",
         "druid",
         "ranger",
-        "sorcerer"
+        "sorcerer",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -16226,7 +16293,8 @@
       "school": "Conjuração",
       "classes": [
         "sorcerer",
-        "wizard"
+        "wizard",
+        "artificer"
       ],
       "subclasses": [
         "lore",
@@ -16823,6 +16891,1006 @@
       "sourceReference": "Mordenkainen's Tome of Foes",
       "durationType": "fixed",
       "concentrationDuration": "Até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "create-bonfire",
+      "name": "Criar Fogueira",
+      "englishName": "Create Bonfire",
+      "localized": true,
+      "level": 0,
+      "school": "Conjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "frostbite",
+      "name": "Mordida de Frio",
+      "englishName": "Frostbite",
+      "localized": true,
+      "level": 0,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "magic-stone",
+      "name": "Pedra Mágica",
+      "englishName": "Magic Stone",
+      "localized": true,
+      "level": 0,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "thorn-whip",
+      "name": "Chicote de Espinhos",
+      "englishName": "Thorn Whip",
+      "localized": true,
+      "level": 0,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "thunderclap",
+      "name": "Estrondo",
+      "englishName": "Thunderclap",
+      "localized": true,
+      "level": 0,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "absorb-elements",
+      "name": "Absorver Elementos",
+      "englishName": "Absorb Elements",
+      "localized": true,
+      "level": 1,
+      "school": "Abjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "catapult",
+      "name": "Catapulta",
+      "englishName": "Catapult",
+      "localized": true,
+      "level": 1,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "snare",
+      "name": "Armadilha",
+      "englishName": "Snare",
+      "localized": true,
+      "level": 1,
+      "school": "Abjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "tashas-caustic-brew",
+      "name": "Infusão Cáustica de Tasha",
+      "englishName": "Tasha's Caustic Brew",
+      "localized": true,
+      "level": 1,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "pyrotechnics",
+      "name": "Pirotecnia",
+      "englishName": "Pyrotechnics",
+      "localized": true,
+      "level": 2,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "skywrite",
+      "name": "Escrita Celeste",
+      "englishName": "Skywrite",
+      "localized": true,
+      "level": 2,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "catnap",
+      "name": "Cochilo",
+      "englishName": "Catnap",
+      "localized": true,
+      "level": 3,
+      "school": "Encantamento",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "elemental-weapon",
+      "name": "Arma Elemental",
+      "englishName": "Elemental Weapon",
+      "localized": true,
+      "level": 3,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "flame-arrows",
+      "name": "Flechas Flamejantes",
+      "englishName": "Flame Arrows",
+      "localized": true,
+      "level": 3,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "intellect-fortress",
+      "name": "Fortaleza Intelectual",
+      "englishName": "Intellect Fortress",
+      "localized": true,
+      "level": 3,
+      "school": "Abjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "tiny-servant",
+      "name": "Servo Minúsculo",
+      "englishName": "Tiny Servant",
+      "localized": true,
+      "level": 3,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "elemental-bane",
+      "name": "Maldição Elemental",
+      "englishName": "Elemental Bane",
+      "localized": true,
+      "level": 4,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "leomunds-secret-chest",
+      "name": "Baú Secreto de Leomund",
+      "englishName": "Leomund's Secret Chest",
+      "localized": true,
+      "level": 4,
+      "school": "Conjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "mordenkainens-faithful-hound",
+      "name": "Cão Fiel de Mordenkainen",
+      "englishName": "Mordenkainen's Faithful Hound",
+      "localized": true,
+      "level": 4,
+      "school": "Conjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "mordenkainens-private-sanctum",
+      "name": "Santuário Particular de Mordenkainen",
+      "englishName": "Mordenkainen's Private Sanctum",
+      "localized": true,
+      "level": 4,
+      "school": "Abjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "otilukes-resilient-sphere",
+      "name": "Esfera Resiliente de Otiluke",
+      "englishName": "Otiluke's Resilient Sphere",
+      "localized": true,
+      "level": 4,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "summon-construct",
+      "name": "Invocar Constructo",
+      "englishName": "Summon Construct",
+      "localized": true,
+      "level": 4,
+      "school": "Conjuração",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "bigbys-hand",
+      "name": "Mão de Bigby",
+      "englishName": "Bigby's Hand",
+      "localized": true,
+      "level": 5,
+      "school": "Evocação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "skill-empowerment",
+      "name": "Potencializar Perícia",
+      "englishName": "Skill Empowerment",
+      "localized": true,
+      "level": 5,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "transmute-rock",
+      "name": "Transmutar Rocha",
+      "englishName": "Transmute Rock",
+      "localized": true,
+      "level": 5,
+      "school": "Transmutação",
+      "classes": [
+        "artificer"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Consulte a descrição da magia",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Consulte a descrição da magia",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Magia da lista do Artífice. Consulte a descrição completa na referência da campanha; esta ficha apresenta um resumo curto.",
+      "source": "Player's Handbook / Tasha's Cauldron of Everything",
+      "sourceReference": "Artificer Spell List (2014 rules)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
       "ritualCastingTime": null,
       "ritualConsumesSlot": null,
       "ritualAccessClasses": [],
