@@ -333,7 +333,8 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
     spellAttackBonus: Number(item.spellAttackBonus || 0),
     spellSaveDcBonus: Number(item.spellSaveDcBonus || 0),
     requiresClassIds: [...(item.requiresClassIds || [])],
-    attunementRestriction: item.attunementRestriction || ""
+    attunementRestriction: item.attunementRestriction || "",
+    spellLevel: Number.isFinite(item.spellLevel) ? item.spellLevel : null
   });
   if (containerId) {
     let parentId = containerId;
