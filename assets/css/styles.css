@@ -1497,3 +1497,78 @@ input::placeholder { color: #9aa6ad; }
   .game-shop-results { grid-template-columns:1fr; }
   .game-shop-category-button { grid-template-columns:30px minmax(0,1fr); min-height:58px; }
 }
+
+
+/* Loja de equipamento no editor da ficha */
+.editor-wallet-card {
+  display:grid;
+  gap:10px;
+  margin:12px 0;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface,#fff);
+}
+.editor-wallet-card .field { margin:0; }
+.editor-shop-store { display:grid; gap:14px; }
+.editor-shop-filter-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:10px;
+}
+.editor-shop-filter-row > .field { margin:0; }
+.editor-shop-filters { min-width:145px; margin:0; }
+.editor-shop-filters .editor-disclosure-content {
+  display:grid;
+  gap:9px;
+  padding-top:10px;
+}
+.editor-shop-filters .field,
+.editor-shop-filters .equipment-usable-filter { margin:0; }
+.equipment-shop-item-card {
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr);
+  align-items:start;
+  gap:5px 8px;
+  min-width:0;
+  padding:11px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface,#fff);
+}
+.equipment-shop-item-card.is-selected {
+  border-color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+.equipment-shop-item-card > strong,
+.equipment-shop-item-card > small,
+.equipment-shop-item-card > button { grid-column:2; }
+.equipment-shop-item-emoji {
+  grid-row:1 / span 4;
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  background:rgba(100,130,145,.1);
+  font-size:1.15rem;
+}
+.equipment-shop-item-price { font-size:.78rem; font-weight:800; }
+.equipment-shop-item-meta { color:var(--muted); font-size:.68rem; line-height:1.4; }
+.equipment-shop-item-card > button { width:max-content; max-width:100%; margin-top:4px; }
+.editor-shop-buy-row {
+  grid-template-columns:90px minmax(0,1fr) minmax(0,1fr) auto;
+}
+.editor-shop-buy-row .field { margin:0; }
+@media(max-width:760px) {
+  .editor-shop-filter-row { grid-template-columns:1fr; }
+  .editor-shop-filters { min-width:0; }
+  .editor-shop-buy-row { grid-template-columns:1fr 1fr; }
+  .editor-shop-buy-row > .button { grid-column:1/-1; width:100%; }
+}
+@media(max-width:520px) {
+  .equipment-shop-item-card { grid-template-columns:26px minmax(0,1fr); }
+  .equipment-shop-item-emoji { width:26px; height:26px; }
+  .editor-shop-buy-row { grid-template-columns:1fr; }
+}
