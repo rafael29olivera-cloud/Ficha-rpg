@@ -260,11 +260,9 @@ export async function startApp() {
     shopPriceOverride: document.querySelector("#game-shop-price-override"),
     shopBuy: document.querySelector("#game-shop-buy"),
     shopSummary: document.querySelector("#game-shop-summary"),
-    goldReward: document.querySelector("#game-gold-reward"),
     goldBalanceInput: document.querySelector("#game-gold-balance-input"),
     goldBalanceSet: document.querySelector("#game-gold-balance-set"),
     shopHistory: document.querySelector("#game-shop-history"),
-    goldAdd: document.querySelector("#game-gold-add"),
     saleRate: document.querySelector("#game-sale-rate"),
     shopResult: document.querySelector("#game-shop-result")
   };
@@ -1325,7 +1323,12 @@ export async function startApp() {
                 subclassIds,
                 knownInvocationIds: known
               }))
-              .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+              .sort((a, b) => {
+         const aStatus = getEquipmentProficiencyStatus(a, equipmentClass);
+         const bStatus = getEquipmentProficiencyStatus(b, equipmentClass);
+         const rank = (status) => !status.applies ? 1 : status.allowed ? 0 : 2;
+         return rank(aStatus) - rank(bStatus) || a.name.localeCompare(b.name, "pt-BR");
+       });
             select.replaceChildren();
             const placeholder = document.createElement("option");
             placeholder.value = "";
@@ -4628,25 +4631,35 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
   }
 
   const GAME_SHOP_CATEGORIES = [
-    { id:"all", emoji:"🛍️", label:"Tudo" },
     { id:"armor", emoji:"🦺", label:"Armaduras" },
     { id:"shield", emoji:"🛡️", label:"Escudos" },
-    { id:"weapon", emoji:"⚔️", label:"Armas" },
-    { id:"consumable", emoji:"🧪", label:"Poções" },
-    { id:"ammunition", emoji:"🏹", label:"Munição" },
-    { id:"pack", emoji:"🎒", label:"Mochilas" },
-    { id:"container", emoji:"👜", label:"Bolsas" },
-    { id:"adventuring", emoji:"🧭", label:"Aventura" },
-    { id:"tool", emoji:"🧰", label:"Ferramentas" },
-    { id:"instrument", emoji:"🎵", label:"Instrumentos" },
-    { id:"gaming", emoji:"🎲", label:"Jogos" },
-    { id:"clothing", emoji:"🧥", label:"Roupas" },
-    { id:"magic-item", emoji:"✨", label:"Itens mágicos" },
+    { id:"melee-weapon", emoji:"⚔️", label:"Armas corpo a corpo" },
+    { id:"ranged-weapon", emoji:"🏹", label:"Armas à distância" },
+    { id:"ammunition", emoji:"🎯", label:"Munições" },
+    { id:"adventuring", emoji:"🧭", label:"Equipamentos de aventura" },
+    { id:"tool", emoji:"🧰", label:"Kits e ferramentas" },
+    { id:"pack", emoji:"🎒", label:"Mochilas e pacotes" },
+    { id:"consumable", emoji:"🧪", label:"Poções e consumíveis" },
+    { id:"magic-item", emoji:"✨", label:"Anéis, mantos e itens mágicos" },
     { id:"mount", emoji:"🐎", label:"Montarias" },
-    { id:"vehicle", emoji:"🛞", label:"Veículos" }
+    { id:"vehicle", emoji:"🛞", label:"Veículos" },
+    { id:"container", emoji:"👜", label:"Bolsas e recipientes" },
+    { id:"clothing", emoji:"🧥", label:"Roupas" },
+    { id:"instrument", emoji:"🎵", label:"Instrumentos musicais" },
+    { id:"gaming", emoji:"🎲", label:"Jogos e passatempos" }
   ];
 
-  const GAME_SHOP_FAMILIES = {
+  function isShopItemInCategory(item, categoryId) {
+    if (categoryId === "melee-weapon") return item.category === "weapon" && item.attackType === "melee";
+    if (categoryId === "ranged-weapon") return item.category === "weapon" && item.attackType === "ranged";
+    return item.category === categoryId;
+  }
+
+  function getShopCategoryItems(categoryId) {
+    return catalogs.equipment.filter((item) => isShopItemInCategory(item, categoryId));
+  }
+
+  const GAME_SHOP_FAMILIES = {  const GAME_SHOP_FAMILIES = {
     weapon: [
       {id:"sword",label:"Espadas e lâminas",emoji:"⚔️"},{id:"bow",label:"Arcos e fundas",emoji:"🏹"},
       {id:"crossbow",label:"Bestas",emoji:"🎯"},{id:"axe",label:"Machados",emoji:"🪓"},
@@ -4666,12 +4679,10 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
   };
 
   function renderGameShopCategoryButtons() {
-    const current = game.shopCategory.value || "all";
+    const current = game.shopCategory.value || "armor";
     game.shopCategories.replaceChildren();
     for (const category of GAME_SHOP_CATEGORIES) {
-      const count = category.id === "all" ? catalogs.equipment.length :
-        catalogs.equipment.filter((item) => item.category === category.id).length;
-      if (!count && category.id !== "all") continue;
+      const count = getShopCategoryItems(category.id).length;
       const button = document.createElement("button");
       button.type = "button";
       button.className = "game-shop-category-button" + (category.id === current ? " is-active" : "");
@@ -4682,11 +4693,13 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       const label = document.createElement("strong");
       label.textContent = category.label;
       const number = document.createElement("small");
-      number.textContent = String(count);
+      number.textContent = count + (count === 1 ? " item" : " itens");
       button.append(emoji,label,number);
       button.addEventListener("click",() => {
         game.shopCategory.value = category.id;
         game.shopFamily.value = "all";
+        game.shopRarity.value = "all";
+        game.shopSearch.value = "";
         renderGameShopPicker(findCharacter(selectedCharacterId));
       });
       game.shopCategories.append(button);
@@ -4694,7 +4707,8 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
   }
 
   function renderGameShopFamilyOptions(category) {
-    const options = GAME_SHOP_FAMILIES[category] || [];
+    const familyCategory = category === "melee-weapon" || category === "ranged-weapon" ? "weapon" : category;
+    const options = GAME_SHOP_FAMILIES[familyCategory] || [];
     const previous = game.shopFamily.value || "all";
     game.shopFamily.replaceChildren();
     const all = document.createElement("option");
@@ -4751,7 +4765,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
 
   function renderGameShopPicker(character) {
     const search = game.shopSearch.value.trim().toLocaleLowerCase("pt-BR");
-    const category = game.shopCategory.value;
+    const category = game.shopCategory.value || "armor";
     const rarity = game.shopRarity.value;
     renderGameShopCategoryButtons();
     renderGameShopFamilyOptions(category);
@@ -4764,9 +4778,9 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       .filter((item) => {
         const status = getEquipmentProficiencyStatus(item, equipmentClass);
         return (!search || item.name.toLocaleLowerCase("pt-BR").includes(search)) &&
-          (category === "all" || item.category === category) &&
+          isShopItemInCategory(item, category) &&
           (rarity === "all" || item.rarity === rarity) &&
-          (family === "all" || (category === "weapon" && item.weaponFamily === family) ||
+          (family === "all" || ((category === "melee-weapon" || category === "ranged-weapon") && item.weaponFamily === family) ||
             (category === "armor" && item.armorCategory === family) ||
             (category === "consumable" && (item.consumableType || item.consumableEffect || "other") === family)) &&
           (!game.shopUsableOnly.checked || !status.applies || status.allowed);
@@ -4837,7 +4851,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     const equipmentClass = getEquipmentClassProfile(getSelectedCharacterClass(character), getSelectedCharacterSubclass(character));
     renderEquipmentItemPreview(game.shopItemPreview, item, equipmentClass);
     if (!item) {
-      game.shopSummary.textContent = "Escolha uma categoria ou busque um item; depois selecione-o para consultar preço e total.";
+      game.shopSummary.textContent = "Toque em um item para consultar os detalhes, escolher a quantidade e comprar.";
       return;
     }
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999 || !Number.isFinite(price) || price <= 0) {
@@ -4892,46 +4906,37 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     }
   }
 
-  function addEarnedGold() {
-    const character = findCharacter(selectedCharacterId);
-    const amount = Number(game.goldReward.value);
-    if (!character || !Number.isFinite(amount) || amount <= 0 || amount > 999999) {
-      game.shopResult.textContent = "Informe uma quantidade positiva e válida de PO recebidos.";
-      game.shopResult.className = "result-line error";
-      return;
-    }
-    const currency = { ...(character.currency || {}) };
-    const balance = Number(currency.gp ?? character.gold ?? 0);
-    currency.gp = Math.round((balance + amount) * 100) / 100;
-    if (persistCharacter({ ...character, currency, gold: currency.gp })) {
-      game.shopResult.textContent = "Recebidos " + formatGold(amount) + ". Novo saldo: " + formatGold(currency.gp) + ".";
-      game.shopResult.className = "result-line";
-      game.goldReward.value = "";
-    }
-  }
-
   function setGameGoldBalance() {
     const character = findCharacter(selectedCharacterId);
-    const amount = Number(game.goldBalanceInput.value);
-    if (!character || game.goldBalanceInput.value.trim() === "" || !Number.isFinite(amount) || amount < 0) {
-      game.shopResult.textContent = "Informe um saldo de PO válido para o personagem.";
+    const rawAmount = game.goldBalanceInput.value.trim();
+    const amount = Number(rawAmount);
+    const currentBalance = Number(character?.currency?.gp ?? character?.gold ?? 0);
+    if (!character || rawAmount === "" || !Number.isFinite(amount) || amount <= 0 ||
+        amount > 99999999 || currentBalance + amount > 99999999) {
+      game.shopResult.textContent = "Informe uma quantidade positiva e válida de PO para adicionar à carteira.";
       game.shopResult.className = "result-line error";
       return;
     }
-    if (!window.confirm("O saldo atual será substituído por " + formatGold(amount) + ". Registrar este ajuste do Mestre?")) return;
+    const newBalance = Math.round((currentBalance + amount) * 100) / 100;
+    if (!window.confirm("Adicionar " + formatGold(amount) + " à carteira? O saldo passará de " +
+        formatGold(currentBalance) + " para " + formatGold(newBalance) + ".")) return;
     try {
-      const updated = setShopGoldBalance(character, amount, {
-        transactionId: "adjustment-" + Date.now(),
+      const updated = setShopGoldBalance(character, newBalance, {
+        transactionId: "addition-" + Date.now(),
         now: new Date().toISOString(),
-        note: "Saldo definido pelo Mestre"
+        note: "PO adicionados pelo Mestre"
       });
       if (persistCharacter(updated)) {
-        game.shopResult.textContent = "Saldo ajustado para " + formatGold(updated.currency.gp) + ". O ajuste foi registrado no histórico.";
+        game.shopResult.textContent = formatGold(amount) + " adicionados à carteira. Saldo atual: " +
+          formatGold(updated.currency.gp) + ".";
         game.shopResult.className = "result-line";
         game.goldBalanceInput.value = "";
+        game.goldBalance.textContent = formatGold(updated.currency.gp);
+        updateGameShopSummary(updated);
+        renderGameShopHistory(updated);
       }
     } catch (error) {
-      game.shopResult.textContent = error.message || "Não foi possível ajustar o saldo.";
+      game.shopResult.textContent = error.message || "Não foi possível adicionar PO à carteira.";
       game.shopResult.className = "result-line error";
     }
   }
@@ -4972,7 +4977,8 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
           (transaction.priceSource === "custom-dm" ? " · preço personalizado do Mestre" : " · preço do catálogo") +
           " · " + new Date(transaction.createdAt).toLocaleString("pt-BR");
       } else {
-        row.textContent = "Ajuste do Mestre · " + formatGold(transaction.previousBalance) +
+        const changeLabel = transaction.delta > 0 ? "PO adicionados pelo Mestre" : "Ajuste do Mestre";
+        row.textContent = changeLabel + " · " + formatGold(transaction.previousBalance) +
           " → " + formatGold(transaction.newBalance) + " · " +
           new Date(transaction.createdAt).toLocaleString("pt-BR");
       }
@@ -5336,7 +5342,6 @@ updateActiveCharacter((active) => ({
     control.addEventListener(control === game.shopItemSelect ? "change" : "input", () => updateGameShopSummary());
   }
   game.shopBuy.addEventListener("click", buyGameItem);
-  game.goldAdd.addEventListener("click", addEarnedGold);
   game.goldBalanceSet.addEventListener("click", setGameGoldBalance);
   game.saleRate.addEventListener("change", () => {
     const character = findCharacter(selectedCharacterId);
