@@ -4265,7 +4265,7 @@ export async function startApp() {
   function getEquipmentEmoji(item) {
     if (item?.emoji) return item.emoji;
     if (item?.category === "weapon") return ({sword:"⚔️",bow:"🏹",crossbow:"🎯",axe:"🪓",bludgeon:"🔨",polearm:"🗡️",spear:"🔱",dagger:"🗡️",staff:"🪄",thrown:"🎯",other:"⚔️"})[item.weaponFamily] || "⚔️";
-    return ({armor:"🦺",shield:"🛡️",consumable:"🧪",ammunition:"🏹",pack:"🎒",container:"👜",adventuring:"🧭",tool:"🧰",instrument:"🎵",gaming:"🎲",clothing:"🧥","magic-item":"✨"})[item?.category] || "📦";
+    return ({armor:"🦺",shield:"🛡️",consumable:"🧪",ammunition:"🏹",pack:"🎒",container:"👜",adventuring:"🧭",tool:"🧰",instrument:"🎵",gaming:"🎲",clothing:"🧥","magic-item":"✨",mount:"🐎",vehicle:"🛞"})[item?.category] || "📦";
   }
 
   function getWeaponHandling(item) {
@@ -4640,7 +4640,9 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     { id:"instrument", emoji:"🎵", label:"Instrumentos" },
     { id:"gaming", emoji:"🎲", label:"Jogos" },
     { id:"clothing", emoji:"🧥", label:"Roupas" },
-    { id:"magic-item", emoji:"✨", label:"Itens mágicos" }
+    { id:"magic-item", emoji:"✨", label:"Itens mágicos" },
+    { id:"mount", emoji:"🐎", label:"Montarias" },
+    { id:"vehicle", emoji:"🛞", label:"Veículos" }
   ];
 
   const GAME_SHOP_FAMILIES = {
