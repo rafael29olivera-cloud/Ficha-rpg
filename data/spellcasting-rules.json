@@ -344,7 +344,7 @@
         "minimum": 1
       },
       "changeTiming": "Ao concluir um descanso longo",
-      "note": "Regra do Artífice de Eberron/Tasha."
+      "note": "O Artífice prepara magias: limite igual ao modificador de Inteligência + metade do nível de Artífice, arredondado para baixo (mínimo 1). Pode conjurar como ritual uma magia de Artífice com a etiqueta Ritual somente se ela estiver preparada. Ao concluir descanso longo, pode alterar a lista preparada."
     },
     {
       "id": "eldritch-knight",
