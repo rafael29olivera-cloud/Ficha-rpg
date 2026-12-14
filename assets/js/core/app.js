@@ -5249,14 +5249,17 @@ export async function startApp() {
     const equipmentClass = getEquipmentClassProfile(getCurrentEditorClass() || getSelectedCharacterClass(character), getSelectedSubclass() || getSelectedCharacterSubclass(character));
     renderEquipmentItemPreview(game.shopItemPreview, item, equipmentClass);
     if (!item) {
+      game.shopBuy.disabled = true;
       game.shopSummary.textContent = "Escolha uma categoria ou busque um item; depois selecione-o para consultar preço e total.";
       return;
     }
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999 || !Number.isFinite(price) || price <= 0) {
+      game.shopBuy.disabled = true;
       game.shopSummary.textContent = "Informe quantidade positiva e preço por unidade em PO. Itens sem cotação precisam de valor definido pelo Mestre.";
       return;
     }
     const total = Math.round(price * quantity * 100) / 100;
+    game.shopBuy.disabled = total > balance;
     const remaining = Math.round((balance - total) * 100) / 100;
     game.shopSummary.textContent = "Preço unitário: " + formatGold(price) + " · Quantidade: " + quantity +
       " · Total: " + formatGold(total) + " · Saldo: " + formatGold(balance) +
