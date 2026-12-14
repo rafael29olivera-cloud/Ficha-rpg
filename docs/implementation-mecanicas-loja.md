@@ -41,3 +41,10 @@ Esta branch contém alterações isoladas de compra, carteira e catálogo de mon
 - Foram adicionados testes unitários direcionados em `tests/domain.test.js`.
 - **Não foi possível executar `npm test` nesta execução:** o ambiente de execução não conseguiu resolver `github.com` para obter a cópia do repositório. Portanto, os testes foram adicionados, mas não há resultado de execução a declarar.
 - Não foi encontrado workflow de CI no inventário consultado; a validação local permanece necessária antes do merge.
+
+
+## Ajuste de experiência da loja — vitrine por categorias
+
+A interface do mercado foi reorganizada para funcionar como uma vitrine fixa, sem recolher as categorias dentro de “Mercado e compras”. A carteira aparece primeiro, com um único campo para o Mestre adicionar PO ao saldo existente (operação cumulativa, sem sobrescrever moedas já acumuladas). Logo abaixo, as categorias permanecem visíveis em cartões com emoji e contagem de itens.
+
+Ao tocar em uma categoria, a lista daquela seção mostra diretamente os produtos e preços. Armas corpo a corpo e à distância têm cartões próprios. Os itens que o personagem pode usar são ordenados primeiro; os detalhes mostram proficiência/restrições. Busca e filtros avançados permanecem disponíveis sem ocupar a tela principal. Quantidade, cotação personalizada e botão de compra ficam abaixo da lista, mantendo a validação transacional existente.
