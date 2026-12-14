@@ -1846,6 +1846,7 @@ test("a loja fica na edição da ficha e mostra elegibilidade antes da compra", 
   assert.doesNotMatch(html, /id="game-shop-categories"|id="game-gold-balance-set"/);
   assert.match(app, /getEquipmentProficiencyStatus\(item, equipmentClass\)/);
   assert.match(app, /function purchaseEditorShopItem/);
+  assert.match(app, /refreshWarlockInvocationLists\.forEach\(\(refresh\) => refresh\(\)\)/);
   assert.ok(app.includes("shopTransactions: JSON.parse(JSON.stringify(shopTransactionsDraft))"));
   assert.match(shop, /Ouro insuficiente/);
   assert.match(shop, /total > balance/);
