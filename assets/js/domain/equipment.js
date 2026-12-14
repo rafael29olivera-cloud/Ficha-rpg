@@ -364,6 +364,15 @@ export function equipInventoryItem(character, instanceId, equipmentCatalog = [])
       })
     };
   }
+  if (item.equipmentSlot === "ring") {
+    // Anéis ocupam dedos diferentes; equipar um não deve desequipar os outros.
+    return {
+      ...character,
+      inventory: inventory.map((entry) =>
+        entry.instanceId === instanceId ? { ...entry, equipped: true } : entry
+      )
+    };
+  }
   if (item.equipmentSlot) {
     return {
       ...character,
