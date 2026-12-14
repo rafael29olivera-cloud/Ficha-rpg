@@ -192,7 +192,7 @@ export function getEncumbrance(character, carriedWeight, variantRule = false) {
 export function calculateArmorClass(character, equipment = [], classEntry = null) {
   const inventory = character?.inventory || [];
   const catalogById = new Map((equipment || []).map((item) => [item.id, item]));
-  const resolve = (entry) => catalogById.get(entry.itemId) || entry.snapshot || entry;
+  const resolve = (entry) => itemForInventory(entry, equipment);
   const equipped = inventory.filter((entry) => entry.equipped);
   const armorEntry = equipped.find((entry) => resolve(entry).category === "armor");
   const shieldEntry = equipped.find((entry) => resolve(entry).category === "shield");
