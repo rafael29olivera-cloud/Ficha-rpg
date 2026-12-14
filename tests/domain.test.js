@@ -8,6 +8,7 @@ import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abi
 import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula } from "../assets/js/domain/combat.js";
 import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, restoreSpellSlots, getHitDiceState, rollHitDice, spendSpellSlot, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
+import { getFeatEligibilityReasons } from "../assets/js/domain/feats.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../assets/js/domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeInventoryQuantity, sellInventoryItem } from "../assets/js/domain/equipment.js";
 
@@ -2058,4 +2059,36 @@ test("compra da loja calcula total em PO, impede saldo negativo e grava o invent
   assert.match(app,/addEquipmentToInventory\(character/);
   assert.match(app,/persistCharacter\(updated\)/);
   assert.match(app,/function addEarnedGold/);
+});
+
+
+test("talentos são selecionáveis por ID, respeitam pré-requisitos e aplicam efeitos automáticos", async () => {
+  const feats = JSON.parse(await readFile(new URL("../data/feats.json", import.meta.url), "utf8")).entries;
+  const alert = feats.find((feat) => feat.id === "alert");
+  const tough = feats.find((feat) => feat.id === "tough");
+  const resilient = feats.find((feat) => feat.id === "resilient");
+  const heavyArmorMaster = feats.find((feat) => feat.id === "heavy-armor-master");
+  assert.equal(feats.length, 42);
+  assert.equal(alert.automaticEffects.initiativeBonus, 5);
+  assert.equal(tough.automaticEffects.maxHpPerLevelBonus, 2);
+  assert.ok(resilient.abilityScoreIncrease.options.includes("constitution"));
+  assert.ok(getFeatEligibilityReasons(heavyArmorMaster, { armorProficiencies: ["Armaduras leves"] }).length > 0);
+  assert.deepEqual(getFeatEligibilityReasons(heavyArmorMaster, { armorProficiencies: ["Armaduras pesadas"] }), []);
+  assert.ok(getFeatEligibilityReasons(feats.find((feat) => feat.id === "ritual-caster"), {
+    abilityScores: { intelligence: 12, wisdom: 12 }
+  }).length > 0);
+  assert.deepEqual(getFeatEligibilityReasons(feats.find((feat) => feat.id === "ritual-caster"), {
+    abilityScores: { intelligence: 13, wisdom: 10 }
+  }), []);
+});
+
+test("editor apresenta seleção de talentos com descrição, requisito e atributo opcional", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /Escolha o talento/);
+  assert.match(app, /feat-choice-detail/);
+  assert.match(app, /featAbilityId/);
+  assert.match(app, /getFeatEligibilityReasons/);
+  assert.doesNotMatch(app, /Digite o nome do talento escolhido/);
+  assert.match(app, /getFeatAutomaticBonus\("maxHpPerLevelBonus", level\)/);
+  assert.match(app, /getFeatAutomaticBonus\("initiativeBonus"/);
 });
