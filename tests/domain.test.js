@@ -2180,3 +2180,82 @@ test("invocação já escolhida em nível anterior não pode ser escolhida novam
     warlockLevel: 5, knownInvocationIds: [invocation.id]
   }), false);
 });
+
+
+test("auditoria das invocações do Bruxo confirma catálogo 2014, nomes, efeitos e pré-requisitos", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries;
+  const invocations = features.filter((entry) => entry.featureType === "warlock-invocation");
+  const byId = (id) => invocations.find((entry) => entry.id === "warlock-invocation-" + id);
+  const sourceCounts = Object.fromEntries(
+    ["Player's Handbook 2014", "Xanathar's Guide to Everything", "Tasha's Cauldron of Everything"]
+      .map((source) => [source, invocations.filter((entry) => entry.source === source).length])
+  );
+
+  assert.equal(invocations.length, 54);
+  assert.deepEqual(sourceCounts, {
+    "Player's Handbook 2014": 32,
+    "Xanathar's Guide to Everything": 14,
+    "Tasha's Cauldron of Everything": 8
+  });
+
+  const agonizing = byId("agonizing-blast");
+  const repelling = byId("repelling-blast");
+  const spear = byId("eldritch-spear");
+  assert.equal(agonizing.name, "Explosão Agonizante");
+  assert.equal(repelling.name, "Explosão Repulsiva");
+  assert.equal(spear.name, "Lança Mística");
+  for (const invocation of [agonizing, repelling, spear]) {
+    assert.equal(invocation.prerequisites.minWarlockLevel, 2);
+    assert.deepEqual(invocation.requiresSpellIds, ["eldritch-blast"]);
+    assert.match(invocation.description, /Rajada Mística/);
+  }
+  assert.match(agonizing.description, /modificador de Carisma/);
+  assert.match(repelling.description, /3 metros/);
+  assert.match(spear.description, /90 metros/);
+
+  const whispers = byId("bewitching-whispers");
+  assert.equal(whispers.prerequisites.minWarlockLevel, 7);
+  assert.equal(whispers.requiresSpellIds, undefined);
+  assert.match(whispers.description, /não precisa conhecer Compulsão/i);
+
+  assert.match(byId("gaze-of-two-minds").description, /cego e surdo/);
+  assert.doesNotMatch(byId("gaze-of-two-minds").description, /concentração/i);
+  assert.match(byId("voice-of-the-chain-master").description, /mesmo plano/);
+  assert.doesNotMatch(byId("voice-of-the-chain-master").description, /conjurar através/i);
+  assert.match(byId("lifedrinker").description, /mínimo de 1/);
+  assert.match(byId("eldritch-smite").description, /1d8 por nível/);
+  assert.match(byId("maddening-hex").description, /mínimo 1/);
+  assert.match(byId("tomb-of-levistus").description, /10 pontos de vida temporários por nível/);
+});
+
+test("pré-requisito de outra invocação bloqueia a escolha e duplicatas no mesmo nível são rejeitadas", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries
+    .filter((entry) => entry.featureType === "warlock-invocation");
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8")).entries;
+  const required = features.find((entry) => entry.id === "warlock-invocation-devils-sight");
+  const dependent = {
+    id: "warlock-invocation-test-dependent",
+    name: "Invocação Dependente de Teste",
+    featureType: "warlock-invocation",
+    prerequisites: { minWarlockLevel: 5, requiresInvocationIds: [required.id] }
+  };
+  const lockedReasons = getWarlockInvocationEligibilityReasons(dependent, {
+    warlockLevel: 5,
+    knownInvocationIds: []
+  }, features);
+  assert.match(lockedReasons.join(" "), /Visão do Diabo/);
+  assert.equal(isWarlockInvocationEligible(dependent, {
+    warlockLevel: 5,
+    knownInvocationIds: [required.id]
+  }), true);
+
+  const warlock = classes.find((entry) => entry.id === "warlock");
+  const duplicateAtSameMilestone = validateWarlockInvocationSelections(
+    warlock,
+    2,
+    { 2: { invocationIds: [required.id, required.id] } },
+    features
+  );
+  assert.equal(duplicateAtSameMilestone.valid, false);
+  assert.ok(duplicateAtSameMilestone.errors.some((error) => error.type === "duplicate"));
+});
