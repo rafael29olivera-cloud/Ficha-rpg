@@ -10,7 +10,8 @@ const CATALOG_PATHS = {
   spellcastingRules: "data/spellcasting-rules.json",
   equipment: "data/equipment.json",
   classEquipment: "data/class-equipment.json",
-  feats: "data/feats.json"
+  feats: "data/feats.json",
+  infusions: "data/infusions.json"
 };
 
 const CATALOG_BASE_URL = new URL("../../../", import.meta.url);
