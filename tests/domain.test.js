@@ -2259,3 +2259,97 @@ test("pré-requisito de outra invocação bloqueia a escolha e duplicatas no mes
   assert.equal(duplicateAtSameMilestone.valid, false);
   assert.ok(duplicateAtSameMilestone.errors.some((error) => error.type === "duplicate"));
 });
+
+
+test("catálogo de itens mágicos foi expandido com fontes, famílias, botas, anéis e cinturões", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const entries = catalog.entries;
+  const byId = (id) => entries.find((item) => item.id === id);
+  assert.ok(entries.length >= 420);
+  assert.ok(entries.filter((item) => item.magic).length >= 190);
+  assert.ok(entries.filter((item) => item.category === "consumable").length >= 40);
+  assert.equal(entries.length, new Set(entries.map((item) => item.id)).size, "IDs de itens não podem se repetir");
+  assert.ok(entries.some((item) => item.source === "Xanathar's Guide to Everything"));
+  assert.ok(entries.some((item) => item.source === "Tasha's Cauldron of Everything"));
+  assert.ok(entries.some((item) => item.source === "Dungeon Master's Guide 2014"));
+
+  for (const id of [
+    "ring-jumping","ring-ram","boots-elvenkind","boots-striding-springing",
+    "boots-speed","belt-giant-strength-hill","belt-giant-strength-storm",
+    "potion-climbing","potion-fire-breath","potion-resistance",
+    "cloak-billowing","moon-touched-sword","tasha-all-purpose-tool-1",
+    "tasha-illuminators-tattoo"
+  ]) assert.ok(byId(id), "Item ausente: " + id);
+
+  assert.equal(byId("ring-jumping").attunement, true);
+  assert.match(byId("ring-jumping").description, /Salto/);
+  assert.equal(byId("ring-ram").attunement, true);
+  assert.match(byId("ring-ram").description, /3 cargas/);
+  assert.match(byId("ring-ram").description, /\+7/);
+  assert.match(byId("ring-ram").description, /2d10/);
+  assert.match(byId("boots-elvenkind").description, /som|silenc/i);
+  assert.match(byId("boots-striding-springing").description, /três vezes/);
+  assert.equal(byId("belt-giant-strength-storm").setStrength, 29);
+  assert.match(byId("potion-climbing").description, /1 hora/);
+  assert.equal(byId("potion-climbing").consumable, true);
+  assert.ok(byId("cloak-billowing").description);
+});
+
+test("armas, armaduras e escudos mágicos mostram bônus +1, +2 e +3 e afetam a CA", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const byId = (id) => catalog.entries.find((item) => item.id === id);
+  const sword = byId("sword-plus-one");
+  assert.equal(sword.category, "weapon");
+  assert.equal(sword.attackBonus, 1);
+  assert.equal(sword.damageBonus, 1);
+  for (const bonus of [2,3]) {
+    assert.equal(byId("magic-longsword-plus-" + bonus).attackBonus, bonus);
+    assert.equal(byId("magic-longsword-plus-" + bonus).damageBonus, bonus);
+  }
+  for (const bonus of [1,2,3]) {
+    assert.equal(byId("plate-armor-magic-plus-" + bonus).magicAcBonus, bonus);
+    assert.equal(byId("shield-magic-plus-" + bonus).acBonus, 2 + bonus);
+  }
+  const fighter = { id: "fighter" };
+  const armorOnly = calculateArmorClass({
+    abilityScores: { dexterity: 10 },
+    inventory: [{ instanceId: "plate-plus-one", itemId: "plate-armor-magic-plus-1", equipped: true }]
+  }, catalog.entries, fighter);
+  assert.equal(armorOnly.value, 19);
+  const shieldAndArmor = calculateArmorClass({
+    abilityScores: { dexterity: 10 },
+    inventory: [
+      { instanceId: "plate", itemId: "plate-armor", equipped: true },
+      { instanceId: "shield-plus-two", itemId: "shield-magic-plus-2", equipped: true }
+    ]
+  }, catalog.entries, fighter);
+  assert.equal(shieldAndArmor.value, 22);
+});
+
+test("anéis mágicos podem ocupar dedos diferentes sem desequipar uns aos outros", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const character = { inventory: [
+    { instanceId: "jump-ring", itemId: "ring-jumping", equipped: true },
+    { instanceId: "ram-ring", itemId: "ring-ram", equipped: false }
+  ] };
+  const updated = equipInventoryItem(character, "ram-ring", catalog.entries);
+  assert.equal(updated.inventory.find((item) => item.instanceId === "jump-ring").equipped, true);
+  assert.equal(updated.inventory.find((item) => item.instanceId === "ram-ring").equipped, true);
+});
+
+test("loja separa poções, óleos, elixires, anéis, botas e cinturões e aplica bônus de arma mágica", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /label:"Outras poções mágicas"/);
+  assert.match(app, /label:"Óleos mágicos"/);
+  assert.match(app, /label:"Elixires"/);
+  assert.match(app, /label:"Botas e calçados"/);
+  assert.match(app, /label:"Anéis"/);
+  assert.match(app, /label:"Cinturões"/);
+  assert.match(app, /family === "potion"/);
+  assert.match(app, /family === "ring"/);
+  assert.match(app, /itemAttackBonus/);
+  assert.match(app, /itemDamageBonus/);
+  assert.match(app, /function useGeneralConsumable/);
+  assert.match(app, /item.priceNote/);
+  assert.match(app, /item.englishName/);
+});
