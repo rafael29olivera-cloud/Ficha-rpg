@@ -2093,7 +2093,7 @@ test("inventário permite guardar e retirar itens da mochila sem ultrapassar sua
   assert.equal(character.inventory.find((entry) => entry.instanceId === ropeId).containerId, null);
   assert.throws(() => moveInventoryItemToContainer(character, backpackId, backpackId, catalog), /ele mesmo/);
 
-  const oversized = addEquipmentToInventory(character, rope, 3);
+  const oversized = addEquipmentToInventory(character, rope, 4);
   const oversizedId = oversized.inventory.at(-1).instanceId;
   assert.throws(() => moveInventoryItemToContainer(oversized, oversizedId, backpackId, catalog), /não comporta esse peso/);
 });
