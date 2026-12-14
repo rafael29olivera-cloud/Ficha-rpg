@@ -2472,18 +2472,20 @@ export async function startApp() {
 
     const selection = spellSelectionDraft;
     const preparedCount = selection.preparedSpellIds.filter((id) => !autoPrepared.has(id)).length;
+    const spellLimitSummary = limits.mode === "spellbook"
+      ? "Magias no grimório: " + selection.spellbookSpellIds.length + "/" + limits.spellbook +
+        " · Preparadas: " + preparedCount + "/" + limits.prepared
+      : limits.mode === "prepared"
+        ? "Magias preparadas: " + preparedCount + "/" + limits.prepared
+        : limits.mode === "known"
+          ? "Magias conhecidas: " + selection.knownSpellIds.length + "/" + limits.spells
+          : "Seleção de magias não configurada";
     const summary = [
-      characterClass.id === "artificer" ? "Lista do Artífice: " + eligibleSpells.length + " magia(s) disponíveis" : "",
-      "Truques: " + selection.cantripIds.length + "/" + limits.cantrips,
-      bonusCantrips.size ? bonusCantrips.size + " truque(s) adicional(is) do Patrono" : "",
-      limits.mode === "spellbook"
-        ? "Grimório: " + selection.spellbookSpellIds.length + "/" + limits.spellbook + " · Preparadas: " + preparedCount + "/" + limits.prepared
-        : limits.mode === "prepared"
-          ? "Preparadas: " + preparedCount + "/" + limits.prepared
-          : limits.mode === "known"
-            ? "Conhecidas: " + selection.knownSpellIds.length + "/" + limits.spells
-            : "Seleção de magias não configurada",
-      autoPrepared.size ? autoPrepared.size + " sempre preparadas" : "",
+      characterClass.id === "artificer" ? "Lista do Artífice: " + eligibleSpells.length + " magias disponíveis" : "",
+      "Truques escolhidos: " + selection.cantripIds.length + "/" + limits.cantrips,
+      bonusCantrips.size ? bonusCantrips.size + " truque(s) adicional(is) do Patrono (não consomem o limite)" : "",
+      spellLimitSummary,
+      autoPrepared.size ? autoPrepared.size + " magia(s) sempre preparadas (não consomem o limite)" : "",
       limits.changeTiming ? "Alteração: " + limits.changeTiming.toLocaleLowerCase("pt-BR") : ""
     ].filter(Boolean);
     editorSpellSelectionSummary.textContent = summary.join(" · ") + (limits.note ? " — " + limits.note : "");
@@ -2563,6 +2565,7 @@ export async function startApp() {
           actions.append(badge);
         } else if (isCantrip) {
           makeButton(selectedCantrip ? "Remover" : "Adicionar", !selectedCantrip && selection.cantripIds.length >= limits.cantrips, () => {
+            if (!selectedCantrip && selection.cantripIds.length >= limits.cantrips) return;
             spellSelectionDraft.cantripIds = selectedCantrip
               ? selection.cantripIds.filter((id) => id !== spell.id)
               : [...selection.cantripIds, spell.id];
@@ -2570,6 +2573,7 @@ export async function startApp() {
           });
         } else if (limits.mode === "known") {
           makeButton(selectedKnown ? "Remover" : "Adicionar", !selectedKnown && selection.knownSpellIds.length >= limits.spells, () => {
+            if (!selectedKnown && selection.knownSpellIds.length >= limits.spells) return;
             spellSelectionDraft.knownSpellIds = selectedKnown
               ? selection.knownSpellIds.filter((id) => id !== spell.id)
               : [...selection.knownSpellIds, spell.id];
@@ -2577,6 +2581,7 @@ export async function startApp() {
           });
         } else if (limits.mode === "prepared") {
           makeButton(selectedPrepared ? "Despreparar" : "Preparar", !selectedPrepared && preparedCount >= limits.prepared, () => {
+            if (!selectedPrepared && preparedCount >= limits.prepared) return;
             spellSelectionDraft.preparedSpellIds = selectedPrepared
               ? selection.preparedSpellIds.filter((id) => id !== spell.id)
               : [...selection.preparedSpellIds, spell.id];
@@ -2585,6 +2590,7 @@ export async function startApp() {
         } else if (limits.mode === "spellbook") {
           if (!selectedBook) {
             makeButton("Adicionar ao grimório", selection.spellbookSpellIds.length >= limits.spellbook, () => {
+              if (selection.spellbookSpellIds.length >= limits.spellbook) return;
               spellSelectionDraft.spellbookSpellIds = [...selection.spellbookSpellIds, spell.id];
               renderEditorSpellSelection();
             });
