@@ -1010,6 +1010,7 @@ test("edição preserva o inventário existente e mantém apenas o modo de compr
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /id="equipment-start-mode"/);
   assert.match(html, /value="gold" selected/);
+  assert.ok(html.includes("PO ganhos ou concedidos pelo Mestre"));
   assert.doesNotMatch(html, /value="standard"/);
   assert.match(app, /equipmentStartMode\.value = "gold"/);
   assert.match(app, /const inventory = \[\.\.\.equipmentDraft\]/);
@@ -1842,12 +1843,19 @@ test("a loja fica na edição da ficha e mostra elegibilidade antes da compra", 
   const shop = await readFile(new URL("../assets/js/domain/shop.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /data-editor-step-panel="equipment"/);
-  assert.ok(html.includes("Saldo disponível para compras (PO)"));
+  assert.ok(html.includes("Saldo atual de PO"));
+  assert.ok(html.includes("PO ganhos ou concedidos pelo Mestre"));
+  assert.match(html, /id="editor-gold-add-amount"/);
+  assert.match(html, /id="editor-gold-add-button"/);
   assert.match(html, /id="equipment-shop-categories"/);
   assert.match(html, /id="equipment-shop-results"/);
   assert.doesNotMatch(html, /id="game-shop-categories"|id="game-gold-balance-set"/);
   assert.match(app, /getEquipmentProficiencyStatus\(item, equipmentClass\)/);
   assert.match(app, /function purchaseEditorShopItem/);
+  assert.match(app, /function addEditorGold/);
+  assert.match(app, /setShopGoldBalance\(/);
+  assert.match(app, /currentBalance \+ amount/);
+  assert.match(app, /note: "PO adicionados pelo Mestre durante a edição"/);
   assert.match(app, /refreshWarlockInvocationLists\.forEach\(\(refresh\) => refresh\(\)\)/);
   assert.ok(app.includes("shopTransactions: JSON.parse(JSON.stringify(shopTransactionsDraft))"));
   assert.match(shop, /Ouro insuficiente/);
@@ -2193,7 +2201,8 @@ test("a vitrine de compra fica apenas na edição e o jogo mostra inventário, a
   const gamePanel = html.slice(html.indexOf('data-game-panel="equipment"'), html.indexOf('data-game-panel="abilities"'));
   const editorPanel = html.slice(html.indexOf('data-editor-step-panel="equipment"'), html.indexOf('data-editor-step-panel="review"'));
   assert.ok(editorPanel.includes('id="equipment-shop-categories"'));
-  assert.ok(editorPanel.includes("Saldo disponível para compras (PO)"));
+  assert.ok(editorPanel.includes("Saldo atual de PO"));
+  assert.ok(editorPanel.includes("PO ganhos ou concedidos pelo Mestre"));
   assert.ok(editorPanel.includes("Pacote inicial da classe"));
   assert.match(editorPanel, /Pacote inicial da classe<\/summary>/);
   assert.match(gamePanel, /id="game-inventory-list"/);
@@ -2206,15 +2215,28 @@ test("a vitrine de compra fica apenas na edição e o jogo mostra inventário, a
   assert.match(app, /setWarlockPactWeapon/);
 });
 
+test("Mestre soma PO à carteira durante a edição e registra a transação no rascunho da ficha", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="editor-gold-add-amount"/);
+  assert.match(html, /id="editor-gold-add-button"/);
+  assert.match(app, /const newBalance = Math\.round\(\(currentBalance \+ amount\) \* 100\) \/ 100/);
+  assert.match(app, /shopTransactionsDraft = updated\.shopTransactions/);
+  assert.match(app, /PO adicionados pelo Mestre durante a edição/);
+  assert.doesNotMatch(app.slice(app.indexOf("function addEditorGold"), app.indexOf("function purchaseEditorShopItem")), /persistCharacter|saveCharacters/);
+});
+
 test("a vitrine e as compras pertencem ao editor e preservam carteira, inventário e transações", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /id="equipment-shop-categories"/);
-  assert.ok(html.includes("Saldo disponível para compras (PO)"));
+  assert.ok(html.includes("Saldo atual de PO"));
+  assert.ok(html.includes("PO ganhos ou concedidos pelo Mestre"));
   assert.doesNotMatch(html, /id="game-shop-categories"|id="game-gold-balance-set"/);
   assert.match(app, /function isShopItemInCategory/);
   assert.match(app, /function renderEquipmentShopCategoryButtons/);
   assert.match(app, /function purchaseEditorShopItem/);
+  assert.match(app, /function addEditorGold/);
   assert.ok(app.includes("purchaseShopItem({"));
   assert.ok(app.includes("shopTransactionsDraft = updated.shopTransactions"));
   assert.ok(app.includes("shopTransactions: JSON.parse(JSON.stringify(shopTransactionsDraft))"));
