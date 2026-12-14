@@ -10453,21 +10453,6 @@
     },
     {
       "weight": 0,
-      "priceGp": 0,
-      "priceNote": "Preço de referência estimado conforme a raridade; valores negociáveis pelo Mestre.",
-      "source": "Dungeon Master's Guide 2014",
-      "magic": true,
-      "id": "dmg-figurine-of-wondrous-power",
-      "name": "Estatueta de Poderes Maravilhosos",
-      "englishName": "Figurine of Wondrous Power",
-      "category": "magic-item",
-      "rarity": "varies",
-      "attunement": false,
-      "magicFamily": "figurine",
-      "description": "Estatueta que pode transformar-se em uma criatura viva por um período limitado. As propriedades dependem da estatueta específica."
-    },
-    {
-      "weight": 0,
       "priceGp": 2750.5,
       "priceNote": "Preço de referência estimado conforme a raridade; valores negociáveis pelo Mestre.",
       "source": "Dungeon Master's Guide 2014",
@@ -10510,36 +10495,6 @@
       "attunement": true,
       "magicFamily": "gem",
       "description": "Permite conjurar Visão da Verdade por um período limitado, usando cargas."
-    },
-    {
-      "weight": 0,
-      "priceGp": 0,
-      "priceNote": "Preço de referência estimado conforme a raridade; valores negociáveis pelo Mestre.",
-      "source": "Dungeon Master's Guide 2014",
-      "magic": true,
-      "id": "dmg-instrument-of-the-bards",
-      "name": "Instrumento dos Bardos",
-      "englishName": "Instrument of the Bards",
-      "category": "magic-item",
-      "rarity": "varies",
-      "attunement": true,
-      "magicFamily": "instrument",
-      "description": "Instrumentos mágicos específicos concedem bônus e permitem conjurar magias de controle e mobilidade. Existem sete versões de diferentes raridades."
-    },
-    {
-      "weight": 0,
-      "priceGp": 0,
-      "priceNote": "Preço de referência estimado conforme a raridade; valores negociáveis pelo Mestre.",
-      "source": "Dungeon Master's Guide 2014",
-      "magic": true,
-      "id": "dmg-ioun-stone",
-      "name": "Pedra Iônica",
-      "englishName": "Ioun Stone",
-      "category": "magic-item",
-      "rarity": "varies",
-      "attunement": true,
-      "magicFamily": "ioun-stone",
-      "description": "Pequena pedra que orbita a cabeça do usuário e concede um benefício permanente enquanto estiver ativa. Existem várias cores e propriedades."
     },
     {
       "weight": 0,
@@ -10911,21 +10866,6 @@
     },
     {
       "weight": 0,
-      "priceGp": 0,
-      "priceNote": "Preço de referência estimado conforme a raridade; valores negociáveis pelo Mestre.",
-      "source": "Dungeon Master's Guide 2014",
-      "magic": true,
-      "id": "dmg-quaal-s-feather-token",
-      "name": "Pluma de Quaal",
-      "englishName": "Quaal's Feather Token",
-      "category": "magic-item",
-      "rarity": "varies",
-      "attunement": false,
-      "magicFamily": "token",
-      "description": "Pequena pluma que produz um efeito mágico específico, como criar uma âncora, ave mensageira, leque, barco, árvore ou chicote."
-    },
-    {
-      "weight": 0,
       "priceGp": 300.5,
       "priceNote": "Preço de referência estimado conforme a raridade; valores negociáveis pelo Mestre.",
       "source": "Dungeon Master's Guide 2014",
@@ -10954,22 +10894,6 @@
       "attunement": true,
       "magicFamily": "ring",
       "description": "Pode invocar um djinni que serve o usuário por um período limitado, conforme as condições do item.",
-      "equipmentSlot": "ring"
-    },
-    {
-      "weight": 0,
-      "priceGp": 150000,
-      "priceNote": "Preço de referência estimado conforme a raridade; valores negociáveis pelo Mestre.",
-      "source": "Dungeon Master's Guide 2014",
-      "magic": true,
-      "id": "dmg-ring-of-elemental-command",
-      "name": "Anel de Comando Elemental",
-      "englishName": "Ring of Elemental Command",
-      "category": "magic-item",
-      "rarity": "legendary",
-      "attunement": true,
-      "magicFamily": "ring",
-      "description": "Um dos quatro anéis ligados a um elemento. Cada versão concede resistência, magias e influência sobre elementais daquele elemento.",
       "equipmentSlot": "ring"
     },
     {
