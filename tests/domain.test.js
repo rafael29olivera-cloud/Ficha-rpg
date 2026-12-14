@@ -2443,7 +2443,7 @@ test("auditoria do catálogo cobre itens mágicos oficiais, variantes e fontes d
   }
 
   assert.equal(byEnglish("Greater Silver Sword").source, "Mordenkainen's Tome of Foes");
-  assert.equal(byEnglish("Infernal Tack").source, "Mordenkainen Presents: Monsters of the Multiverse");
+  assert.equal(byEnglish("Infernal Tack").source, "Mordenkainen's Tome of Foes");
   assert.equal(byEnglish("Mind Blade").source, "Volo's Guide to Monsters");
   assert.equal(byEnglish("Mind Carapace Armor").source, "Volo's Guide to Monsters");
   assert.equal(byEnglish("Mind Lash").source, "Volo's Guide to Monsters");
