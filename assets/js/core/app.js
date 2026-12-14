@@ -14,8 +14,8 @@ import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js"
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
-import { purchaseShopItem, setShopGoldBalance } from "../domain/shop.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../domain/warlock.js";
+import { purchaseShopItem } from "../domain/shop.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getKnownWarlockInvocationIdsBeforeLevel, getWarlockInvocationOptions, getWarlockInvocationEligibilityReasons, validateWarlockInvocationSelections } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
 import { getFeatEligibilityReasons } from "../domain/feats.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../domain/wild-magic.js";
@@ -124,6 +124,10 @@ export async function startApp() {
   const addStartingArmorButton = document.querySelector("#add-starting-armor");
   const addStartingShieldButton = document.querySelector("#add-starting-shield");
   const equipmentCategoryFilter = document.querySelector("#equipment-category-filter");
+  const equipmentShopCategories = document.querySelector("#equipment-shop-categories");
+  const equipmentShopResults = document.querySelector("#equipment-shop-results");
+  const equipmentShopSummary = document.querySelector("#equipment-shop-summary");
+  const equipmentShopResult = document.querySelector("#equipment-shop-result");
   const equipmentRarityFilter = document.querySelector("#equipment-rarity-filter");
   const equipmentSearch = document.querySelector("#equipment-search");
   const equipmentOnlyProficient = document.querySelector("#equipment-only-proficient");
@@ -246,22 +250,6 @@ export async function startApp() {
     encumbranceToggle: document.querySelector("#game-encumbrance-toggle"),
     inventoryList: document.querySelector("#game-inventory-list"),
     goldBalance: document.querySelector("#game-gold-balance"),
-    shopSearch: document.querySelector("#game-shop-search"),
-    shopCategories: document.querySelector("#game-shop-categories"),
-    shopCategory: document.querySelector("#game-shop-category"),
-    shopFamily: document.querySelector("#game-shop-family"),
-    shopFamilyField: document.querySelector("#game-shop-family-field"),
-    shopRarity: document.querySelector("#game-shop-rarity"),
-    shopUsableOnly: document.querySelector("#game-shop-usable-only"),
-    shopResults: document.querySelector("#game-shop-results"),
-    shopItemPreview: document.querySelector("#game-shop-item-preview"),
-    shopItemSelect: document.querySelector("#game-shop-item-select"),
-    shopQuantity: document.querySelector("#game-shop-quantity"),
-    shopPriceOverride: document.querySelector("#game-shop-price-override"),
-    shopBuy: document.querySelector("#game-shop-buy"),
-    shopSummary: document.querySelector("#game-shop-summary"),
-    goldBalanceInput: document.querySelector("#game-gold-balance-input"),
-    goldBalanceSet: document.querySelector("#game-gold-balance-set"),
     shopHistory: document.querySelector("#game-shop-history"),
     saleRate: document.querySelector("#game-sale-rate"),
     shopResult: document.querySelector("#game-shop-result")
@@ -361,7 +349,8 @@ export async function startApp() {
     ...Object.values(modifierOutputs), ...Object.values(game),
     equipmentStartMode, startingGoldInput, rollStartingGoldButton, startingGoldNote, classArmorProficiency,
     backgroundEquipmentSummary, classStartingEquipmentList, startingArmorSelect, startingShieldSelect, addStartingArmorButton, addStartingShieldButton,
-    equipmentCategoryFilter, equipmentRarityFilter, equipmentSearch, equipmentItemSelect, equipmentItemQuantity, equipmentItemPriceOverride,
+    equipmentCategoryFilter, equipmentShopCategories, equipmentShopResults, equipmentShopSummary, equipmentShopResult,
+    equipmentRarityFilter, equipmentSearch, equipmentItemSelect, equipmentItemQuantity, equipmentItemPriceOverride,
     equipmentContainerSelect, addEquipmentButton, customEquipmentName, customEquipmentRarity, customEquipmentWeight, customEquipmentVolume,
     customEquipmentSlot, customEquipmentACBonus, customEquipmentAttunement, customEquipmentPrice, addCustomEquipmentButton, equipmentDraftSummary, equipmentDraftList,
     equipmentPreviewACValue, equipmentPreviewACFormula, equipmentPreviewACWarnings, equipmentPreviewWeight, equipmentPreviewCapacity
@@ -386,6 +375,7 @@ export async function startApp() {
   let skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
   let raceFeatureChoices = {};
   let equipmentDraft = [];
+  let shopTransactionsDraft = [];
   let classEquipmentSelections = {};
   let useVariantEncumbrance = false;
   let availableSpellsForCharacter = [];
@@ -1292,12 +1282,12 @@ export async function startApp() {
         card.className = "feature-choice-card warlock-invocation-card";
         const saved = advancementChoices[unlockedLevel] || {};
         const savedIds = Array.isArray(saved.invocationIds) ? [...saved.invocationIds] : [];
-        const priorIds = getKnownWarlockInvocationIds(advancementChoices, unlockedLevel);
+        const selectedInOtherLevels = getKnownWarlockInvocationIds(advancementChoices, unlockedLevel);
+        const priorIds = getKnownWarlockInvocationIdsBeforeLevel(advancementChoices, unlockedLevel);
         const title = document.createElement("h4");
         title.textContent = "Nível " + unlockedLevel + " · Invocações Místicas";
         const note = document.createElement("p");
         note.className = "field-hint";
-        note.textContent = "Escolha " + milestone.count + " invocação(ões) nova(s). Os pré-requisitos de nível, magia e Dádiva do Pacto são verificados automaticamente.";
         card.append(title, note);
         const selects = [];
         const details = [];
@@ -1307,46 +1297,55 @@ export async function startApp() {
             ? selected.description + (selected.source ? " · " + selected.source : "") +
               (selected.activationType === "active" ? " · Ativa" : " · Passiva") +
               (selected.actionType ? " · " + selected.actionType : "")
-            : "Selecione uma invocação disponível para ver o que ela faz e como funciona.";
+            : "Selecione uma invocação para consultar seu efeito e os requisitos.";
         };
         const refreshOptions = () => {
           const currentPicks = selects.map((select) => select.value).filter(Boolean);
           selects.forEach((select, index) => {
             const current = select.value;
             const otherPicks = currentPicks.filter((id, position) => position !== index);
-            const known = [...priorIds, ...otherPicks];
-            const eligible = invocationCatalog
-              .filter((invocation) => isWarlockInvocationEligible(invocation, {
-                warlockLevel: unlockedLevel,
-                pactBoon: unlockedLevel >= 3 ? pactBoon : "",
-                selectedSpellIds,
-                subclassIds,
-                knownInvocationIds: known
-              }))
-              .sort((a, b) => {
-         const aStatus = getEquipmentProficiencyStatus(a, equipmentClass);
-         const bStatus = getEquipmentProficiencyStatus(b, equipmentClass);
-         const rank = (status) => !status.applies ? 1 : status.allowed ? 0 : 2;
-         return rank(aStatus) - rank(bStatus) || a.name.localeCompare(b.name, "pt-BR");
-       });
+            const excludedIds = [...selectedInOtherLevels, ...otherPicks];
+            const knownForPrerequisites = [...priorIds, ...otherPicks];
+            const optionRows = getWarlockInvocationOptions(invocationCatalog, {
+              warlockLevel: unlockedLevel,
+              pactBoon: unlockedLevel >= 3 ? pactBoon : "",
+              selectedSpellIds,
+              subclassIds,
+              knownInvocationIds: knownForPrerequisites,
+              invocationCatalog
+            }, excludedIds);
             select.replaceChildren();
             const placeholder = document.createElement("option");
             placeholder.value = "";
             placeholder.textContent = "Selecione uma invocação";
             select.append(placeholder);
-            for (const invocation of eligible) {
+            for (const row of optionRows) {
               const option = document.createElement("option");
-              option.value = invocation.id;
-              option.textContent = invocation.name + (invocation.source ? " · " + invocation.source : "");
+              option.value = row.invocation.id;
+              option.disabled = !row.available;
+              option.textContent = row.invocation.name +
+                (row.invocation.source ? " · " + row.invocation.source : "") +
+                (row.available ? "" : " · Bloqueada: " + row.reasons.join(" "));
               select.append(option);
             }
-            if (current && !eligible.some((entry) => entry.id === current)) {
+            if (current && ![...select.options].some((option) => option.value === current)) {
               const stored = invocationCatalog.find((entry) => entry.id === current);
               if (stored) {
+                const alreadyChosen = selectedInOtherLevels.includes(current) || otherPicks.includes(current);
+                const reasons = getWarlockInvocationEligibilityReasons(stored, {
+                  warlockLevel: unlockedLevel,
+                  pactBoon: unlockedLevel >= 3 ? pactBoon : "",
+                  selectedSpellIds,
+                  subclassIds,
+                  knownInvocationIds: knownForPrerequisites,
+                  invocationCatalog
+                }, invocationCatalog);
                 const option = document.createElement("option");
                 option.value = current;
-                option.textContent = stored.name + " · pré-requisito não atendido";
                 option.disabled = true;
+                option.textContent = stored.name + (alreadyChosen
+                  ? " · já escolhida em outro nível ou espaço"
+                  : " · Bloqueada: " + reasons.join(" "));
                 select.append(option);
               }
             }
@@ -1355,7 +1354,7 @@ export async function startApp() {
           selects.forEach((_, index) => updateDetail(index));
           const picked = selects.filter((select) => select.value).length;
           note.textContent = "Escolha " + milestone.count + " invocação(ões) nova(s) · " + picked + "/" + milestone.count +
-            " selecionada(s). Requisitos de nível, magia conhecida e Dádiva do Pacto são verificados automaticamente.";
+            " selecionada(s). Opções sem requisito aparecem bloqueadas com o motivo; escolhas de outros níveis não se repetem.";
         };
         for (let index = 0; index < Number(milestone.count || 0); index++) {
           const field = document.createElement("div");
@@ -1371,9 +1370,9 @@ export async function startApp() {
           select.addEventListener("change", () => {
             const picks = selects.map((value) => value.value).filter(Boolean);
             const unique = new Set(picks);
-            if (unique.size !== picks.length) {
+            if (unique.size !== picks.length || selectedInOtherLevels.includes(select.value)) {
               select.value = "";
-              note.textContent = "Cada invocação só pode ser escolhida uma vez. Selecione outra opção.";
+              note.textContent = "Esta Invocação Mística já foi escolhida em outro nível ou espaço. Selecione outra.";
               refreshOptions();
               return;
             }
@@ -2559,6 +2558,7 @@ export async function startApp() {
     skillSelections = { classSkills: [], raceSkills: [], expertise: {}, subclassSkills: {}, subclassLanguages: {}, subclassTools: {} };
     raceFeatureChoices = {};
     equipmentDraft = [];
+    shopTransactionsDraft = [];
     classEquipmentSelections = {};
     spellSelectionDraft = { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
     backgroundGoldBonus = 0;
@@ -2599,6 +2599,7 @@ export async function startApp() {
     updateClassChoiceSelection();
     backgroundSelect.value = character.backgroundId || "";
     equipmentDraft = JSON.parse(JSON.stringify(character.inventory || []));
+    shopTransactionsDraft = JSON.parse(JSON.stringify(character.shopTransactions || []));
     classEquipmentSelections = JSON.parse(JSON.stringify(character.classEquipmentSelections || {}));
     equipmentStartMode.value = character.equipmentMode || "standard";
     backgroundGoldBonus = 0;
@@ -4363,35 +4364,88 @@ export async function startApp() {
   }
 
   function renderEquipmentCatalogPicker() {
-    const category = equipmentCategoryFilter.value;
+    const category = equipmentCategoryFilter.value || "armor";
     const rarity = equipmentRarityFilter.value;
     const search = equipmentSearch.value.trim().toLocaleLowerCase("pt-BR");
     const current = equipmentItemSelect.value;
     const equipmentClass = getEquipmentClassProfile(getCurrentEditorClass(), getSelectedSubclass());
+    renderEquipmentShopCategoryButtons();
     const visible = catalogs.equipment
       .filter((item) => {
         const status = getEquipmentProficiencyStatus(item, equipmentClass);
-        return (category === "all" || item.category === category) &&
+        return isShopItemInCategory(item, category) &&
           (rarity === "all" || item.rarity === rarity) &&
           (!search || item.name.toLocaleLowerCase("pt-BR").includes(search)) &&
           (!equipmentOnlyProficient.checked || !status.applies || status.allowed);
       })
-      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+      .sort((a, b) => {
+        const aStatus = getEquipmentProficiencyStatus(a, equipmentClass);
+        const bStatus = getEquipmentProficiencyStatus(b, equipmentClass);
+        const rank = (status) => !status.applies ? 1 : status.allowed ? 0 : 2;
+        return rank(aStatus) - rank(bStatus) || a.name.localeCompare(b.name, "pt-BR");
+      });
+
     equipmentItemSelect.replaceChildren();
+    equipmentShopResults.replaceChildren();
     const placeholder = document.createElement("option");
     placeholder.value = "";
-    placeholder.textContent = visible.length ? visible.length + " item(ns) disponível(is)" : "Nenhum item corresponde aos filtros";
+    placeholder.textContent = visible.length ? visible.length + " item(ns) nesta categoria" : "Nenhum item encontrado";
     equipmentItemSelect.append(placeholder);
+
     for (const item of visible) {
+      const status = getEquipmentProficiencyStatus(item, equipmentClass);
       const option = document.createElement("option");
       option.value = item.id;
-      const status = getEquipmentProficiencyStatus(item, equipmentClass);
-      option.textContent = item.name + " · " + formatGold(item.priceGp) + " · " + formatItemWeight(item.weight) + " · " + formatRarity(item.rarity) +
-        (status.applies ? (status.allowed ? " · ✓ proficiente" : " · ⚠ " + status.label) : "");
+      option.textContent = item.name + " · " +
+        (Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "preço personalizado do Mestre") +
+        " · " + formatItemWeight(item.weight) +
+        (status.applies ? (status.allowed ? " · proficiente" : " · " + status.label) : "");
       equipmentItemSelect.append(option);
+
+      const card = document.createElement("article");
+      card.className = "equipment-shop-item-card" + (item.id === current ? " is-selected" : "");
+      const emoji = document.createElement("span");
+      emoji.className = "equipment-shop-item-emoji";
+      emoji.textContent = getEquipmentEmoji(item);
+      const title = document.createElement("strong");
+      title.textContent = item.name;
+      const price = document.createElement("small");
+      price.className = "equipment-shop-item-price";
+      price.textContent = Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "Preço a definir pelo Mestre";
+      const meta = document.createElement("small");
+      meta.className = "equipment-shop-item-meta";
+      meta.textContent = [
+        formatRarity(item.rarity),
+        formatItemWeight(item.weight),
+        status.applies ? (status.allowed ? "✓ Proficiente" : "⚠ " + status.label) : "",
+        ...getEquipmentCardDetails(item)
+      ].filter(Boolean).join(" · ");
+      const select = document.createElement("button");
+      select.type = "button";
+      select.className = item.id === current ? "button button-secondary" : "button button-primary";
+      select.textContent = item.id === current ? "Selecionado" : "Ver detalhes";
+      select.setAttribute("aria-pressed", String(item.id === current));
+      select.addEventListener("click", () => {
+        equipmentItemSelect.value = item.id;
+        renderEquipmentCatalogPicker();
+      });
+      card.append(emoji, title, price, meta, select);
+      equipmentShopResults.append(card);
+    }
+
+    if (!visible.length) {
+      const empty = document.createElement("p");
+      empty.className = "game-shop-empty";
+      empty.textContent = "Nenhum item corresponde aos filtros desta categoria.";
+      equipmentShopResults.append(empty);
     }
     if (visible.some((item) => item.id === current)) equipmentItemSelect.value = current;
-    renderEquipmentItemPreview(equipmentItemPreview, catalogs.equipment.find((item) => item.id === equipmentItemSelect.value), equipmentClass);
+    renderEquipmentItemPreview(
+      equipmentItemPreview,
+      catalogs.equipment.find((item) => item.id === equipmentItemSelect.value),
+      equipmentClass
+    );
+    updateEquipmentShopSummary();
   }
 
   function renderEquipmentContainers() {
@@ -4630,7 +4684,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     renderEquipmentEditor();
   }
 
-  const GAME_SHOP_CATEGORIES = [
+  const EQUIPMENT_SHOP_CATEGORIES = [
     { id:"armor", emoji:"🦺", label:"Armaduras" },
     { id:"shield", emoji:"🛡️", label:"Escudos" },
     { id:"melee-weapon", emoji:"⚔️", label:"Armas corpo a corpo" },
@@ -4659,34 +4713,16 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     return catalogs.equipment.filter((item) => isShopItemInCategory(item, categoryId));
   }
 
-  const GAME_SHOP_FAMILIES = {
-    weapon: [
-      {id:"sword",label:"Espadas e lâminas",emoji:"⚔️"},{id:"bow",label:"Arcos e fundas",emoji:"🏹"},
-      {id:"crossbow",label:"Bestas",emoji:"🎯"},{id:"axe",label:"Machados",emoji:"🪓"},
-      {id:"bludgeon",label:"Clavas e martelos",emoji:"🔨"},{id:"polearm",label:"Armas de haste",emoji:"🗡️"},
-      {id:"spear",label:"Lanças e tridentes",emoji:"🔱"},{id:"dagger",label:"Adagas",emoji:"🗡️"},
-      {id:"staff",label:"Bordões e cajados",emoji:"🪄"},{id:"thrown",label:"Armas de arremesso",emoji:"🎯"},
-      {id:"other",label:"Outras armas",emoji:"⚔️"}
-    ],
-    armor: [
-      {id:"light",label:"Armaduras leves",emoji:"🥋"},{id:"medium",label:"Armaduras médias",emoji:"🦺"},
-      {id:"heavy",label:"Armaduras pesadas",emoji:"🛡️"}
-    ],
-    consumable: [
-      {id:"healing",label:"Poções de cura",emoji:"❤️"},{id:"mana",label:"Poções de mana (caseiras)",emoji:"🔷"},
-      {id:"other",label:"Outros consumíveis",emoji:"🧪"}
-    ]
-  };
-
-  function renderGameShopCategoryButtons() {
-    const current = game.shopCategory.value || "armor";
-    game.shopCategories.replaceChildren();
-    for (const category of GAME_SHOP_CATEGORIES) {
+  function renderEquipmentShopCategoryButtons() {
+    const current = equipmentCategoryFilter.value || "armor";
+    equipmentShopCategories.replaceChildren();
+    for (const category of EQUIPMENT_SHOP_CATEGORIES) {
       const count = getShopCategoryItems(category.id).length;
+      if (!count) continue;
       const button = document.createElement("button");
       button.type = "button";
       button.className = "game-shop-category-button" + (category.id === current ? " is-active" : "");
-      button.setAttribute("aria-pressed",String(category.id === current));
+      button.setAttribute("aria-pressed", String(category.id === current));
       const emoji = document.createElement("span");
       emoji.className = "game-shop-category-emoji";
       emoji.textContent = category.emoji;
@@ -4694,36 +4730,16 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       label.textContent = category.label;
       const number = document.createElement("small");
       number.textContent = count + (count === 1 ? " item" : " itens");
-      button.append(emoji,label,number);
-      button.addEventListener("click",() => {
-        game.shopCategory.value = category.id;
-        game.shopFamily.value = "all";
-        game.shopRarity.value = "all";
-        game.shopSearch.value = "";
-        renderGameShopPicker(findCharacter(selectedCharacterId));
+      button.append(emoji, label, number);
+      button.addEventListener("click", () => {
+        equipmentCategoryFilter.value = category.id;
+        equipmentRarityFilter.value = "all";
+        equipmentSearch.value = "";
+        equipmentItemSelect.value = "";
+        renderEquipmentCatalogPicker();
       });
-      game.shopCategories.append(button);
+      equipmentShopCategories.append(button);
     }
-  }
-
-  function renderGameShopFamilyOptions(category) {
-    const familyCategory = category === "melee-weapon" || category === "ranged-weapon" ? "weapon" : category;
-    const options = GAME_SHOP_FAMILIES[familyCategory] || [];
-    const previous = game.shopFamily.value || "all";
-    game.shopFamily.replaceChildren();
-    const all = document.createElement("option");
-    all.value = "all";
-    all.textContent = familyCategory === "weapon" ? "Todas as armas" :
-      familyCategory === "armor" ? "Todos os tipos de armadura" : "Todos os consumíveis";
-    game.shopFamily.append(all);
-    for (const entry of options) {
-      const option = document.createElement("option");
-      option.value = entry.id;
-      option.textContent = entry.emoji + " " + entry.label;
-      game.shopFamily.append(option);
-    }
-    game.shopFamilyField.hidden = !options.length;
-    game.shopFamily.value = options.some((entry) => entry.id === previous) ? previous : "all";
   }
 
   function getEquipmentPropertyLabel(property) {
@@ -4763,181 +4779,90 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     return details;
   }
 
-  function renderGameShopPicker(character) {
-    const search = game.shopSearch.value.trim().toLocaleLowerCase("pt-BR");
-    const category = game.shopCategory.value || "armor";
-    const rarity = game.shopRarity.value;
-    renderGameShopCategoryButtons();
-    renderGameShopFamilyOptions(category);
-    const family = game.shopFamily.value || "all";
-    const current = game.shopItemSelect.value;
-    const characterClass = getSelectedCharacterClass(character);
-    const subclass = getSelectedCharacterSubclass(character);
-    const equipmentClass = getEquipmentClassProfile(characterClass, subclass);
-    const items = catalogs.equipment
-      .filter((item) => {
-        const status = getEquipmentProficiencyStatus(item, equipmentClass);
-        return (!search || item.name.toLocaleLowerCase("pt-BR").includes(search)) &&
-          isShopItemInCategory(item, category) &&
-          (rarity === "all" || item.rarity === rarity) &&
-          (family === "all" || ((category === "melee-weapon" || category === "ranged-weapon") && item.weaponFamily === family) ||
-            (category === "armor" && item.armorCategory === family) ||
-            (category === "consumable" && (item.consumableType || item.consumableEffect || "other") === family)) &&
-          (!game.shopUsableOnly.checked || !status.applies || status.allowed);
-      })
-      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-    game.shopItemSelect.replaceChildren();
-    game.shopResults.replaceChildren();
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = items.length ? items.length + " item(ns) — selecione para consultar" : "Nenhum item encontrado";
-    game.shopItemSelect.append(placeholder);
-    for (const item of items) {
-      const status = getEquipmentProficiencyStatus(item, equipmentClass);
-      const option = document.createElement("option");
-      option.value = item.id;
-      option.textContent = item.name + " · " +
-        (Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "preço a definir pelo Mestre") +
-        " · " + formatItemWeight(item.weight) +
-        (status.applies ? (status.allowed ? " · ✓ proficiente" : " · ⚠ " + status.label) : "");
-      game.shopItemSelect.append(option);
-
-      const card = document.createElement("article");
-      card.className = "game-shop-item-card" + (item.id === current ? " is-selected" : "");
-      card.setAttribute("role","option");
-      card.setAttribute("aria-selected",String(item.id === current));
-      const itemEmoji = document.createElement("span");
-      itemEmoji.className = "game-shop-item-emoji";
-      itemEmoji.textContent = getEquipmentEmoji(item);
-      const title = document.createElement("strong");
-      title.textContent = item.name;
-      const price = document.createElement("small");
-      price.className = "game-shop-item-price";
-      price.textContent = Number(item.priceGp || 0) > 0 ? formatGold(item.priceGp) : "Preço a combinar";
-      const meta = document.createElement("small");
-      meta.textContent = [
-        formatRarity(item.rarity), formatItemWeight(item.weight), status.applies ? status.label : "",
-        ...getEquipmentCardDetails(item)
-      ].filter(Boolean).join(" · ");
-      const select = document.createElement("button");
-      select.type = "button";
-      select.className = item.id === current ? "button button-secondary" : "button button-primary";
-      select.textContent = item.id === current ? "Selecionado" : "Selecionar";
-      select.setAttribute("aria-pressed",String(item.id === current));
-      select.addEventListener("click",() => {
-        game.shopItemSelect.value = item.id;
-        updateGameShopSummary(character);
-        renderGameShopPicker(character);
-      });
-      card.append(itemEmoji,title,price,meta,select);
-      game.shopResults.append(card);
-    }
-    if (!items.length) {
-      const empty = document.createElement("p");
-      empty.className = "game-shop-empty";
-      empty.textContent = "Nenhum item corresponde aos filtros. Altere a categoria, raridade ou busca.";
-      game.shopResults.append(empty);
-    }
-    if (items.some((item) => item.id === current)) game.shopItemSelect.value = current;
-    updateGameShopSummary(character);
-  }
-
-  function updateGameShopSummary(character = findCharacter(selectedCharacterId)) {
-    const item = getEquipmentItem(game.shopItemSelect.value);
-    const quantity = Number(game.shopQuantity.value || 1);
-    const enteredPrice = game.shopPriceOverride.value.trim();
+  function updateEquipmentShopSummary() {
+    const item = getEquipmentItem(equipmentItemSelect.value);
+    const quantity = Number(equipmentItemQuantity.value || 1);
+    const enteredPrice = equipmentItemPriceOverride.value.trim();
     const price = enteredPrice === "" ? Number(item?.priceGp || 0) : Number(enteredPrice);
-    const balance = Number(character?.currency?.gp ?? character?.gold ?? 0);
-    const equipmentClass = getEquipmentClassProfile(getSelectedCharacterClass(character), getSelectedCharacterSubclass(character));
-    renderEquipmentItemPreview(game.shopItemPreview, item, equipmentClass);
+    const balance = Math.max(0, Number(startingGoldInput.value || 0) + backgroundGoldBonus);
     if (!item) {
-      game.shopSummary.textContent = "Toque em um item para consultar os detalhes, escolher a quantidade e comprar.";
+      equipmentShopSummary.textContent = "Toque em um produto para ver os detalhes e consultar o preço antes de comprar.";
       return;
     }
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999 || !Number.isFinite(price) || price <= 0) {
-      game.shopSummary.textContent = "Informe quantidade positiva e preço por unidade em PO. Itens sem cotação precisam de valor definido pelo Mestre.";
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999) {
+      equipmentShopSummary.textContent = "Informe uma quantidade inteira entre 1 e 999.";
+      return;
+    }
+    if (!Number.isFinite(price) || price <= 0) {
+      equipmentShopSummary.textContent = "Este item precisa de um preço positivo definido pelo Mestre antes da compra.";
       return;
     }
     const total = Math.round(price * quantity * 100) / 100;
     const remaining = Math.round((balance - total) * 100) / 100;
-    game.shopSummary.textContent = "Preço unitário: " + formatGold(price) + " · Quantidade: " + quantity +
-      " · Total: " + formatGold(total) + " · Saldo: " + formatGold(balance) +
+    equipmentShopSummary.textContent = "Preço unitário: " + formatGold(price) +
+      (enteredPrice === "" ? " · catálogo" : " · preço personalizado do Mestre") +
+      " · Quantidade: " + quantity + " · Total: " + formatGold(total) +
+      " · Saldo: " + formatGold(balance) +
       (total <= balance ? " · Após a compra: " + formatGold(remaining) : " · Faltam " + formatGold(total - balance) + ".");
   }
 
-  function buyGameItem() {
-    const character = findCharacter(selectedCharacterId);
-    const item = getEquipmentItem(game.shopItemSelect.value);
-    const quantity = Number(game.shopQuantity.value);
-    const enteredPrice = game.shopPriceOverride.value.trim();
+  function purchaseEditorShopItem() {
+    const item = getEquipmentItem(equipmentItemSelect.value);
+    const quantity = Number(equipmentItemQuantity.value);
+    const enteredPrice = equipmentItemPriceOverride.value.trim();
     const unitPrice = enteredPrice === "" ? Number(item?.priceGp || 0) : Number(enteredPrice);
-    if (!character || !item) {
-      game.shopResult.textContent = "Selecione um item para comprar.";
-      game.shopResult.className = "result-line error";
+    if (!item) {
+      equipmentShopResult.textContent = "Selecione um produto da vitrine antes de comprar.";
+      equipmentShopResult.className = "result-line error";
       return;
     }
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999 ||
         !Number.isFinite(unitPrice) || unitPrice <= 0) {
-      game.shopResult.textContent = "Informe uma quantidade e um preço unitário válidos em PO. Itens sem preço oficial precisam de cotação do Mestre.";
-      game.shopResult.className = "result-line error";
+      equipmentShopResult.textContent = "Informe uma quantidade válida e um preço positivo. Itens sem preço oficial precisam de cotação do Mestre.";
+      equipmentShopResult.className = "result-line error";
       return;
     }
     const customPrice = enteredPrice !== "";
-    if (customPrice && !window.confirm("Confirmar preço personalizado de " + formatGold(unitPrice) +
-        " por unidade para " + item.name + "? Total: " + formatGold(unitPrice * quantity) + ".")) return;
+    if (customPrice && !window.confirm(
+      "Confirmar preço personalizado de " + formatGold(unitPrice) + " por unidade para " +
+      item.name + "? Total: " + formatGold(unitPrice * quantity) + "."
+    )) return;
+    const currentBalance = Math.max(0, Number(startingGoldInput.value || 0) + backgroundGoldBonus);
     try {
-      const updated = purchaseShopItem(character, item, quantity, unitPrice, {
+      const updated = purchaseShopItem({
+        id: editingCharacterId || "new-character-draft",
+        inventory: equipmentDraft,
+        currency: { gp: currentBalance },
+        shopTransactions: shopTransactionsDraft
+      }, item, quantity, unitPrice, {
         priceSource: customPrice ? "custom-dm" : "catalog",
-        transactionId: "purchase-" + Date.now(),
+        transactionId: "editor-purchase-" + Date.now(),
         now: new Date().toISOString(),
-        addToInventory: (current, pricedItem, count) => addEquipmentToInventory(current, pricedItem, count)
+        addToInventory: (current, pricedItem, count) => {
+          const added = addEquipmentToInventory(current, pricedItem, count, equipmentContainerSelect.value || null);
+          return {
+            ...added,
+            inventory: added.inventory.map((entry, index) =>
+              index === added.inventory.length - 1 ? { ...entry, source: "shop-purchase" } : entry
+            )
+          };
+        }
       });
-      if (persistCharacter(updated)) {
-        game.shopResult.textContent = quantity + " × " + item.name + " comprado(s) por " + formatGold(unitPrice * quantity) +
-          (customPrice ? " (preço personalizado pelo Mestre)" : "") +
-          ". Saldo restante: " + formatGold(updated.currency.gp) + ".";
-        game.shopResult.className = "result-line";
-        game.shopPriceOverride.value = "";
-        updateGameShopSummary(updated);
-      }
+      equipmentDraft = updated.inventory;
+      shopTransactionsDraft = updated.shopTransactions;
+      startingGoldInput.value = String(updated.currency.gp);
+      backgroundGoldBonus = 0;
+      equipmentItemPriceOverride.value = "";
+      equipmentShopResult.textContent = quantity + " × " + item.name + " adicionado(s) à ficha por " +
+        formatGold(unitPrice * quantity) + (customPrice ? " (preço personalizado)" : "") +
+        ". Saldo restante: " + formatGold(updated.currency.gp) +
+        ". A alteração será gravada quando você salvar a ficha.";
+      equipmentShopResult.className = "result-line";
+      renderEquipmentEditor();
+      updateEquipmentShopSummary();
     } catch (error) {
-      game.shopResult.textContent = error.message || "Não foi possível concluir a compra.";
-      game.shopResult.className = "result-line error";
-    }
-  }
-
-  function setGameGoldBalance() {
-    const character = findCharacter(selectedCharacterId);
-    const rawAmount = game.goldBalanceInput.value.trim();
-    const amount = Number(rawAmount);
-    const currentBalance = Number(character?.currency?.gp ?? character?.gold ?? 0);
-    if (!character || rawAmount === "" || !Number.isFinite(amount) || amount <= 0 ||
-        amount > 99999999 || currentBalance + amount > 99999999) {
-      game.shopResult.textContent = "Informe uma quantidade positiva e válida de PO para adicionar à carteira.";
-      game.shopResult.className = "result-line error";
-      return;
-    }
-    const newBalance = Math.round((currentBalance + amount) * 100) / 100;
-    if (!window.confirm("Adicionar " + formatGold(amount) + " à carteira? O saldo passará de " +
-        formatGold(currentBalance) + " para " + formatGold(newBalance) + ".")) return;
-    try {
-      const updated = setShopGoldBalance(character, newBalance, {
-        transactionId: "addition-" + Date.now(),
-        now: new Date().toISOString(),
-        note: "PO adicionados pelo Mestre"
-      });
-      if (persistCharacter(updated)) {
-        game.shopResult.textContent = formatGold(amount) + " adicionados à carteira. Saldo atual: " +
-          formatGold(updated.currency.gp) + ".";
-        game.shopResult.className = "result-line";
-        game.goldBalanceInput.value = "";
-        game.goldBalance.textContent = formatGold(updated.currency.gp);
-        updateGameShopSummary(updated);
-        renderGameShopHistory(updated);
-      }
-    } catch (error) {
-      game.shopResult.textContent = error.message || "Não foi possível adicionar PO à carteira.";
-      game.shopResult.className = "result-line error";
+      equipmentShopResult.textContent = error.message || "Não foi possível concluir a compra.";
+      equipmentShopResult.className = "result-line error";
     }
   }
 
@@ -5008,7 +4933,6 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     game.encumbranceToggle.checked = useVariantEncumbrance;
     game.goldBalance.textContent = formatGold(character.currency?.gp ?? character.gold ?? 0);
     renderGameShopHistory(character);
-    renderGameShopPicker(character);
     game.inventoryList.replaceChildren();
     for (const entry of character.inventory || []) {
       const row = document.createElement("article");
@@ -5224,6 +5148,9 @@ updateActiveCharacter((active) => ({
   equipmentOnlyProficient.addEventListener("change", renderEquipmentCatalogPicker);
   equipmentItemSelect.addEventListener("change", renderEquipmentCatalogPicker);
   equipmentSearch.addEventListener("input", renderEquipmentCatalogPicker);
+  for (const control of [equipmentItemQuantity, equipmentItemPriceOverride]) {
+    control.addEventListener("input", updateEquipmentShopSummary);
+  }
 
   addStartingArmorButton.addEventListener("click", () => {
     const item = getEquipmentItem(startingArmorSelect.value);
@@ -5263,28 +5190,7 @@ updateActiveCharacter((active) => ({
       feedback.className = "feedback error";
     }
   });
-  addEquipmentButton.addEventListener("click", () => {
-    const item = getEquipmentItem(equipmentItemSelect.value);
-    if (!item) {
-      feedback.textContent = "Selecione um item do catálogo.";
-      feedback.className = "feedback error";
-      return;
-    }
-    try {
-      const enteredPrice = equipmentItemPriceOverride.value.trim();
-      const priceOverride = enteredPrice === "" ? null : Number(enteredPrice);
-      if (priceOverride !== null && (!Number.isFinite(priceOverride) || priceOverride < 0)) {
-        throw new Error("Informe um preço válido em PO.");
-      }
-      addEquipmentToDraft(item, Number(equipmentItemQuantity.value), equipmentContainerSelect.value || null, "player", priceOverride);
-      equipmentItemPriceOverride.value = "";
-      feedback.textContent = item.name + " adicionado ao inventário.";
-      feedback.className = "feedback";
-    } catch (error) {
-      feedback.textContent = error.message || "Não foi possível adicionar o item.";
-      feedback.className = "feedback error";
-    }
-  });
+  addEquipmentButton.addEventListener("click", purchaseEditorShopItem);
   addCustomEquipmentButton.addEventListener("click", () => {
     const name = customEquipmentName.value.trim();
     const weight = Number(customEquipmentWeight.value);
@@ -5324,25 +5230,6 @@ updateActiveCharacter((active) => ({
     const character = findCharacter(selectedCharacterId);
     if (character) renderGameEquipment(character);
   });
-  game.shopSearch.addEventListener("input", () => {
-    const character = findCharacter(selectedCharacterId);
-    if (character) renderGameShopPicker(character);
-  });
-  for (const control of [game.shopCategory, game.shopFamily, game.shopRarity]) {
-    control.addEventListener("change", () => {
-      const character = findCharacter(selectedCharacterId);
-      if (character) renderGameShopPicker(character);
-    });
-  }
-  game.shopUsableOnly.addEventListener("change", () => {
-    const character = findCharacter(selectedCharacterId);
-    if (character) renderGameShopPicker(character);
-  });
-  for (const control of [game.shopItemSelect, game.shopQuantity, game.shopPriceOverride]) {
-    control.addEventListener(control === game.shopItemSelect ? "change" : "input", () => updateGameShopSummary());
-  }
-  game.shopBuy.addEventListener("click", buyGameItem);
-  game.goldBalanceSet.addEventListener("click", setGameGoldBalance);
   game.saleRate.addEventListener("change", () => {
     const character = findCharacter(selectedCharacterId);
     if (character) renderGameEquipment(character);
@@ -5805,6 +5692,7 @@ updateActiveCharacter((active) => ({
       },
       attackProfile: previous?.attackProfile || { name: "Ataque desarmado", ability: "strength", proficient: true, damageFormula: "1 + MOD", damageType: "contundente" },
       inventory,
+      shopTransactions: JSON.parse(JSON.stringify(shopTransactionsDraft)),
       equipmentMode: equipmentStartMode.value,
       backgroundEquipmentGenerated: equipmentStartMode.value === "standard",
       classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections)),
