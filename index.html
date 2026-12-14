@@ -733,6 +733,17 @@
               <div class="disclosure-content">
             <div class="attack-editor-grid">
               <div class="field">
+                <label for="game-attack-weapon-select">Arma equipada</label>
+                <select id="game-attack-weapon-select"><option value="">Ataque manual / desarmado</option></select>
+              </div>
+              <div class="field" id="game-attack-hand-field" hidden>
+                <label for="game-attack-hand-mode">Empunhadura</label>
+                <select id="game-attack-hand-mode">
+                  <option value="one">Uma mão</option>
+                  <option value="two">Duas mãos · dano versátil</option>
+                </select>
+              </div>
+              <div class="field">
                 <label for="game-attack-name">Nome do ataque</label>
                 <input id="game-attack-name" type="text" value="Ataque desarmado">
               </div>
