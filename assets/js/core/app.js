@@ -14,7 +14,7 @@ import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js"
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../domain/warlock.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
 import { getFeatEligibilityReasons } from "../domain/feats.js";
 import { getArtificerInfusionMilestones, getKnownInfusionIds, validateInfusionSelections, applyInfusionToInventory, removeInfusionFromInventory, getActiveInfusionLimit, toggleItemAttunement, getAttunementLimit, getSpellStoringItemUses, validateSpellStoringChoice } from "../domain/artificer.js";
@@ -1321,35 +1321,31 @@ export async function startApp() {
             const current = select.value;
             const otherPicks = currentPicks.filter((id, position) => position !== index);
             const known = [...priorIds, ...otherPicks];
-            const eligible = invocationCatalog
-              .filter((invocation) => isWarlockInvocationEligible(invocation, {
-                warlockLevel: unlockedLevel,
-                pactBoon: unlockedLevel >= 3 ? pactBoon : "",
-                selectedSpellIds,
-                subclassIds,
-                knownInvocationIds: known
-              }))
+            const sortedInvocations = [...invocationCatalog]
               .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
             select.replaceChildren();
             const placeholder = document.createElement("option");
             placeholder.value = "";
             placeholder.textContent = "Selecione uma invocação";
             select.append(placeholder);
-            for (const invocation of eligible) {
+            for (const invocation of sortedInvocations) {
+              const reasons = getWarlockInvocationEligibilityReasons(invocation, {
+                warlockLevel: unlockedLevel,
+                pactBoon: unlockedLevel >= 3 ? pactBoon : "",
+                selectedSpellIds,
+                subclassIds,
+                knownInvocationIds: known,
+                invocationCatalog,
+                spellCatalog: catalogs.spells
+              }, invocationCatalog);
               const option = document.createElement("option");
               option.value = invocation.id;
-              option.textContent = invocation.name + (invocation.source ? " · " + invocation.source : "");
+              option.disabled = reasons.length > 0;
+              option.textContent = invocation.name +
+                (reasons.length ? " · 🔒 " + reasons.join(" ") : "") +
+                (invocation.source ? " · " + invocation.source : "");
+              if (reasons.length) option.title = reasons.join(" ");
               select.append(option);
-            }
-            if (current && !eligible.some((entry) => entry.id === current)) {
-              const stored = invocationCatalog.find((entry) => entry.id === current);
-              if (stored) {
-                const option = document.createElement("option");
-                option.value = current;
-                option.textContent = stored.name + " · pré-requisito não atendido";
-                option.disabled = true;
-                select.append(option);
-              }
             }
             select.value = current && [...select.options].some((option) => option.value === current) ? current : "";
           });
