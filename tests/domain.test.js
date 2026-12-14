@@ -1850,12 +1850,12 @@ test("a loja fica na edição da ficha e mostra elegibilidade antes da compra", 
   assert.match(html, /data-editor-step-panel="equipment"/);
   assert.match(html, /id="equipment-shop-categories"/);
   assert.match(html, /id="equipment-shop-results"/);
-  assert.match(html, /Saldo disponível para compras \\(PO\\)/);
+  assert.match(html, /Saldo disponível para compras \(PO\)/);
   assert.doesNotMatch(html, /id="game-shop-categories"/);
   assert.doesNotMatch(html, /id="game-gold-balance-set"/);
-  assert.match(app, /getEquipmentProficiencyStatus\\(item, equipmentClass\\)/);
+  assert.match(app, /getEquipmentProficiencyStatus\(item, equipmentClass\)/);
   assert.match(app, /function purchaseEditorShopItem/);
-  assert.match(app, /shopTransactions: JSON\\.parse\\(JSON\\.stringify\\(shopTransactionsDraft\\)\\)/);
+  assert.match(app, /shopTransactions: JSON\.parse\(JSON\.stringify\(shopTransactionsDraft\)\)/);
   assert.match(shop, /Ouro insuficiente/);
   assert.match(shop, /total > balance/);
 });
@@ -2059,24 +2059,19 @@ test("loja tem preços em PO para itens oficiais e identifica a poção de mana 
   assert.match(app,/Preço a combinar/);
 });
 
-test("loja apresenta vitrine permanente por categorias e adiciona PO sem substituir o saldo", async () => {
+test("a vitrine e as compras pertencem ao editor e preservam carteira, inventário e transações", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /LOJA DE EQUIPAMENTOS/);
   assert.match(html, /id="equipment-shop-categories"/);
-  assert.match(html, /Saldo disponível para compras \\(PO\\)/);
-  assert.match(html, /Adicionar PO/);
-  assert.doesNotMatch(html, /Mercado e compras/);
+  assert.match(html, /Saldo disponível para compras \(PO\)/);
   assert.doesNotMatch(html, /id="game-shop-categories"|id="game-gold-balance-set"/);
   assert.match(app, /function isShopItemInCategory/);
-  assert.match(app, /id:"melee-weapon", emoji:"⚔️"/);
-  assert.match(app, /id:"ranged-weapon", emoji:"🏹"/);
-  assert.match(app, /all\.textContent = familyCategory === "weapon"/);
-  assert.match(app, /const newBalance = Math\.round\(\(currentBalance \+ amount\) \* 100\) \/ 100/);
-  assert.match(app, /note: "PO adicionados pelo Mestre"/);
-  assert.match(app, /purchaseShopItem\(character, item, quantity, unitPrice/);
-  assert.match(app, /persistCharacter\(updated\)/);
-  assert.doesNotMatch(app, /function addEarnedGold/);
+  assert.match(app, /function renderEquipmentShopCategoryButtons/);
+  assert.match(app, /function purchaseEditorShopItem/);
+  assert.match(app, /purchaseShopItem\\(\\{/);
+  assert.match(app, /shopTransactionsDraft = updated\\.shopTransactions/);
+  assert.match(app, /shopTransactions: JSON\.parse\(JSON\.stringify\(shopTransactionsDraft\)\)/);
+  assert.doesNotMatch(app, /function buyGameItem|function setGameGoldBalance/);
 });
 
 
@@ -2205,9 +2200,14 @@ test("Invocações Místicas já escolhidas saem das opções futuras e requisit
   assert.equal(blocked[0].available, false);
   assert.ok(blocked[0].reasons.some((reason) => /Rajada Mística/.test(reason)));
   const repelling = catalog.find((entry) => entry.id === "warlock-invocation-repelling-blast");
+  const afterLearningBlast = getWarlockInvocationOptions(
+    [agonizing, catalog.find((entry) => entry.id === "warlock-invocation-eldritch-spear"), repelling],
+    { warlockLevel: 2, selectedSpellIds: ["eldritch-blast"], knownInvocationIds: [] }
+  );
+  assert.ok(afterLearningBlast.every((row) => row.available));
   assert.match(agonizing.description, /modificador de Carisma/);
-  assert.match(catalog.find((entry) => entry.id === "warlock-invocation-eldritch-spear").description, /300 pés \\(90 m\\)/);
-  assert.match(repelling.description, /10 pés \\(3 m\\)/);
+  assert.match(catalog.find((entry) => entry.id === "warlock-invocation-eldritch-spear").description, /300 pés \(90 m\)/);
+  assert.match(repelling.description, /10 pés \(3 m\)/);
 });
 
 test("Dádiva do Pacto do Bruxo é liberada no nível 3 e Caminho da Magia Selvagem é o caminho bárbaro de Tasha", async () => {
