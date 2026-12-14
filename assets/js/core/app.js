@@ -1546,7 +1546,21 @@ export async function startApp() {
         spellSelect.addEventListener("change",storeChoice);
         refreshStoredDescription();
         spellField.append(spellLabel,spellSelect,storedDescription);
-        card.append(title,note,itemField,spellField);
+        const clearStored=document.createElement("button");
+        clearStored.type="button";
+        clearStored.className="delete-button";
+        clearStored.textContent="Remover configuração do item armazenador";
+        clearStored.hidden=!(saved.itemInstanceId||saved.spellId);
+        clearStored.addEventListener("click",()=>{
+          itemSelect.value="";
+          spellSelect.value="";
+          storeChoice();
+          const current=advancementChoices[11]||{};
+          advancementChoices[11]={...current,spellStoring:{}};
+          clearStored.hidden=true;
+          renderClassFeatureChoices(characterClass,Number(levelInput.value)||level);
+        });
+        card.append(title,note,itemField,spellField,clearStored);
         classFeatureChoiceList.append(card);
       }
     }
