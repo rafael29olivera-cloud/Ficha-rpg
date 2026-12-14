@@ -2165,7 +2165,7 @@ test("invocações do Bruxo ficam visíveis mas bloqueadas até cumprir todos os
     }), true);
   }
   assert.match(app, /getWarlockInvocationEligibilityReasons/);
-  assert.match(app, /option\\.disabled = reasons\\.length > 0/);
+  assert.ok(app.includes("option.disabled = reasons.length > 0"));
 });
 
 test("invocação já escolhida em nível anterior não pode ser escolhida novamente", async () => {
