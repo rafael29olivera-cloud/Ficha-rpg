@@ -5218,6 +5218,25 @@ export async function startApp() {
         entry.equipped ? "Equipado" : "",
         parent ? "Dentro de " + parent.name : ""
       ].filter(Boolean).join(" · ");
+      if (entry.infusion?.name) {
+        const infusionLabel=document.createElement("small");
+        infusionLabel.className="equipment-container-load";
+        infusionLabel.textContent="Infusão ativa: "+entry.infusion.name;
+        details.append(infusionLabel);
+      }
+      if (entry.pactWeapon) {
+        const pactLabel=document.createElement("small");
+        pactLabel.className="equipment-container-load";
+        pactLabel.textContent="Arma do Pacto · proficiente e considerada mágica para superar resistências";
+        details.append(pactLabel);
+      }
+      if(character.spellStoringItem?.itemInstanceId===entry.instanceId){
+        const stored=catalogs.spells.find(spell=>spell.id===character.spellStoringItem.spellId);
+        const status=document.createElement("small");
+        status.className="equipment-container-load";
+        status.textContent="Item Armazenador: "+(stored?.name||"magia")+" · "+Number(character.spellStoringItem.remaining||0)+"/"+Number(character.spellStoringItem.maximum||0)+" usos restantes";
+        details.append(status);
+      }
       details.append(title, meta);
       if (entry.containerCapacityLb) {
         const usage = getBagOfHoldingUsage(entry, character.inventory, catalogs.equipment);
@@ -5252,16 +5271,28 @@ export async function startApp() {
         const attune = document.createElement("button");
         attune.type = "button";
         attune.className = "delete-button";
-        attune.textContent = entry.attuned ? "Desintonizar" : "Sintonizar";
+        const count=character.inventory.filter(value=>value.attuned).length;
+        const limit=getAttunementLimit(character);
+        attune.textContent = entry.attuned ? "Desintonizar" : "Sintonizar ("+count+"/"+limit+")";
         attune.addEventListener("click", () => {
-updateActiveCharacter((active) => ({
-            ...active,
-            inventory: active.inventory.map((value) => value.instanceId === entry.instanceId
-              ? { ...value, attuned: !value.attuned }
-              : value)
-          }), entry.attuned ? "Sintonização removida." : "Item sintonizado.");
+          try {
+            updateActiveCharacter(active=>toggleItemAttunement(active,entry.instanceId,!entry.attuned),
+              entry.attuned?"Sintonização removida.":"Item sintonizado.");
+          } catch(error) {
+            game.equipmentResult.textContent=error.message||"Limite de sintonização atingido.";
+            game.equipmentResult.className="result-line error";
+          }
         });
         actions.append(attune);
+      }
+      if(character.spellStoringItem?.itemInstanceId===entry.instanceId){
+        const castStored=document.createElement("button");
+        castStored.type="button";
+        castStored.className="delete-button";
+        castStored.textContent="Usar magia armazenada";
+        castStored.disabled=Number(character.spellStoringItem.remaining||0)<=0;
+        castStored.addEventListener("click",()=>useStoredSpellItem(entry));
+        actions.append(castStored);
       }
       const remove = document.createElement("button");
       remove.type = "button";
