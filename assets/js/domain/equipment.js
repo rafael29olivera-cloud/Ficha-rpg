@@ -422,9 +422,11 @@ export function beginItemAttunement(character, instanceId) {
   if (!(item.attunement || target.attunementRequired)) throw new Error("Este item não exige sintonização.");
   if (target.attuned) throw new Error("Este item já está sintonizado.");
   if (target.attunementPendingAction) throw new Error("Este item já possui uma ação de sintonização pendente.");
+  if (inventory.some((entry) => entry.attunementPendingAction)) {
+    throw new Error("Você já tem uma ação de sintonização pendente. Conclua o descanso curto focado nesse item antes de iniciar outra.");
+  }
   const activeCount = getAttunedItemCount(character);
-  const pendingAttunements = inventory.filter((entry) => entry.attunementPendingAction === "attune").length;
-  if (activeCount + pendingAttunements >= 3) {
+  if (activeCount >= 3) {
     throw new Error("Limite de três itens sintonizados. Encerre uma sintonização antes de iniciar outra.");
   }
   if (inventory.some((entry) => entry.instanceId !== instanceId &&
@@ -444,7 +446,9 @@ export function beginItemAttunementEnd(character, instanceId) {
   const target = inventory.find((entry) => entry.instanceId === instanceId);
   if (!target) throw new Error("O item não foi encontrado no inventário.");
   if (!target.attuned) throw new Error("Este item não está sintonizado.");
-  if (target.attunementPendingAction) throw new Error("Este item já possui uma ação de sintonização pendente.");
+  if (inventory.some((entry) => entry.attunementPendingAction)) {
+    throw new Error("Você já tem uma ação de sintonização pendente. Conclua o descanso curto antes de iniciar outra.");
+  }
   return {
     ...character,
     inventory: inventory.map((entry) => entry.instanceId === instanceId
