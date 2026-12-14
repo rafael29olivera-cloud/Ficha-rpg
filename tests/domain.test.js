@@ -951,7 +951,8 @@ test("criador separa pacote de classe, pacote de antecedente e modo de compra po
   assert.ok(app.includes("function syncClassStartingEquipmentDraft()"));
   assert.ok(app.includes("function syncBackgroundEquipmentDraft()"));
   assert.ok(app.includes("classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections))"));
-  assert.ok(app.includes("classEquipmentGenerated: equipmentStartMode.value === \"standard\""));
+  assert.ok(app.includes("classEquipmentGenerated: false"));
+  assert.ok(app.includes('equipmentMode: "gold"'));
   assert.ok(app.includes("mustCompleteClassEquipment"));
 });
 
