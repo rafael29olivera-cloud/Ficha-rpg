@@ -4133,7 +4133,7 @@ export async function startApp() {
       game.attackResult.className = "result-line";
       updateActiveCharacter((active) => ({
         ...active,
-        lastAttack: { ...(active.lastAttack || attack), damageRolls: result.rolls, damageTotal: result.total }
+        lastAttack: { ...(active.lastAttack || attack), damageRolls: result.rolls, damageTotal: totalDamage }
       }), "Rolagem de dano registrada.");
       game.attackResult.textContent = text;
     } catch (error) {
