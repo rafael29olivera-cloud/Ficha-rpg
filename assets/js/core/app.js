@@ -16,6 +16,7 @@ import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevel
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
 import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
+import { getFeatEligibilityReasons } from "../domain/feats.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../domain/wild-magic.js";
 
 const CLASS_PRESENTATION = {
@@ -420,12 +421,31 @@ export async function startApp() {
     return Object.fromEntries(ABILITIES.map(({ id }) => [id, Number(abilityInputs[id].value)]));
   }
 
+  function getSelectedFeatEntries(choices = advancementChoices) {
+    return Object.entries(choices || {})
+      .filter(([, choice]) => choice?.type === "feat" && choice.featId)
+      .map(([, choice]) => catalogs.feats.find((feat) => feat.id === choice.featId))
+      .filter(Boolean);
+  }
+
+  function getFeatAutomaticBonus(effectKey, characterLevel = Number(levelInput.value), choices = advancementChoices) {
+    return getSelectedFeatEntries(choices).reduce((total, feat) => {
+      const value = Number(feat.automaticEffects?.[effectKey] || 0);
+      return total + (Number.isFinite(value) ? value : 0);
+    }, 0) * (effectKey === "maxHpPerLevelBonus" ? Number(characterLevel || 1) : 1);
+  }
+
   function getLevelUpAbilityBonuses(level = Number(levelInput.value)) {
     const bonuses = Object.fromEntries(ABILITIES.map(({ id }) => [id, 0]));
     for (const [unlockedLevel, choice] of Object.entries(advancementChoices)) {
-      if (Number(unlockedLevel) > level || choice?.type !== "asi" || !Array.isArray(choice.abilities) || choice.abilities.length !== 2) continue;
-      for (const abilityId of choice.abilities) {
-        if (ABILITIES.some((ability) => ability.id === abilityId)) bonuses[abilityId] += 1;
+      if (Number(unlockedLevel) > level) continue;
+      if (choice?.type === "asi" && Array.isArray(choice.abilities) && choice.abilities.length === 2) {
+        for (const abilityId of choice.abilities) {
+          if (ABILITIES.some((ability) => ability.id === abilityId)) bonuses[abilityId] += 1;
+        }
+      } else if (choice?.type === "feat" && choice.featId && choice.featAbilityId) {
+        const feat = catalogs.feats.find((entry) => entry.id === choice.featId);
+        if ((feat?.abilityScoreIncrease?.options || []).includes(choice.featAbilityId)) bonuses[choice.featAbilityId] += Number(feat.abilityScoreIncrease.amount || 1);
       }
     }
     return bonuses;
@@ -464,7 +484,8 @@ export async function startApp() {
       return;
     }
     const constitutionModifier = getAbilityModifier(constitution);
-    const calculated = calculateMaximumHitPoints({ hitDie: die, level, constitutionModifier });
+    const calculated = calculateMaximumHitPoints({ hitDie: die, level, constitutionModifier }) +
+      getFeatAutomaticBonus("maxHpPerLevelBonus", level);
     const previousMaximum = maxHpInput.value;
     maxHpInput.value = String(calculated);
     if (!currentHpInput.value.trim() || currentHpInput.value === previousMaximum) {
@@ -1518,20 +1539,126 @@ export async function startApp() {
         }
         card.append(explanation, row);
       } else if (saved.type === "feat") {
+        const selectedFeat = catalogs.feats.find((feat) => feat.id === saved.featId) ||
+          catalogs.feats.find((feat) => feat.name.toLocaleLowerCase("pt-BR") === String(saved.featName || "").toLocaleLowerCase("pt-BR"));
+        const selectedFeatIds = Object.entries(advancementChoices)
+          .filter(([levelKey, value]) => Number(levelKey) !== Number(unlockedLevel) && value?.type === "feat" && value.featId)
+          .map(([, value]) => value.featId);
+        const finalScores = getFinalAbilityScores();
+        const characterClass = catalogs.classes.find((entry) => entry.id === classSelect.value);
+        const subclass = catalogs.subclasses.find((entry) => entry.id === subclassSelect.value);
+        const armorProficiencies = [
+          ...(characterClass?.armorProficiencies || []),
+          ...(subclass?.bonusProficiencies?.armor || []),
+          ...(subclass?.bonusProficiencies?.shields ? ["Escudos"] : [])
+        ];
+        const weaponProficiencies = [
+          ...(characterClass?.weaponProficiencies || []),
+          ...(subclass?.bonusProficiencies?.weapons || [])
+        ];
+        const featContext = {
+          abilityScores: finalScores,
+          armorProficiencies,
+          weaponProficiencies,
+          canCastSpells: Boolean(characterClass?.spellcasting || spellSelectionDraft.cantripIds?.length || spellSelectionDraft.knownSpellIds?.length),
+          knownFeatIds: selectedFeatIds
+        };
         const field = document.createElement("div");
         field.className = "field";
         const label = document.createElement("label");
-        label.textContent = "Nome do talento";
-        const input = document.createElement("input");
-        input.type = "text";
-        input.maxLength = 100;
-        input.placeholder = "Digite o nome do talento escolhido";
-        input.value = saved.featName || "";
-        input.addEventListener("input", () => {
-          advancementChoices[unlockedLevel] = { ...(advancementChoices[unlockedLevel] || saved), type: "feat", featName: input.value };
+        label.textContent = "Escolha o talento";
+        const select = document.createElement("select");
+        select.required = true;
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Selecione um talento disponível";
+        select.append(placeholder);
+        const eligibleFeats = catalogs.feats
+          .filter((feat) => !selectedFeatIds.includes(feat.id) || feat.repeatable)
+          .filter((feat) => getFeatEligibilityReasons(feat, featContext).length === 0)
+          .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+        for (const feat of eligibleFeats) {
+          const option = document.createElement("option");
+          option.value = feat.id;
+          option.textContent = feat.name + " · " + (feat.category || "Geral");
+          select.append(option);
+        }
+        select.value = selectedFeat?.id || "";
+        const detail = document.createElement("div");
+        detail.className = "feat-choice-detail";
+        const updateFeatDetail = () => {
+          const feat = catalogs.feats.find((entry) => entry.id === select.value);
+          detail.replaceChildren();
+          if (!feat) {
+            const empty = document.createElement("p");
+            empty.className = "field-hint";
+            empty.textContent = "Toque em um talento para ver sua explicação, efeito e requisitos antes de confirmar.";
+            detail.append(empty);
+            return;
+          }
+          const summary = document.createElement("strong");
+          summary.textContent = feat.effectSummary || feat.description;
+          const description = document.createElement("p");
+          description.textContent = feat.description;
+          const metadata = document.createElement("p");
+          metadata.className = "field-hint";
+          metadata.textContent = [
+            feat.activationType === "active" ? "Ativo" : feat.activationType === "passive" ? "Passivo" : "Escolha especial",
+            feat.actionType || "",
+            feat.prerequisiteText ? "Pré-requisito: " + feat.prerequisiteText : "",
+            feat.source || ""
+          ].filter(Boolean).join(" · ");
+          detail.append(summary, description, metadata);
+        };
+        select.addEventListener("change", () => {
+          const current = advancementChoices[unlockedLevel] || saved;
+          advancementChoices[unlockedLevel] = {
+            ...current,
+            type: "feat",
+            featId: select.value,
+            featName: catalogs.feats.find((feat) => feat.id === select.value)?.name || "",
+            featAbilityId: ""
+          };
+          renderClassProgression(true);
+          updateDerivedStats();
         });
-        field.append(label, input);
-        card.append(field);
+        field.append(label, select);
+        card.append(field, detail);
+        updateFeatDetail();
+
+        if (selectedFeat?.abilityScoreIncrease?.options?.length) {
+          const abilityField = document.createElement("div");
+          abilityField.className = "field";
+          const abilityLabel = document.createElement("label");
+          abilityLabel.textContent = "Atributo aumentado pelo talento";
+          const abilitySelect = document.createElement("select");
+          abilitySelect.required = true;
+          const abilityPlaceholder = document.createElement("option");
+          abilityPlaceholder.value = "";
+          abilityPlaceholder.textContent = "Escolha o atributo";
+          abilitySelect.append(abilityPlaceholder);
+          for (const abilityId of selectedFeat.abilityScoreIncrease.options) {
+            const ability = ABILITIES.find((entry) => entry.id === abilityId);
+            if (!ability) continue;
+            const option = document.createElement("option");
+            option.value = ability.id;
+            option.textContent = ability.label + " · +" + Number(selectedFeat.abilityScoreIncrease.amount || 1);
+            abilitySelect.append(option);
+          }
+          abilitySelect.value = saved.featAbilityId || "";
+          abilitySelect.addEventListener("change", () => {
+            advancementChoices[unlockedLevel] = {
+              ...(advancementChoices[unlockedLevel] || saved),
+              type: "feat",
+              featId: selectedFeat.id,
+              featName: selectedFeat.name,
+              featAbilityId: abilitySelect.value
+            };
+            updateDerivedStats();
+          });
+          abilityField.append(abilityLabel, abilitySelect);
+          card.append(abilityField);
+        }
       }
       asiChoiceList.append(card);
     }
@@ -2030,9 +2157,12 @@ export async function startApp() {
     const characterClass = getSelectedCharacterClass(character);
     const trainedSave = (characterClass?.savingThrowProficiencies || []).includes(abilityId);
     const proficient = kind === "save" && trainedSave;
+    const featInitiativeBonus = kind === "initiative"
+      ? getFeatAutomaticBonus("initiativeBonus", Number(character.level || 1), character.advancementChoices || {})
+      : 0;
     const modifier = getAbilityModifier(Number(character.abilityScores?.[abilityId] ?? 10)) +
       (proficient ? Number(character.proficiencyBonus || getProficiencyBonus(character.level)) : 0) +
-      Number(extra.bonus || 0);
+      Number(extra.bonus || 0) + featInitiativeBonus;
     const dc = extra.dc !== undefined ? extra.dc : getCheckDC();
     if (Number.isNaN(dc)) {
       game.checkResult.textContent = "Informe uma CD inteira entre 0 e 100 ou deixe o campo vazio.";
@@ -5274,7 +5404,30 @@ updateActiveCharacter((active) => ({
     const incompleteASI = asiChoices.find((choice) => {
       const selection = advancementChoices[choice.unlockedAtLevel];
       if (selection?.type === "asi") return !Array.isArray(selection.abilities) || selection.abilities.length !== 2 || selection.abilities.some((id) => !ABILITIES.some((ability) => ability.id === id));
-      if (selection?.type === "feat") return !String(selection.featName || "").trim();
+      if (selection?.type === "feat") {
+        const feat = catalogs.feats.find((entry) => entry.id === selection.featId);
+        if (!feat) return true;
+        const characterClassForFeat = catalogs.classes.find((entry) => entry.id === classSelect.value);
+        const subclassForFeat = catalogs.subclasses.find((entry) => entry.id === subclassSelect.value);
+        const featContext = {
+          abilityScores: getFinalAbilityScores(),
+          armorProficiencies: [
+            ...(characterClassForFeat?.armorProficiencies || []),
+            ...(subclassForFeat?.bonusProficiencies?.armor || []),
+            ...(subclassForFeat?.bonusProficiencies?.shields ? ["Escudos"] : [])
+          ],
+          weaponProficiencies: [
+            ...(characterClassForFeat?.weaponProficiencies || []),
+            ...(subclassForFeat?.bonusProficiencies?.weapons || [])
+          ],
+          canCastSpells: Boolean(characterClassForFeat?.spellcasting || spellSelectionDraft.cantripIds?.length || spellSelectionDraft.knownSpellIds?.length),
+          knownFeatIds: Object.entries(advancementChoices)
+            .filter(([levelKey, value]) => Number(levelKey) !== Number(choice.unlockedAtLevel) && value?.type === "feat" && value.featId)
+            .map(([, value]) => value.featId)
+        };
+        return getFeatEligibilityReasons(feat, featContext).length > 0 ||
+          Boolean(feat.abilityScoreIncrease?.options?.length && !feat.abilityScoreIncrease.options.includes(selection.featAbilityId));
+      }
       return true;
     });
 
