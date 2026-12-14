@@ -312,13 +312,13 @@ test("progressão completa das 13 classes alcança o nível 20 e respeita ASIs",
   assert.deepEqual(mapping, { bard: "charisma", cleric: "wisdom", druid: "wisdom", paladin: "charisma", ranger: "wisdom", sorcerer: "charisma", warlock: "charisma", wizard: "intelligence", artificer: "intelligence" });
 });
 
-test("catálogo mantém 320 magias de base e inclui cinco magias de linhagem infernal", async () => {
+test("catálogo inclui a lista completa do Artífice e mantém magias de linhagem", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.length, 325);
-  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 325);
+  assert.equal(catalog.entries.length, 358);
+  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 358);
   assert.deepEqual(
     Object.fromEntries(Array.from({ length: 10 }, (_, level) => [level, catalog.entries.filter((spell) => spell.level === level).length])),
-    { 0: 25, 1: 52, 2: 56, 3: 42, 4: 31, 5: 37, 6: 31, 7: 20, 8: 16, 9: 15 }
+    { 0: 34, 1: 56, 2: 58, 3: 49, 4: 38, 5: 41, 6: 31, 7: 20, 8: 16, 9: 15 }
   );
   const fireball = catalog.entries.find((spell) => spell.id === "fireball");
   assert.equal(fireball.level, 3);
@@ -413,13 +413,15 @@ test("Cavaleiro Arcano e Trapaceiro Arcano usam magias de mago e slots de conjur
 
 test("nomes do catálogo indicam corretamente traduções que ainda não foram revisadas", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 324);
+  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 357);
   assert.equal(catalog.entries.find((spell) => spell.id === "clone").localized, false);
 });
 
-test("lista SRD não inventa magias de Artífice nem de classes não incluídas no SRD", async () => {
+test("a lista suplementar do Artífice não altera a disponibilidade de classes não conjuradoras", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.ok(catalog.entries.every((spell) => !spell.classes.includes("artificer")));
+  const artificerSpells = catalog.entries.filter((spell) => spell.classes.includes("artificer"));
+  assert.equal(artificerSpells.length, 95);
+  assert.ok(artificerSpells.every((spell) => spell.level >= 0 && spell.level <= 5));
   assert.ok(catalog.entries.every((spell) => !spell.classes.includes("barbarian")));
   assert.ok(catalog.entries.every((spell) => !spell.classes.includes("fighter")));
 });
@@ -563,7 +565,7 @@ test("recursos de classe e subclasse documentam quantidade, gatilho e recuperaç
 
 test("todas as magias têm dados de duração, concentração, ritual e componentes", async () => {
   const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(spells.entries.length, 325);
+  assert.equal(spells.entries.length, 358);
   for (const spell of spells.entries) {
     assert.ok(spell.duration, spell.id);
     assert.ok(spell.castingTime, spell.id);
