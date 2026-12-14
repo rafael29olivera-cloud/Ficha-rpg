@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "catalog": "Magias D&D 5e 2014 — 319 entradas SRD 5.1 + Sentido Bestial (PHB 2014)",
+  "catalog": "Magias D&D 5e 2014 — SRD 5.1, magias suplementares e lista do Artífice (Tasha)",
   "ruleset": "D&D 5e 2014",
   "total": 320,
   "classes": [
@@ -18271,6 +18271,11 @@
       "name": "Player's Handbook 2014",
       "count": 1,
       "license": "Referência suplementar; resumo próprio de Sentido Bestial"
+    },
+    {
+      "name": "Tasha's Cauldron of Everything",
+      "count": 33,
+      "license": "Referência suplementar; descrições resumidas em texto próprio."
     }
   ]
 }
