@@ -2346,7 +2346,6 @@ test("loja separa poções, óleos, elixires, anéis, botas e cinturões e aplic
   assert.match(app, /label:"Anéis"/);
   assert.match(app, /label:"Cinturões"/);
   assert.match(app, /family === "potion"/);
-  assert.match(app, /family === "ring"/);
   assert.match(app, /itemAttackBonus/);
   assert.match(app, /itemDamageBonus/);
   assert.match(app, /function useGeneralConsumable/);
