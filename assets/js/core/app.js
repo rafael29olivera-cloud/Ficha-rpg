@@ -170,6 +170,9 @@ export async function startApp() {
     testDC: document.querySelector("#game-test-dc"),
     checkResult: document.querySelector("#game-check-result"),
     attackName: document.querySelector("#game-attack-name"),
+    attackWeaponSelect: document.querySelector("#game-attack-weapon-select"),
+    attackHandField: document.querySelector("#game-attack-hand-field"),
+    attackHandMode: document.querySelector("#game-attack-hand-mode"),
     attackAbility: document.querySelector("#game-attack-ability"),
     attackAC: document.querySelector("#game-attack-ac"),
     attackDamage: document.querySelector("#game-attack-damage"),
@@ -3923,38 +3926,107 @@ export async function startApp() {
     }
   }
 
-  function renderAttackProfile(character) {
-    const profile = character.attackProfile || {
-      name: "Ataque desarmado",
-      ability: "strength",
-      proficient: true,
-      damageFormula: "1 + MOD",
-      damageType: "contundente"
+  function getEquippedWeaponProfile(character,entry,handMode="one") {
+    const item=getEquipmentItem(entry.itemId)||entry;
+    const properties=(item.properties||[]).map(value=>String(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase());
+    const finesse=properties.includes("acuidade");
+    const ranged=item.attackType==="ranged";
+    const strengthModifier=getAbilityModifier(Number(character.abilityScores?.strength??10));
+    const dexterityModifier=getAbilityModifier(Number(character.abilityScores?.dexterity??10));
+    const hexblade=character.subclassId==="hexblade" && entry.pactWeapon;
+    const ability=hexblade?"charisma":ranged?"dexterity":finesse?(dexterityModifier>strengthModifier?"dexterity":"strength"):"strength";
+    const infusion=entry.infusion?.effects||{};
+    const infusionAttack=Number(infusion.attackBonusAt10&&Number(character.level)>=10?infusion.attackBonusAt10:infusion.attackBonus||0);
+    const infusionDamage=Number(infusion.damageBonusAt10&&Number(character.level)>=10?infusion.damageBonusAt10:infusion.damageBonus||0);
+    const improvedPact=Boolean(entry.pactWeapon && (character.invocationIds||[]).includes("warlock-invocation-improved-pact-weapon"));
+    const hasExistingMagicBonus=Number(item.attackBonus||0)>0||infusionAttack>0;
+    const pactBonus=improvedPact&&!hasExistingMagicBonus?1:0;
+    const damage=item.handedness==="versatile"&&handMode==="two"&&item.versatileDamage?item.versatileDamage:(item.damage||"1");
+    const modifierFormula=damage+" + MOD";
+    return {
+      name:entry.name||item.name,
+      itemInstanceId:entry.instanceId,
+      ability,
+      proficient:entry.pactWeapon||isWeaponProficient(getEquipmentClassProfile(getSelectedCharacterClass(character),getSelectedCharacterSubclass(character)),item),
+      damageFormula:modifierFormula,
+      damageType:item.damageType||"perfurante",
+      flatAttackBonus:infusionAttack+pactBonus,
+      flatDamageBonus:infusionDamage+pactBonus,
+      handedness:handMode,
+      pactWeapon:Boolean(entry.pactWeapon),
+      range:item.range||""
     };
-    game.attackName.value = profile.name || "Ataque";
-    game.attackAbility.value = profile.ability || "strength";
-    game.attackDamage.value = profile.damageFormula || "1 + MOD";
-    game.attackDamageType.value = profile.damageType || "contundente";
-    game.attackProficient.checked = profile.proficient !== false;
-    const last = character.lastAttack || null;
-    lastWeaponAttack = last;
-    game.damageRoll.disabled = !last || last.hit === false;
-    game.damageRoll.textContent = last?.hit === null ? "Rolar dano (se acertou)" : "Rolar dano";
-    if (last) {
-      game.attackResult.textContent = last.summary || "Último ataque: " + last.total;
-      game.attackResult.className = "result-line";
+  }
+
+  function renderAttackProfile(character) {
+    const equippedWeapons=(character.inventory||[]).filter(entry=>entry.equipped&&(getEquipmentItem(entry.itemId)||entry).category==="weapon");
+    const storedProfile=character.attackProfile||{};
+    game.attackWeaponSelect.replaceChildren();
+    const manual=document.createElement("option");
+    manual.value="";
+    manual.textContent="Ataque manual / desarmado";
+    game.attackWeaponSelect.append(manual);
+    for(const entry of equippedWeapons){
+      const option=document.createElement("option");
+      option.value=entry.instanceId;
+      option.textContent=entry.name+(entry.pactWeapon?" · Arma do Pacto":"")+(entry.infusion?.name?" · "+entry.infusion.name:"");
+      game.attackWeaponSelect.append(option);
     }
+    let selectedEntry=equippedWeapons.find(entry=>entry.instanceId===storedProfile.itemInstanceId);
+    if(!selectedEntry) selectedEntry=equippedWeapons.find(entry=>entry.pactWeapon)||equippedWeapons[0]||null;
+    game.attackWeaponSelect.value=selectedEntry?.instanceId||"";
+    let profile=selectedEntry
+      ? getEquippedWeaponProfile(character,selectedEntry,storedProfile.handedness||"one")
+      : (storedProfile.itemInstanceId ? {
+          name:"Ataque desarmado",ability:"strength",proficient:true,damageFormula:"1 + MOD",damageType:"contundente"
+        } : (character.attackProfile||{
+          name:"Ataque desarmado",ability:"strength",proficient:true,damageFormula:"1 + MOD",damageType:"contundente"
+        }));
+    if(selectedEntry && selectedEntry.pactWeapon && profile.flatAttackBonus===0 && profile.flatDamageBonus===0 &&
+      (character.invocationIds||[]).includes("warlock-invocation-improved-pact-weapon")) {
+      profile=getEquippedWeaponProfile(character,selectedEntry,storedProfile.handedness||"one");
+    }
+    const item=selectedEntry?getEquipmentItem(selectedEntry.itemId)||selectedEntry:null;
+    const versatile=item?.handedness==="versatile"||Boolean(item?.versatileDamage);
+    game.attackHandField.hidden=!versatile;
+    if(versatile)game.attackHandMode.value=storedProfile.handedness==="two"?"two":"one";
+    game.attackName.value=profile.name||"Ataque";
+    game.attackAbility.value=profile.ability||"strength";
+    game.attackDamage.value=profile.damageFormula||"1 + MOD";
+    game.attackDamageType.value=profile.damageType||"contundente";
+    game.attackProficient.checked=profile.proficient!==false;
+    const last=character.lastAttack||null;
+    lastWeaponAttack=last;
+    game.damageRoll.disabled=!last||last.hit===false;
+    game.damageRoll.textContent=last?.hit===null?"Rolar dano (se acertou)":"Rolar dano";
+    if(last){game.attackResult.textContent=last.summary||"Último ataque: "+last.total;game.attackResult.className="result-line";}
   }
 
   function getAttackProfile() {
+    const character=findCharacter(selectedCharacterId);
+    const selectedEntry=character?.inventory?.find(entry=>entry.instanceId===game.attackWeaponSelect.value&&entry.equipped);
+    if(selectedEntry) {
+      return {
+        ...getEquippedWeaponProfile(character,selectedEntry,game.attackHandMode.value||"one"),
+        name:game.attackName.value.trim()||selectedEntry.name,
+        ability:game.attackAbility.value,
+        proficient:game.attackProficient.checked,
+        damageFormula:game.attackDamage.value.trim(),
+        damageType:game.attackDamageType.value
+      };
+    }
     return {
-      name: game.attackName.value.trim() || "Ataque",
-      ability: game.attackAbility.value,
-      proficient: game.attackProficient.checked,
-      damageFormula: game.attackDamage.value.trim(),
-      damageType: game.attackDamageType.value
+      name:game.attackName.value.trim()||"Ataque",
+      ability:game.attackAbility.value,
+      proficient:game.attackProficient.checked,
+      damageFormula:game.attackDamage.value.trim(),
+      damageType:game.attackDamageType.value,
+      flatAttackBonus:0,
+      flatDamageBonus:0,
+      itemInstanceId:""
     };
   }
+
 
   function performWeaponAttack() {
     const character = findCharacter(selectedCharacterId);
@@ -3969,7 +4041,7 @@ export async function startApp() {
       game.attackResult.className = "result-line error";
       return;
     }
-    const attackBonus = abilityModifier + proficiency;
+    const attackBonus = abilityModifier + proficiency + Number(profile.flatAttackBonus || 0);
     const characterSubclass = getSelectedCharacterSubclass(character);
     const criticalThreshold = characterSubclass?.id === "champion"
       ? (Number(character.level) >= 15 ? 18 : 19)
@@ -3992,6 +4064,8 @@ export async function startApp() {
       critical: result.critical,
       damageFormula: profile.damageFormula,
       damageType: profile.damageType,
+      flatDamageBonus: Number(profile.flatDamageBonus || 0),
+      itemInstanceId: profile.itemInstanceId || "",
       summary
     };
     lastWeaponAttack = attackState;
@@ -4017,10 +4091,12 @@ export async function startApp() {
     try {
       const modifier = getAbilityModifier(Number(character.abilityScores?.[attack.ability] ?? 10));
       const result = rollDamageFormula(attack.damageFormula, { modifier, critical: Boolean(attack.critical) });
+      const totalDamage = result.total + Number(attack.flatDamageBonus || 0);
       const rolls = result.rolls.map((term) => term.rolls.join(", ")).join(" | ");
       const label = attack.critical ? "DANO CRÍTICO" : "DANO";
+      const bonusNote = Number(attack.flatDamageBonus || 0) ? " + bônus do equipamento " + Number(attack.flatDamageBonus || 0) : "";
       const text = label + " · " + attack.name + " · " + attack.damageType + ": " +
-        attack.damageFormula + " → " + (rolls || "sem dados") + " + modificadores = " + result.total + ".";
+        attack.damageFormula + " → " + (rolls || "sem dados") + " + modificadores" + bonusNote + " = " + totalDamage + ".";
       game.attackResult.textContent = text;
       game.attackResult.className = "result-line";
       updateActiveCharacter((active) => ({
