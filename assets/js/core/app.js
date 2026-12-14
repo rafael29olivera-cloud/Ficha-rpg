@@ -4816,6 +4816,9 @@ export async function startApp() {
     renderEquipmentCatalogPicker();
     renderGameShopPicker(null);
     updateGameShopSummary(null);
+    if (classSelect.value==="artificer" && Number(levelInput.value)>=11) {
+      renderClassFeatureChoices(getCurrentEditorClass(),Number(levelInput.value));
+    }
     renderEquipmentContainers();
     renderEquipmentDraftList();
     updateStartingGoldDisplay();
@@ -5668,6 +5671,18 @@ updateActiveCharacter((active) => ({
       ? validateMetamagicSelections(characterClass, level, advancementChoices)
       : { valid:true, errors:[] };
     const incompleteMetamagicChoice = metamagicValidation.valid ? null : metamagicValidation.errors[0];
+    const infusionValidation = characterClass?.id === "artificer"
+      ? validateInfusionSelections(level,advancementChoices,catalogs.infusions||[])
+      : {valid:true,errors:[]};
+    const incompleteInfusionChoice = infusionValidation.valid ? null : infusionValidation.errors[0];
+    const spellStoringDraft = advancementChoices[11]?.spellStoring || {};
+    const hasSpellStoringDraft = Boolean(spellStoringDraft.itemInstanceId || spellStoringDraft.spellId);
+    const spellStoringItem = equipmentDraft.find(entry=>entry.instanceId===spellStoringDraft.itemInstanceId);
+    const spellStoringSpell = catalogs.spells.find(entry=>entry.id===spellStoringDraft.spellId);
+    const spellStoringError = characterClass?.id==="artificer" && level>=11 && hasSpellStoringDraft
+      ? validateSpellStoringChoice(spellStoringSpell,spellStoringItem,level)
+      : "";
+    const incompleteSpellStoring = Boolean(spellStoringError);
     const incompleteSubclassFeatureChoice = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features)
       .flatMap((feature) => (feature.choices || []).map((choice) => ({ feature, choice })))
       .find(({ feature, choice }) => (choice.availableFromLevel || choice.level || feature.level || 1) <= level && choice.required !== false && !subclassFeatureChoices[feature.id + ":" + choice.id]);
@@ -5805,6 +5820,24 @@ updateActiveCharacter((active) => ({
       feedback.textContent = `Escolha uma opção para ${incompleteClassChoice.name} (nível ${incompleteClassChoice.unlockedAtLevel}).`;
       feedback.className = "feedback error";
       classFeatureChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteInfusionChoice) {
+      setEditorStep("class",false);
+      feedback.textContent = incompleteInfusionChoice.type === "count"
+        ? "No nível " + incompleteInfusionChoice.level + ", escolha exatamente " + incompleteInfusionChoice.expected + " receita(s) de infusão."
+        : incompleteInfusionChoice.type === "duplicate"
+          ? "Cada receita de infusão só pode ser aprendida uma vez."
+          : "Uma das receitas de infusão não está disponível neste nível.";
+      feedback.className = "feedback error";
+      classFeatureChoiceList.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    if (incompleteSpellStoring) {
+      setEditorStep("class",false);
+      feedback.textContent = spellStoringError;
+      feedback.className = "feedback error";
+      classFeatureChoiceList.scrollIntoView({behavior:"smooth",block:"center"});
       return;
     }
     if (incompleteMetamagicChoice) {
@@ -5963,6 +5996,20 @@ updateActiveCharacter((active) => ({
         ? getMetamagicMilestones(characterClass, level)
           .flatMap((milestone) => advancementChoices[milestone.unlockedAtLevel]?.metamagicIds || [])
         : [],
+      artificerInfusionIds: characterClass?.id === "artificer"
+        ? getKnownInfusionIds(advancementChoices,level)
+        : (previous?.artificerInfusionIds || []),
+      spellStoringItem: characterClass?.id === "artificer" && level>=11 && spellStoringItem && spellStoringSpell
+        ? {
+            itemInstanceId: spellStoringItem.instanceId,
+            spellId: spellStoringSpell.id,
+            maximum: getSpellStoringItemUses(getAbilityModifier(abilityScores.intelligence)),
+            remaining: previous?.spellStoringItem?.itemInstanceId===spellStoringItem.instanceId &&
+              previous?.spellStoringItem?.spellId===spellStoringSpell.id
+                ? Math.min(Number(previous.spellStoringItem.remaining||0),getSpellStoringItemUses(getAbilityModifier(abilityScores.intelligence)))
+                : getSpellStoringItemUses(getAbilityModifier(abilityScores.intelligence))
+          }
+        : (previous?.spellStoringItem || null),
       subclassFeatureChoices: { ...subclassFeatureChoices },
       backgroundId: background?.id || "",
       backgroundName: background?.name || "",
