@@ -332,10 +332,15 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
     magicAcBonus: Number(item.magicAcBonus || 0),
     priceGp: Number(item.priceGp || 0),
     equipmentSlot: item.equipmentSlot || "",
+    attackBonus: Number(item.attackBonus || 0),
+    magicAttackBonus: Number(item.magicAttackBonus || 0),
+    damageBonus: Number(item.damageBonus || 0),
+    magicDamageBonus: Number(item.magicDamageBonus || 0),
     attunement: Boolean(item.attunement),
     attunementRequired: Boolean(item.attunement),
     attuned: false,
     attunementPendingAction: null,
+    cursed: Boolean(item.cursed),
     magic: Boolean(item.magic),
     consumable: Boolean(item.consumable),
     consumableEffect: item.consumableEffect || "",
@@ -446,6 +451,8 @@ export function beginItemAttunementEnd(character, instanceId) {
   const target = inventory.find((entry) => entry.instanceId === instanceId);
   if (!target) throw new Error("O item não foi encontrado no inventário.");
   if (!target.attuned) throw new Error("Este item não está sintonizado.");
+  const item = itemForInventory(target, []);
+  if (item?.cursed || target.cursed) throw new Error("A sintonização deste item amaldiçoado não pode ser encerrada voluntariamente.");
   if (inventory.some((entry) => entry.attunementPendingAction)) {
     throw new Error("Você já tem uma ação de sintonização pendente. Conclua o descanso curto antes de iniciar outra.");
   }
@@ -529,10 +536,19 @@ export function moveInventoryItemToContainer(character, instanceId, containerId 
     }
 
     const targetItem = resolve(target);
-    const destinationIsFixed = (destinationItem?.containerWeightMode || destination?.containerWeightMode) === "fixed";
     const targetIsFixed = (targetItem?.containerWeightMode || target?.containerWeightMode) === "fixed";
-    if (destinationIsFixed && targetIsFixed) {
-      throw new Error("Não é possível colocar uma Bolsa de Armazenamento dentro de outra dimensão extradimensional.");
+    if (targetIsFixed) {
+      let ancestorId = containerId;
+      const visitedAncestors = new Set();
+      while (ancestorId && !visitedAncestors.has(ancestorId)) {
+        visitedAncestors.add(ancestorId);
+        const ancestor = inventory.find((entry) => entry.instanceId === ancestorId);
+        const ancestorItem = resolve(ancestor);
+        if ((ancestorItem?.containerWeightMode || ancestor?.containerWeightMode) === "fixed") {
+          throw new Error("Não é possível colocar uma Bolsa de Armazenamento dentro de outra dimensão extradimensional.");
+        }
+        ancestorId = ancestor?.containerId || null;
+      }
     }
   }
 
