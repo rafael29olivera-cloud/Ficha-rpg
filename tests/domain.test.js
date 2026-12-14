@@ -2066,6 +2066,7 @@ test("loja apresenta vitrine permanente por categorias e adiciona PO sem substit
   assert.match(app, /function isShopItemInCategory/);
   assert.match(app, /id:"melee-weapon", emoji:"⚔️"/);
   assert.match(app, /id:"ranged-weapon", emoji:"🏹"/);
+  assert.match(app, /all\.textContent = familyCategory === "weapon"/);
   assert.match(app, /const newBalance = Math\.round\(\(currentBalance \+ amount\) \* 100\) \/ 100/);
   assert.match(app, /note: "PO adicionados pelo Mestre"/);
   assert.match(app, /purchaseShopItem\(character, item, quantity, unitPrice/);
