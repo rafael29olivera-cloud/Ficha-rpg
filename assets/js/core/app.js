@@ -2418,7 +2418,12 @@ export async function startApp() {
   function renderEditorSpellSelection() {
     editorSpellSelectionList.replaceChildren();
     const { characterClass, subclass, character } = getEditorSpellCharacter();
-    const stats = characterClass ? getSpellcastingStats(character, characterClass, subclass) : null;
+    const stats = characterClass
+      ? getSpellcastingStats(character, characterClass, subclass) ||
+        (characterClass.id === "artificer"
+          ? getSpellcastingStats(character, { ...characterClass, spellcasting: { ...(characterClass.spellcasting || {}), ability: "intelligence", abilityLabel: "Inteligência" } }, subclass)
+          : null)
+      : null;
     if (!stats) {
       editorSpellSelectionPanel.hidden = true;
       editorSpellSelectionSummary.textContent = "Esta classe/subclasse não possui seleção de magias.";
@@ -2431,7 +2436,16 @@ export async function startApp() {
     const racialSpellIds = new Set(character.racialSpellIds || []);
     const autoPrepared = new Set([...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds]);
     const bonusCantrips = new Set(subclass?.bonusCantripIds || []);
-    const eligibleSpells = getSpellsForCharacter(catalogs.spells, character, subclass);
+    const maximumSpellLevel = Math.max(0, ...Object.entries(character.spellSlots?.max || {})
+      .filter(([, count]) => Number(count) > 0).map(([slotLevel]) => Number(slotLevel)));
+    let eligibleSpells = getSpellsForCharacter(catalogs.spells, character, subclass);
+    // Artífice usa a lista própria da classe; não deve depender de uma associação de subclasse.
+    if (characterClass.id === "artificer" && eligibleSpells.length === 0) {
+      eligibleSpells = catalogs.spells.filter((spell) =>
+        (spell.classes || []).includes("artificer") &&
+        (Number(spell.level) === 0 || Number(spell.level) <= maximumSpellLevel)
+      );
+    }
     const eligibleSpellIds = new Set(eligibleSpells.map((spell) => spell.id));
     spellSelectionDraft = {
       cantripIds: (spellSelectionDraft.cantripIds || []).filter((id) => eligibleSpellIds.has(id)),
@@ -2450,6 +2464,7 @@ export async function startApp() {
     const selection = spellSelectionDraft;
     const preparedCount = selection.preparedSpellIds.filter((id) => !autoPrepared.has(id)).length;
     const summary = [
+      characterClass.id === "artificer" ? "Lista do Artífice: " + eligibleSpells.length + " magia(s) disponíveis" : "",
       "Truques: " + selection.cantripIds.length + "/" + limits.cantrips,
       bonusCantrips.size ? bonusCantrips.size + " truque(s) adicional(is) do Patrono" : "",
       limits.mode === "spellbook"
