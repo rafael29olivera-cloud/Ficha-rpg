@@ -312,13 +312,13 @@ test("progressão completa das 13 classes alcança o nível 20 e respeita ASIs",
   assert.deepEqual(mapping, { bard: "charisma", cleric: "wisdom", druid: "wisdom", paladin: "charisma", ranger: "wisdom", sorcerer: "charisma", warlock: "charisma", wizard: "intelligence", artificer: "intelligence" });
 });
 
-test("catálogo mantém 320 magias de base e inclui cinco magias de linhagem infernal", async () => {
+test("catálogo reúne 350 magias e mantém cinco magias de linhagem infernal", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.length, 325);
-  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 325);
+  assert.equal(catalog.entries.length, 350);
+  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 350);
   assert.deepEqual(
     Object.fromEntries(Array.from({ length: 10 }, (_, level) => [level, catalog.entries.filter((spell) => spell.level === level).length])),
-    { 0: 25, 1: 52, 2: 56, 3: 42, 4: 31, 5: 37, 6: 31, 7: 20, 8: 16, 9: 15 }
+    { 0: 30, 1: 56, 2: 58, 3: 47, 4: 37, 5: 40, 6: 31, 7: 20, 8: 16, 9: 15 }
   );
   const fireball = catalog.entries.find((spell) => spell.id === "fireball");
   assert.equal(fireball.level, 3);
@@ -2053,14 +2053,17 @@ test("loja tem preços em PO para itens oficiais e identifica a poção de mana 
   assert.match(app,/Preço a combinar/);
 });
 
-test("compra da loja calcula total em PO, impede saldo negativo e grava o inventário", async () => {
+test("compra da loja calcula PO, impede saldo negativo e adiciona ao inventário de edição", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(app,/const total = Math\.round\(unitPrice \* quantity \* 100\) \/ 100/);
   assert.match(app,/if \(total > balance\)/);
-  assert.match(app,/gp: Math\.round\(\(balance - total\) \* 100\) \/ 100/);
-  assert.match(app,/addEquipmentToInventory\(character/);
-  assert.match(app,/persistCharacter\(updated\)/);
+  assert.match(app,/addEquipmentToInventory\(\{ inventory: equipmentDraft \}/);
+  assert.match(app,/equipmentDraft = added\.inventory/);
+  assert.match(app,/startingGoldInput\.value = String\(Math\.round\(\(inputGold-spentFromInput\)\*100\)\/100\)/);
+  assert.match(app,/Salve o personagem para confirmar a compra/);
   assert.match(app,/function addEarnedGold/);
+  assert.match(html,/id="game-shop-result"/);
 });
 
 
