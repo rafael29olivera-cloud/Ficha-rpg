@@ -13,7 +13,7 @@ import { rollDice } from "../domain/dice.js";
 import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
-import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, getAttunedItemCount, getPendingAttunementCount, beginItemAttunement, beginItemAttunementEnd, cancelItemAttunementAction, completeNextItemAttunementAction, buildWeaponAttackProfile } from "../domain/equipment.js";
+import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, getAttunedItemCount, getPendingAttunementCount, beginItemAttunement, beginItemAttunementEnd, cancelItemAttunementAction, completeNextItemAttunementAction, moveInventoryItemToContainer, buildWeaponAttackProfile } from "../domain/equipment.js";
 import { purchaseShopItem } from "../domain/shop.js";
 import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getKnownWarlockInvocationIdsBeforeLevel, getWarlockInvocationOptions, getWarlockInvocationEligibilityReasons, validateWarlockInvocationSelections } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
@@ -4904,6 +4904,10 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     }), makingPactWeapon
       ? target.name + " agora é sua Arma do Pacto."
       : target.name + " deixou de ser sua Arma do Pacto.");
+    game.equipmentResult.textContent = makingPactWeapon
+      ? target.name + " marcada como sua Arma do Pacto."
+      : target.name + " deixou de ser sua Arma do Pacto.";
+    game.equipmentResult.className = "result-line";
   }
 
   function requestEquipmentAttunement(entry) {
@@ -4954,7 +4958,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     game.carryStatus.textContent = encumbrance.message + " Peso das moedas incluído (50 moedas = 1 lb).";
     game.encumbranceToggle.checked = useVariantEncumbrance;
     game.attunementSummary.textContent =
-      "Sintonizações ativas: " + attunedCount + "/3." +
+      "Ressonâncias ativas (sintonizações): " + attunedCount + "/3." +
       (pendingCount ? " Ações pendentes: " + pendingCount + ". Conclua um descanso curto focado no item para finalizar uma por vez." : " Cada item exige seu próprio descanso curto focado.");
     game.inventoryList.replaceChildren();
 
@@ -5063,6 +5067,41 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
           : "Consumir uma unidade e aplicar a cura automaticamente.";
         useButton.addEventListener("click", () => useHealingPotion(entry));
         actions.append(useButton);
+      }
+
+      const availableContainers = entries.filter((candidate) => {
+        if (candidate.instanceId === entry.instanceId) return false;
+        const candidateItem = getEquipmentItem(candidate.itemId) || candidate.snapshot || candidate;
+        return Number(candidate.containerCapacityLb || candidateItem.containerCapacityLb || 0) > 0 ||
+          Number(candidate.containerCapacityCuFt || candidateItem.containerCapacityCuFt || 0) > 0;
+      });
+      if (availableContainers.length || entry.containerId) {
+        const containerField = document.createElement("label");
+        containerField.className = "equipment-container-assignment";
+        const containerLabel = document.createElement("span");
+        containerLabel.textContent = "Guardar em";
+        const containerSelect = document.createElement("select");
+        containerSelect.setAttribute("aria-label", "Guardar " + entry.name + " em recipiente");
+        const carriedOption = document.createElement("option");
+        carriedOption.value = "";
+        carriedOption.textContent = "Carregar consigo";
+        containerSelect.append(carriedOption);
+        for (const container of availableContainers) {
+          const option = document.createElement("option");
+          option.value = container.instanceId;
+          option.textContent = container.name + (container.containerCapacityLb ? " · " + container.containerCapacityLb + " lb" : "");
+          containerSelect.append(option);
+        }
+        containerSelect.value = entry.containerId || "";
+        containerSelect.addEventListener("change", () => {
+          const destinationId = containerSelect.value || null;
+          updateActiveCharacter(
+            (active) => moveInventoryItemToContainer(active, entry.instanceId, destinationId, catalogs.equipment),
+            destinationId ? "Item guardado no recipiente selecionado." : "Item retirado do recipiente e voltou a ser carregado pelo personagem."
+          );
+        });
+        containerField.append(containerLabel, containerSelect);
+        actions.append(containerField);
       }
       row.append(actions);
       game.inventoryList.append(row);
