@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "catalog": "artificer-feature-details",
+  "ruleset": "D&D 5e 2014 — Artífice de Eberron/Tasha",
+  "entries": [
+    {
+      "id": "artificer-level-1",
+      "description": "Bugiganga Mágica: com ferramentas de ladrão ou de artesão em mãos, toque como uma ação um objeto não mágico Minúsculo e escolha um efeito: emitir luz, reproduzir uma mensagem gravada de até 6 segundos quando tocado, emitir continuamente um odor ou som não verbal, ou exibir uma imagem/texto estático de até 25 palavras. O efeito dura até ser encerrado por você; você mantém um número de objetos encantados ao mesmo tempo igual ao modificador de Inteligência (mínimo 1). Conjuração: você usa Inteligência para suas magias. Para conjurar uma magia com componente material, precisa ter em mãos ferramentas de ladrão ou ferramentas de artesão nas quais seja proficiente. Conhece 2 truques no 1º nível, 3 no 10º e 4 no 14º. Prepara magias de 1º círculo ou superior em quantidade igual ao modificador de Inteligência + metade do nível de Artífice, arredondada para baixo (mínimo 1), podendo trocar a lista ao concluir um descanso longo. Pode conjurar como ritual uma magia de Artífice com a etiqueta Ritual se ela estiver preparada."
+    },
+    {
+      "id": "artificer-level-2",
+      "description": "Você aprende 4 infusões de Artífice à sua escolha. Ao terminar um descanso longo, pode tocar objetos não mágicos e aplicar infusões conhecidas: cada infusão só pode estar em um objeto por vez e cada objeto só pode receber uma infusão sua. O limite de objetos infundidos simultaneamente começa em 2; passa a 3 no nível 6, 4 no 10, 5 no 14 e 6 no 18. Ao subir de nível nesta classe, pode substituir uma infusão conhecida por outra. Uma infusão que exija sintonização exige que você se sintonize ao item. A partir deste nível, qualquer objeto que carregue uma de suas infusões também pode servir como foco de conjuração. Quantidade de infusões conhecidas e quantidade de itens ativos são limites diferentes."
+    },
+    {
+      "id": "artificer-level-3",
+      "description": "Especialista Artífice: escolha Alquimista, Armeiro, Artilheiro ou Ferreiro de Batalha; a especialização concede características próprias e magias sempre preparadas. Ferramenta Certa para o Trabalho: usando ferramentas de ladrão ou de artesão em mãos, gaste 1 hora de trabalho ininterrupto para criar magicamente um conjunto de ferramentas de artesão em um espaço desocupado a até 1,5 m. A criação pode ocorrer durante um descanso curto ou longo; as ferramentas não são mágicas e desaparecem quando você usa novamente esta característica."
+    },
+    {
+      "id": "artificer-level-4",
+      "description": "Aumento no Valor de Habilidade: aumente um atributo em 2 pontos ou dois atributos diferentes em 1 ponto cada, respeitando o limite normal de 20. Em vez do aumento, pode escolher um talento para o qual cumpra os pré-requisitos."
+    },
+    {
+      "id": "artificer-level-5",
+      "description": "Característica da Especialização: você recebe a melhoria de 5º nível da especialização escolhida. Alquimista aprimora certas magias de cura e dano; Armeiro e Ferreiro de Batalha recebem Ataque Extra; Artilheiro melhora o foco Arma de Fogo Arcana. Consulte a especialização para a regra específica."
+    },
+    {
+      "id": "artificer-level-6",
+      "description": "Especialização em Ferramentas: seu bônus de proficiência é dobrado em testes de habilidade que usem uma proficiência com ferramenta. Além disso, aprende 2 infusões adicionais (6 conhecidas no total). Seu limite de itens infundidos simultaneamente sobe para 3."
+    },
+    {
+      "id": "artificer-level-7",
+      "description": "Clarão de Genialidade: quando você ou uma criatura que possa ver a até 9 m fizer um teste de atributo ou salvaguarda, pode usar sua reação para somar seu modificador de Inteligência ao resultado. Pode usar a característica um número de vezes igual ao modificador de Inteligência (mínimo 1) e recupera todos os usos ao concluir um descanso longo."
+    },
+    {
+      "id": "artificer-level-8",
+      "description": "Aumento no Valor de Habilidade: aumente um atributo em 2 pontos, dois atributos diferentes em 1 ponto cada ou escolha um talento para o qual cumpra os pré-requisitos."
+    },
+    {
+      "id": "artificer-level-9",
+      "description": "Característica da Especialização: recebe a melhoria de 9º nível da sua especialização. A progressão de espaços de magia do Artífice também passa a permitir magias de 3º círculo."
+    },
+    {
+      "id": "artificer-level-10",
+      "description": "Adepto de Itens Mágicos: pode manter sintonia com até 4 itens mágicos ao mesmo tempo. Ao fabricar um item mágico comum ou incomum, o tempo necessário cai para um quarto do normal e o custo em ouro cai pela metade. Aprende 2 infusões adicionais (8 conhecidas), passa a conhecer 3 truques e pode manter até 4 itens infundidos."
+    },
+    {
+      "id": "artificer-level-11",
+      "description": "Item Armazenador de Magia: ao concluir um descanso longo, toque uma arma simples ou marcial, ou um item que possa servir como seu foco de conjuração. Armazene nele uma magia da lista de Artífice de 1º ou 2º círculo que tenha tempo de conjuração de 1 ação; ela não precisa estar preparada. Enquanto segura o objeto, qualquer criatura pode gastar uma ação para produzir o efeito, usando seu atributo de conjuração (Inteligência) e sua CD/ataque mágico. Se a magia exigir concentração, quem a ativar precisa mantê-la. O objeto permite usos iguais a 2 × seu modificador de Inteligência (mínimo 2); a magia termina quando os usos acabam ou quando você armazena outra magia usando esta característica. Isso não concede espaços de magia nem torna a magia permanentemente conhecida ou preparada."
+    },
+    {
+      "id": "artificer-level-12",
+      "description": "Aumento no Valor de Habilidade: aumente um atributo em 2 pontos, dois atributos diferentes em 1 ponto cada ou escolha um talento para o qual cumpra os pré-requisitos."
+    },
+    {
+      "id": "artificer-level-13",
+      "description": "Progressão de Conjuração: você passa a ter espaços de magia de 4º círculo. Isso amplia quais magias da lista de Artífice pode preparar; a quantidade preparada continua sendo modificador de Inteligência + metade do nível de Artífice, arredondada para baixo (mínimo 1)."
+    },
+    {
+      "id": "artificer-level-14",
+      "description": "Especialista em Itens Mágicos: pode se sintonizar a até 5 itens mágicos e ignora requisitos de classe, raça, magia e nível para sintonizar ou usar itens mágicos. Aprende 2 infusões adicionais (10 conhecidas), conhece 4 truques e pode manter até 5 itens infundidos."
+    },
+    {
+      "id": "artificer-level-15",
+      "description": "Característica da Especialização: recebe a melhoria de 15º nível do caminho escolhido. O efeito depende da especialização: Alquimista, Armeiro, Artilheiro ou Ferreiro de Batalha."
+    },
+    {
+      "id": "artificer-level-16",
+      "description": "Aumento no Valor de Habilidade: aumente um atributo em 2 pontos, dois atributos diferentes em 1 ponto cada ou escolha um talento para o qual cumpra os pré-requisitos."
+    },
+    {
+      "id": "artificer-level-17",
+      "description": "Progressão de Conjuração: você passa a ter espaços de magia de 5º círculo, o maior círculo disponível ao Artífice. A lista preparada continua limitada pelo modificador de Inteligência e pelo nível de classe."
+    },
+    {
+      "id": "artificer-level-18",
+      "description": "Mestre em Itens Mágicos: pode manter sintonia com até 6 itens mágicos ao mesmo tempo. Aprende 2 infusões adicionais (12 conhecidas) e pode manter até 6 itens infundidos simultaneamente."
+    },
+    {
+      "id": "artificer-level-19",
+      "description": "Aumento no Valor de Habilidade: aumente um atributo em 2 pontos, dois atributos diferentes em 1 ponto cada ou escolha um talento para o qual cumpra os pré-requisitos."
+    },
+    {
+      "id": "artificer-level-20",
+      "description": "Alma do Artifício: recebe +1 em todos os testes de resistência para cada item mágico ao qual esteja sintonizado (até 6). Se for reduzido a 0 PV sem morrer instantaneamente, pode encerrar uma de suas infusões como reação para permanecer com 1 PV."
+    },
+    {
+      "id": "alchemist-level-3",
+      "description": "Proficiência e Elixir Experimental: ganha proficiência com suprimentos de alquimista (ou outra ferramenta de artesão se já tiver essa proficiência). Ao concluir um descanso longo, cria um elixir gratuito de efeito aleatório. Também pode gastar um espaço de magia para criar elixires extras, escolhendo o efeito. As opções incluem cura, aumento de deslocamento, bônus na CA, bônus a ataques e salvaguardas, voo ou alteração da aparência. Beber ou administrar um elixir exige uma ação."
+    },
+    {
+      "id": "alchemist-level-5",
+      "description": "Sábio Alquímico: quando conjura uma magia usando suprimentos de alquimista como foco, pode somar seu modificador de Inteligência a uma rolagem de dano de ácido, fogo, necrótico ou veneno da magia, ou a uma rolagem de cura. O bônus se aplica a uma rolagem por conjuração."
+    },
+    {
+      "id": "alchemist-level-9",
+      "description": "Reagentes Restauradores: os elixires que você cria também concedem pontos de vida temporários ao consumidor. Além disso, pode conjurar Restauração Menor sem gastar espaço de magia e sem precisar tê-la preparada, usando suprimentos de alquimista como foco. Os usos gratuitos são iguais ao modificador de Inteligência (mínimo 1) e são recuperados em descanso longo."
+    },
+    {
+      "id": "alchemist-level-15",
+      "description": "Maestria Química: ganha resistência a dano ácido e venenoso e imunidade à condição envenenado. Pode conjurar Restauração Maior e Cura sem gastar espaços de magia nem prepará-las, usando suprimentos de alquimista como foco; cada magia pode ser usada gratuitamente uma vez por descanso longo."
+    },
+    {
+      "id": "armorer-level-3",
+      "description": "Armadura Arcana: com ferramentas de ferreiro, transforma uma armadura vestida em armadura mágica integrada ao corpo. Ela não pode ser removida contra sua vontade, não exige Força mínima e pode servir como foco de conjuração. Escolha Guardião ou Infiltrador; cada modelo concede uma arma especial e benefícios diferentes. O modelo pode ser trocado ao concluir descanso curto ou longo. Também ganha proficiência com armaduras pesadas."
+    },
+    {
+      "id": "armorer-level-5",
+      "description": "Ataque Extra: sempre que usar a ação Atacar no seu turno, pode realizar dois ataques em vez de um."
+    },
+    {
+      "id": "armorer-level-9",
+      "description": "Modificações na Armadura: sua Armadura Arcana passa a acomodar até quatro infusões em componentes próprios. Enquanto usa essa característica, o limite total de itens que pode infundir aumenta em 2; cada componente continua respeitando o limite de uma infusão por item."
+    },
+    {
+      "id": "armorer-level-15",
+      "description": "Armadura Perfeita: o modelo Guardião melhora o controle de inimigos que ameaçam seus aliados; o modelo Infiltrador aprimora a arma relâmpago e acrescenta dano elétrico ao atingir um alvo. O benefício depende do modelo ativo."
+    },
+    {
+      "id": "artillerist-level-3",
+      "description": "Canhão Místico: usando ferramentas de entalhador ou de ferreiro, cria um canhão Pequeno ou Minúsculo em espaço desocupado a até 1,5 m. Escolha Lança-Chamas (cone de fogo), Balista de Força (disparo à distância) ou Protetor (PV temporários para aliados próximos). Cria um canhão gratuitamente por descanso longo; para criar outro, gasta um espaço de magia. O canhão dura 1 hora e é ativado com ação bônus."
+    },
+    {
+      "id": "artillerist-level-5",
+      "description": "Arma de Fogo Arcana: transforma uma varinha, cajado ou bastão em foco de conjuração. Uma vez por turno, quando conjurar uma magia de Artífice através dele, uma rolagem de dano recebe 1d8 adicional."
+    },
+    {
+      "id": "artillerist-level-9",
+      "description": "Canhão Explosivo: o dano do Canhão Místico aumenta em 1d8. Você também pode usar uma ação para detonar um canhão a até 36 m; criaturas a até 6 m dele fazem salvaguarda de Destreza contra sua CD de magia, sofrendo 3d8 de dano de energia em uma falha e metade em um sucesso."
+    },
+    {
+      "id": "artillerist-level-15",
+      "description": "Posição Fortificada: você e aliados recebem meia cobertura enquanto estiverem a até 3 m de um Canhão Místico criado por você. Pode manter dois canhões ativos ao mesmo tempo e ativá-los com a mesma ação bônus."
+    },
+    {
+      "id": "battle-smith-level-3",
+      "description": "Pronto para a Batalha: ganha proficiência com armas marciais. Quando ataca com uma arma mágica, pode usar Inteligência no lugar de Força ou Destreza nas jogadas de ataque e dano. Defensor de Aço: constrói um companheiro mecânico que age no seu turno; você o comanda com ação bônus. Se não receber comando, ele usa Esquivar. O defensor pode atacar, proteger aliados, mover-se e ser reparado conforme sua característica."
+    },
+    {
+      "id": "battle-smith-level-5",
+      "description": "Ataque Extra: sempre que usar a ação Atacar no seu turno, pode realizar dois ataques em vez de um."
+    },
+    {
+      "id": "battle-smith-level-9",
+      "description": "Ímpeto Arcano: quando você acerta uma criatura com arma mágica ou quando o Defensor de Aço acerta uma criatura, pode canalizar energia para causar 2d6 de dano de energia adicional ao alvo ou restaurar 2d6 PV a uma criatura ou constructo que possa ver a até 9 m. Usos iguais ao modificador de Inteligência (mínimo 1), recuperados em descanso longo."
+    },
+    {
+      "id": "battle-smith-level-15",
+      "description": "Defensor Aprimorado: o Defensor de Aço recebe +2 na CA e melhora sua proteção reativa. O dano ou cura de Ímpeto Arcano aumenta para 4d6; o defensor também pode usar sua reação para impor desvantagem a um ataque contra outra criatura próxima."
+    }
+  ]
+}
