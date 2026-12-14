@@ -4659,7 +4659,7 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     return catalogs.equipment.filter((item) => isShopItemInCategory(item, categoryId));
   }
 
-  const GAME_SHOP_FAMILIES = {  const GAME_SHOP_FAMILIES = {
+  const GAME_SHOP_FAMILIES = {
     weapon: [
       {id:"sword",label:"Espadas e lâminas",emoji:"⚔️"},{id:"bow",label:"Arcos e fundas",emoji:"🏹"},
       {id:"crossbow",label:"Bestas",emoji:"🎯"},{id:"axe",label:"Machados",emoji:"🪓"},
