@@ -326,7 +326,14 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
     description: item.description || "",
     weaponGroup: item.weaponGroup || "",
     damage: item.damage || "",
-    damageType: item.damageType || ""
+    damageType: item.damageType || "",
+    englishName: item.englishName || "",
+    magicFamily: item.magicFamily || "",
+    source: item.source || "",
+    spellAttackBonus: Number(item.spellAttackBonus || 0),
+    spellSaveDcBonus: Number(item.spellSaveDcBonus || 0),
+    requiresClassIds: [...(item.requiresClassIds || [])],
+    attunementRestriction: item.attunementRestriction || ""
   });
   if (containerId) {
     let parentId = containerId;
