@@ -2157,7 +2157,8 @@ test("invocações do Bruxo ficam visíveis mas bloqueadas até cumprir todos os
   for (const id of ["agonizing-blast", "repelling-blast", "eldritch-spear"]) {
     assert.deepEqual(byId(id).requiresSpellIds, ["eldritch-blast"]);
     assert.match(getWarlockInvocationEligibilityReasons(byId(id), {
-      warlockLevel: 2, selectedSpellIds: []
+      warlockLevel: 2, selectedSpellIds: [],
+      spellCatalog: [{ id: "eldritch-blast", name: "Rajada Mística" }]
     }, features).join(" "), /Rajada Mística/);
     assert.equal(isWarlockInvocationEligible(byId(id), {
       warlockLevel: 2, selectedSpellIds: ["eldritch-blast"]
