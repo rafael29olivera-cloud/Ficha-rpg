@@ -1391,6 +1391,161 @@ export async function startApp() {
         }
       }
     }
+    if (characterClass?.id === "artificer") {
+      const milestones = getArtificerInfusionMilestones(level);
+      const infusionCatalog = catalogs.infusions || [];
+      for (const milestone of milestones) {
+        const saved = advancementChoices[milestone.level] || {};
+        const savedIds = [...(saved.infusionIds || [])];
+        const priorIds = Object.entries(advancementChoices)
+          .filter(([levelKey]) => Number(levelKey) < milestone.level)
+          .flatMap(([, value]) => value?.infusionIds || []);
+        const card = document.createElement("article");
+        card.className = "feature-choice-card artificer-infusion-card";
+        const title = document.createElement("h4");
+        title.textContent = "Nível " + milestone.level + " · Receitas de Infusão";
+        const note = document.createElement("p");
+        note.className = "field-hint";
+        note.textContent = "Aprenda " + milestone.count + " infusão(ões) nova(s). As receitas aprendidas são diferentes dos objetos que você mantém infundidos ao mesmo tempo.";
+        card.append(title, note);
+        const selects = [];
+        const details = [];
+        const refresh = () => {
+          const selectedHere = selects.map(select => select.value).filter(Boolean);
+          selects.forEach((select,index) => {
+            const current = select.value;
+            const taken = [...priorIds,...selectedHere.filter((id,pos) => pos !== index)];
+            const eligible = infusionCatalog.filter(infusion =>
+              Number(infusion.minLevel || 2) <= milestone.level && !taken.includes(infusion.id)
+            ).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+            select.replaceChildren();
+            const placeholder=document.createElement("option");
+            placeholder.value="";
+            placeholder.textContent="Selecione uma infusão";
+            select.append(placeholder);
+            for(const infusion of eligible){
+              const option=document.createElement("option");
+              option.value=infusion.id;
+              option.textContent=infusion.name+" · "+(infusion.source||"");
+              select.append(option);
+            }
+            const selected=infusionCatalog.find(item=>item.id===current);
+            if(selected && !eligible.some(item=>item.id===selected.id)){
+              const option=document.createElement("option");
+              option.value=selected.id;
+              option.textContent=selected.name+" · já aprendida";
+              option.disabled=true;
+              select.append(option);
+            }
+            select.value=current && [...select.options].some(option=>option.value===current)?current:"";
+            const data=infusionCatalog.find(item=>item.id===select.value);
+            details[index].textContent=data
+              ? data.description+" · Objeto compatível: "+(data.targetCategories||[]).join(", ")+" · "+data.source
+              : "Escolha uma receita para consultar o efeito, o tipo de objeto e os requisitos.";
+          });
+          const chosen=selects.filter(select=>select.value).length;
+          note.textContent="Aprenda "+milestone.count+" infusão(ões) nova(s) · "+chosen+"/"+milestone.count+
+            " selecionada(s). Aprendidas não significa ativas: você poderá aplicar as receitas aos seus itens no inventário.";
+        };
+        for(let index=0;index<milestone.count;index++){
+          const field=document.createElement("div");
+          field.className="field artificer-infusion-slot";
+          const label=document.createElement("label");
+          label.textContent="Receita "+(index+1);
+          const select=document.createElement("select");
+          select.required=true;
+          const detail=document.createElement("p");
+          detail.className="field-hint";
+          selects.push(select);details.push(detail);
+          select.addEventListener("change",()=>{
+            const ids=selects.map(item=>item.value).filter(Boolean);
+            if(new Set(ids).size!==ids.length){select.value="";refresh();return;}
+            const current=advancementChoices[milestone.level]||{};
+            advancementChoices[milestone.level]={...current,infusionIds:ids};
+            refresh();
+          });
+          field.append(label,select,detail);
+          card.append(field);
+        }
+        classFeatureChoiceList.append(card);
+        refresh();
+        if(savedIds.length){
+          selects.forEach((select,index)=>select.value=savedIds[index]||"");
+          refresh();
+        }
+      }
+
+      if(level>=11){
+        const card=document.createElement("article");
+        card.className="feature-choice-card artificer-spell-storage-card";
+        const title=document.createElement("h4");
+        title.textContent="Nível 11 · Configurar Item Armazenador de Magia";
+        const note=document.createElement("p");
+        note.className="field-hint";
+        note.textContent="Escolha um objeto não mágico que você possa segurar e uma magia de Artífice de 1º ou 2º círculo com tempo de conjuração de 1 ação. O objeto guarda uma magia por vez e recebe "+getSpellStoringItemUses(getAbilityModifier(Number(getFinalAbilityScores().intelligence||10)))+" usos.";
+        const saved=advancementChoices[11]?.spellStoring || {};
+        const itemField=document.createElement("div");
+        itemField.className="field";
+        const itemLabel=document.createElement("label");
+        itemLabel.textContent="Objeto que armazenará a magia";
+        const itemSelect=document.createElement("select");
+        const itemPlaceholder=document.createElement("option");
+        itemPlaceholder.value="";itemPlaceholder.textContent="Selecione um objeto não mágico do inventário";
+        itemSelect.append(itemPlaceholder);
+        const eligibleItems=equipmentDraft.filter(entry=>{
+          const item=getEquipmentItem(entry.itemId)||entry;
+          return !item.magic && item.category!=="magic-item";
+        });
+        for(const entry of eligibleItems){
+          const option=document.createElement("option");
+          option.value=entry.instanceId;
+          option.textContent=entry.name;
+          itemSelect.append(option);
+        }
+        itemSelect.value=saved.itemInstanceId||"";
+        itemField.append(itemLabel,itemSelect);
+        const spellField=document.createElement("div");
+        spellField.className="field";
+        const spellLabel=document.createElement("label");
+        spellLabel.textContent="Magia armazenada";
+        const spellSelect=document.createElement("select");
+        const spellPlaceholder=document.createElement("option");
+        spellPlaceholder.value="";spellPlaceholder.textContent="Selecione magia de 1º ou 2º círculo (1 ação)";
+        spellSelect.append(spellPlaceholder);
+        const eligibleStoredSpells=(catalogs.spells||[]).filter(spell=>
+          spell.classes?.includes("artificer") && [1,2].includes(Number(spell.level)) && spell.castingTime==="1 ação"
+        ).sort((a,b)=>a.level-b.level||a.name.localeCompare(b.name,"pt-BR"));
+        for(const spell of eligibleStoredSpells){
+          const option=document.createElement("option");
+          option.value=spell.id;option.textContent=spell.name+" · "+spell.level+"º círculo";
+          spellSelect.append(option);
+        }
+        spellSelect.value=saved.spellId||"";
+        const storedDescription=document.createElement("p");
+        storedDescription.className="field-hint";
+        const refreshStoredDescription=()=>{
+          const spell=eligibleStoredSpells.find(entry=>entry.id===spellSelect.value);
+          storedDescription.textContent=spell
+            ? getSpellQuickSummary(spell)+" · "+spell.duration+(spell.concentration?" · exige concentração":"")
+            : "O objeto contém apenas uma magia. Uma nova escolha substitui a magia anterior.";
+        };
+        const storeChoice=()=>{
+          const current=advancementChoices[11]||{};
+          advancementChoices[11]={...current,spellStoring:{
+            itemInstanceId:itemSelect.value,
+            spellId:spellSelect.value
+          }};
+          refreshStoredDescription();
+        };
+        itemSelect.addEventListener("change",storeChoice);
+        spellSelect.addEventListener("change",storeChoice);
+        refreshStoredDescription();
+        spellField.append(spellLabel,spellSelect,storedDescription);
+        card.append(title,note,itemField,spellField);
+        classFeatureChoiceList.append(card);
+      }
+    }
+
     if (characterClass?.id === "sorcerer") {
       const milestones = getMetamagicMilestones(characterClass, level);
       for (const milestone of milestones) {
