@@ -2127,3 +2127,22 @@ test("Artífice tem lista de magias própria e descrições operacionais das car
   assert.match(app, /function getEquippedWeaponProfile/);
   assert.match(app, /toggleItemAttunement/);
 });
+
+
+test("editor de equipamentos usa somente a loja para compras, saldo recarregável e inventário comprado", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(html, /id="game-shop-gold-balance"/);
+  assert.match(html, /id="game-shop-gold-add-amount"/);
+  assert.match(html, /id="game-shop-gold-add-button"/);
+  assert.match(html, /<summary>Pacote inicial da classe<\/summary>/);
+  assert.match(html, /<details class="editor-disclosure" open hidden>\s*<summary>Pacote inicial da classe/);
+  assert.match(html, /<details class="editor-disclosure" hidden>\s*<summary>Buscar itens no catálogo/);
+  assert.match(html, /<summary>Inventário comprado<\/summary>/);
+  assert.match(app, /function addShopGold\(\)/);
+  assert.match(app, /startingGoldInput\.value = String\(nextBalance\)/);
+  assert.match(app, /if \(total > balance\)/);
+  assert.match(app, /const inventory = \[\.\.\.equipmentDraft\]/);
+  assert.match(app, /shopGoldAddButton\.addEventListener\("click", addShopGold\)/);
+  assert.match(app, /equipmentStartMode\.value = "gold"/);
+});
