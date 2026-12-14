@@ -26,21 +26,45 @@ export function getKnownWarlockInvocationIds(advancementChoices = {}, exceptLeve
   return result;
 }
 
-export function isWarlockInvocationEligible(invocation, context = {}) {
-  if (!invocation || invocation.featureType !== "warlock-invocation") return false;
+export function getWarlockInvocationEligibilityReasons(invocation, context = {}, invocationCatalog = []) {
+  if (!invocation || invocation.featureType !== "warlock-invocation") return ["Invocação não encontrada no catálogo."];
   const prerequisites = invocation.prerequisites || {};
   const level = Number(context.warlockLevel || 1);
   const pactBoon = context.pactBoon || "";
   const spellIds = new Set(context.selectedSpellIds || []);
   const subclassIds = new Set(context.subclassIds || []);
   const knownIds = new Set(context.knownInvocationIds || []);
+  const lookup = new Map([...(context.invocationCatalog || []), ...invocationCatalog].map((entry) => [entry.id, entry]));
+  const reasons = [];
+  const minLevel = Number(prerequisites.minWarlockLevel || invocation.minWarlockLevel || 2);
+  if (level < minLevel) reasons.push("Requer Bruxo de nível " + minLevel + " (nível atual: " + level + ").");
 
-  if (level < Number(prerequisites.minWarlockLevel || invocation.minWarlockLevel || 2)) return false;
-  if (prerequisites.pactBoon && level < 3) return false;
-  if (prerequisites.pactBoon && prerequisites.pactBoon !== pactBoon) return false;
+  const requiredPact = prerequisites.pactBoon || invocation.requiresPact || "";
+  if (requiredPact && level < 3) {
+    reasons.push("Requer uma Dádiva do Pacto, escolhida a partir do nível 3.");
+  } else if (requiredPact && requiredPact !== pactBoon) {
+    const pactNames = {
+      "pact-of-chain": "Pacto da Corrente",
+      "pact-of-blade": "Pacto da Lâmina",
+      "pact-of-tome": "Pacto do Tomo",
+      "pact-of-talisman": "Pacto do Talismã"
+    };
+    reasons.push("Requer " + (pactNames[requiredPact] || requiredPact) + ".");
+  }
+
+  const spellName = (id) => context.spellNameById?.[id] ||
+    context.spellCatalog?.find((entry) => entry.id === id)?.name || id;
+  const subclassName = (id) => context.subclassNameById?.[id] ||
+    context.subclassCatalog?.find((entry) => entry.id === id)?.name || id;
+  const invocationName = (id) => lookup.get(id)?.name || id;
   const requiredSpellIds = prerequisites.requiresSpellIds || invocation.requiresSpellIds || [];
-  if (requiredSpellIds.some((id) => !spellIds.has(id))) return false;
-  if ((prerequisites.requiresInvocationIds || invocation.requiresInvocationIds || []).some((id) => !knownIds.has(id))) return false;
+  for (const id of requiredSpellIds) {
+    if (!spellIds.has(id)) reasons.push("Você precisa conhecer a magia " + spellName(id) + ".");
+  }
+  const requiredInvocationIds = prerequisites.requiresInvocationIds || invocation.requiresInvocationIds || [];
+  for (const id of requiredInvocationIds) {
+    if (!knownIds.has(id)) reasons.push("Você precisa já possuir a invocação " + invocationName(id) + ".");
+  }
 
   const spellAlternatives = prerequisites.requiresAnySpellIds || invocation.requiresAnySpellIds || [];
   const subclassAlternatives = prerequisites.requiresSubclassIds || invocation.requiresSubclassIds || [];
@@ -49,9 +73,20 @@ export function isWarlockInvocationEligible(invocation, context = {}) {
     const hasSpellAlternative = spellAlternatives.some((id) => spellIds.has(id));
     const hasSubclassAlternative = subclassAlternatives.some((id) => subclassIds.has(id));
     const hasInvocationAlternative = invocationAlternatives.some((id) => knownIds.has(id));
-    if (!hasSpellAlternative && !hasSubclassAlternative && !hasInvocationAlternative) return false;
+    if (!hasSpellAlternative && !hasSubclassAlternative && !hasInvocationAlternative) {
+      const alternatives = [
+        ...spellAlternatives.map((id) => "magia " + spellName(id)),
+        ...subclassAlternatives.map((id) => "subclasse " + subclassName(id)),
+        ...invocationAlternatives.map((id) => "invocação " + invocationName(id))
+      ];
+      reasons.push("Requer pelo menos uma destas opções: " + alternatives.join(", ") + ".");
+    }
   }
-  return true;
+  return [...new Set(reasons)];
+}
+
+export function isWarlockInvocationEligible(invocation, context = {}) {
+  return getWarlockInvocationEligibilityReasons(invocation, context, context.invocationCatalog || []).length === 0;
 }
 
 export function validateWarlockInvocationSelections(classEntry, level, advancementChoices, invocationCatalog, context = {}) {
