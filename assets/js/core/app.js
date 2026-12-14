@@ -114,6 +114,9 @@ export async function startApp() {
   const editorStepPanels = [...document.querySelectorAll("[data-editor-step-panel]")];
   const equipmentStartMode = document.querySelector("#equipment-start-mode");
   const startingGoldInput = document.querySelector("#character-starting-gold");
+  const shopGoldAddAmountInput = document.querySelector("#game-shop-gold-add-amount");
+  const shopGoldAddButton = document.querySelector("#game-shop-gold-add-button");
+  const shopGoldBalanceOutput = document.querySelector("#game-shop-gold-balance");
   const rollStartingGoldButton = document.querySelector("#roll-starting-gold");
   const startingGoldNote = document.querySelector("#starting-gold-note");
   const classArmorProficiency = document.querySelector("#class-armor-proficiency");
@@ -362,7 +365,7 @@ export async function startApp() {
     editorPreviousStep, editorNextStep, editorReviewIdentity, editorReviewBuild, editorReviewAbilities, editorReviewEquipment,
     ...editorStepButtons, ...editorStepPanels, ...Object.values(abilityInputs),
     ...Object.values(modifierOutputs), ...Object.values(game),
-    equipmentStartMode, startingGoldInput, rollStartingGoldButton, startingGoldNote, classArmorProficiency,
+    equipmentStartMode, startingGoldInput, rollStartingGoldButton, startingGoldNote, shopGoldAddAmountInput, shopGoldAddButton, shopGoldBalanceOutput, classArmorProficiency,
     backgroundEquipmentSummary, classStartingEquipmentList, startingArmorSelect, startingShieldSelect, addStartingArmorButton, addStartingShieldButton,
     equipmentCategoryFilter, equipmentRarityFilter, equipmentSearch, equipmentItemSelect, equipmentItemQuantity, equipmentItemPriceOverride,
     equipmentContainerSelect, addEquipmentButton, customEquipmentName, customEquipmentRarity, customEquipmentWeight, customEquipmentVolume,
@@ -402,7 +405,7 @@ export async function startApp() {
     { id: "class", title: "Classe e traços", description: "Escolha subclasse e configure as características liberadas." },
     { id: "attributes", title: "Atributos", description: "Distribua os 27 pontos e aplique os bônus raciais." },
     { id: "skills", title: "Perícias", description: "Escolha treinamentos, especializações, idiomas e ferramentas." },
-    { id: "equipment", title: "Equipamento", description: "Defina o pacote inicial, ouro, armadura e itens." },
+    { id: "equipment", title: "Equipamento", description: "Adicione PO à loja, compre itens e confira o inventário." },
     { id: "review", title: "Revisão", description: "Confira os dados derivados e salve a ficha." }
   ];
   let selectedCharacterId = null;
@@ -2746,8 +2749,9 @@ export async function startApp() {
     spellSelectionDraft = { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
     backgroundGoldBonus = 0;
     editorSpellSearch.value = "";
-    equipmentStartMode.value = "standard";
+    equipmentStartMode.value = "gold";
     startingGoldInput.value = "0";
+    shopGoldAddAmountInput.value = "";
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
     subraceSelect.value = "";
     subclassSelect.value = "";
@@ -2783,9 +2787,9 @@ export async function startApp() {
     backgroundSelect.value = character.backgroundId || "";
     equipmentDraft = JSON.parse(JSON.stringify(character.inventory || []));
     classEquipmentSelections = JSON.parse(JSON.stringify(character.classEquipmentSelections || {}));
-    equipmentStartMode.value = character.equipmentMode || "standard";
+    equipmentStartMode.value = "gold";
     backgroundGoldBonus = 0;
-    if (equipmentStartMode.value === "standard" && !character.backgroundEquipmentGenerated) syncBackgroundEquipmentDraft();
+    shopGoldAddAmountInput.value = "";
     startingGoldInput.value = String(character.currency?.gp ?? character.gold ?? character.backgroundStartingGold ?? 0);
     skillSelections = {
       classSkills: [...(character.skillSelections?.classSkills || [])],
@@ -4455,8 +4459,8 @@ export async function startApp() {
   }
 
   function syncClassStartingEquipmentDraft() {
-    equipmentDraft = equipmentDraft.filter((item) => item.source !== "class-starting");
     if (equipmentStartMode.value !== "standard") return;
+    equipmentDraft = equipmentDraft.filter((item) => item.source !== "class-starting");
     const entry = getSelectedClassEquipmentEntry();
     if (!entry) return;
     const equipmentClass = getEquipmentClassProfile(getCurrentEditorClass(), getSelectedSubclass());
@@ -4499,9 +4503,10 @@ export async function startApp() {
   }
 
   function syncBackgroundEquipmentDraft() {
+    if (equipmentStartMode.value !== "standard") return;
     const background = getSelectedBackground();
     equipmentDraft = equipmentDraft.filter((entry) => entry.source !== "background");
-    if (equipmentStartMode.value === "standard" && background) {
+    if (background) {
       for (const item of getBackgroundStartingItems(background)) {
         const appended = addEquipmentToInventory({ inventory: equipmentDraft }, item, 1);
         equipmentDraft = appended.inventory.map((entry, index) =>
@@ -4917,6 +4922,7 @@ export async function startApp() {
   }
 
   function updateStartingGoldDisplay() {
+    shopGoldBalanceOutput.textContent = formatGold(Math.max(0, Number(startingGoldInput.value || 0) + Number(backgroundGoldBonus || 0)));
     const characterClass = getCurrentEditorClass();
     const background = getSelectedBackground();
     if (equipmentStartMode.value === "gold") {
@@ -4982,9 +4988,31 @@ export async function startApp() {
     equipmentPreviewWeight.textContent = formatItemWeight(carried);
     equipmentPreviewCapacity.textContent = formatItemWeight(capacity);
     equipmentDraftSummary.textContent =
-      "Pacotes da classe e antecedente: " + (equipmentStartMode.value === "standard" ? "incluídos conforme as escolhas" : "substituídos pelo ouro inicial") +
-      " · Ouro disponível: " + formatGold(Math.max(0, Number(startingGoldInput.value || 0) + backgroundGoldBonus)) +
+      "Itens comprados na loja" +
+      " · Saldo disponível: " + formatGold(Math.max(0, Number(startingGoldInput.value || 0) + backgroundGoldBonus)) +
       " · Peso das moedas incluído (50 moedas = 1 lb).";
+  }
+
+  function addShopGold() {
+    const amount = Number(shopGoldAddAmountInput.value);
+    const current = Math.max(0, Number(startingGoldInput.value || 0) + Number(backgroundGoldBonus || 0));
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 999999) {
+      game.shopResult.textContent = "Digite uma quantidade de PO maior que zero e até 999.999 PO.";
+      game.shopResult.className = "result-line error";
+      return;
+    }
+    const nextBalance = Math.round((current + amount) * 100) / 100;
+    if (nextBalance > 999999) {
+      game.shopResult.textContent = "O saldo da loja não pode ultrapassar 999.999 PO.";
+      game.shopResult.className = "result-line error";
+      return;
+    }
+    startingGoldInput.value = String(nextBalance);
+    backgroundGoldBonus = 0;
+    shopGoldAddAmountInput.value = "";
+    game.shopResult.textContent = "Adicionados " + formatGold(amount) + " à loja. Saldo disponível: " + formatGold(nextBalance) + ".";
+    game.shopResult.className = "result-line";
+    renderEquipmentEditor();
   }
 
   function rollClassStartingGold() {
@@ -5006,7 +5034,7 @@ export async function startApp() {
     const result = rollDice({ count, sides, modifier: 0 });
     const total = result.total * multiplier;
     equipmentStartMode.value = "gold";
-    backgroundGoldBonus = editingCharacterId ? 0 : Number(getSelectedBackground()?.startingGold || 0);
+    backgroundGoldBonus = 0;
     startingGoldInput.value = String(total);
     updateStartingGoldDisplay();
     startingGoldNote.textContent = characterClass.name + ": [" + result.rolls.join(" + ") + "] × " + multiplier + " = " + total + " PO.";
@@ -5266,7 +5294,7 @@ export async function startApp() {
         : entry);
       const spentFromInput = Math.min(inputGold,total);
       startingGoldInput.value = String(Math.round((inputGold-spentFromInput)*100)/100);
-      backgroundGoldBonus = Math.max(0,Math.round((backgroundGold-(total-spentFromInput))*100)/100);
+      backgroundGoldBonus = 0;
       game.shopResult.textContent = quantity + " × " + item.name + " adicionado(s) à edição por " + formatGold(total) +
         ". Saldo restante: " + formatGold(Math.max(0,balance-total)) + ". Salve o personagem para confirmar a compra.";
       game.shopResult.className = "result-line";
@@ -5554,12 +5582,7 @@ export async function startApp() {
   });
   backgroundSelect.addEventListener("change", () => {
     renderSkillChoices();
-    if (equipmentStartMode.value === "standard") {
-      startingGoldInput.value = String(getSelectedBackground()?.startingGold || 0);
-      backgroundGoldBonus = 0;
-    } else {
-      backgroundGoldBonus = editingCharacterId ? 0 : Number(getSelectedBackground()?.startingGold || 0);
-    }
+    backgroundGoldBonus = 0;
     syncBackgroundEquipmentDraft();
     renderEquipmentEditor();
   });
@@ -5569,16 +5592,11 @@ export async function startApp() {
     renderEquipmentEditor();
   });
   equipmentStartMode.addEventListener("change", () => {
-    backgroundGoldBonus = equipmentStartMode.value === "gold" && !editingCharacterId
-      ? Number(getSelectedBackground()?.startingGold || 0)
-      : 0;
-    startingGoldInput.value = equipmentStartMode.value === "standard"
-      ? String(getSelectedBackground()?.startingGold || 0)
-      : "0";
-    syncClassStartingEquipmentDraft();
-    syncBackgroundEquipmentDraft();
+    equipmentStartMode.value = "gold";
+    backgroundGoldBonus = 0;
     renderEquipmentEditor();
   });
+  shopGoldAddButton.addEventListener("click", addShopGold);
   rollStartingGoldButton.addEventListener("click", rollClassStartingGold);
   for (const control of [equipmentCategoryFilter, equipmentRarityFilter]) {
     control.addEventListener("change", renderEquipmentCatalogPicker);
@@ -6117,7 +6135,7 @@ export async function startApp() {
       classStartingEquipmentList.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    const startingGold = Number(startingGoldInput.value || 0) + backgroundGoldBonus;
+    const startingGold = Number(startingGoldInput.value || 0);
     if (!Number.isFinite(startingGold) || startingGold < 0 || startingGold > 999999) {
       setEditorStep("equipment", false);
       feedback.textContent = "O ouro inicial precisa ser um valor válido entre 0 e 999999 PO.";
@@ -6125,9 +6143,7 @@ export async function startApp() {
       startingGoldInput.focus();
       return;
     }
-    const inventory = equipmentDraft.filter((entry) =>
-      equipmentStartMode.value === "standard" || !["background", "class-starting"].includes(entry.source)
-    );
+    const inventory = [...equipmentDraft];
     const classHitDie = parseDie(characterClass?.hitDie);
     const maxHp = classHitDie
       ? calculateMaximumHitPoints({
@@ -6224,10 +6240,10 @@ export async function startApp() {
       },
       attackProfile: previous?.attackProfile || { name: "Ataque desarmado", ability: "strength", proficient: true, damageFormula: "1 + MOD", damageType: "contundente" },
       inventory,
-      equipmentMode: equipmentStartMode.value,
-      backgroundEquipmentGenerated: equipmentStartMode.value === "standard",
+      equipmentMode: "gold",
+      backgroundEquipmentGenerated: false,
       classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections)),
-      classEquipmentGenerated: equipmentStartMode.value === "standard" && Boolean(classEquipmentEntry) && isClassEquipmentSelectionComplete(classEquipmentEntry),
+      classEquipmentGenerated: false,
       gold: startingGold,
       currency: { cp: previous?.currency?.cp || 0, sp: previous?.currency?.sp || 0, ep: previous?.currency?.ep || 0, gp: startingGold, pp: previous?.currency?.pp || 0 },
       backgroundStartingGold: Number(background?.startingGold || 0),
