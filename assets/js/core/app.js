@@ -14,6 +14,7 @@ import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js"
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
+import { purchaseShopItem, setShopGoldBalance } from "../domain/shop.js";
 import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
 import { getFeatEligibilityReasons } from "../domain/feats.js";
@@ -260,6 +261,8 @@ export async function startApp() {
     shopBuy: document.querySelector("#game-shop-buy"),
     shopSummary: document.querySelector("#game-shop-summary"),
     goldReward: document.querySelector("#game-gold-reward"),
+    goldBalanceInput: document.querySelector("#game-gold-balance-input"),
+    goldBalanceSet: document.querySelector("#game-gold-balance-set"),
     goldAdd: document.querySelector("#game-gold-add"),
     saleRate: document.querySelector("#game-sale-rate"),
     shopResult: document.querySelector("#game-shop-result")
@@ -4858,24 +4861,24 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     }
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999 ||
         !Number.isFinite(unitPrice) || unitPrice <= 0) {
-      game.shopResult.textContent = "Informe uma quantidade e um preço unitário válidos em PO.";
+      game.shopResult.textContent = "Informe uma quantidade e um preço unitário válidos em PO. Itens sem preço oficial precisam de cotação do Mestre.";
       game.shopResult.className = "result-line error";
       return;
     }
-    const balance = Number(character.currency?.gp ?? character.gold ?? 0);
-    const total = Math.round(unitPrice * quantity * 100) / 100;
-    if (total > balance) {
-      game.shopResult.textContent = "Ouro insuficiente. Faltam " + formatGold(total - balance) + ".";
-      game.shopResult.className = "result-line error";
-      return;
-    }
+    const customPrice = enteredPrice !== "";
+    if (customPrice && !window.confirm("Confirmar preço personalizado de " + formatGold(unitPrice) +
+        " por unidade para " + item.name + "? Total: " + formatGold(unitPrice * quantity) + ".")) return;
     try {
-      const added = addEquipmentToInventory(character, { ...item, priceGp: unitPrice }, quantity);
-      const currency = { ...(character.currency || {}), gp: Math.round((balance - total) * 100) / 100 };
-      const updated = { ...added, currency, gold: currency.gp };
+      const updated = purchaseShopItem(character, item, quantity, unitPrice, {
+        priceSource: customPrice ? "custom-dm" : "catalog",
+        transactionId: "purchase-" + Date.now(),
+        now: new Date().toISOString(),
+        addToInventory: (current, pricedItem, count) => addEquipmentToInventory(current, pricedItem, count)
+      });
       if (persistCharacter(updated)) {
-        game.shopResult.textContent = quantity + " × " + item.name + " comprado(s) por " + formatGold(total) +
-          ". Saldo restante: " + formatGold(currency.gp) + ".";
+        game.shopResult.textContent = quantity + " × " + item.name + " comprado(s) por " + formatGold(unitPrice * quantity) +
+          (customPrice ? " (preço personalizado pelo Mestre)" : "") +
+          ". Saldo restante: " + formatGold(updated.currency.gp) + ".";
         game.shopResult.className = "result-line";
         game.shopPriceOverride.value = "";
         updateGameShopSummary(updated);
@@ -4901,6 +4904,32 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       game.shopResult.textContent = "Recebidos " + formatGold(amount) + ". Novo saldo: " + formatGold(currency.gp) + ".";
       game.shopResult.className = "result-line";
       game.goldReward.value = "";
+    }
+  }
+
+  function setGameGoldBalance() {
+    const character = findCharacter(selectedCharacterId);
+    const amount = Number(game.goldBalanceInput.value);
+    if (!character || game.goldBalanceInput.value.trim() === "" || !Number.isFinite(amount) || amount < 0) {
+      game.shopResult.textContent = "Informe um saldo de PO válido para o personagem.";
+      game.shopResult.className = "result-line error";
+      return;
+    }
+    if (!window.confirm("O saldo atual será substituído por " + formatGold(amount) + ". Registrar este ajuste do Mestre?")) return;
+    try {
+      const updated = setShopGoldBalance(character, amount, {
+        transactionId: "adjustment-" + Date.now(),
+        now: new Date().toISOString(),
+        note: "Saldo definido pelo Mestre"
+      });
+      if (persistCharacter(updated)) {
+        game.shopResult.textContent = "Saldo ajustado para " + formatGold(updated.currency.gp) + ". O ajuste foi registrado no histórico.";
+        game.shopResult.className = "result-line";
+        game.goldBalanceInput.value = "";
+      }
+    } catch (error) {
+      game.shopResult.textContent = error.message || "Não foi possível ajustar o saldo.";
+      game.shopResult.className = "result-line error";
     }
   }
 
@@ -5280,6 +5309,7 @@ updateActiveCharacter((active) => ({
   }
   game.shopBuy.addEventListener("click", buyGameItem);
   game.goldAdd.addEventListener("click", addEarnedGold);
+  game.goldBalanceSet.addEventListener("click", setGameGoldBalance);
   game.saleRate.addEventListener("change", () => {
     const character = findCharacter(selectedCharacterId);
     if (character) renderGameEquipment(character);
