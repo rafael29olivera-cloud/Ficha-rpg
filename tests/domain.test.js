@@ -2602,6 +2602,24 @@ test("invocações já escolhidas em níveis anteriores desaparecem das listas d
   );
 });
 
+test("aprender Rajada Mística atualiza os pré-requisitos das invocações imediatamente", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries;
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8")).entries;
+  const eldritchBlast = spells.find((spell) => spell.id === "eldritch-blast");
+  assert.equal(eldritchBlast.name, "Rajada Mística");
+  const dependent = features.filter((entry) =>
+    entry.featureType === "warlock-invocation" && (entry.requiresSpellIds || []).includes("eldritch-blast")
+  );
+  assert.ok(dependent.length >= 5, "As invocações dependentes de Rajada Mística devem estar cadastradas");
+  for (const invocation of dependent) {
+    assert.deepEqual(invocation.requiresSpellIds, ["eldritch-blast"]);
+  }
+  assert.match(app, /let refreshWarlockInvocationOptions = \(\) => \{\}/);
+  assert.match(app, /refreshWarlockInvocationOptions = refreshAllInvocationOptions/);
+  assert.match(app, /refreshWarlockInvocationOptions\(\);/);
+});
+
 test("selecionar invocação em um marco atualiza também as listas de todos os níveis seguintes", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   assert.match(app, /const invocationOptionRefreshers = \[\]/);
