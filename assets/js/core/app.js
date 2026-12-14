@@ -13,7 +13,7 @@ import { rollDice } from "../domain/dice.js";
 import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
-import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
+import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, getAttunedItemCount, getPendingAttunementCount, beginItemAttunement, beginItemAttunementEnd, cancelItemAttunementAction, completeNextItemAttunementAction } from "../domain/equipment.js";
 import { purchaseShopItem } from "../domain/shop.js";
 import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getKnownWarlockInvocationIdsBeforeLevel, getWarlockInvocationOptions, getWarlockInvocationEligibilityReasons, validateWarlockInvocationSelections } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
@@ -173,6 +173,8 @@ export async function startApp() {
     rollMode: document.querySelector("#game-roll-mode"),
     testDC: document.querySelector("#game-test-dc"),
     checkResult: document.querySelector("#game-check-result"),
+    attackWeapon: document.querySelector("#game-attack-weapon"),
+    attackWeaponNote: document.querySelector("#game-attack-weapon-note"),
     attackName: document.querySelector("#game-attack-name"),
     attackAbility: document.querySelector("#game-attack-ability"),
     attackAC: document.querySelector("#game-attack-ac"),
@@ -249,10 +251,8 @@ export async function startApp() {
     carryStatus: document.querySelector("#game-carry-status"),
     encumbranceToggle: document.querySelector("#game-encumbrance-toggle"),
     inventoryList: document.querySelector("#game-inventory-list"),
-    goldBalance: document.querySelector("#game-gold-balance"),
-    shopHistory: document.querySelector("#game-shop-history"),
-    saleRate: document.querySelector("#game-sale-rate"),
-    shopResult: document.querySelector("#game-shop-result")
+    attunementSummary: document.querySelector("#game-attunement-summary"),
+    equipmentResult: document.querySelector("#game-equipment-result")
   };
 
   const gameTabButtons = [...document.querySelectorAll("[data-game-tab]")];
@@ -2567,7 +2567,7 @@ export async function startApp() {
     spellSelectionDraft = { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
     backgroundGoldBonus = 0;
     editorSpellSearch.value = "";
-    equipmentStartMode.value = "standard";
+    equipmentStartMode.value = "gold";
     startingGoldInput.value = "0";
     for (const { id } of ABILITIES) abilityInputs[id].value = "10";
     subraceSelect.value = "";
@@ -2605,9 +2605,8 @@ export async function startApp() {
     equipmentDraft = JSON.parse(JSON.stringify(character.inventory || []));
     shopTransactionsDraft = JSON.parse(JSON.stringify(character.shopTransactions || []));
     classEquipmentSelections = JSON.parse(JSON.stringify(character.classEquipmentSelections || {}));
-    equipmentStartMode.value = character.equipmentMode || "standard";
+    equipmentStartMode.value = "gold";
     backgroundGoldBonus = 0;
-    if (equipmentStartMode.value === "standard" && !character.backgroundEquipmentGenerated) syncBackgroundEquipmentDraft();
     startingGoldInput.value = String(character.currency?.gp ?? character.gold ?? character.backgroundStartingGold ?? 0);
     skillSelections = {
       classSkills: [...(character.skillSelections?.classSkills || [])],
@@ -3743,19 +3742,102 @@ export async function startApp() {
     }
   }
 
+  function getWeaponAttackProfile(character, inventoryEntry) {
+    if (!character || !inventoryEntry) return null;
+    const item = getEquipmentItem(inventoryEntry.itemId) || inventoryEntry.snapshot || inventoryEntry;
+    if (item.category !== "weapon") return null;
+    const characterClass = getSelectedCharacterClass(character);
+    const subclass = getSelectedCharacterSubclass(character);
+    const equipmentClass = getEquipmentClassProfile(characterClass, subclass);
+    const properties = (item.properties || []).map((property) => String(property).toLocaleLowerCase("pt-BR"));
+    const finesse = properties.some((property) => property.includes("acuidade") || property.includes("finesse"));
+    const strengthModifier = getAbilityModifier(Number(character.abilityScores?.strength ?? 10));
+    const dexterityModifier = getAbilityModifier(Number(character.abilityScores?.dexterity ?? 10));
+    const hexbladePactWeapon = subclass?.id === "hexblade" &&
+      Number(character.level || 1) >= 3 &&
+      inventoryEntry.pactWeapon === true &&
+      hasWarlockBladePact(character);
+    const ability = hexbladePactWeapon
+      ? "charisma"
+      : item.attackType === "ranged"
+        ? "dexterity"
+        : finesse && dexterityModifier > strengthModifier
+          ? "dexterity"
+          : "strength";
+    return {
+      name: item.name + (inventoryEntry.pactWeapon ? " · Arma do Pacto" : ""),
+      ability,
+      proficient: isWeaponProficient(equipmentClass, item),
+      damageFormula: (item.damage || "1") + " + MOD",
+      damageType: item.damageType || "contundente",
+      weaponInstanceId: inventoryEntry.instanceId,
+      pactWeapon: inventoryEntry.pactWeapon === true,
+      attackBonus: Number(item.attackBonus || item.magicAttackBonus || 0),
+      damageBonus: Number(item.damageBonus || item.magicDamageBonus || 0),
+      range: item.range || "",
+      weaponName: item.name
+    };
+  }
+
+  function applyAttackProfileToControls(profile) {
+    game.attackName.value = profile.name || "Ataque desarmado";
+    game.attackAbility.value = profile.ability || "strength";
+    game.attackDamage.value = profile.damageFormula || "1 + MOD";
+    game.attackDamageType.value = profile.damageType || "contundente";
+    game.attackProficient.checked = profile.proficient !== false;
+  }
+
   function renderAttackProfile(character) {
-    const profile = character.attackProfile || {
+    const fallback = character.attackProfile || {
       name: "Ataque desarmado",
       ability: "strength",
       proficient: true,
       damageFormula: "1 + MOD",
       damageType: "contundente"
     };
-    game.attackName.value = profile.name || "Ataque";
-    game.attackAbility.value = profile.ability || "strength";
-    game.attackDamage.value = profile.damageFormula || "1 + MOD";
-    game.attackDamageType.value = profile.damageType || "contundente";
-    game.attackProficient.checked = profile.proficient !== false;
+    const equippedWeapons = (character.inventory || []).filter((entry) => {
+      const item = getEquipmentItem(entry.itemId) || entry.snapshot || entry;
+      return entry.equipped && item.category === "weapon";
+    });
+    game.attackWeapon.replaceChildren();
+    const unarmed = document.createElement("option");
+    unarmed.value = "";
+    unarmed.textContent = "Ataque desarmado";
+    game.attackWeapon.append(unarmed);
+    for (const entry of equippedWeapons) {
+      const item = getEquipmentItem(entry.itemId) || entry.snapshot || entry;
+      const option = document.createElement("option");
+      option.value = entry.instanceId;
+      option.textContent = item.name + (entry.pactWeapon ? " · Arma do Pacto" : "") +
+        " · " + (item.damage || "dano não cadastrado") + " " + (item.damageType || "");
+      game.attackWeapon.append(option);
+    }
+    const savedWeaponId = fallback.weaponInstanceId;
+    const selectedWeaponId = equippedWeapons.some((entry) => entry.instanceId === savedWeaponId)
+      ? savedWeaponId
+      : (equippedWeapons[0]?.instanceId || "");
+    game.attackWeapon.value = selectedWeaponId;
+    if (selectedWeaponId) {
+      const selected = equippedWeapons.find((entry) => entry.instanceId === selectedWeaponId);
+      const profile = getWeaponAttackProfile(character, selected);
+      applyAttackProfileToControls(profile);
+      game.attackWeaponNote.textContent = [
+        profile.weaponName,
+        "Ataque: " + profile.ability.toUpperCase(),
+        profile.proficient ? "Proficiência aplicada" : "Sem proficiência com esta arma",
+        profile.range ? "Alcance: " + profile.range : ""
+      ].filter(Boolean).join(" · ");
+    } else {
+      const withoutWeapon = fallback.weaponInstanceId ? {
+        name: "Ataque desarmado",
+        ability: "strength",
+        proficient: true,
+        damageFormula: "1 + MOD",
+        damageType: "contundente"
+      } : fallback;
+      applyAttackProfileToControls(withoutWeapon);
+      game.attackWeaponNote.textContent = "Nenhuma arma equipada. A jogada usará o ataque desarmado ou os campos configurados manualmente.";
+    }
     const last = character.lastAttack || null;
     lastWeaponAttack = last;
     game.damageRoll.disabled = !last || last.hit === false;
@@ -3772,14 +3854,23 @@ export async function startApp() {
       ability: game.attackAbility.value,
       proficient: game.attackProficient.checked,
       damageFormula: game.attackDamage.value.trim(),
-      damageType: game.attackDamageType.value
+      damageType: game.attackDamageType.value,
+      weaponInstanceId: game.attackWeapon.value || "",
+      attackBonus: 0,
+      damageBonus: 0,
+      pactWeapon: false
     };
   }
 
   function performWeaponAttack() {
     const character = findCharacter(selectedCharacterId);
     if (!character) return;
-    const profile = getAttackProfile();
+    const selectedWeapon = game.attackWeapon.value
+      ? (character.inventory || []).find((entry) => entry.instanceId === game.attackWeapon.value && entry.equipped)
+      : null;
+    const profile = selectedWeapon
+      ? getWeaponAttackProfile(character, selectedWeapon)
+      : getAttackProfile();
     const abilityModifier = getAbilityModifier(Number(character.abilityScores?.[profile.ability] ?? 10));
     const proficiency = profile.proficient ? Number(character.proficiencyBonus || getProficiencyBonus(character.level)) : 0;
     const targetACValue = game.attackAC.value.trim();
@@ -3789,7 +3880,7 @@ export async function startApp() {
       game.attackResult.className = "result-line error";
       return;
     }
-    const attackBonus = abilityModifier + proficiency;
+    const attackBonus = abilityModifier + proficiency + Number(profile.attackBonus || 0);
     const characterSubclass = getSelectedCharacterSubclass(character);
     const criticalThreshold = characterSubclass?.id === "champion"
       ? (Number(character.level) >= 15 ? 18 : 19)
@@ -3812,6 +3903,9 @@ export async function startApp() {
       critical: result.critical,
       damageFormula: profile.damageFormula,
       damageType: profile.damageType,
+      weaponInstanceId: profile.weaponInstanceId || "",
+      pactWeapon: Boolean(profile.pactWeapon),
+      damageBonus: Number(profile.damageBonus || 0),
       summary
     };
     lastWeaponAttack = attackState;
@@ -3836,7 +3930,7 @@ export async function startApp() {
     }
     try {
       const modifier = getAbilityModifier(Number(character.abilityScores?.[attack.ability] ?? 10));
-      const result = rollDamageFormula(attack.damageFormula, { modifier, critical: Boolean(attack.critical) });
+      const result = rollDamageFormula(attack.damageFormula, { modifier: modifier + Number(attack.damageBonus || 0), critical: Boolean(attack.critical) });
       const rolls = result.rolls.map((term) => term.rolls.join(", ")).join(" | ");
       const label = attack.critical ? "DANO CRÍTICO" : "DANO";
       const text = label + " · " + attack.name + " · " + attack.damageType + ": " +
@@ -4169,62 +4263,11 @@ export async function startApp() {
   }
 
   function syncClassStartingEquipmentDraft() {
-    equipmentDraft = equipmentDraft.filter((item) => item.source !== "class-starting");
-    if (equipmentStartMode.value !== "standard") return;
-    const entry = getSelectedClassEquipmentEntry();
-    if (!entry) return;
-    const equipmentClass = getEquipmentClassProfile(getCurrentEditorClass(), getSelectedSubclass());
-    for (const group of entry.groups || []) {
-      const selection = classEquipmentSelections[group.id];
-      const option = group.options?.find((item) => item.id === selection?.optionId);
-      if (!option || !isClassEquipmentOptionAllowed(option, equipmentClass)) continue;
-      const selectedChoices = [];
-      let choicesComplete = true;
-      for (let index = 0; index < (option.choices || []).length; index += 1) {
-        const choice = option.choices[index];
-        const chosenId = selection.choiceItemIds?.[index];
-        const chosenItem = getClassEquipmentChoiceOptions(choice, equipmentClass).find((item) => item.id === chosenId);
-        if (!chosenItem) { choicesComplete = false; break; }
-        selectedChoices.push({ itemId: chosenItem.id, quantity: Number(choice.quantity || 1) });
-      }
-      if (!choicesComplete) continue;
-      const packageItems = [
-        ...getClassEquipmentOptionItems(option),
-        ...(selectedChoices || [])
-      ];
-      for (const entryItem of packageItems) {
-        const item = getEquipmentItem(entryItem.itemId);
-        if (!item) continue;
-        const added = addEquipmentToInventory({ inventory: equipmentDraft }, item, Number(entryItem.quantity || 1));
-        equipmentDraft = added.inventory.map((inventoryEntry, itemIndex) =>
-          itemIndex === added.inventory.length - 1
-            ? { ...inventoryEntry, source: "class-starting", classEquipmentGroup: group.id }
-            : inventoryEntry
-        );
-        if (entryItem.equipped && ["armor", "shield"].includes(item.category)) {
-          const id = equipmentDraft[equipmentDraft.length - 1].instanceId;
-          equipmentDraft = equipInventoryItem({ inventory: equipmentDraft }, id, catalogs.equipment).inventory;
-          equipmentDraft = equipmentDraft.map((inventoryEntry) =>
-            inventoryEntry.instanceId === id ? { ...inventoryEntry, source: "class-starting", classEquipmentGroup: group.id } : inventoryEntry
-          );
-        }
-      }
-    }
+    // O fluxo de aquisição agora é exclusivamente a vitrine de compras do editor.
   }
 
   function syncBackgroundEquipmentDraft() {
-    const background = getSelectedBackground();
-    equipmentDraft = equipmentDraft.filter((entry) => entry.source !== "background");
-    if (equipmentStartMode.value === "standard" && background) {
-      for (const item of getBackgroundStartingItems(background)) {
-        const appended = addEquipmentToInventory({ inventory: equipmentDraft }, item, 1);
-        equipmentDraft = appended.inventory.map((entry, index) =>
-          index === appended.inventory.length - 1
-            ? { ...entry, source: "background", backgroundId: background.id }
-            : entry
-        );
-      }
-    }
+    // Equipamento de antecedente também é adquirido pela vitrine, sem concessão automática no editor.
   }
 
   function addEquipmentToDraft(item, quantity = 1, containerId = null, source = "player", priceOverride = null) {
@@ -4532,32 +4575,6 @@ export async function startApp() {
         useButton.title = useButton.disabled ? "Os pontos de vida já estão completos." : "Consumir uma unidade e aplicar a cura automaticamente.";
         useButton.addEventListener("click", () => useHealingPotion(entry));
         actions.append(useButton);
-      }
-      const storedPrice = Number(entry.priceGp || 0);
-      const unitPrice = storedPrice > 0 ? storedPrice : Number(item.priceGp || 0);
-      const saleRate = Math.max(0, Math.min(100, Number(game.saleRate.value || 50))) / 100;
-      if (unitPrice > 0) {
-        const sellButton = document.createElement("button");
-        sellButton.type = "button";
-        sellButton.className = "delete-button";
-        sellButton.textContent = "Vender 1 · " + formatGold(Math.round(unitPrice * saleRate * 100) / 100);
-        sellButton.addEventListener("click", () => {
-          const active = findCharacter(selectedCharacterId);
-          if (!active) return;
-          try {
-            const sale = sellInventoryItem(active, entry.instanceId, 1, catalogs.equipment,
-              Math.max(0, Math.min(100, Number(game.saleRate.value || 50))) / 100);
-            if (persistCharacter(sale.character)) {
-              game.shopResult.textContent = "Vendido: " + entry.name + " por " + formatGold(sale.proceeds) +
-                ". Saldo: " + formatGold(sale.character.currency.gp) + ".";
-              game.shopResult.className = "result-line";
-            }
-          } catch (error) {
-            game.shopResult.textContent = error.message || "Não foi possível vender este item.";
-            game.shopResult.className = "result-line error";
-          }
-        });
-        actions.append(sellButton);
       }
       if (item.attunement || entry.attunementRequired) {
         const attune = document.createElement("button");
@@ -4880,38 +4897,60 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       const healed = applyHealingToCharacter(character, roll.total);
       const reduced = removeInventoryQuantity(healed, entry.instanceId, 1);
       if (persistCharacter(reduced)) {
-        game.shopResult.textContent = currentEntry.name + " usada: [" + roll.rolls.join(" + ") + "] + " +
+        game.equipmentResult.textContent = currentEntry.name + " usada: [" + roll.rolls.join(" + ") + "] + " +
           Number(dice.modifier || 0) + " = " + roll.total + " de cura. PV: " + reduced.currentHp + "/" + reduced.maxHp + ".";
-        game.shopResult.className = "result-line";
+        game.equipmentResult.className = "result-line";
       }
     } catch (error) {
-      game.shopResult.textContent = error.message || "Não foi possível usar esta poção.";
-      game.shopResult.className = "result-line error";
+      game.equipmentResult.textContent = error.message || "Não foi possível usar esta poção.";
+      game.equipmentResult.className = "result-line error";
     }
   }
 
-  function renderGameShopHistory(character) {
-    game.shopHistory.replaceChildren();
-    const transactions = [...(character.shopTransactions || [])].slice(-20).reverse();
-    if (!transactions.length) {
-      game.shopHistory.textContent = "Nenhuma transação registrada.";
-      return;
-    }
-    for (const transaction of transactions) {
-      const row = document.createElement("p");
-      row.className = "game-muted";
-      if (transaction.type === "purchase") {
-        row.textContent = "Compra · " + transaction.quantity + " × " + transaction.itemName +
-          " · " + formatGold(transaction.total) +
-          (transaction.priceSource === "custom-dm" ? " · preço personalizado do Mestre" : " · preço do catálogo") +
-          " · " + new Date(transaction.createdAt).toLocaleString("pt-BR");
-      } else {
-        const changeLabel = transaction.delta > 0 ? "PO adicionados pelo Mestre" : "Ajuste do Mestre";
-        row.textContent = changeLabel + " · " + formatGold(transaction.previousBalance) +
-          " → " + formatGold(transaction.newBalance) + " · " +
-          new Date(transaction.createdAt).toLocaleString("pt-BR");
+  function hasWarlockBladePact(character) {
+    return character?.classId === "warlock" &&
+      character?.advancementChoices?.[3]?.featureChoices?.["warlock-pact-boon"] === "pact-of-blade";
+  }
+
+  function setWarlockPactWeapon(instanceId) {
+    const character = findCharacter(selectedCharacterId);
+    if (!character || !hasWarlockBladePact(character)) return;
+    const target = (character.inventory || []).find((entry) => entry.instanceId === instanceId);
+    if (!target || (getEquipmentItem(target.itemId)?.category || target.category) !== "weapon") return;
+    const makingPactWeapon = !target.pactWeapon;
+    updateActiveCharacter((active) => ({
+      ...active,
+      inventory: active.inventory.map((entry) => ({
+        ...entry,
+        pactWeapon: makingPactWeapon && entry.instanceId === instanceId
+      }))
+    }), makingPactWeapon
+      ? target.name + " agora é sua Arma do Pacto."
+      : target.name + " deixou de ser sua Arma do Pacto.");
+  }
+
+  function requestEquipmentAttunement(entry) {
+    const character = findCharacter(selectedCharacterId);
+    if (!character) return;
+    const pending = entry.attunementPendingAction;
+    const action = entry.attuned ? "end" : "attune";
+    try {
+      const updated = pending
+        ? cancelItemAttunementAction(character, entry.instanceId)
+        : action === "end"
+          ? beginItemAttunementEnd(character, entry.instanceId)
+          : beginItemAttunement(character, entry.instanceId);
+      if (persistCharacter(updated)) {
+        game.equipmentResult.textContent = pending
+          ? "Ação de sintonização cancelada."
+          : action === "end"
+            ? "Desintonização iniciada. Conclua um descanso curto focado no item para encerrar o vínculo."
+            : "Ressonância iniciada. Conclua um descanso curto focado neste item para ativar sua sintonização.";
+        game.equipmentResult.className = "result-line";
       }
-      game.shopHistory.append(row);
+    } catch (error) {
+      game.equipmentResult.textContent = error.message || "Não foi possível alterar a sintonização.";
+      game.equipmentResult.className = "result-line error";
     }
   }
 
@@ -4927,6 +4966,8 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     const carried = calculateCarriedWeight(equipmentCharacter, catalogs.equipment);
     const capacity = getCarryingCapacity(equipmentCharacter);
     const encumbrance = getEncumbrance(equipmentCharacter, carried, useVariantEncumbrance);
+    const attunedCount = getAttunedItemCount(character);
+    const pendingCount = getPendingAttunementCount(character);
     game.acValue.textContent = String(ac.value);
     game.acFormula.textContent = ac.formula + " · " + ac.armorName + " · " + ac.shieldName;
     game.acWarnings.textContent = ac.warnings.join(" ") || "Nenhuma penalidade de armadura ou escudo.";
@@ -4935,87 +4976,125 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     game.carryCapacity.textContent = capacity.toFixed(1).replace(/\.0$/, "");
     game.carryStatus.textContent = encumbrance.message + " Peso das moedas incluído (50 moedas = 1 lb).";
     game.encumbranceToggle.checked = useVariantEncumbrance;
-    game.goldBalance.textContent = formatGold(character.currency?.gp ?? character.gold ?? 0);
-    renderGameShopHistory(character);
+    game.attunementSummary.textContent =
+      "Sintonizações ativas: " + attunedCount + "/3." +
+      (pendingCount ? " Ações pendentes: " + pendingCount + ". Conclua um descanso curto focado no item para finalizar uma por vez." : " Cada item exige seu próprio descanso curto focado.");
     game.inventoryList.replaceChildren();
-    for (const entry of character.inventory || []) {
+
+    const entries = [...(character.inventory || [])].sort((a, b) =>
+      Number(Boolean(b.equipped)) - Number(Boolean(a.equipped)) ||
+      String(a.name || "").localeCompare(String(b.name || ""), "pt-BR")
+    );
+    const canMarkPactWeapon = hasWarlockBladePact(character);
+    for (const entry of entries) {
+      const item = getEquipmentItem(entry.itemId) || entry.snapshot || entry;
+      const proficiency = getEquipmentProficiencyStatus(item, equipmentClass);
+      const parent = entries.find((value) => value.instanceId === entry.containerId);
       const row = document.createElement("article");
-      row.className = "equipment-inventory-row";
+      row.className = "equipment-inventory-row" + (entry.equipped ? " is-equipped" : "");
       const details = document.createElement("div");
       details.className = "equipment-inventory-details";
       const title = document.createElement("strong");
-      title.textContent = entry.name + (entry.quantity > 1 ? " × " + entry.quantity : "");
-      const parent = (character.inventory || []).find((value) => value.instanceId === entry.containerId);
+      title.textContent = (entry.equipped ? "✓ " : "") + entry.name + (entry.quantity > 1 ? " × " + entry.quantity : "") +
+        (entry.pactWeapon ? " · Arma do Pacto" : "");
       const meta = document.createElement("small");
-      const item = getEquipmentItem(entry.itemId) || entry;
-      const proficiency = getEquipmentProficiencyStatus(item, equipmentClass);
       meta.textContent = [
         formatRarity(entry.rarity),
-        formatItemWeight(entry.weight * entry.quantity),
+        formatItemWeight(Number(entry.weight || 0) * Number(entry.quantity || 1)),
+        entry.equipped ? "Equipado" : "Guardado",
         proficiency.applies ? (proficiency.allowed ? "✓ Proficiente" : "⚠ " + proficiency.label) : "",
-        entry.equipped ? "Equipado" : "",
-        parent ? "Dentro de " + parent.name : ""
+        item.category === "weapon" && item.attackType === "ranged" ? "Arma à distância" :
+          item.category === "weapon" ? "Arma corpo a corpo" : "",
+        entry.attuned ? "Sintonizado" : "",
+        entry.attunementPendingAction === "attune" ? "Ressonância pendente" : "",
+        entry.attunementPendingAction === "end" ? "Desintonização pendente" : "",
+        parent ? "Guardado em " + parent.name : ""
       ].filter(Boolean).join(" · ");
       details.append(title, meta);
+
       if (entry.containerCapacityLb) {
         const usage = getBagOfHoldingUsage(entry, character.inventory, catalogs.equipment);
         const load = document.createElement("small");
         load.className = "equipment-container-load";
-        load.textContent = "Conteúdo: " + formatItemWeight(usage.weight) + " / " + usage.maxWeight + " lb · volume conhecido: " +
-          usage.volume.toFixed(1).replace(/\.0$/, "") + " / " + usage.maxVolume + " pés³" +
-          (entry.itemId === "bag-of-holding" ? " · a bolsa pesa 15 lb; o conteúdo não aumenta a carga do personagem" : "");
+        load.textContent = "Capacidade interna: " + formatItemWeight(usage.weight) + " / " + usage.maxWeight + " lb · " +
+          formatItemWeight(Math.max(0, usage.remainingWeight)) + " livres · " +
+          (entry.itemId === "bag-of-holding"
+            ? "os itens guardados na bolsa não aumentam sua carga total."
+            : "o peso guardado continua contando na carga do personagem.");
         details.append(load);
       }
+
       row.append(details);
       const actions = document.createElement("div");
       actions.className = "equipment-row-actions";
-      const canEquip = ["armor", "shield", "weapon"].includes(item.category) ||
-        (item.category === "magic-item" && Boolean(item.equipmentSlot));
+      const canEquip = ["armor", "shield", "weapon"].includes(item.category) || Boolean(item.equipmentSlot);
       if (canEquip) {
         const toggle = document.createElement("button");
         toggle.type = "button";
         toggle.className = "delete-button";
-        toggle.textContent = entry.equipped ? "Guardar" : (item.category === "weapon" || item.equipmentSlot ? "Equipar / empunhar" : "Equipar");
+        toggle.textContent = entry.equipped ? "Desequipar / guardar" :
+          item.category === "weapon" ? "Equipar / empunhar" :
+          item.category === "container" ? "Equipar nas costas" : "Equipar";
         toggle.addEventListener("click", () => {
           updateActiveCharacter((active) => ({
             ...active,
             inventory: entry.equipped
-              ? active.inventory.map((value) => value.instanceId === entry.instanceId ? { ...value, equipped: false } : value)
+              ? active.inventory.map((value) => value.instanceId === entry.instanceId
+                ? { ...value, equipped: false }
+                : value)
               : equipInventoryItem(active, entry.instanceId, catalogs.equipment).inventory
           }), entry.equipped ? "Item desequipado." : "Item equipado.");
         });
         actions.append(toggle);
+      } else {
+        const cannotEquip = document.createElement("small");
+        cannotEquip.className = "game-muted";
+        cannotEquip.textContent = "Item carregado · não possui opção de equipamento.";
+        actions.append(cannotEquip);
       }
+
+      if (canMarkPactWeapon && item.category === "weapon") {
+        const pactButton = document.createElement("button");
+        pactButton.type = "button";
+        pactButton.className = "delete-button";
+        pactButton.textContent = entry.pactWeapon ? "Remover Arma do Pacto" : "Definir como Arma do Pacto";
+        pactButton.addEventListener("click", () => setWarlockPactWeapon(entry.instanceId));
+        actions.append(pactButton);
+      }
+
       if (item.attunement || entry.attunementRequired) {
         const attune = document.createElement("button");
         attune.type = "button";
         attune.className = "delete-button";
-        attune.textContent = entry.attuned ? "Desintonizar" : "Sintonizar";
-        attune.addEventListener("click", () => {
-updateActiveCharacter((active) => ({
-            ...active,
-            inventory: active.inventory.map((value) => value.instanceId === entry.instanceId
-              ? { ...value, attuned: !value.attuned }
-              : value)
-          }), entry.attuned ? "Sintonização removida." : "Item sintonizado.");
-        });
+        attune.textContent = entry.attunementPendingAction
+          ? "Cancelar ação de sintonização"
+          : entry.attuned
+            ? "Iniciar desintonização"
+            : "Iniciar ressonância";
+        attune.addEventListener("click", () => requestEquipmentAttunement(entry));
         actions.append(attune);
       }
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "delete-button";
-      remove.textContent = "Remover";
-      remove.addEventListener("click", () => {
-        updateActiveCharacter((active) => removeEquipmentFromInventory(active, entry.instanceId), "Item removido do inventário.");
-      });
-      actions.append(remove);
+
+      if (entry.consumableEffect === "healing" && entry.healingDice) {
+        const useButton = document.createElement("button");
+        useButton.type = "button";
+        useButton.className = "delete-button";
+        useButton.textContent = "Usar poção";
+        useButton.disabled = Number(character.currentHp || 0) >= Number(character.maxHp || 0);
+        useButton.title = useButton.disabled
+          ? "Os pontos de vida já estão completos."
+          : "Consumir uma unidade e aplicar a cura automaticamente.";
+        useButton.addEventListener("click", () => useHealingPotion(entry));
+        actions.append(useButton);
+      }
       row.append(actions);
       game.inventoryList.append(row);
     }
-    if (!(character.inventory || []).length) {
+
+    if (!entries.length) {
       const empty = document.createElement("p");
       empty.className = "empty-state";
-      empty.textContent = "Este personagem ainda não possui itens cadastrados.";
+      empty.textContent = "Nenhum equipamento no inventário. Para comprar, abra a ficha em modo de edição e use a loja na etapa Equipamento.";
       game.inventoryList.append(empty);
     }
   }
@@ -5120,12 +5199,7 @@ updateActiveCharacter((active) => ({
   });
   backgroundSelect.addEventListener("change", () => {
     renderSkillChoices();
-    if (equipmentStartMode.value === "standard") {
-      startingGoldInput.value = String(getSelectedBackground()?.startingGold || 0);
-      backgroundGoldBonus = 0;
-    } else {
-      backgroundGoldBonus = editingCharacterId ? 0 : Number(getSelectedBackground()?.startingGold || 0);
-    }
+    backgroundGoldBonus = 0;
     syncBackgroundEquipmentDraft();
     renderEquipmentEditor();
   });
@@ -5135,14 +5209,8 @@ updateActiveCharacter((active) => ({
     renderEquipmentEditor();
   });
   equipmentStartMode.addEventListener("change", () => {
-    backgroundGoldBonus = equipmentStartMode.value === "gold" && !editingCharacterId
-      ? Number(getSelectedBackground()?.startingGold || 0)
-      : 0;
-    startingGoldInput.value = equipmentStartMode.value === "standard"
-      ? String(getSelectedBackground()?.startingGold || 0)
-      : "0";
-    syncClassStartingEquipmentDraft();
-    syncBackgroundEquipmentDraft();
+    equipmentStartMode.value = "gold";
+    backgroundGoldBonus = 0;
     renderEquipmentEditor();
   });
   rollStartingGoldButton.addEventListener("click", rollClassStartingGold);
@@ -5234,10 +5302,6 @@ updateActiveCharacter((active) => ({
     const character = findCharacter(selectedCharacterId);
     if (character) renderGameEquipment(character);
   });
-  game.saleRate.addEventListener("change", () => {
-    const character = findCharacter(selectedCharacterId);
-    if (character) renderGameEquipment(character);
-  });
 
   for (const button of editorStepButtons) {
     button.addEventListener("click", () => setEditorStep(button.dataset.editorStep));
@@ -5288,6 +5352,28 @@ updateActiveCharacter((active) => ({
   game.spellLevelFilter.addEventListener("change", renderSpellOptions);
   game.spellSchoolFilter.addEventListener("change", renderSpellOptions);
   game.spellCast.addEventListener("click", castSelectedSpell);
+  game.attackWeapon.addEventListener("change", () => {
+    const character = findCharacter(selectedCharacterId);
+    if (!character) return;
+    const instanceId = game.attackWeapon.value;
+    const entry = (character.inventory || []).find((item) => item.instanceId === instanceId && item.equipped);
+    if (entry) {
+      const profile = getWeaponAttackProfile(character, entry);
+      applyAttackProfileToControls(profile);
+      game.attackWeaponNote.textContent = [
+        profile.weaponName,
+        "Ataque: " + profile.ability.toUpperCase(),
+        profile.proficient ? "Proficiência aplicada" : "Sem proficiência com esta arma",
+        profile.range ? "Alcance: " + profile.range : ""
+      ].filter(Boolean).join(" · ");
+    } else {
+      applyAttackProfileToControls({
+        name: "Ataque desarmado", ability: "strength", proficient: true,
+        damageFormula: "1 + MOD", damageType: "contundente"
+      });
+      game.attackWeaponNote.textContent = "Ataque desarmado. Você também pode configurar outro ataque manualmente.";
+    }
+  });
   game.attackRoll.addEventListener("click", performWeaponAttack);
   game.damageRoll.addEventListener("click", rollLastAttackDamage);
   game.applyDamage.addEventListener("click", applyDamageToActiveCharacter);
@@ -5611,9 +5697,7 @@ updateActiveCharacter((active) => ({
       startingGoldInput.focus();
       return;
     }
-    const inventory = equipmentDraft.filter((entry) =>
-      equipmentStartMode.value === "standard" || !["background", "class-starting"].includes(entry.source)
-    );
+    const inventory = [...equipmentDraft];
     const classHitDie = parseDie(characterClass?.hitDie);
     const maxHp = classHitDie
       ? calculateMaximumHitPoints({
@@ -5697,10 +5781,10 @@ updateActiveCharacter((active) => ({
       attackProfile: previous?.attackProfile || { name: "Ataque desarmado", ability: "strength", proficient: true, damageFormula: "1 + MOD", damageType: "contundente" },
       inventory,
       shopTransactions: JSON.parse(JSON.stringify(shopTransactionsDraft)),
-      equipmentMode: equipmentStartMode.value,
-      backgroundEquipmentGenerated: equipmentStartMode.value === "standard",
+      equipmentMode: "gold",
+      backgroundEquipmentGenerated: false,
       classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections)),
-      classEquipmentGenerated: equipmentStartMode.value === "standard" && Boolean(classEquipmentEntry) && isClassEquipmentSelectionComplete(classEquipmentEntry),
+      classEquipmentGenerated: false,
       gold: startingGold,
       currency: { cp: previous?.currency?.cp || 0, sp: previous?.currency?.sp || 0, ep: previous?.currency?.ep || 0, gp: startingGold, pp: previous?.currency?.pp || 0 },
       backgroundStartingGold: Number(background?.startingGold || 0),
@@ -5778,7 +5862,16 @@ updateActiveCharacter((active) => ({
   });
 
   game.shortRest.addEventListener("click", () => {
-    updateActiveCharacter((character) => completeShortRest(character), "Descanso curto concluído. Você pode gastar os dados de vida disponíveis para recuperar PV.");
+    let attunementResult = null;
+    updateActiveCharacter((character) => {
+      const rested = completeShortRest(character);
+      attunementResult = completeNextItemAttunementAction(rested);
+      return attunementResult.character;
+    }, "Descanso curto concluído. Você pode gastar os dados de vida disponíveis para recuperar PV.");
+    if (attunementResult?.completedItem) {
+      const completedAction = attunementResult.action === "attune" ? "Sintonização concluída" : "Sintonização encerrada";
+      game.restResult.textContent += " " + completedAction + ": " + attunementResult.completedItem + ".";
+    }
   });
 
   game.longRest.addEventListener("click", () => {
