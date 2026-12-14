@@ -105,7 +105,7 @@
     },
     {
       "id": "armorer-level-5",
-      "description": "Ataque Extra: sempre que usar a ação Atacar no seu turno, pode realizar dois ataques em vez de um."
+      "description": "Ataque Extra: sempre que você usar a ação Atacar no seu turno, pode realizar dois ataques em vez de um. Essa característica aumenta o número de ataques feitos pela ação Atacar; ela não concede uma ação adicional, não permite dois ataques como ação bônus e não altera por si só o número de ataques de oportunidade ou reações disponíveis no turno."
     },
     {
       "id": "armorer-level-9",
@@ -137,7 +137,7 @@
     },
     {
       "id": "battle-smith-level-5",
-      "description": "Ataque Extra: sempre que usar a ação Atacar no seu turno, pode realizar dois ataques em vez de um."
+      "description": "Ataque Extra: sempre que você usar a ação Atacar no seu turno, pode realizar dois ataques em vez de um. Essa característica aumenta o número de ataques feitos pela ação Atacar; ela não concede uma ação adicional, não permite dois ataques como ação bônus e não altera por si só o número de ataques de oportunidade ou reações disponíveis no turno."
     },
     {
       "id": "battle-smith-level-9",
