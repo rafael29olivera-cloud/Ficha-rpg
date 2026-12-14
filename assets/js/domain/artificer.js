@@ -81,7 +81,7 @@ export function applyInfusionToInventory(character, instanceId, infusion, artifi
   return {
     ...character,
     inventory: inventory.map((entry) => entry.instanceId === instanceId
-      ? { ...entry, infusionId: infusion.id, infusion: infusionSnapshot, replicationOptionId: option?.id || "", magic: true }
+      ? { ...entry, infusionId: infusion.id, infusion: infusionSnapshot, replicationOptionId: option?.id || "", artificerLevel: Number(artificerLevel), magic: true }
       : entry)
   };
 }
