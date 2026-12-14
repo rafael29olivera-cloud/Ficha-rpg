@@ -12484,8 +12484,12 @@
       "attunement": true,
       "attackBonus": 3,
       "damageBonus": 3,
-      "description": "Espada githyanki +3, que exige sintonia por uma criatura com aptidão psiônica. Concede resistência psíquica e pode ameaçar o cordão prateado de viajantes astrais.",
-      "magicFamily": "weapon"
+      "description": "Espada githyanki +3, que exige sintonia por uma criatura githyanki. Concede resistência a dano psíquico; quando acerta uma criatura no Plano Astral, pode ameaçar cortar o cordão prateado que a liga ao corpo.",
+      "magicFamily": "weapon",
+      "attunementRestriction": "Githyanki",
+      "requiresRaceTags": [
+        "githyanki"
+      ]
     },
     {
       "weight": 3,
@@ -12511,8 +12515,10 @@
       "attunement": true,
       "attackBonus": 0,
       "damageBonus": 0,
-      "description": "Qualquer espada não mágica pode ser transformada nesta arma. Apenas uma criatura específica (um devorador de mentes ou servo escolhido) pode sintonizá-la; para ela, a espada causa 2d6 de dano psíquico adicional.",
-      "magicFamily": "weapon"
+      "description": "Qualquer espada não mágica pode ser transformada em uma Lâmina Mental. Apenas um indivíduo específico — um devorador de mentes ou um de seus servos — pode sintonizá-la. Nas mãos de qualquer outra criatura, funciona como uma espada normal. Para seu usuário destinado, é uma arma mágica e causa 2d6 de dano psíquico adicional em cada acerto.",
+      "magicFamily": "weapon",
+      "attunementRestriction": "Uma criatura específica definida pelo Mestre: um devorador de mentes ou um de seus servos",
+      "conditionalExtraDamageFormula": "2d6"
     },
     {
       "weight": 3,
@@ -12538,8 +12544,11 @@
       "attunement": true,
       "attackBonus": 0,
       "damageBonus": 0,
-      "description": "Apenas um devorador de mentes pode sintonizar o chicote. Para ele, causa 2d4 de dano psíquico adicional e pode prejudicar testes de resistência de Inteligência, Sabedoria e Carisma do alvo.",
-      "magicFamily": "weapon"
+      "description": "Nas mãos de qualquer criatura que não seja um devorador de mentes, funciona como um chicote normal. Nas mãos de um illithid sintonizado, causa 2d4 de dano psíquico adicional em cada acerto. Uma criatura que sofrer esse dano deve passar em resistência de Sabedoria CD 15 ou terá desvantagem em testes de resistência de Inteligência, Sabedoria e Carisma por 1 minuto; pode repetir a resistência ao fim de cada turno.",
+      "magicFamily": "weapon",
+      "attunementRestriction": "Somente um devorador de mentes (illithid)",
+      "requiresCreatureType": "aberration",
+      "conditionalExtraDamageFormula": "2d4"
     },
     {
       "id": "volo-flensing-claws",
@@ -12626,7 +12635,7 @@
       "weight": 0,
       "priceGp": 150000,
       "priceNote": "Preço de referência estimado conforme a raridade; valores negociáveis pelo Mestre.",
-      "source": "Mordenkainen Presents: Monsters of the Multiverse",
+      "source": "Mordenkainen's Tome of Foes",
       "magic": true,
       "id": "dmg-infernal-tack",
       "name": "Arreio Infernal",
@@ -12637,9 +12646,8 @@
       "magicFamily": "saddle",
       "description": "Arreio mágico que prende um pesadelo ao serviço do portador das esporas. Permite chamar o pesadelo, que aparece próximo no início do próximo turno e atua como aliado por até um dia.",
       "equipmentSlot": "saddle",
-      "legacySources": [
-        "Mordenkainen's Tome of Foes"
-      ]
+      "legacySources": [],
+      "attunementRestriction": "Criatura de alinhamento maligno"
     },
     {
       "weight": 0,
@@ -14688,6 +14696,20 @@
       "damageBonus": 3,
       "equipmentSlot": "main-hand",
       "attunementRestriction": "Anão"
+    },
+    {
+      "id": "volo-funerary-brain-jar",
+      "name": "Urna Funerária de Cérebro",
+      "englishName": "Funerary Brain Jar",
+      "category": "container",
+      "weight": 0,
+      "priceGp": 0,
+      "rarity": "mundane",
+      "source": "Volo's Guide to Monsters",
+      "magic": false,
+      "attunement": false,
+      "description": "Urna de pedra feita por devoradores de mentes para conservar o cérebro de um illithid falecido em salmoura. Cada urna é individual e pode preservar um cérebro sem deterioração por 1d4 + 10 dias. É um recipiente especial de cenário, não um item mágico.",
+      "priceNote": "Objeto de cenário, não possui preço padrão."
     }
   ]
 }
