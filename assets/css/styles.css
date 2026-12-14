@@ -1439,3 +1439,61 @@ input::placeholder { color: #9aa6ad; }
 .feat-choice-detail .field-hint {
   font-size: .78rem;
 }
+
+
+/* Vitrine principal da loja: categorias sempre visíveis abaixo da carteira */
+.game-shop-store { gap:14px; }
+.game-shop-filter-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:10px;
+}
+.game-shop-filter-row > .field { margin:0; }
+.game-shop-advanced-filters { min-width:145px; margin:0; }
+.game-shop-advanced-filters .disclosure-content {
+  display:grid;
+  gap:9px;
+  padding-top:10px;
+}
+.game-shop-advanced-filters .field { margin:0; }
+.game-shop-advanced-filters .equipment-usable-filter { margin:0; }
+.game-shop-results-wrap { min-width:0; }
+.game-shop-results {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+.game-shop-item-card {
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr);
+  gap:5px 8px;
+  min-width:0;
+  padding:11px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface,#fff);
+}
+.game-shop-item-card.is-selected {
+  border-color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+.game-shop-item-card > button { width:max-content; max-width:100%; margin-top:4px; }
+.game-shop-store .equipment-item-preview { margin-top:4px; }
+.game-shop-category-button {
+  grid-template-columns:34px minmax(0,1fr);
+  min-height:64px;
+}
+.game-shop-category-button small {
+  grid-column:2;
+  margin-top:-3px;
+}
+.game-shop-category-emoji { width:32px; height:32px; }
+@media(max-width:760px) {
+  .game-shop-filter-row { grid-template-columns:1fr; }
+  .game-shop-advanced-filters { min-width:0; }
+}
+@media(max-width:520px) {
+  .game-shop-results { grid-template-columns:1fr; }
+  .game-shop-category-button { grid-template-columns:30px minmax(0,1fr); min-height:58px; }
+}
