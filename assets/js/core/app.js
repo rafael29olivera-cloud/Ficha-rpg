@@ -5748,9 +5748,9 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       return;
     }
     const startingGold = Number(startingGoldInput.value || 0) + backgroundGoldBonus;
-    if (!Number.isFinite(startingGold) || startingGold < 0 || startingGold > 999999) {
+    if (!Number.isFinite(startingGold) || startingGold < 0 || startingGold > 99999999) {
       setEditorStep("equipment", false);
-      feedback.textContent = "O ouro inicial precisa ser um valor válido entre 0 e 999999 PO.";
+      feedback.textContent = "O saldo de PO precisa ser um valor válido entre 0 e 99.999.999 PO.";
       feedback.className = "feedback error";
       startingGoldInput.focus();
       return;
