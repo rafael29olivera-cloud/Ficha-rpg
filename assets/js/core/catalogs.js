@@ -1,3 +1,5 @@
+import { applyFeatureDetails } from "../domain/feature-details.js";
+
 const CATALOG_PATHS = {
   races: "data/races.json",
   subraces: "data/subraces.json",
@@ -10,7 +12,8 @@ const CATALOG_PATHS = {
   spellcastingRules: "data/spellcasting-rules.json",
   equipment: "data/equipment.json",
   classEquipment: "data/class-equipment.json",
-  feats: "data/feats.json"
+  feats: "data/feats.json",
+  artificerFeatureDetails: "data/artificer-feature-details.json"
 };
 
 const CATALOG_BASE_URL = new URL("../../../", import.meta.url);
@@ -30,6 +33,8 @@ export async function loadCatalogs() {
     Object.entries(CATALOG_PATHS).map(async ([key, path]) => [key, await readCatalog(path)])
   );
   const catalogs = Object.fromEntries(entries);
+  catalogs.features = applyFeatureDetails(catalogs.features, catalogs.artificerFeatureDetails);
+  delete catalogs.artificerFeatureDetails;
 
   const raceIds = new Set(catalogs.races.map((race) => race.id));
   const invalidSubraces = catalogs.subraces.filter((subrace) => !raceIds.has(subrace.raceId));
