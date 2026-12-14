@@ -11,6 +11,7 @@ import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoic
 import { getFeatEligibilityReasons } from "../assets/js/domain/feats.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../assets/js/domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeInventoryQuantity, sellInventoryItem } from "../assets/js/domain/equipment.js";
+import { purchaseShopItem, setShopGoldBalance } from "../assets/js/domain/shop.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
   const cases = [[1, -5], [8, -1], [10, 0], [11, 0], [12, 1], [14, 2], [20, 5], [30, 10]];
@@ -2093,4 +2094,41 @@ test("editor apresenta seleção de talentos com descrição, requisito e atribu
   assert.match(app, /getFeatAutomaticBonus\("initiativeBonus"/);
   assert.match(app, /const selectedFeats = Object.entries\(character\.advancementChoices/);
   assert.match(app, /Talento · /);
+});
+
+
+test("loja registra compra e saldo em uma única atualização sem apagar outras moedas", () => {
+  const character = { id: "c1", gold: 100, currency: { gp: 100, sp: 12, cp: 5 }, inventory: [], shopTransactions: [] };
+  const item = { id: "rope", name: "Corda", priceGp: 1, weight: 10 };
+  const updated = purchaseShopItem(character, item, 3, 1, {
+    transactionId: "tx-1", now: "2026-12-14T03:00:00.000Z",
+    addToInventory: (current, pricedItem, quantity) => ({
+      ...current, inventory: [...current.inventory, { itemId: pricedItem.id, name: pricedItem.name, quantity }]
+    })
+  });
+  assert.equal(updated.currency.gp, 97);
+  assert.equal(updated.currency.sp, 12);
+  assert.equal(updated.currency.cp, 5);
+  assert.equal(updated.inventory[0].quantity, 3);
+  assert.equal(updated.shopTransactions[0].total, 3);
+  assert.equal(updated.shopTransactions[0].priceSource, "catalog");
+  assert.equal(character.currency.gp, 100);
+  assert.throws(() => purchaseShopItem(character, item, 101, 1, { addToInventory: () => ({}) }), /Ouro insuficiente/);
+  assert.throws(() => purchaseShopItem(character, item, 0, 1, { addToInventory: () => ({}) }), /Quantidade inválida/);
+  assert.throws(() => purchaseShopItem(character, item, 1, 0, { addToInventory: () => ({}) }), /preço unitário/);
+});
+
+test("ajuste de saldo do Mestre preserva moedas e registra auditoria da alteração", () => {
+  const character = { currency: { gp: 15, pp: 2, sp: 4 }, gold: 15 };
+  const updated = setShopGoldBalance(character, 2000, {
+    transactionId: "gm-1", now: "2026-12-14T03:10:00.000Z"
+  });
+  assert.equal(updated.currency.gp, 2000);
+  assert.equal(updated.currency.pp, 2);
+  assert.equal(updated.currency.sp, 4);
+  assert.equal(updated.shopTransactions[0].previousBalance, 15);
+  assert.equal(updated.shopTransactions[0].newBalance, 2000);
+  assert.equal(updated.shopTransactions[0].delta, 1985);
+  assert.equal(character.currency.gp, 15);
+  assert.throws(() => setShopGoldBalance(character, -1), /saldo deve ser/);
 });
