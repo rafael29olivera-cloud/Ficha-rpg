@@ -586,101 +586,103 @@
               </div>
               <div class="game-wallet-actions">
                 <div class="field">
-                  <label for="game-gold-balance-input">Definir saldo do personagem (PO) · Mestre</label>
-                  <input id="game-gold-balance-input" type="number" min="0" max="99999999" step="0.01" placeholder="Ex.: 2000">
+                  <label for="game-gold-balance-input">Quantidade de PO definida pelo Mestre para adicionar</label>
+                  <input id="game-gold-balance-input" type="number" min="0.01" max="99999999" step="0.01" placeholder="Ex.: 2000">
+                  <p class="field-hint">O valor será somado ao saldo atual. Compras futuras não serão apagadas nem substituídas.</p>
                 </div>
-                <button class="button button-secondary" id="game-gold-balance-set" type="button">Definir saldo</button>
-              </div>
-              <p class="field-hint">O ajuste substitui somente o saldo em PO, preserva outras denominações e registra o valor anterior e o novo no histórico. Este controle é operacional; a ficha não possui autenticação de papéis de usuário.</p>
-              <div class="game-wallet-actions">
-                <div class="field">
-                  <label for="game-gold-reward">Ouro recebido como recompensa ou saque (PO)</label>
-                  <input id="game-gold-reward" type="number" min="0.01" max="999999" step="0.01" placeholder="Ex.: 25">
-                </div>
-                <button class="button button-secondary" id="game-gold-add" type="button">Registrar ouro recebido</button>
-              </div>
-              <div class="field game-sale-rate-field">
-                <label for="game-sale-rate">Valor de venda de itens (% do preço de referência)</label>
-                <input id="game-sale-rate" type="number" min="0" max="100" step="5" value="50">
-                <p class="field-hint">Padrão de campanha: 50%. O Mestre pode ajustar conforme o comprador, estado do item e negociação.</p>
+                <button class="button button-secondary" id="game-gold-balance-set" type="button">Adicionar PO</button>
               </div>
               <p id="game-shop-result" class="result-line" role="status" aria-live="polite"></p>
               <details class="game-disclosure"><summary>Histórico de compras e ajustes</summary><div id="game-shop-history" class="disclosure-content"></div></details>
+              <details class="game-disclosure">
+                <summary>Configurações de venda</summary>
+                <div class="disclosure-content">
+                  <div class="field game-sale-rate-field">
+                    <label for="game-sale-rate">Valor de venda de itens (% do preço de referência)</label>
+                    <input id="game-sale-rate" type="number" min="0" max="100" step="5" value="50">
+                    <p class="field-hint">Padrão de campanha: 50%. O Mestre pode ajustar conforme o comprador, estado do item e negociação.</p>
+                  </div>
+                </div>
+              </details>
             </section>
-            <details class="game-disclosure game-shop-disclosure">
-              <summary>Mercado e compras</summary>
-              <div class="disclosure-content">
-                <div id="game-shop-categories" class="game-shop-categories" aria-label="Categorias do mercado"></div>
-                <div class="equipment-catalog-filters game-shop-filters">
-                  <select id="game-shop-category" hidden aria-hidden="true">
-                    <option value="all">Todas as categorias</option>
-                    <option value="armor">Armaduras</option>
-                    <option value="shield">Escudos</option>
-                    <option value="weapon">Armas</option>
-                    <option value="consumable">Poções e consumíveis</option>
-                    <option value="ammunition">Munição</option>
-                    <option value="pack">Mochilas e pacotes</option>
-                    <option value="container">Bolsas e recipientes</option>
-                    <option value="adventuring">Equipamento de aventura</option>
-                    <option value="tool">Ferramentas</option>
-                    <option value="instrument">Instrumentos musicais</option>
-                    <option value="gaming">Jogos</option>
-                    <option value="clothing">Roupas</option>
-                    <option value="magic-item">Itens mágicos</option>
-                    <option value="mount">Montarias</option>
-                    <option value="vehicle">Veículos</option>
-                  </select>
-                  <div class="field" id="game-shop-family-field">
-                    <label for="game-shop-family">Tipo</label>
-                    <select id="game-shop-family">
-                      <option value="all">Todos os tipos</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="game-shop-rarity">Raridade</label>
-                    <select id="game-shop-rarity">
-                      <option value="all">Todas as raridades</option>
-                      <option value="mundane">Comum (não mágico)</option>
-                      <option value="common">Comum (mágico)</option>
-                      <option value="uncommon">Incomum</option>
-                      <option value="rare">Raro</option>
-                      <option value="very-rare">Muito raro</option>
-                      <option value="legendary">Lendário</option>
-                      <option value="artifact">Artefato</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="game-shop-search">Buscar item</label>
-                    <input id="game-shop-search" type="search" placeholder="Poção, espada, armadura, mochila...">
-                  </div>
-                </div>
-                <label class="ritual-toggle equipment-usable-filter">
-                  <input id="game-shop-usable-only" type="checkbox">
-                  <span>Mostrar apenas equipamentos que meu personagem sabe usar</span>
-                </label>
-                <div class="field">
-                  <label>Itens encontrados</label>
-                  <div id="game-shop-results" class="game-shop-results" role="listbox" aria-label="Itens disponíveis na loja"></div>
-                  <select id="game-shop-item-select" hidden aria-hidden="true"><option value="">Carregando catálogo...</option></select>
-                </div>
-                <article id="game-shop-item-preview" class="equipment-item-preview">
-                  Selecione um item para ver preço, peso, descrição e proficiência.
-                </article>
-                <div class="equipment-add-row game-shop-buy-row">
-                  <div class="field">
-                    <label for="game-shop-quantity">Quantidade</label>
-                    <input id="game-shop-quantity" type="number" min="1" max="999" value="1">
-                  </div>
-                  <div class="field">
-                    <label for="game-shop-price-override">Preço por unidade (PO, opcional)</label>
-                    <input id="game-shop-price-override" type="number" min="0.01" max="999999" step="0.01" placeholder="Usar preço de referência">
-                  </div>
-                  <button class="button button-primary" id="game-shop-buy" type="button">Comprar</button>
-                </div>
-                <p id="game-shop-summary" class="spell-selection-summary">Escolha um item para calcular a compra.</p>
-                <p class="field-hint">Itens personalizados ou sem preço cadastrado — como a Poção de Mana caseira — podem receber um valor negociado pelo Mestre no campo de preço. A compra desconta o ouro e coloca o item no inventário.</p>
+            <section class="resource-card game-shop-store">
+              <div class="game-section-heading">
+                <div><p class="eyebrow">LOJA DE EQUIPAMENTOS</p><h3>Escolha uma categoria</h3></div>
+                <span class="game-section-caption">Toque para ver os itens e preços</span>
               </div>
-            </details>
+              <div id="game-shop-categories" class="game-shop-categories" aria-label="Categorias da loja"></div>
+              <select id="game-shop-category" hidden aria-hidden="true">
+                <option value="armor" selected>Armaduras</option>
+                <option value="shield">Escudos</option>
+                <option value="melee-weapon">Armas corpo a corpo</option>
+                <option value="ranged-weapon">Armas à distância</option>
+                <option value="ammunition">Munições</option>
+                <option value="adventuring">Equipamentos de aventura</option>
+                <option value="tool">Kits e ferramentas</option>
+                <option value="pack">Mochilas e pacotes</option>
+                <option value="consumable">Poções e consumíveis</option>
+                <option value="magic-item">Itens mágicos</option>
+                <option value="mount">Montarias</option>
+                <option value="vehicle">Veículos</option>
+                <option value="container">Bolsas e recipientes</option>
+                <option value="clothing">Roupas</option>
+                <option value="instrument">Instrumentos musicais</option>
+                <option value="gaming">Jogos e passatempos</option>
+              </select>
+              <div class="game-shop-filter-row">
+                <div class="field">
+                  <label for="game-shop-search">Pesquisar na categoria</label>
+                  <input id="game-shop-search" type="search" placeholder="Nome do item...">
+                </div>
+                <details class="game-disclosure game-shop-advanced-filters">
+                  <summary>Filtros avançados</summary>
+                  <div class="disclosure-content">
+                    <div class="field" id="game-shop-family-field">
+                      <label for="game-shop-family">Tipo</label>
+                      <select id="game-shop-family"><option value="all">Todos os tipos</option></select>
+                    </div>
+                    <div class="field">
+                      <label for="game-shop-rarity">Raridade</label>
+                      <select id="game-shop-rarity">
+                        <option value="all">Todas as raridades</option>
+                        <option value="mundane">Comum (não mágico)</option>
+                        <option value="common">Comum (mágico)</option>
+                        <option value="uncommon">Incomum</option>
+                        <option value="rare">Raro</option>
+                        <option value="very-rare">Muito raro</option>
+                        <option value="legendary">Lendário</option>
+                        <option value="artifact">Artefato</option>
+                      </select>
+                    </div>
+                    <label class="ritual-toggle equipment-usable-filter">
+                      <input id="game-shop-usable-only" type="checkbox">
+                      <span>Mostrar apenas itens que meu personagem pode usar</span>
+                    </label>
+                  </div>
+                </details>
+              </div>
+              <p class="field-hint">Os itens que seu personagem sabe usar aparecem primeiro. Restrições de proficiência e equipamento são informadas nos detalhes.</p>
+              <div class="game-shop-results-wrap">
+                <div id="game-shop-results" class="game-shop-results" role="listbox" aria-label="Itens disponíveis na loja"></div>
+                <select id="game-shop-item-select" hidden aria-hidden="true"><option value="">Selecione um item</option></select>
+              </div>
+              <article id="game-shop-item-preview" class="equipment-item-preview">
+                Toque em um item para consultar preço, peso, descrição, propriedades e proficiência.
+              </article>
+              <div class="equipment-add-row game-shop-buy-row">
+                <div class="field">
+                  <label for="game-shop-quantity">Quantidade</label>
+                  <input id="game-shop-quantity" type="number" min="1" max="999" value="1">
+                </div>
+                <div class="field">
+                  <label for="game-shop-price-override">Preço unitário personalizado (PO, Mestre)</label>
+                  <input id="game-shop-price-override" type="number" min="0.01" max="999999" step="0.01" placeholder="Somente se necessário">
+                </div>
+                <button class="button button-primary" id="game-shop-buy" type="button">Comprar</button>
+              </div>
+              <p id="game-shop-summary" class="spell-selection-summary">Escolha um item para consultar a quantidade e o total da compra.</p>
+              <p class="field-hint">Itens sem preço oficial exigem cotação e confirmação do Mestre. Visualizar um item não altera o saldo.</p>
+            </section>
             <details class="game-disclosure">
               <summary>Mochila e inventário</summary>
               <div class="disclosure-content"><div id="game-inventory-list" class="equipment-inventory-list"></div></div>
