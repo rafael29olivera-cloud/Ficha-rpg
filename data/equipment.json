@@ -3479,13 +3479,20 @@
       "description": "Enquanto usa o cinturão e está em sintonia, sua Força passa a ser 21, a menos que seu valor sem o cinturão já seja igual ou maior.",
       "setStrength": 21,
       "equipmentSlot": "belt",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "searchTerms": [
+        "belt giant strength hill",
+        "cinturão azul",
+        "cinturão de gigante",
+        "força de gigante",
+        "belt of giant strength"
+      ]
     },
     {
       "weight": 0.5,
       "priceGp": 27500.5,
       "id": "belt-giant-strength-frost",
-      "name": "Cinturão da Força do Gigante da Gelo",
+      "name": "Cinturão da Força do Gigante do Gelo",
       "englishName": "Belt of Frost Giant Strength",
       "category": "magic-item",
       "rarity": "very-rare",
@@ -3496,7 +3503,14 @@
       "description": "Enquanto usa o cinturão e está em sintonia, sua Força passa a ser 23, a menos que seu valor sem o cinturão já seja igual ou maior.",
       "setStrength": 23,
       "equipmentSlot": "belt",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "searchTerms": [
+        "belt giant strength frost",
+        "cinturão azul",
+        "cinturão de gigante",
+        "força de gigante",
+        "belt of giant strength"
+      ]
     },
     {
       "weight": 0.5,
@@ -3513,13 +3527,20 @@
       "description": "Enquanto usa o cinturão e está em sintonia, sua Força passa a ser 23, a menos que seu valor sem o cinturão já seja igual ou maior.",
       "setStrength": 23,
       "equipmentSlot": "belt",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "searchTerms": [
+        "belt giant strength stone",
+        "cinturão azul",
+        "cinturão de gigante",
+        "força de gigante",
+        "belt of giant strength"
+      ]
     },
     {
       "weight": 0.5,
       "priceGp": 27500.5,
       "id": "belt-giant-strength-fire",
-      "name": "Cinturão da Força do Gigante da Fogo",
+      "name": "Cinturão da Força do Gigante do Fogo",
       "englishName": "Belt of Fire Giant Strength",
       "category": "magic-item",
       "rarity": "very-rare",
@@ -3530,13 +3551,20 @@
       "description": "Enquanto usa o cinturão e está em sintonia, sua Força passa a ser 25, a menos que seu valor sem o cinturão já seja igual ou maior.",
       "setStrength": 25,
       "equipmentSlot": "belt",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "searchTerms": [
+        "belt giant strength fire",
+        "cinturão azul",
+        "cinturão de gigante",
+        "força de gigante",
+        "belt of giant strength"
+      ]
     },
     {
       "weight": 0.5,
       "priceGp": 150000,
       "id": "belt-giant-strength-cloud",
-      "name": "Cinturão da Força do Gigante da Nuvem",
+      "name": "Cinturão da Força do Gigante das Nuvens",
       "englishName": "Belt of Cloud Giant Strength",
       "category": "magic-item",
       "rarity": "legendary",
@@ -3547,7 +3575,14 @@
       "description": "Enquanto usa o cinturão e está em sintonia, sua Força passa a ser 27, a menos que seu valor sem o cinturão já seja igual ou maior.",
       "setStrength": 27,
       "equipmentSlot": "belt",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "searchTerms": [
+        "belt giant strength cloud",
+        "cinturão azul",
+        "cinturão de gigante",
+        "força de gigante",
+        "belt of giant strength"
+      ]
     },
     {
       "weight": 0.5,
@@ -3564,7 +3599,14 @@
       "description": "Enquanto usa o cinturão e está em sintonia, sua Força passa a ser 29, a menos que seu valor sem o cinturão já seja igual ou maior.",
       "setStrength": 29,
       "equipmentSlot": "belt",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "searchTerms": [
+        "belt giant strength storm",
+        "cinturão azul",
+        "cinturão de gigante",
+        "força de gigante",
+        "belt of giant strength"
+      ]
     },
     {
       "weight": 0.5,
@@ -3597,7 +3639,12 @@
       "magicFamily": "boots",
       "description": "Seus passos não produzem som, independentemente da superfície, e você tem vantagem em testes de Furtividade baseados em mover-se silenciosamente.",
       "equipmentSlot": "boots",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "searchTerms": [
+        "botas silenciosas",
+        "botas élficas",
+        "boots of elvenkind"
+      ]
     },
     {
       "weight": 0.5,
@@ -3613,7 +3660,12 @@
       "magicFamily": "boots",
       "description": "Seu deslocamento de caminhada se torna 9 metros, caso não seja maior; carga excessiva e armadura pesada não o reduzem. Você salta até três vezes a distância normal, limitado pelo movimento disponível.",
       "equipmentSlot": "boots",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "searchTerms": [
+        "botas de salto",
+        "botas para saltar",
+        "boots of striding and springing"
+      ]
     },
     {
       "weight": 0.5,
@@ -3709,7 +3761,12 @@
       "magicFamily": "ring",
       "description": "Permite conjurar Salto sobre si mesmo à vontade como ação bônus.",
       "equipmentSlot": "ring",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "searchTerms": [
+        "anel de pulo",
+        "anel para saltar",
+        "ring of jumping"
+      ]
     },
     {
       "weight": 0.5,
@@ -3725,7 +3782,12 @@
       "magicFamily": "ring",
       "description": "Possui 3 cargas e recupera 1d3 ao amanhecer. Com uma ação, gaste de 1 a 3 cargas para fazer um ataque mágico à distância (+7) contra alvo a até 18 metros; cada carga causa 2d10 de dano de força e empurra o alvo 1,5 metro. Também pode danificar objetos desocupados.",
       "equipmentSlot": "ring",
-      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha."
+      "priceNote": "Preço de referência estimado para a loja; o Mestre pode ajustar conforme a campanha.",
+      "searchTerms": [
+        "anel do carneiro",
+        "anel de aríete",
+        "ring of the ram"
+      ]
     },
     {
       "weight": 0.5,
