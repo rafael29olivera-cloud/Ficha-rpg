@@ -2359,7 +2359,7 @@ test("catálogo amplia bônus mágicos para armas e armaduras de várias categor
   const entries = catalog.entries;
   assert.ok(entries.length >= 570);
   assert.ok(entries.filter((item) => item.magic).length >= 340);
-  const baseWeapons = entries.filter((item) => item.category === "weapon" && item.source === "D&D 5e 2014" && !item.magic);
+  const baseWeapons = entries.filter((item) => item.category === "weapon" && !item.magic && ["D&D 5e 2014", "Player's Handbook 2014"].includes(item.source));
   for (const base of baseWeapons) {
     for (const bonus of [1,2,3]) {
       const expectedId = base.id === "longsword" && bonus === 1
