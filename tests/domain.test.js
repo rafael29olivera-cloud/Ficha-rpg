@@ -2408,3 +2408,122 @@ test("dano total salvo inclui bônus fixos de armas mágicas", async () => {
   assert.match(app, /const totalDamage = result\.total \+ Number\(attack\.flatDamageBonus \|\| 0\)/);
   assert.match(app, /damageTotal: totalDamage/);
 });
+
+
+test("auditoria do catálogo cobre itens mágicos oficiais, variantes e fontes de expansão", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const entries = catalog.entries;
+  const byEnglish = (name) => entries.find((item) => item.englishName === name);
+  const byId = (id) => entries.find((item) => item.id === id);
+  assert.ok(entries.length >= 850);
+  assert.ok(entries.filter((item) => item.magic).length >= 620);
+  assert.equal(entries.length, new Set(entries.map((item) => item.id)).size, "IDs duplicados no catálogo");
+
+  for (const name of [
+    "Alchemy Jug","Amulet of the Planes","Animated Shield","Apparatus of the Crab",
+    "Berserker Axe","Demon Armor","Dwarven Thrower","Gloves of Swimming and Climbing",
+    "Hammer of Thunderbolts","Helm of Brilliance","Helm of Telepathy","Helm of Teleportation",
+    "Horn of Blasting","Staff of Charming","Staff of Fire","Staff of Frost","Staff of Healing",
+    "Staff of Striking","Staff of Swarming Insects","Staff of the Adder","Staff of the Magi",
+    "Staff of the Python","Staff of the Woodlands","Staff of Thunder and Lightning","Staff of Withering",
+    "Wand of Binding","Wand of Enemy Detection","Wand of Fear","Wand of Fireballs",
+    "Wand of Lightning Bolts","Wand of Magic Detection","Wand of Magic Missiles","Wand of Orcus",
+    "Wand of Paralysis","Wand of Polymorph","Wand of Secrets","Wand of Web","Wand of Wonder",
+    "Wave","Whelm","Arrow of Slaying"
+  ]) assert.ok(byEnglish(name), "Item oficial ausente: " + name);
+
+  assert.equal(entries.filter((item) => item.englishName?.startsWith("Instrument of the Bards")).length, 7);
+  assert.equal(entries.filter((item) => item.englishName?.startsWith("Figurine of Wondrous Power")).length, 9);
+  assert.equal(entries.filter((item) => item.englishName?.startsWith("Ioun Stone")).length, 14);
+  assert.equal(entries.filter((item) => item.englishName?.startsWith("Ring of Elemental Command")).length, 4);
+  assert.equal(entries.filter((item) => item.englishName?.startsWith("Horn of Valhalla")).length, 4);
+  for (const bonus of [1,2,3]) {
+    assert.ok(byId("dmg-rod-of-the-pact-keeper-" + bonus));
+    assert.ok(byId("dmg-wand-of-the-war-mage-" + bonus));
+  }
+
+  assert.equal(byEnglish("Greater Silver Sword").source, "Mordenkainen's Tome of Foes");
+  assert.equal(byEnglish("Infernal Tack").source, "Mordenkainen Presents: Monsters of the Multiverse");
+  assert.equal(byEnglish("Mind Blade").source, "Volo's Guide to Monsters");
+  assert.equal(byEnglish("Mind Carapace Armor").source, "Volo's Guide to Monsters");
+  assert.equal(byEnglish("Mind Lash").source, "Volo's Guide to Monsters");
+  assert.equal(byEnglish("Shield of Far Sight").source, "Volo's Guide to Monsters");
+  assert.equal(byId("dmg-psi-crystal").source, "Icewind Dale: Rime of the Frostmaiden");
+});
+
+test("bastão do Guardião do Pacto só beneficia Bruxos sintonizados e equipados", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const rod = catalog.entries.find((item) => item.id === "dmg-rod-of-the-pact-keeper-1");
+  assert.deepEqual(rod.requiresClassIds, ["warlock"]);
+  assert.equal(rod.attunement, true);
+  const character = {
+    level: 5,
+    abilityScores: { charisma: 18 },
+    inventory: [{
+      instanceId: "rod",itemId: rod.id,name: rod.name,category: rod.category,
+      equipped: true,attuned: true,attunementRequired: true,
+      spellAttackBonus: 1,spellSaveDcBonus: 1,requiresClassIds: ["warlock"]
+    }]
+  };
+  const warlock = { id: "warlock", spellcasting: { ability: "charisma", abilityLabel: "Carisma" } };
+  const wizard = { id: "wizard", spellcasting: { ability: "intelligence", abilityLabel: "Inteligência" } };
+  const withRod = getSpellcastingStats(character, warlock);
+  const baseline = getSpellcastingStats({ ...character, inventory: [] }, warlock);
+  assert.equal(withRod.attackBonus, baseline.attackBonus + 1);
+  assert.equal(withRod.saveDc, baseline.saveDc + 1);
+  assert.equal(getSpellcastingStats(character, wizard).attackBonus, 3);
+  assert.equal(getSpellcastingStats({
+    ...character,
+    inventory: [{ ...character.inventory[0], attuned: false }]
+  }, warlock).attackBonus, baseline.attackBonus);
+  assert.equal(getSpellcastingStats({
+    ...character,
+    inventory: [{ ...character.inventory[0], equipped: false }]
+  }, warlock).attackBonus, baseline.attackBonus);
+});
+
+test("focos mágicos de classe aplicam bônus de ataque mágico e CD ao inventário equipado", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const tool = catalog.entries.find((item) => item.id === "tasha-all-purpose-tool-2");
+  const wizard = catalog.entries.find((item) => item.id === "tasha-arcane-grimoire-3");
+  const inventory = [
+    {instanceId:"tool",itemId:tool.id,name:tool.name,category:tool.category,equipped:true,attuned:true,
+      attunementRequired:true,spellAttackBonus:2,spellSaveDcBonus:2,requiresClassIds:["artificer"]},
+    {instanceId:"grimoire",itemId:wizard.id,name:wizard.name,category:wizard.category,equipped:true,attuned:true,
+      attunementRequired:true,spellAttackBonus:3,spellSaveDcBonus:3,requiresClassIds:["wizard"]}
+  ];
+  const artificer = {id:"artificer",spellcasting:{ability:"intelligence",abilityLabel:"Inteligência"}};
+  const mage = {id:"wizard",spellcasting:{ability:"intelligence",abilityLabel:"Inteligência"}};
+  const character = {level:5,abilityScores:{intelligence:18},inventory};
+  const base = getSpellcastingStats({...character,inventory:[]},artificer);
+  const artStats = getSpellcastingStats(character,artificer);
+  const wizStats = getSpellcastingStats(character,mage);
+  assert.equal(artStats.attackBonus,base.attackBonus+2);
+  assert.equal(artStats.saveDc,base.saveDc+2);
+  assert.equal(wizStats.attackBonus,base.attackBonus+3);
+  assert.equal(wizStats.saveDc,base.saveDc+3);
+});
+
+test("Staff of Power concede +2 de CA enquanto estiver equipado e sintonizado", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const staff = catalog.entries.find((item) => item.id === "staff-of-power");
+  assert.equal(staff.category,"weapon");
+  assert.equal(staff.acBonus,2);
+  const character = {
+    abilityScores:{dexterity:10},
+    inventory:[{instanceId:"staff",itemId:staff.id,equipped:true,attuned:true,attunementRequired:true,acBonus:2}]
+  };
+  const ac = calculateArmorClass(character,catalog.entries,{id:"wizard"});
+  assert.equal(ac.value,12);
+});
+
+test("inventário preserva metadados de sintonia e bônus de focos mágicos", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const rod = catalog.entries.find((item) => item.id === "dmg-rod-of-the-pact-keeper-3");
+  const character = addEquipmentToInventory({inventory:[]},rod);
+  const entry = character.inventory[0];
+  assert.equal(entry.spellAttackBonus,3);
+  assert.equal(entry.spellSaveDcBonus,3);
+  assert.deepEqual(entry.requiresClassIds,["warlock"]);
+  assert.equal(entry.attunementRestriction,"Bruxo");
+});
