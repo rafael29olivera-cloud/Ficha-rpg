@@ -1847,8 +1847,8 @@ test("a loja do jogo mostra situação de proficiência e o domínio valida pre�
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const shop = await readFile(new URL("../assets/js/domain/shop.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(app,/game\\.shopUsableOnly\\.checked/);
-  assert.match(app,/getEquipmentProficiencyStatus\\(item, equipmentClass\\)/);
+  assert.match(app,/game\.shopUsableOnly\.checked/);
+  assert.match(app,/getEquipmentProficiencyStatus\(item, equipmentClass\)/);
   assert.match(app,/unitPrice <= 0/);
   assert.match(shop,/Ouro insuficiente/);
   assert.match(shop,/total > balance/);
