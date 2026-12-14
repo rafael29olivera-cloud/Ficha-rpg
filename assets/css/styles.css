@@ -1602,3 +1602,16 @@ input::placeholder { color: #9aa6ad; }
   }
   .equipment-container-assignment { min-width:100%; }
 }
+
+
+.editor-gold-add-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+}
+.editor-gold-add-row input { min-width:0; }
+@media(max-width:520px) {
+  .editor-gold-add-row { grid-template-columns:1fr; }
+  .editor-gold-add-row .button { width:100%; }
+}
