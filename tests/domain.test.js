@@ -1,7 +1,7 @@
 
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../assets/js/domain/metamagic.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../assets/js/domain/wild-magic.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getKnownWarlockInvocationIdsBeforeLevel, getWarlockInvocationOptions, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
@@ -10,7 +10,8 @@ import { buildResourceState, resolveResourceMaximum, spendResource, completeShor
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
 import { getFeatEligibilityReasons } from "../assets/js/domain/feats.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../assets/js/domain/spells.js";
-import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeInventoryQuantity, sellInventoryItem } from "../assets/js/domain/equipment.js";
+import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeInventoryQuantity, sellInventoryItem, getAttunedItemCount, getPendingAttunementCount, beginItemAttunement, beginItemAttunementEnd, cancelItemAttunementAction, completeNextItemAttunementAction, buildWeaponAttackProfile, moveInventoryItemToContainer } from "../assets/js/domain/equipment.js";
+import { purchaseShopItem, setShopGoldBalance } from "../assets/js/domain/shop.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
   const cases = [[1, -5], [8, -1], [10, 0], [11, 0], [12, 1], [14, 2], [20, 5], [30, 10]];
@@ -940,17 +941,20 @@ test("proficiências de armas filtram escolhas de equipamento inicial", async ()
   assert.equal(isWeaponProficient(getClass("rogue"), getItem("hand-crossbow")), true);
 });
 
-test("criador separa pacote de classe, pacote de antecedente e modo de compra por ouro", async () => {
+test("edição de equipamentos usa a vitrine de compras e não concede pacotes automaticamente", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /id="class-starting-equipment-list"/);
-  assert.match(html, /value="standard"/);
-  assert.match(html, /value="gold"/);
-  assert.ok(app.includes("function syncClassStartingEquipmentDraft()"));
-  assert.ok(app.includes("function syncBackgroundEquipmentDraft()"));
-  assert.ok(app.includes("classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections))"));
-  assert.ok(app.includes("classEquipmentGenerated: equipmentStartMode.value === \"standard\""));
-  assert.ok(app.includes("mustCompleteClassEquipment"));
+  const editorPanel = html.slice(html.indexOf('data-editor-step-panel="equipment"'), html.indexOf('data-editor-step-panel="review"'));
+  assert.match(editorPanel, /id="equipment-shop-categories"/);
+  assert.match(editorPanel, /id="character-starting-gold"/);
+  assert.match(editorPanel, /value="gold" selected/);
+  assert.doesNotMatch(editorPanel, /value="standard"/);
+  assert.match(app, /const inventory = \[\.\.\.equipmentDraft\]/);
+  assert.match(app, /function purchaseEditorShopItem/);
+  assert.match(app, /function syncClassStartingEquipmentDraft\(\) \{\s*\/\/ O fluxo de aquisição agora é exclusivamente a vitrine de compras do editor/);
+  assert.match(app, /function syncBackgroundEquipmentDraft\(\) \{\s*\/\/ Equipamento de antecedente também é adquirido pela vitrine/);
+  assert.match(app, /backgroundEquipmentGenerated: false/);
+  assert.match(app, /classEquipmentGenerated: false/);
 });
 
 test("pacotes iniciais por classe incluem opções e itens válidos para todas as classes", async () => {
@@ -1001,16 +1005,16 @@ test("proficiências de armas filtram escolhas do equipamento inicial", async ()
   assert.equal(isWeaponProficient(warDomainProfile, getItem("warhammer")), true);
 });
 
-test("criador separa pacote de classe, pacote de antecedente e modo de compra com ouro", async () => {
+test("edição preserva o inventário existente e mantém apenas o modo de compra por PO", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /id="class-starting-equipment-list"/);
-  assert.match(html, /value="standard"/);
-  assert.match(html, /value="gold"/);
-  assert.ok(app.includes("function syncClassStartingEquipmentDraft()"));
-  assert.ok(app.includes("function syncBackgroundEquipmentDraft()"));
-  assert.ok(app.includes("classEquipmentSelections: JSON.parse(JSON.stringify(classEquipmentSelections))"));
-  assert.ok(app.includes("mustCompleteClassEquipment"));
+  assert.match(html, /id="equipment-start-mode"/);
+  assert.match(html, /value="gold" selected/);
+  assert.ok(html.includes("PO ganhos ou concedidos pelo Mestre"));
+  assert.doesNotMatch(html, /value="standard"/);
+  assert.match(app, /equipmentStartMode\.value = "gold"/);
+  assert.match(app, /const inventory = \[\.\.\.equipmentDraft\]/);
+  assert.match(app, /equipmentDraft = JSON\.parse\(JSON\.stringify\(character\.inventory \|\| \[\]\)\)/);
 });
 
 test("características de nível alto não usam descrições genéricas sem efeito", async () => {
@@ -1806,28 +1810,20 @@ test("Druida não pode usar armadura ou escudo metálico, mas pode usar escudo d
   assert.equal(isArmorAllowedForClass(druid,woodenShield),true);
 });
 
-test("loja filtra por categoria, raridade e proficiência e mostra detalhes do item", async () => {
+test("a vitrine de equipamentos no editor filtra categorias, proficiência e detalhes", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
-  for (const id of ["game-shop-categories","game-shop-category","game-shop-family","game-shop-rarity","game-shop-usable-only","game-shop-item-preview","game-shop-results","equipment-only-proficient","equipment-item-preview"]) {
-    assert.match(html,new RegExp('id="'+id+'"'));
+  for (const id of ["equipment-shop-categories","equipment-shop-results","equipment-category-filter","equipment-rarity-filter","equipment-only-proficient","equipment-item-preview","equipment-item-select"]) {
+    assert.ok(html.includes('id="' + id + '"'), id + " ausente da loja de edição");
   }
-  assert.match(html,/id="game-shop-usable-only" type="checkbox"/);
-  assert.match(html,/id="equipment-only-proficient" type="checkbox"/);
+  assert.doesNotMatch(html, /id="game-shop-categories"|id="game-shop-results"/);
   assert.match(app,/function getEquipmentProficiencyStatus/);
   assert.match(app,/function renderEquipmentItemPreview/);
-  assert.match(app,/function renderGameShopPicker/);
-  assert.match(app,/function renderGameShopCategoryButtons/);
-  assert.match(app,/GAME_SHOP_FAMILIES/);
-  assert.match(app,/function getEquipmentCardDetails/);
-  assert.match(app,/Dano base:/);
-  assert.match(app,/Ao acertar, some o modificador do atributo usado no ataque/);
-  assert.match(app,/game\.shopResults\.append\(card\)/);
-  assert.match(app,/game-shop-item-card/);
-  assert.match(app,/const total = Math\.round\(price \* quantity \* 100\) \/ 100/);
-  assert.match(app,/Proficiente/);
+  assert.match(app,/function renderEquipmentShopCategoryButtons/);
+  assert.match(app,/function purchaseEditorShopItem/);
+  assert.match(app,/equipmentShopResults\.append\(card\)/);
+  assert.match(app,/getEquipmentCardDetails\(item\)/);
 });
-
 
 test("as 54 invocações do Bruxo têm fonte, descrição, classificação e requisitos estruturados", async () => {
   const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
@@ -1842,16 +1838,29 @@ test("as 54 invocações do Bruxo têm fonte, descrição, classificação e req
   }
 });
 
-test("a loja do jogo mostra situação de proficiência e resumo de preço antes da compra", async () => {
+test("a loja fica na edição da ficha e mostra elegibilidade antes da compra", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const shop = await readFile(new URL("../assets/js/domain/shop.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(app,/game\.shopUsableOnly\.checked/);
-  assert.match(app,/getEquipmentProficiencyStatus\(item, equipmentClass\)/);
-  assert.match(app,/Ouro insuficiente/);
-  assert.match(app,/unitPrice <= 0/);
-  assert.match(html,/id="game-shop-item-preview"/);
+  assert.match(html, /data-editor-step-panel="equipment"/);
+  assert.ok(html.includes("Saldo atual de PO"));
+  assert.ok(html.includes("PO ganhos ou concedidos pelo Mestre"));
+  assert.match(html, /id="editor-gold-add-amount"/);
+  assert.match(html, /id="editor-gold-add-button"/);
+  assert.match(html, /id="equipment-shop-categories"/);
+  assert.match(html, /id="equipment-shop-results"/);
+  assert.doesNotMatch(html, /id="game-shop-categories"|id="game-gold-balance-set"/);
+  assert.match(app, /getEquipmentProficiencyStatus\(item, equipmentClass\)/);
+  assert.match(app, /function purchaseEditorShopItem/);
+  assert.match(app, /function addEditorGold/);
+  assert.match(app, /setShopGoldBalance\(/);
+  assert.match(app, /currentBalance \+ amount/);
+  assert.match(app, /note: "PO adicionados pelo Mestre durante a edição"/);
+  assert.match(app, /refreshWarlockInvocationLists\.forEach\(\(refresh\) => refresh\(\)\)/);
+  assert.ok(app.includes("shopTransactions: JSON.parse(JSON.stringify(shopTransactionsDraft))"));
+  assert.match(shop, /Ouro insuficiente/);
+  assert.match(shop, /total > balance/);
 });
-
 
 test("Feiticeiro escolhe Metamagia no 3º, 10º e 17º níveis", async () => {
   const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
@@ -1978,12 +1987,12 @@ test("Marés do Caos tem um único contador e pode ser restaurada quando o Mestr
 });
 
 
-test("loja identifica categorias com emojis e mostra propriedades e empunhadura das armas", async () => {
+test("catálogo da loja exibe categorias e propriedades dos itens", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
-  for (const id of ["shield","armor","weapon","consumable","magic-item"]) {
-    assert.match(html,new RegExp('value="' + id + '">'));
+  for (const category of ["armor","shield","melee-weapon","ranged-weapon","consumable","magic-item","mount","vehicle"]) {
+    assert.ok(html.includes('value="' + category + '"'), "Categoria ausente: " + category);
   }
   assert.match(app,/function getEquipmentEmoji/);
   assert.match(app,/function getWeaponHandling/);
@@ -2051,16 +2060,218 @@ test("loja tem preços em PO para itens oficiais e identifica a poção de mana 
   assert.match(app,/Preço a combinar/);
 });
 
-test("compra da loja calcula total em PO, impede saldo negativo e grava o inventário", async () => {
-  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
-  assert.match(app,/const total = Math\.round\(unitPrice \* quantity \* 100\) \/ 100/);
-  assert.match(app,/if \(total > balance\)/);
-  assert.match(app,/gp: Math\.round\(\(balance - total\) \* 100\) \/ 100/);
-  assert.match(app,/addEquipmentToInventory\(character/);
-  assert.match(app,/persistCharacter\(updated\)/);
-  assert.match(app,/function addEarnedGold/);
+test("mochila pode ser equipada e mostra uma capacidade interna separada da carga total", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const backpack = catalog.find((entry) => entry.id === "backpack");
+  const rope = catalog.find((entry) => entry.id === "hempen-rope-50");
+  assert.equal(backpack.equipmentSlot, "back");
+  let character = addEquipmentToInventory({ inventory: [] }, backpack, 1);
+  const backpackEntry = character.inventory[0];
+  character = equipInventoryItem(character, backpackEntry.instanceId, catalog);
+  assert.equal(character.inventory[0].equipped, true);
+  character = addEquipmentToInventory(character, rope, 1, backpackEntry.instanceId);
+  const usage = getBagOfHoldingUsage(backpackEntry, character.inventory, catalog);
+  assert.equal(usage.maxWeight, 30);
+  assert.equal(usage.weight, rope.weight);
+  assert.equal(usage.remainingWeight, 30 - rope.weight);
+  assert.equal(calculateCarriedWeight(character, catalog), backpack.weight + rope.weight);
 });
 
+test("inventário permite guardar e retirar itens da mochila sem ultrapassar sua capacidade", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const backpack = catalog.find((entry) => entry.id === "backpack");
+  const rope = catalog.find((entry) => entry.id === "hempen-rope-50");
+  let character = addEquipmentToInventory({ inventory: [] }, backpack, 1);
+  const backpackId = character.inventory[0].instanceId;
+  character = addEquipmentToInventory(character, rope, 1);
+  const ropeId = character.inventory[1].instanceId;
+  character = moveInventoryItemToContainer(character, ropeId, backpackId, catalog);
+  assert.equal(character.inventory.find((entry) => entry.instanceId === ropeId).containerId, backpackId);
+  assert.equal(getBagOfHoldingUsage(character.inventory[0], character.inventory, catalog).weight, rope.weight);
+  assert.equal(calculateCarriedWeight(character, catalog), backpack.weight + rope.weight);
+  character = moveInventoryItemToContainer(character, ropeId, null, catalog);
+  assert.equal(character.inventory.find((entry) => entry.instanceId === ropeId).containerId, null);
+  assert.throws(() => moveInventoryItemToContainer(character, backpackId, backpackId, catalog), /ele mesmo/);
+
+  const oversized = addEquipmentToInventory(character, rope, 4);
+  const oversizedId = oversized.inventory.at(-1).instanceId;
+  assert.throws(() => moveInventoryItemToContainer(oversized, oversizedId, backpackId, catalog), /não comporta esse peso/);
+});
+
+test("bolsas extradimensionais não podem ser colocadas dentro de outra dimensão extradimensional", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const holding = catalog.find((entry) => entry.id === "bag-of-holding");
+  const backpack = catalog.find((entry) => entry.id === "backpack");
+  let character = addEquipmentToInventory({ inventory: [] }, holding, 1);
+  const holdingId = character.inventory[0].instanceId;
+  character = addEquipmentToInventory(character, backpack, 1, holdingId);
+  const backpackId = character.inventory[1].instanceId;
+  character = addEquipmentToInventory(character, holding, 1);
+  const secondBagId = character.inventory[2].instanceId;
+  assert.throws(() => moveInventoryItemToContainer(character, secondBagId, backpackId, catalog), /dimensão extradimensional/);
+});
+
+test("item amaldiçoado não permite encerrar voluntariamente a sintonização", async () => {
+  const cursed = {
+    id: "cursed-attuned-item",
+    name: "Anel Amaldiçoado",
+    category: "magic-item",
+    attunement: true,
+    cursed: true,
+    magic: true
+  };
+  let character = addEquipmentToInventory({ inventory: [] }, cursed, 1);
+  const instanceId = character.inventory[0].instanceId;
+  character = beginItemAttunement(character, instanceId);
+  character = completeNextItemAttunementAction(character).character;
+  assert.equal(getAttunedItemCount(character), 1);
+  assert.throws(() => beginItemAttunementEnd(character, instanceId), /amaldiçoado/);
+});
+
+test("arma equipada gera perfil automático de ataque com atributo, proficiência e dano", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const proficientClass = { id: "fighter", weaponProficiencies: ["Armas simples", "Armas marciais"] };
+  const rapier = catalog.find((entry) => entry.id === "rapier");
+  const rapierEntry = { instanceId: "weapon-rapier", itemId: rapier.id, equipped: true, name: rapier.name };
+  const finesse = buildWeaponAttackProfile({
+    level: 5,
+    abilityScores: { strength: 12, dexterity: 16, charisma: 10 }
+  }, rapierEntry, catalog, proficientClass, null);
+  assert.equal(finesse.ability, "dexterity");
+  assert.equal(finesse.proficient, true);
+  assert.equal(finesse.damageFormula, "1d8 + MOD");
+  assert.equal(finesse.damageType, "perfurante");
+
+  const longsword = catalog.find((entry) => entry.id === "longsword");
+  const longswordProfile = buildWeaponAttackProfile({
+    level: 5,
+    abilityScores: { strength: 16, dexterity: 12 }
+  }, { instanceId: "weapon-longsword", itemId: longsword.id, equipped: true }, catalog, proficientClass, null);
+  assert.equal(longswordProfile.ability, "strength");
+  assert.equal(longswordProfile.damageFormula, "1d8 + MOD");
+
+  const longbow = catalog.find((entry) => entry.id === "longbow");
+  const bowProfile = buildWeaponAttackProfile({
+    level: 5,
+    abilityScores: { strength: 18, dexterity: 14 }
+  }, { instanceId: "weapon-longbow", itemId: longbow.id, equipped: true }, catalog, proficientClass, null);
+  assert.equal(bowProfile.ability, "dexterity");
+  assert.equal(bowProfile.range, longbow.range);
+});
+
+test("Arma do Pacto do Bruxo fica marcada e a Lâmina Maldita usa Carisma na arma de pacto", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const warlockClass = { id: "warlock", weaponProficiencies: ["Armas simples"] };
+  const longsword = catalog.find((entry) => entry.id === "longsword");
+  const character = {
+    classId: "warlock",
+    level: 3,
+    abilityScores: { strength: 18, dexterity: 12, charisma: 16 },
+    advancementChoices: { 3: { featureChoices: { "warlock-pact-boon": "pact-of-blade" } } }
+  };
+  const entry = { instanceId: "pact-sword", itemId: longsword.id, equipped: true, pactWeapon: true };
+  const regular = buildWeaponAttackProfile(character, { ...entry, pactWeapon: false }, catalog, warlockClass, { id: "hexblade" });
+  const hexblade = buildWeaponAttackProfile(character, entry, catalog, warlockClass, { id: "hexblade" });
+  const fiendProfile = buildWeaponAttackProfile(character, entry, catalog, warlockClass, { id: "fiend" });
+  assert.equal(regular.ability, "strength");
+  assert.equal(hexblade.ability, "charisma");
+  assert.equal(hexblade.pactWeapon, true);
+  assert.match(hexblade.name, /Arma do Pacto/);
+  assert.equal(fiendProfile.ability, "strength");
+});
+
+test("sintonização limita três itens, exige um descanso curto focado por item e pode ser encerrada com outro descanso", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const ids = ["cloak-of-protection", "ring-of-protection", "staff-of-power", "vorpal-sword"];
+  let character = { inventory: [] };
+  for (const id of ids) {
+    const item = catalog.find((entry) => entry.id === id);
+    assert.ok(item?.attunement, id + " precisa exigir sintonização");
+    character = addEquipmentToInventory(character, item, 1);
+  }
+  const instances = character.inventory.map((entry) => entry.instanceId);
+  character = beginItemAttunement(character, instances[0]);
+  assert.throws(() => beginItemAttunement(character, instances[1]), /já tem uma ação de sintonização pendente/);
+  assert.equal(getAttunedItemCount(character), 0);
+  assert.equal(getPendingAttunementCount(character), 1);
+
+  let completed = completeNextItemAttunementAction(character);
+  character = completed.character;
+  assert.equal(completed.action, "attune");
+  assert.equal(getAttunedItemCount(character), 1);
+  assert.equal(getPendingAttunementCount(character), 0);
+
+  character = beginItemAttunement(character, instances[1]);
+  completed = completeNextItemAttunementAction(character);
+  character = completed.character;
+  assert.equal(getAttunedItemCount(character), 2);
+  assert.equal(getPendingAttunementCount(character), 0);
+
+  character = beginItemAttunement(character, instances[2]);
+  character = completeNextItemAttunementAction(character).character;
+  assert.equal(getAttunedItemCount(character), 3);
+  assert.throws(() => beginItemAttunement(character, instances[3]), /Limite de três/);
+
+  character = beginItemAttunementEnd(character, instances[0]);
+  assert.equal(getAttunedItemCount(character), 3);
+  completed = completeNextItemAttunementAction(character);
+  character = completed.character;
+  assert.equal(completed.action, "end");
+  assert.equal(getAttunedItemCount(character), 2);
+  assert.equal(character.inventory[0].attunementPendingAction, null);
+
+  character = beginItemAttunement(character, instances[3]);
+  character = cancelItemAttunementAction(character, instances[3]);
+  assert.equal(getPendingAttunementCount(character), 0);
+});
+
+test("a vitrine de compra fica apenas na edição e o jogo mostra inventário, ataque equipado e sintonização", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const gamePanel = html.slice(html.indexOf('data-game-panel="equipment"'), html.indexOf('data-game-panel="abilities"'));
+  const editorPanel = html.slice(html.indexOf('data-editor-step-panel="equipment"'), html.indexOf('data-editor-step-panel="review"'));
+  assert.ok(editorPanel.includes('id="equipment-shop-categories"'));
+  assert.ok(editorPanel.includes("Saldo atual de PO"));
+  assert.ok(editorPanel.includes("PO ganhos ou concedidos pelo Mestre"));
+  assert.ok(editorPanel.includes("Pacote inicial da classe"));
+  assert.match(editorPanel, /Pacote inicial da classe<\/summary>/);
+  assert.match(gamePanel, /id="game-inventory-list"/);
+  assert.match(gamePanel, /id="game-attunement-summary"/);
+  assert.doesNotMatch(gamePanel, /game-shop-categories|game-shop-results|game-gold-balance-set/);
+  assert.match(html, /id="game-attack-weapon"/);
+  assert.match(app, /buildWeaponAttackProfile/);
+  assert.match(app, /function hasWarlockBladePact/);
+  assert.match(app, /completeNextItemAttunementAction\(rested\)/);
+  assert.match(app, /setWarlockPactWeapon/);
+});
+
+test("Mestre soma PO à carteira durante a edição e registra a transação no rascunho da ficha", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="editor-gold-add-amount"/);
+  assert.match(html, /id="editor-gold-add-button"/);
+  assert.match(app, /const newBalance = Math\.round\(\(currentBalance \+ amount\) \* 100\) \/ 100/);
+  assert.match(app, /shopTransactionsDraft = updated\.shopTransactions/);
+  assert.match(app, /PO adicionados pelo Mestre durante a edição/);
+  assert.doesNotMatch(app.slice(app.indexOf("function addEditorGold"), app.indexOf("function purchaseEditorShopItem")), /persistCharacter|saveCharacters/);
+});
+
+test("a vitrine e as compras pertencem ao editor e preservam carteira, inventário e transações", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /id="equipment-shop-categories"/);
+  assert.ok(html.includes("Saldo atual de PO"));
+  assert.ok(html.includes("PO ganhos ou concedidos pelo Mestre"));
+  assert.doesNotMatch(html, /id="game-shop-categories"|id="game-gold-balance-set"/);
+  assert.match(app, /function isShopItemInCategory/);
+  assert.match(app, /function renderEquipmentShopCategoryButtons/);
+  assert.match(app, /function purchaseEditorShopItem/);
+  assert.match(app, /function addEditorGold/);
+  assert.ok(app.includes("purchaseShopItem({"));
+  assert.ok(app.includes("shopTransactionsDraft = updated.shopTransactions"));
+  assert.ok(app.includes("shopTransactions: JSON.parse(JSON.stringify(shopTransactionsDraft))"));
+  assert.doesNotMatch(app, /function buyGameItem|function setGameGoldBalance/);
+});
 
 test("talentos são selecionáveis por ID, respeitam pré-requisitos e aplicam efeitos automáticos", async () => {
   const feats = JSON.parse(await readFile(new URL("../data/feats.json", import.meta.url), "utf8")).entries;
@@ -2093,4 +2304,120 @@ test("editor apresenta seleção de talentos com descrição, requisito e atribu
   assert.match(app, /getFeatAutomaticBonus\("initiativeBonus"/);
   assert.match(app, /const selectedFeats = Object.entries\(character\.advancementChoices/);
   assert.match(app, /Talento · /);
+});
+
+
+test("loja registra compra e saldo em uma única atualização sem apagar outras moedas", () => {
+  const character = { id: "c1", gold: 100, currency: { gp: 100, sp: 12, cp: 5 }, inventory: [], shopTransactions: [] };
+  const item = { id: "rope", name: "Corda", priceGp: 1, weight: 10 };
+  const updated = purchaseShopItem(character, item, 3, 1, {
+    transactionId: "tx-1", now: "2026-12-14T03:00:00.000Z",
+    addToInventory: (current, pricedItem, quantity) => ({
+      ...current, inventory: [...current.inventory, { itemId: pricedItem.id, name: pricedItem.name, quantity }]
+    })
+  });
+  assert.equal(updated.currency.gp, 97);
+  assert.equal(updated.currency.sp, 12);
+  assert.equal(updated.currency.cp, 5);
+  assert.equal(updated.inventory[0].quantity, 3);
+  assert.equal(updated.shopTransactions[0].total, 3);
+  assert.equal(updated.shopTransactions[0].priceSource, "catalog");
+  assert.equal(character.currency.gp, 100);
+  assert.throws(() => purchaseShopItem(character, item, 101, 1, { addToInventory: () => ({}) }), /Ouro insuficiente/);
+  assert.throws(() => purchaseShopItem(character, item, 0, 1, { addToInventory: () => ({}) }), /Quantidade inválida/);
+  assert.throws(() => purchaseShopItem(character, item, 1, 0, { addToInventory: () => ({}) }), /preço unitário/);
+});
+
+test("ajuste de saldo do Mestre preserva moedas e registra auditoria da alteração", () => {
+  const character = { currency: { gp: 15, pp: 2, sp: 4 }, gold: 15 };
+  const updated = setShopGoldBalance(character, 2000, {
+    transactionId: "gm-1", now: "2026-12-14T03:10:00.000Z"
+  });
+  assert.equal(updated.currency.gp, 2000);
+  assert.equal(updated.currency.pp, 2);
+  assert.equal(updated.currency.sp, 4);
+  assert.equal(updated.shopTransactions[0].previousBalance, 15);
+  assert.equal(updated.shopTransactions[0].newBalance, 2000);
+  assert.equal(updated.shopTransactions[0].delta, 1985);
+  assert.equal(character.currency.gp, 15);
+  assert.throws(() => setShopGoldBalance(character, -1), /saldo deve ser/);
+});
+
+
+test("catálogo e loja apresentam montarias e veículos como categorias próprias", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(catalog.entries.some(item => item.category === "mount" && item.id === "riding-horse"));
+  assert.ok(catalog.entries.some(item => item.category === "vehicle" && item.id === "rowboat"));
+  assert.match(app, /id:"mount", emoji:"🐎"/);
+  assert.match(app, /id:"vehicle", emoji:"🛞"/);
+  assert.match(html, /<option value="mount">Montarias<\/option>/);
+  assert.match(html, /<option value="vehicle">Veículos<\/option>/);
+});
+
+
+test("requisitos das invocações de Rajada Mística exigem conhecer a magia correspondente", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  assert.ok(spells.entries.some(spell => spell.id === "eldritch-blast"));
+  for (const id of [
+    "warlock-invocation-agonizing-blast",
+    "warlock-invocation-eldritch-spear",
+    "warlock-invocation-repelling-blast",
+    "warlock-invocation-grasp-of-hadar",
+    "warlock-invocation-lance-of-lethargy"
+  ]) {
+    const invocation = features.entries.find(entry => entry.id === id);
+    assert.ok(invocation, id + " ausente");
+    assert.ok(invocation.requiresSpellIds.includes("eldritch-blast"), id + " sem requisito de Rajada Mística");
+  }
+});
+
+test("Invocações Místicas já escolhidas saem das opções futuras e requisitos pendentes ficam identificados", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries;
+  const catalog = features.filter((entry) => entry.featureType === "warlock-invocation");
+  const prior = { 2: { invocationIds: ["warlock-invocation-agonizing-blast", "warlock-invocation-devils-sight"] } };
+  const priorIds = getKnownWarlockInvocationIdsBeforeLevel(prior, 5);
+  assert.deepEqual([...priorIds].sort(), ["warlock-invocation-agonizing-blast", "warlock-invocation-devils-sight"].sort());
+  const options = getWarlockInvocationOptions(catalog, {
+    warlockLevel: 5,
+    pactBoon: "",
+    selectedSpellIds: [],
+    knownInvocationIds: priorIds
+  }, priorIds);
+  assert.ok(!options.some((row) => row.invocation.id === "warlock-invocation-agonizing-blast"));
+  const agonizing = catalog.find((entry) => entry.id === "warlock-invocation-agonizing-blast");
+  const blocked = getWarlockInvocationOptions([agonizing], {
+    warlockLevel: 2,
+    selectedSpellIds: [],
+    spellCatalog: [{ id: "eldritch-blast", name: "Rajada Mística" }],
+    knownInvocationIds: []
+  });
+  assert.equal(blocked[0].available, false);
+  assert.ok(blocked[0].reasons.some((reason) => /Rajada Mística/.test(reason)));
+  const repelling = catalog.find((entry) => entry.id === "warlock-invocation-repelling-blast");
+  const afterLearningBlast = getWarlockInvocationOptions(
+    [agonizing, catalog.find((entry) => entry.id === "warlock-invocation-eldritch-spear"), repelling],
+    { warlockLevel: 2, selectedSpellIds: ["eldritch-blast"], knownInvocationIds: [] }
+  );
+  assert.ok(afterLearningBlast.every((row) => row.available));
+  assert.match(agonizing.description, /modificador de Carisma/);
+  assert.match(catalog.find((entry) => entry.id === "warlock-invocation-eldritch-spear").description, /300 pés \(90 m\)/);
+  assert.match(repelling.description, /10 pés \(3 m\)/);
+});
+
+test("Dádiva do Pacto do Bruxo é liberada no nível 3 e Caminho da Magia Selvagem é o caminho bárbaro de Tasha", async () => {
+  const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const warlock = classes.entries.find(entry => entry.id === "warlock");
+  const boon = warlock.levels.find(entry => entry.level === 3).choices.find(choice => choice.choiceKey === "pactBoon");
+  assert.ok(boon.options.some(option => option.id === "pact-of-blade"));
+  assert.ok(boon.options.some(option => option.id === "pact-of-chain"));
+  assert.ok(boon.options.some(option => option.id === "pact-of-tome"));
+  assert.ok(boon.options.some(option => option.id === "pact-of-talisman" && /Tasha/i.test(option.description)));
+  const wild = subclasses.entries.find(entry => entry.id === "wild-magic-barbarian");
+  assert.equal(wild.classId, "barbarian");
+  assert.equal(wild.selectionLevel, 3);
+  assert.deepEqual(wild.levels.map(entry => entry.level), [3, 6, 10, 14]);
 });

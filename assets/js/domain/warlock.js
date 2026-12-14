@@ -26,6 +26,29 @@ export function getKnownWarlockInvocationIds(advancementChoices = {}, exceptLeve
   return result;
 }
 
+export function getKnownWarlockInvocationIdsBeforeLevel(advancementChoices = {}, beforeLevel = 1) {
+  const result = [];
+  for (const [level, choice] of Object.entries(advancementChoices || {})) {
+    if (Number(level) >= Number(beforeLevel)) continue;
+    result.push(...(Array.isArray(choice?.invocationIds) ? choice.invocationIds : []));
+  }
+  return result;
+}
+
+export function getWarlockInvocationOptions(invocationCatalog = [], context = {}, excludedIds = []) {
+  const excluded = new Set(excludedIds);
+  return invocationCatalog
+    .filter((invocation) => !excluded.has(invocation.id))
+    .map((invocation) => {
+      const reasons = getWarlockInvocationEligibilityReasons(invocation, context, invocationCatalog);
+      return {
+        invocation,
+        available: reasons.length === 0,
+        reasons
+      };
+    });
+}
+
 export function getWarlockInvocationEligibilityReasons(invocation, context = {}, invocationCatalog = []) {
   if (!invocation || invocation.featureType !== "warlock-invocation") return ["Invocação não encontrada no catálogo."];
   const prerequisites = invocation.prerequisites || {};

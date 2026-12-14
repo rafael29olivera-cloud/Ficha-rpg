@@ -209,11 +209,11 @@
 
             <section class="editor-step-panel" data-editor-step-panel="equipment" hidden aria-label="Equipamento">
             <section class="panel subpanel equipment-creation-panel" id="equipment-creation-panel">
-              <p class="eyebrow">EQUIPAMENTO INICIAL</p>
-              <h3>Armaduras, armas, itens e ouro</h3>
-              <p class="field-hint">A lista de armaduras e escudos será filtrada pelas proficiências da sua classe. O antecedente concede seu pacote de equipamento automaticamente no modo padrão.</p>
-              <p id="class-armor-proficiency" class="equipment-proficiency-note">Escolha uma classe para ver quais armaduras e escudos pode usar.</p>
-              <div class="equipment-preview-grid">
+              <p class="eyebrow">COMPRAS DA FICHA</p>
+              <h3>Loja de equipamentos</h3>
+              <p class="field-hint">Compre aqui o equipamento inicial ou itens adicionais. Os itens comprados aparecem no inventário da aba Equipamentos durante o jogo depois que você salvar a ficha.</p>
+              <p id="class-armor-proficiency" class="equipment-proficiency-note" hidden>Escolha uma classe para ver quais armaduras e escudos pode usar.</p>
+              <div class="equipment-preview-grid" hidden>
                 <article class="equipment-preview-card">
                   <p class="eyebrow">CA PREVISTA</p>
                   <div class="equipment-preview-number"><output id="equipment-preview-ac">10</output><span>CA</span></div>
@@ -226,7 +226,7 @@
                   <p class="game-muted">Capacidade normal: 15 × Força, ajustada pelo tamanho.</p>
                 </article>
               </div>
-              <details class="editor-disclosure" open>
+              <details class="editor-disclosure" hidden open>
                 <summary>Pacote inicial da classe</summary>
                 <div class="editor-disclosure-content">
               <section class="class-starting-equipment">
@@ -241,21 +241,15 @@
               </section>
                 </div>
               </details>
-              <details class="editor-disclosure">
-                <summary>Ouro inicial e pacote do antecedente</summary>
+              <details class="editor-disclosure" hidden>
+                <summary>Método de equipamento e pacote do antecedente</summary>
                 <div class="editor-disclosure-content">
               <div class="field-row">
                 <div class="field">
                   <label for="equipment-start-mode">Método de equipamento inicial</label>
                   <select id="equipment-start-mode">
-                    <option value="standard">Pacotes da classe + antecedente + itens escolhidos</option>
-                    <option value="gold">Ouro inicial / orçamento da campanha e compras</option>
+                    <option value="gold" selected>Compras por ouro</option>
                   </select>
-                </div>
-                <div class="field">
-                  <label for="character-starting-gold">Ouro inicial (PO)</label>
-                  <input id="character-starting-gold" type="number" min="0" max="999999" step="0.01" value="0">
-                  <p class="field-hint">Você pode digitar o orçamento definido pelo Mestre, por exemplo 200 PO ou 2.000 PO, ou rolar a riqueza inicial da classe.</p>
                 </div>
               </div>
               <div class="equipment-gold-actions">
@@ -266,7 +260,27 @@
                 </div>
               </details>
 
-              <details class="editor-disclosure">
+              <section class="editor-wallet-card">
+                <div class="game-section-heading">
+                  <div><p class="eyebrow">CARTEIRA PARA COMPRAS</p><h4>PO disponíveis</h4></div>
+                  <span class="game-section-caption">Definidos pelo Mestre</span>
+                </div>
+                <div class="field">
+                  <label for="character-starting-gold">Saldo atual de PO</label>
+                  <input id="character-starting-gold" type="number" min="0" max="99999999" step="0.01" value="0">
+                  <p class="field-hint">Este é o saldo da ficha. As compras abaixo descontam dele; o novo saldo e o inventário são gravados juntos ao salvar.</p>
+                </div>
+                <div class="field">
+                  <label for="editor-gold-add-amount">PO ganhos ou concedidos pelo Mestre</label>
+                  <div class="editor-gold-add-row">
+                    <input id="editor-gold-add-amount" type="number" min="0.01" max="99999999" step="0.01" placeholder="Ex.: 200">
+                    <button class="button button-secondary" id="editor-gold-add-button" type="button">Adicionar PO</button>
+                  </div>
+                  <p class="field-hint">O valor será somado ao saldo atual, sem substituir o ouro que a ficha já possui.</p>
+                </div>
+              </section>
+
+              <details class="editor-disclosure" hidden>
                 <summary>Armadura e escudo</summary>
                 <div class="editor-disclosure-content">
               <div class="equipment-selection-grid">
@@ -284,76 +298,86 @@
                 </div>
               </details>
 
-              <details class="editor-disclosure">
-                <summary>Buscar itens no catálogo</summary>
-                <div class="editor-disclosure-content">
-              <div class="equipment-catalog-filters">
-                <div class="field">
-                  <label for="equipment-category-filter">Categoria</label>
-                  <select id="equipment-category-filter">
-                    <option value="all">Todas as categorias</option>
-                    <option value="weapon">⚔️ Armas</option>
-                    <option value="armor">🛡️ Armaduras</option>
-                    <option value="shield">🛡️ Escudos</option>
-                    <option value="pack">🎒 Mochilas e pacotes</option>
-                    <option value="container">🎒 Bolsas e recipientes</option>
-                    <option value="tool">🧰 Ferramentas</option>
-                    <option value="gaming">🎲 Jogos</option>
-                    <option value="instrument">🎵 Instrumentos musicais</option>
-                    <option value="adventuring">🧭 Equipamento de aventura</option>
-                    <option value="consumable">Consumíveis e poções</option>
-                    <option value="clothing">👕 Roupas</option>
-                    <option value="magic-item">✨ Itens mágicos</option>
-                  </select>
+              <section class="resource-card editor-shop-store">
+                <div class="game-section-heading">
+                  <div><p class="eyebrow">LOJA DE EQUIPAMENTOS</p><h4>Escolha uma categoria</h4></div>
+                  <span class="game-section-caption">Toque para ver itens e preços</span>
                 </div>
-                <div class="field">
-                  <label for="equipment-rarity-filter">Raridade</label>
-                  <select id="equipment-rarity-filter">
-                    <option value="all">Todas as raridades</option>
-                    <option value="mundane">Comum (não mágico)</option>
-                    <option value="common">Comum (mágico)</option>
-                    <option value="uncommon">Incomum</option>
-                    <option value="rare">Raro</option>
-                    <option value="very-rare">Muito raro</option>
-                    <option value="legendary">Lendário</option>
-                    <option value="artifact">Artefato</option>
-                    <option value="epic-custom">Épico (personalizado)</option>
-                  </select>
+                <div id="equipment-shop-categories" class="game-shop-categories" aria-label="Categorias da loja de edição"></div>
+                <select id="equipment-category-filter" hidden aria-hidden="true">
+                  <option value="armor" selected>Armaduras</option>
+                  <option value="shield">Escudos</option>
+                  <option value="melee-weapon">Armas corpo a corpo</option>
+                  <option value="ranged-weapon">Armas à distância</option>
+                  <option value="ammunition">Munições</option>
+                  <option value="adventuring">Equipamentos de aventura</option>
+                  <option value="tool">Kits e ferramentas</option>
+                  <option value="pack">Mochilas e pacotes</option>
+                  <option value="consumable">Poções e consumíveis</option>
+                  <option value="magic-item">Itens mágicos</option>
+                  <option value="mount">Montarias</option>
+                  <option value="vehicle">Veículos</option>
+                  <option value="container">Bolsas e recipientes</option>
+                  <option value="clothing">Roupas</option>
+                  <option value="instrument">Instrumentos musicais</option>
+                  <option value="gaming">Jogos e passatempos</option>
+                </select>
+                <div class="editor-shop-filter-row">
+                  <div class="field">
+                    <label for="equipment-search">Pesquisar nesta categoria</label>
+                    <input id="equipment-search" type="search" placeholder="Nome do produto...">
+                  </div>
+                  <details class="editor-disclosure editor-shop-filters">
+                    <summary>Filtros avançados</summary>
+                    <div class="editor-disclosure-content">
+                      <div class="field">
+                        <label for="equipment-rarity-filter">Raridade</label>
+                        <select id="equipment-rarity-filter">
+                          <option value="all">Todas as raridades</option>
+                          <option value="mundane">Comum (não mágico)</option>
+                          <option value="common">Comum (mágico)</option>
+                          <option value="uncommon">Incomum</option>
+                          <option value="rare">Raro</option>
+                          <option value="very-rare">Muito raro</option>
+                          <option value="legendary">Lendário</option>
+                          <option value="artifact">Artefato</option>
+                          <option value="epic-custom">Épico (personalizado)</option>
+                        </select>
+                      </div>
+                      <label class="ritual-toggle equipment-usable-filter">
+                        <input id="equipment-only-proficient" type="checkbox">
+                        <span>Mostrar apenas o que meu personagem pode usar</span>
+                      </label>
+                    </div>
+                  </details>
                 </div>
-                <div class="field">
-                  <label for="equipment-search">Buscar item</label>
-                  <input id="equipment-search" type="search" placeholder="Armadura, mochila, espada...">
+                <p class="field-hint">Itens que o personagem sabe usar aparecem primeiro. A ficha informa quando faltar proficiência ou existir outra restrição de uso.</p>
+                <div id="equipment-shop-results" class="game-shop-results" aria-label="Produtos disponíveis"></div>
+                <select id="equipment-item-select" hidden aria-hidden="true"><option value="">Selecione um item</option></select>
+                <article id="equipment-item-preview" class="equipment-item-preview">
+                  Selecione um produto para consultar preço, peso, descrição, propriedades e proficiência.
+                </article>
+                <div class="equipment-add-row editor-shop-buy-row">
+                  <div class="field">
+                    <label for="equipment-item-quantity">Quantidade</label>
+                    <input id="equipment-item-quantity" type="number" min="1" max="999" value="1">
+                  </div>
+                  <div class="field">
+                    <label for="equipment-item-price-override">Preço unitário personalizado (PO, Mestre)</label>
+                    <input id="equipment-item-price-override" type="number" min="0.01" max="999999" step="0.01" placeholder="Usar preço do catálogo">
+                  </div>
+                  <div class="field">
+                    <label for="equipment-container-select">Guardar em</label>
+                    <select id="equipment-container-select"><option value="">Carregar consigo</option></select>
+                  </div>
+                  <button class="button button-primary" id="add-equipment-item" type="button">Comprar item selecionado</button>
                 </div>
-              </div>
-              <label class="ritual-toggle equipment-usable-filter">
-                <input id="equipment-only-proficient" type="checkbox">
-                <span>Mostrar somente armas, armaduras e escudos que minha classe sabe usar</span>
-              </label>
-              <div class="equipment-add-row">
-                <div class="field">
-                  <label for="equipment-item-select">Item do catálogo</label>
-                  <select id="equipment-item-select"><option value="">Selecione um item</option></select>
-                </div>
-                <div class="field equipment-quantity-field">
-                  <label for="equipment-item-quantity">Quantidade</label>
-                  <input id="equipment-item-quantity" type="number" min="1" max="999" value="1">
-                </div>
-                <div class="field">
-                  <label for="equipment-item-price-override">Preço por unidade (PO, opcional)</label>
-                  <input id="equipment-item-price-override" type="number" min="0" max="999999" step="0.01" placeholder="Usar valor do catálogo">
-                </div>
-                <div class="field">
-                  <label for="equipment-container-select">Guardar em</label>
-                  <select id="equipment-container-select"><option value="">Carregar consigo</option></select>
-                </div>
-                <button class="button button-primary" id="add-equipment-item" type="button">Adicionar item</button>
-              </div>
-              <article id="equipment-item-preview" class="equipment-item-preview">
-                Selecione um item para ver descrição, preço, peso, CA e proficiência.
-              </article>
-                </div>
-              </details>
-              <details class="editor-disclosure">
+                <p id="equipment-shop-summary" class="spell-selection-summary">Escolha um produto para ver o preço total e o saldo após a compra.</p>
+                <p id="equipment-shop-result" class="result-line" role="status" aria-live="polite"></p>
+                <p class="field-hint">A visualização não altera a ficha. A compra reduz os PO e adiciona o item ao inventário da edição; tudo é gravado junto quando você salva as alterações.</p>
+              </section>
+
+              <details class="editor-disclosure" hidden>
                 <summary>Criar item personalizado</summary>
                 <div class="editor-disclosure-content">
               <div class="equipment-custom-panel">
@@ -418,7 +442,7 @@
               </div>
                 </div>
               </details>
-              <details class="editor-disclosure">
+              <details class="editor-disclosure" hidden>
                 <summary>Itens selecionados</summary>
                 <div class="editor-disclosure-content">
                   <p id="equipment-draft-summary" class="spell-selection-summary">Peso carregado: 0 lb.</p>
@@ -571,109 +595,36 @@
 
           <section class="game-tab-panel" data-game-panel="equipment" hidden>
             <section class="resource-card">
-              <p class="eyebrow">CAPACIDADE DE CARGA</p>
-              <div class="hp-readout"><output id="game-carried-weight">0</output><span>/</span><output id="game-carry-capacity">150</output><span>lb</span></div>
-              <p id="game-carry-status" class="game-muted">Peso carregado e capacidade máxima.</p>
+              <p class="eyebrow">EQUIPAMENTO DO PERSONAGEM</p>
+              <h3>CA e capacidade de carga</h3>
+              <div class="equipment-preview-grid">
+                <article class="equipment-preview-card">
+                  <p class="eyebrow">CLASSE DE ARMADURA</p>
+                  <div class="equipment-preview-number"><output id="game-ac-value">10</output><span>CA</span></div>
+                  <p id="game-ac-formula" class="game-muted">10 + Destreza</p>
+                  <p id="game-ac-warnings" class="result-line"></p>
+                </article>
+                <article class="equipment-preview-card">
+                  <p class="eyebrow">PESO / LIMITE TOTAL</p>
+                  <div class="equipment-preview-number"><output id="game-carried-weight">0</output><span>/</span><output id="game-carry-capacity">150</output><span>lb</span></div>
+                  <p id="game-carry-status" class="game-muted">Peso total, incluindo moedas.</p>
+                </article>
+              </div>
               <label class="ritual-toggle">
                 <input id="game-encumbrance-toggle" type="checkbox">
                 <span>Usar regra opcional de sobrecarga (5× / 10× Força)</span>
               </label>
             </section>
-            <section class="resource-card game-wallet-card">
+            <section class="resource-card game-owned-equipment">
               <div class="game-section-heading">
-                <div><p class="eyebrow">CARTEIRA</p><h3>Ouro disponível</h3></div>
-                <strong id="game-gold-balance" class="game-gold-balance">0 PO</strong>
+                <div><p class="eyebrow">INVENTÁRIO</p><h3>Meus equipamentos</h3></div>
+                <span class="game-section-caption">Equipar, empunhar ou guardar</span>
               </div>
-              <div class="game-wallet-actions">
-                <div class="field">
-                  <label for="game-gold-reward">Ouro recebido como recompensa ou saque (PO)</label>
-                  <input id="game-gold-reward" type="number" min="0.01" max="999999" step="0.01" placeholder="Ex.: 25">
-                </div>
-                <button class="button button-secondary" id="game-gold-add" type="button">Registrar ouro recebido</button>
-              </div>
-              <div class="field game-sale-rate-field">
-                <label for="game-sale-rate">Valor de venda de itens (% do preço de referência)</label>
-                <input id="game-sale-rate" type="number" min="0" max="100" step="5" value="50">
-                <p class="field-hint">Padrão de campanha: 50%. O Mestre pode ajustar conforme o comprador, estado do item e negociação.</p>
-              </div>
-              <p id="game-shop-result" class="result-line" role="status" aria-live="polite"></p>
+              <p class="field-hint">Aqui aparecem somente os itens que pertencem ao personagem. Equipar uma arma atualiza automaticamente a seleção do painel de ataque; armaduras e escudos atualizam a CA.</p>
+              <p id="game-attunement-summary" class="spell-selection-summary">Sintonizações ativas: 0/3.</p>
+              <div id="game-inventory-list" class="equipment-inventory-list"></div>
+              <p id="game-equipment-result" class="result-line" role="status" aria-live="polite"></p>
             </section>
-            <details class="game-disclosure game-shop-disclosure">
-              <summary>Mercado e compras</summary>
-              <div class="disclosure-content">
-                <div id="game-shop-categories" class="game-shop-categories" aria-label="Categorias do mercado"></div>
-                <div class="equipment-catalog-filters game-shop-filters">
-                  <select id="game-shop-category" hidden aria-hidden="true">
-                    <option value="all">Todas as categorias</option>
-                    <option value="armor">Armaduras</option>
-                    <option value="shield">Escudos</option>
-                    <option value="weapon">Armas</option>
-                    <option value="consumable">Poções e consumíveis</option>
-                    <option value="ammunition">Munição</option>
-                    <option value="pack">Mochilas e pacotes</option>
-                    <option value="container">Bolsas e recipientes</option>
-                    <option value="adventuring">Equipamento de aventura</option>
-                    <option value="tool">Ferramentas</option>
-                    <option value="instrument">Instrumentos musicais</option>
-                    <option value="gaming">Jogos</option>
-                    <option value="clothing">Roupas</option>
-                    <option value="magic-item">Itens mágicos</option>
-                  </select>
-                  <div class="field" id="game-shop-family-field">
-                    <label for="game-shop-family">Tipo</label>
-                    <select id="game-shop-family">
-                      <option value="all">Todos os tipos</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="game-shop-rarity">Raridade</label>
-                    <select id="game-shop-rarity">
-                      <option value="all">Todas as raridades</option>
-                      <option value="mundane">Comum (não mágico)</option>
-                      <option value="common">Comum (mágico)</option>
-                      <option value="uncommon">Incomum</option>
-                      <option value="rare">Raro</option>
-                      <option value="very-rare">Muito raro</option>
-                      <option value="legendary">Lendário</option>
-                      <option value="artifact">Artefato</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="game-shop-search">Buscar item</label>
-                    <input id="game-shop-search" type="search" placeholder="Poção, espada, armadura, mochila...">
-                  </div>
-                </div>
-                <label class="ritual-toggle equipment-usable-filter">
-                  <input id="game-shop-usable-only" type="checkbox">
-                  <span>Mostrar apenas equipamentos que meu personagem sabe usar</span>
-                </label>
-                <div class="field">
-                  <label>Itens encontrados</label>
-                  <div id="game-shop-results" class="game-shop-results" role="listbox" aria-label="Itens disponíveis na loja"></div>
-                  <select id="game-shop-item-select" hidden aria-hidden="true"><option value="">Carregando catálogo...</option></select>
-                </div>
-                <article id="game-shop-item-preview" class="equipment-item-preview">
-                  Selecione um item para ver preço, peso, descrição e proficiência.
-                </article>
-                <div class="equipment-add-row game-shop-buy-row">
-                  <div class="field">
-                    <label for="game-shop-quantity">Quantidade</label>
-                    <input id="game-shop-quantity" type="number" min="1" max="999" value="1">
-                  </div>
-                  <div class="field">
-                    <label for="game-shop-price-override">Preço por unidade (PO, opcional)</label>
-                    <input id="game-shop-price-override" type="number" min="0.01" max="999999" step="0.01" placeholder="Usar preço de referência">
-                  </div>
-                  <button class="button button-primary" id="game-shop-buy" type="button">Comprar</button>
-                </div>
-                <p id="game-shop-summary" class="spell-selection-summary">Escolha um item para calcular a compra.</p>
-                <p class="field-hint">Itens personalizados ou sem preço cadastrado — como a Poção de Mana caseira — podem receber um valor negociado pelo Mestre no campo de preço. A compra desconta o ouro e coloca o item no inventário.</p>
-              </div>
-            </details>
-            <details class="game-disclosure">
-              <summary>Mochila e inventário</summary>
-              <div class="disclosure-content"><div id="game-inventory-list" class="equipment-inventory-list"></div></div>
-            </details>
           </section>
 
           <section class="game-tab-panel" data-game-panel="abilities" hidden>
@@ -731,6 +682,11 @@
               <summary>Configurar ataque</summary>
               <div class="disclosure-content">
             <div class="attack-editor-grid">
+              <div class="field attack-weapon-select-field">
+                <label for="game-attack-weapon">Arma equipada para atacar</label>
+                <select id="game-attack-weapon"><option value="">Ataque desarmado</option></select>
+                <p id="game-attack-weapon-note" class="field-hint">Ao equipar uma arma na aba Equipamentos, ela aparece aqui com seu dado de dano e atributo automático.</p>
+              </div>
               <div class="field">
                 <label for="game-attack-name">Nome do ataque</label>
                 <input id="game-attack-name" type="text" value="Ataque desarmado">
@@ -783,7 +739,7 @@
               <button class="button button-secondary" id="game-damage-roll" type="button" disabled>Rolar dano</button>
             </div>
             <p id="game-attack-result" class="result-line" role="status"></p>
-            <p class="game-muted">Este é o motor genérico. Depois, armas e equipamentos poderão preencher automaticamente esses campos.</p>
+            <p class="game-muted">A arma selecionada preenche automaticamente dado de dano, tipo de dano, atributo e proficiência. Os campos de configuração continuam disponíveis para ataques especiais.</p>
           </section>
 
           <details class="game-disclosure">
