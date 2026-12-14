@@ -2132,3 +2132,16 @@ test("ajuste de saldo do Mestre preserva moedas e registra auditoria da alteraç
   assert.equal(character.currency.gp, 15);
   assert.throws(() => setShopGoldBalance(character, -1), /saldo deve ser/);
 });
+
+
+test("catálogo e loja apresentam montarias e veículos como categorias próprias", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(catalog.entries.some(item => item.category === "mount" && item.id === "riding-horse"));
+  assert.ok(catalog.entries.some(item => item.category === "vehicle" && item.id === "rowboat"));
+  assert.match(app, /id:"mount", emoji:"🐎"/);
+  assert.match(app, /id:"vehicle", emoji:"🛞"/);
+  assert.match(html, /<option value="mount">Montarias<\/option>/);
+  assert.match(html, /<option value="vehicle">Veículos<\/option>/);
+});
