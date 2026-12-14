@@ -5,7 +5,22 @@ const SHIELDS = new Set(["shields", "escudos"]);
 
 function itemForInventory(entry, catalog = []) {
   if (!entry) return null;
-  return catalog.find((item) => item.id === entry.itemId) || entry.snapshot || entry;
+  const base = catalog.find((item) => item.id === entry.itemId) || entry.snapshot || entry;
+  if (!entry.infusion) return base;
+  const effects = entry.infusion.effects || {};
+  const artificerLevel = Number(entry.artificerLevel || 1);
+  return {
+    ...base,
+    infusionId: entry.infusion.id,
+    infusionName: entry.infusion.name,
+    infusionEffects: effects,
+    magic: true,
+    acBonus: Number(base.acBonus || 0) + Number(effects.acBonusAt10 && artificerLevel >= 10 ? effects.acBonusAt10 : effects.acBonus || 0),
+    magicAcBonus: Number(base.magicAcBonus || 0) + Number(effects.acBonusAt10 && artificerLevel >= 10 ? effects.acBonusAt10 : effects.acBonus || 0),
+    attackBonus: Number(base.attackBonus || 0) + Number(effects.attackBonusAt10 && artificerLevel >= 10 ? effects.attackBonusAt10 : effects.attackBonus || 0),
+    damageBonus: Number(base.damageBonus || 0) + Number(effects.damageBonusAt10 && artificerLevel >= 10 ? effects.damageBonusAt10 : effects.damageBonus || 0),
+    spellAttackBonus: Number(base.spellAttackBonus || 0) + Number(effects.spellAttackBonusAt10 && artificerLevel >= 10 ? effects.spellAttackBonusAt10 : effects.spellAttackBonus || 0)
+  };
 }
 
 function normalize(value) {
@@ -209,7 +224,7 @@ export function calculateArmorClass(character, equipment = [], classEntry = null
     base = 10 + dexterity + wisdom;
     formula = "10 + Destreza + Sabedoria (Defesa sem Armadura)";
   }
-  const shieldBonus = shield ? Number(shield.acBonus || 2) : 0;
+  const shieldBonus = shield ? Number(shield.acBonus || 2) + Number(shield.magicAcBonus || 0) : 0;
   const armorProficient = !armor || isArmorProficient(classEntry, armor);
   const shieldProficient = !shield || isArmorProficient(classEntry, shield);
   const strengthRequirementMet = !armor?.strengthRequirement ||
@@ -300,6 +315,9 @@ export function addEquipmentToInventory(character, item, quantity = 1, container
     attunement: Boolean(item.attunement),
     attunementRequired: Boolean(item.attunement),
     attuned: false,
+    infusionId: "",
+    infusion: null,
+    artificerLevel: 0,
     magic: Boolean(item.magic),
     consumable: Boolean(item.consumable),
     consumableEffect: item.consumableEffect || "",
