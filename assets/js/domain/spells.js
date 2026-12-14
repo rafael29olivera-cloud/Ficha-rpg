@@ -11,16 +11,27 @@ export function getSpellcastingStats(character, classEntry, subclassEntry = null
   const score = Number(character?.abilityScores?.[ability] ?? 10);
   const modifier = getAbilityModifier(score);
   const proficiency = getProficiencyBonus(character?.level || 1);
+  const focusBonuses = (character?.inventory || [])
+    .filter((entry) => entry.equipped && (!entry.attunementRequired || entry.attuned))
+    .filter((entry) => !entry.requiresClassIds?.length || entry.requiresClassIds.includes(classEntry?.id))
+    .reduce((total, entry) => ({
+      attack: total.attack + Number(entry.spellAttackBonus || 0),
+      saveDc: total.saveDc + Number(entry.spellSaveDcBonus || 0)
+    }), { attack: 0, saveDc: 0 });
+  const attackBonus = proficiency + modifier + focusBonuses.attack;
+  const saveDc = 8 + proficiency + modifier + focusBonuses.saveDc;
   return {
     ability,
     abilityLabel: classEntry?.spellcasting?.abilityLabel || ability,
     score,
     modifier,
     proficiency,
-    saveDc: 8 + proficiency + modifier,
-    attackBonus: proficiency + modifier,
+    saveDc,
+    attackBonus,
     modifierLabel: formatModifier(modifier),
-    attackBonusLabel: formatModifier(proficiency + modifier)
+    attackBonusLabel: formatModifier(attackBonus),
+    focusAttackBonus: focusBonuses.attack,
+    focusSaveDcBonus: focusBonuses.saveDc
   };
 }
 
