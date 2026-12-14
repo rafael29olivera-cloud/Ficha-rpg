@@ -10,7 +10,7 @@ import { buildResourceState, resolveResourceMaximum, spendResource, completeShor
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
 import { getFeatEligibilityReasons } from "../assets/js/domain/feats.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getFormulaAtCastLevel, parseDiceFormula, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../assets/js/domain/spells.js";
-import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeInventoryQuantity, sellInventoryItem } from "../assets/js/domain/equipment.js";
+import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getContainerLoad, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeInventoryQuantity, sellInventoryItem, getAttunedItemCount, getPendingAttunementCount, beginItemAttunement, beginItemAttunementEnd, cancelItemAttunementAction, completeNextItemAttunementAction, buildWeaponAttackProfile } from "../assets/js/domain/equipment.js";
 import { purchaseShopItem, setShopGoldBalance } from "../assets/js/domain/shop.js";
 
 test("calcula modificadores de atributo conforme a regra de 2014", () => {
@@ -2048,6 +2048,137 @@ test("loja tem preços em PO para itens oficiais e identifica a poção de mana 
   assert.match(mana.description,/definidos pelo Mestre/i);
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   assert.match(app,/Preço a combinar/);
+});
+
+test("mochila pode ser equipada e mostra uma capacidade interna separada da carga total", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const backpack = catalog.find((entry) => entry.id === "backpack");
+  const rope = catalog.find((entry) => entry.id === "rope-hemp");
+  assert.equal(backpack.equipmentSlot, "back");
+  let character = addEquipmentToInventory({ inventory: [] }, backpack, 1);
+  const backpackEntry = character.inventory[0];
+  character = equipInventoryItem(character, backpackEntry.instanceId, catalog);
+  assert.equal(character.inventory[0].equipped, true);
+  character = addEquipmentToInventory(character, rope, 1, backpackEntry.instanceId);
+  const usage = getBagOfHoldingUsage(backpackEntry, character.inventory, catalog);
+  assert.equal(usage.maxWeight, 30);
+  assert.equal(usage.weight, rope.weight);
+  assert.equal(usage.remainingWeight, 30 - rope.weight);
+  assert.equal(calculateCarriedWeight(character, catalog), backpack.weight + rope.weight);
+});
+
+test("arma equipada gera perfil automático de ataque com atributo, proficiência e dano", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const proficientClass = { id: "fighter", weaponProficiencies: ["Armas simples", "Armas marciais"] };
+  const rapier = catalog.find((entry) => entry.id === "rapier");
+  const rapierEntry = { instanceId: "weapon-rapier", itemId: rapier.id, equipped: true, name: rapier.name };
+  const finesse = buildWeaponAttackProfile({
+    level: 5,
+    abilityScores: { strength: 12, dexterity: 16, charisma: 10 }
+  }, rapierEntry, catalog, proficientClass, null);
+  assert.equal(finesse.ability, "dexterity");
+  assert.equal(finesse.proficient, true);
+  assert.equal(finesse.damageFormula, "1d8 + MOD");
+  assert.equal(finesse.damageType, "perfurante");
+
+  const longsword = catalog.find((entry) => entry.id === "longsword");
+  const longswordProfile = buildWeaponAttackProfile({
+    level: 5,
+    abilityScores: { strength: 16, dexterity: 12 }
+  }, { instanceId: "weapon-longsword", itemId: longsword.id, equipped: true }, catalog, proficientClass, null);
+  assert.equal(longswordProfile.ability, "strength");
+  assert.equal(longswordProfile.damageFormula, "1d8 + MOD");
+
+  const longbow = catalog.find((entry) => entry.id === "longbow");
+  const bowProfile = buildWeaponAttackProfile({
+    level: 5,
+    abilityScores: { strength: 18, dexterity: 14 }
+  }, { instanceId: "weapon-longbow", itemId: longbow.id, equipped: true }, catalog, proficientClass, null);
+  assert.equal(bowProfile.ability, "dexterity");
+  assert.equal(bowProfile.range, longbow.range);
+});
+
+test("Arma do Pacto do Bruxo fica marcada e a Lâmina Maldita usa Carisma na arma de pacto", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const warlockClass = { id: "warlock", weaponProficiencies: ["Armas simples"] };
+  const longsword = catalog.find((entry) => entry.id === "longsword");
+  const character = {
+    classId: "warlock",
+    level: 3,
+    abilityScores: { strength: 18, dexterity: 12, charisma: 16 },
+    advancementChoices: { 3: { featureChoices: { "warlock-pact-boon": "pact-of-blade" } } }
+  };
+  const entry = { instanceId: "pact-sword", itemId: longsword.id, equipped: true, pactWeapon: true };
+  const regular = buildWeaponAttackProfile(character, { ...entry, pactWeapon: false }, catalog, warlockClass, { id: "hexblade" });
+  const hexblade = buildWeaponAttackProfile(character, entry, catalog, warlockClass, { id: "hexblade" });
+  const fiendProfile = buildWeaponAttackProfile(character, entry, catalog, warlockClass, { id: "fiend" });
+  assert.equal(regular.ability, "strength");
+  assert.equal(hexblade.ability, "charisma");
+  assert.equal(hexblade.pactWeapon, true);
+  assert.match(hexblade.name, /Arma do Pacto/);
+  assert.equal(fiendProfile.ability, "strength");
+});
+
+test("sintonização limita três itens, exige um descanso curto focado por item e pode ser encerrada com outro descanso", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const ids = ["cloak-of-protection", "ring-of-protection", "staff-of-power", "vorpal-sword"];
+  let character = { inventory: [] };
+  for (const id of ids) {
+    const item = catalog.find((entry) => entry.id === id);
+    assert.ok(item?.attunement, id + " precisa exigir sintonização");
+    character = addEquipmentToInventory(character, item, 1);
+  }
+  const instances = character.inventory.map((entry) => entry.instanceId);
+  character = beginItemAttunement(character, instances[0]);
+  character = beginItemAttunement(character, instances[1]);
+  assert.equal(getAttunedItemCount(character), 0);
+  assert.equal(getPendingAttunementCount(character), 2);
+
+  let completed = completeNextItemAttunementAction(character);
+  character = completed.character;
+  assert.equal(completed.action, "attune");
+  assert.equal(getAttunedItemCount(character), 1);
+  assert.equal(getPendingAttunementCount(character), 1);
+  completed = completeNextItemAttunementAction(character);
+  character = completed.character;
+  assert.equal(getAttunedItemCount(character), 2);
+  assert.equal(getPendingAttunementCount(character), 0);
+
+  character = beginItemAttunement(character, instances[2]);
+  character = completeNextItemAttunementAction(character).character;
+  assert.equal(getAttunedItemCount(character), 3);
+  assert.throws(() => beginItemAttunement(character, instances[3]), /Limite de três/);
+
+  character = beginItemAttunementEnd(character, instances[0]);
+  assert.equal(getAttunedItemCount(character), 3);
+  completed = completeNextItemAttunementAction(character);
+  character = completed.character;
+  assert.equal(completed.action, "end");
+  assert.equal(getAttunedItemCount(character), 2);
+  assert.equal(character.inventory[0].attunementPendingAction, null);
+
+  character = beginItemAttunement(character, instances[3]);
+  character = cancelItemAttunementAction(character, instances[3]);
+  assert.equal(getPendingAttunementCount(character), 0);
+});
+
+test("a vitrine de compra fica apenas na edição e o jogo mostra inventário, ataque equipado e sintonização", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const gamePanel = html.slice(html.indexOf('data-game-panel="equipment"'), html.indexOf('data-game-panel="abilities"'));
+  const editorPanel = html.slice(html.indexOf('data-editor-step-panel="equipment"'), html.indexOf('data-editor-step-panel="review"'));
+  assert.ok(editorPanel.includes('id="equipment-shop-categories"'));
+  assert.ok(editorPanel.includes("Saldo disponível para compras (PO)"));
+  assert.ok(editorPanel.includes("Pacote inicial da classe"));
+  assert.match(editorPanel, /Pacote inicial da classe<\/summary>/);
+  assert.match(gamePanel, /id="game-inventory-list"/);
+  assert.match(gamePanel, /id="game-attunement-summary"/);
+  assert.doesNotMatch(gamePanel, /game-shop-categories|game-shop-results|game-gold-balance-set/);
+  assert.match(html, /id="game-attack-weapon"/);
+  assert.match(app, /buildWeaponAttackProfile/);
+  assert.match(app, /function hasWarlockBladePact/);
+  assert.match(app, /completeNextItemAttunementAction\(rested\)/);
+  assert.match(app, /setWarlockPactWeapon/);
 });
 
 test("a vitrine e as compras pertencem ao editor e preservam carteira, inventário e transações", async () => {
