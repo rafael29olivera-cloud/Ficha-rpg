@@ -203,7 +203,7 @@ export function calculateArmorClass(character, equipment = [], classEntry = null
   const wisdom = Math.floor((Number(character?.abilityScores?.wisdom ?? 10) - 10) / 2);
   const acMagicItems = equipped.reduce((sum, entry) => {
     const item = resolve(entry);
-    if (item.category !== "magic-item" || Number(item.acBonus || 0) <= 0) return sum;
+    if (Number(item.acBonus || 0) <= 0 || ["armor", "shield"].includes(item.category)) return sum;
     if (item.attunement && !entry.attuned) return sum;
     if (item.acBonusRequiresNoArmorOrShield && (armorEntry || shieldEntry)) return sum;
     return sum + Number(item.acBonus || 0);
