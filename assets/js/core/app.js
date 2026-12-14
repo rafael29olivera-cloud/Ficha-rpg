@@ -3129,15 +3129,15 @@ export async function startApp() {
     const autoPrepared = new Set([...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds]);
     const preparedCount = selection.preparedSpellIds.filter(id => !autoPrepared.has(id)).length;
     const preparedSummary = limits.mode === "spellbook"
-      ? "Grimório: " + selection.spellbookSpellIds.length + "/" + limits.spellbook + " · Preparadas: " + preparedCount + "/" + limits.prepared
+      ? "Magias no grimório: " + selection.spellbookSpellIds.length + "/" + limits.spellbook + " · Preparadas: " + preparedCount + "/" + limits.prepared
       : limits.mode === "prepared"
-        ? "Preparadas: " + preparedCount + "/" + limits.prepared
-        : limits.mode === "known" ? "Conhecidas: " + selection.knownSpellIds.length + "/" + limits.spells
+        ? "Magias preparadas: " + preparedCount + "/" + limits.prepared
+        : limits.mode === "known" ? "Magias conhecidas: " + selection.knownSpellIds.length + "/" + limits.spells
         : "Sem limite de magias cadastrado";
     game.spellSelectionSummary.textContent = [
-      "Truques: " + selection.cantripIds.length + "/" + limits.cantrips,
+      "Truques escolhidos: " + selection.cantripIds.length + "/" + limits.cantrips,
       preparedSummary,
-      autoPrepared.size ? autoPrepared.size + " sempre preparadas" : "",
+      autoPrepared.size ? autoPrepared.size + " magia(s) sempre preparadas (não consomem o limite)" : "",
       limits.changeTiming ? "Alteração: " + limits.changeTiming.toLocaleLowerCase("pt-BR") : ""
     ].filter(Boolean).join(" · ") + (limits.note ? " — " + limits.note : "");
 
