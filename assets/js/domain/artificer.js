@@ -132,5 +132,8 @@ export function validateSpellStoringChoice(spell, item, level) {
   if (spell.castingTime !== "1 ação") return "A magia precisa ter tempo de conjuração de 1 ação.";
   if (!item) return "Escolha um objeto que possa segurar.";
   if (item.magic || item.category === "magic-item") return "Use um objeto não mágico.";
+  if (item.category !== "weapon" && item.category !== "tool" && !item.focusType && !item.artificerFocus) {
+    return "O objeto precisa ser uma arma simples/marcial ou um item que sirva como foco de conjuração do Artífice.";
+  }
   return "";
 }
