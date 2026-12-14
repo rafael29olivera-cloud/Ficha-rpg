@@ -1,7 +1,7 @@
 
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../assets/js/domain/metamagic.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../assets/js/domain/wild-magic.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationIdsBeforeLevel, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
@@ -2575,4 +2575,39 @@ test("Volo inclui as quatro peças mágicas illithid e as adaptações físicas 
   assert.ok(allVolo.some(x=>x.englishName==="Flensing Claws"&&!x.magic));
   assert.ok(allVolo.some(x=>x.englishName==="Survival Mantle"&&!x.magic));
   assert.ok(allVolo.some(x=>x.englishName==="Funerary Brain Jar"&&!x.magic));
+});
+
+
+test("invocações já escolhidas em níveis anteriores desaparecem das listas dos níveis seguintes", async () => {
+  const choices = {
+    2: { invocationIds: ["warlock-invocation-agonizing-blast", "warlock-invocation-devils-sight"] },
+    5: { invocationIds: ["warlock-invocation-repelling-blast"] },
+    7: { invocationIds: ["warlock-invocation-eldritch-spear"] }
+  };
+  assert.deepEqual(
+    getWarlockInvocationIdsBeforeLevel(choices, 2),
+    []
+  );
+  assert.deepEqual(
+    getWarlockInvocationIdsBeforeLevel(choices, 5),
+    ["warlock-invocation-agonizing-blast", "warlock-invocation-devils-sight"]
+  );
+  assert.deepEqual(
+    getWarlockInvocationIdsBeforeLevel(choices, 7),
+    [
+      "warlock-invocation-agonizing-blast",
+      "warlock-invocation-devils-sight",
+      "warlock-invocation-repelling-blast"
+    ]
+  );
+});
+
+test("selecionar invocação em um marco atualiza também as listas de todos os níveis seguintes", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /const invocationOptionRefreshers = \[\]/);
+  assert.match(app, /invocationOptionRefreshers\.push\(refreshOptions\)/);
+  assert.match(app, /for \(const refreshOptions of invocationOptionRefreshers\) refreshOptions\(\)/);
+  assert.match(app, /getWarlockInvocationIdsBeforeLevel\(advancementChoices, unlockedLevel\)/);
+  assert.match(app, /if \(known\.includes\(invocation\.id\) && invocation\.id !== current\) continue/);
+  assert.match(app, /refreshAllInvocationOptions\(\)/);
 });
