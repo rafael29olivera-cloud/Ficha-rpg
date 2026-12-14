@@ -9,7 +9,8 @@ const CATALOG_PATHS = {
   spells: "data/spells.json",
   spellcastingRules: "data/spellcasting-rules.json",
   equipment: "data/equipment.json",
-  classEquipment: "data/class-equipment.json"
+  classEquipment: "data/class-equipment.json",
+  feats: "data/feats.json"
 };
 
 const CATALOG_BASE_URL = new URL("../../../", import.meta.url);
@@ -61,6 +62,16 @@ export async function loadCatalogs() {
 
   if (invalidReferences.length) {
     throw new Error(`Há características não cadastradas: ${invalidReferences.join(", ")}`);
+  }
+
+  const featIds = new Set(catalogs.feats.map((feat) => feat.id));
+  if (featIds.size !== catalogs.feats.length) throw new Error("Há talentos com IDs duplicados.");
+  for (const feat of catalogs.feats) {
+    if (!feat.name || !feat.description || !feat.source) throw new Error("Talento sem nome, explicação ou fonte: " + (feat.id || "ID ausente"));
+    const abilityOptions = feat.abilityScoreIncrease?.options || [];
+    if (abilityOptions.some((id) => !["strength","dexterity","constitution","intelligence","wisdom","charisma"].includes(id))) {
+      throw new Error("Talento com atributo inválido: " + feat.id);
+    }
   }
 
   return catalogs;
