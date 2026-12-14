@@ -1979,7 +1979,7 @@ test("Marés do Caos tem um único contador e pode ser restaurada quando o Mestr
 });
 
 
-test("loja identifica categorias com emojis e mostra propriedades e empunhadura das armas", async () => {
+test("loja identifica as categorias da vitrine e mostra propriedades e empunhadura das armas", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
@@ -2052,15 +2052,26 @@ test("loja tem preços em PO para itens oficiais e identifica a poção de mana 
   assert.match(app,/Preço a combinar/);
 });
 
-test("compra da loja calcula total em PO, impede saldo negativo e grava o inventário", async () => {
+test("loja apresenta vitrine permanente por categorias e adiciona PO sem substituir o saldo", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
-  assert.match(app,/const total = Math\.round\(unitPrice \* quantity \* 100\) \/ 100/);
-  assert.match(app,/if \(total > balance\)/);
-  assert.match(app,/gp: Math\.round\(\(balance - total\) \* 100\) \/ 100/);
-  assert.match(app,/addEquipmentToInventory\(character/);
-  assert.match(app,/persistCharacter\(updated\)/);
-  assert.match(app,/function addEarnedGold/);
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /LOJA DE EQUIPAMENTOS/);
+  assert.match(html, /id="game-shop-categories"/);
+  assert.match(html, /Quantidade de PO definida pelo Mestre para adicionar/);
+  assert.match(html, /Adicionar PO/);
+  assert.doesNotMatch(html, /Mercado e compras/);
+  assert.doesNotMatch(html, /game-gold-reward|game-gold-add/);
+  assert.match(app, /function isShopItemInCategory/);
+  assert.match(app, /id:"melee-weapon", emoji:"⚔️"/);
+  assert.match(app, /id:"ranged-weapon", emoji:"🏹"/);
+  assert.match(app, /const newBalance = Math\.round\(\(currentBalance \+ amount\) \* 100\) \/ 100/);
+  assert.match(app, /note: "PO adicionados pelo Mestre"/);
+  assert.match(app, /purchaseShopItem\(character, item, quantity, unitPrice/);
+  assert.match(app, /persistCharacter\(updated\)/);
+  assert.doesNotMatch(app, /function addEarnedGold/);
 });
+
+
 
 
 test("talentos são selecionáveis por ID, respeitam pré-requisitos e aplicam efeitos automáticos", async () => {
