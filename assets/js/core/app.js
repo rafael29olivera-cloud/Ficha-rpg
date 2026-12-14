@@ -246,6 +246,7 @@ export async function startApp() {
     encumbranceToggle: document.querySelector("#game-encumbrance-toggle"),
     inventoryList: document.querySelector("#game-inventory-list"),
     goldBalance: document.querySelector("#game-gold-balance"),
+    equipmentResult: document.querySelector("#game-equipment-result"),
     shopSearch: document.querySelector("#game-shop-search"),
     shopCategories: document.querySelector("#game-shop-categories"),
     shopCategory: document.querySelector("#game-shop-category"),
@@ -4728,6 +4729,8 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     renderClassStartingEquipment();
     renderEquipmentOptions();
     renderEquipmentCatalogPicker();
+    renderGameShopPicker(null);
+    updateGameShopSummary(null);
     renderEquipmentContainers();
     renderEquipmentDraftList();
     updateStartingGoldDisplay();
@@ -4907,8 +4910,8 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     renderGameShopFamilyOptions(category);
     const family = game.shopFamily.value || "all";
     const current = game.shopItemSelect.value;
-    const characterClass = getSelectedCharacterClass(character);
-    const subclass = getSelectedCharacterSubclass(character);
+    const characterClass = getCurrentEditorClass() || getSelectedCharacterClass(character);
+    const subclass = getSelectedSubclass() || getSelectedCharacterSubclass(character);
     const equipmentClass = getEquipmentClassProfile(characterClass, subclass);
     const items = catalogs.equipment
       .filter((item) => {
@@ -4983,8 +4986,8 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     const quantity = Number(game.shopQuantity.value || 1);
     const enteredPrice = game.shopPriceOverride.value.trim();
     const price = enteredPrice === "" ? Number(item?.priceGp || 0) : Number(enteredPrice);
-    const balance = Number(character?.currency?.gp ?? character?.gold ?? 0);
-    const equipmentClass = getEquipmentClassProfile(getSelectedCharacterClass(character), getSelectedCharacterSubclass(character));
+    const balance = Math.max(0, Number(startingGoldInput.value || 0) + backgroundGoldBonus);
+    const equipmentClass = getEquipmentClassProfile(getCurrentEditorClass() || getSelectedCharacterClass(character), getSelectedSubclass() || getSelectedCharacterSubclass(character));
     renderEquipmentItemPreview(game.shopItemPreview, item, equipmentClass);
     if (!item) {
       game.shopSummary.textContent = "Escolha uma categoria ou busque um item; depois selecione-o para consultar preço e total.";
@@ -5002,23 +5005,23 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
   }
 
   function buyGameItem() {
-    const character = findCharacter(selectedCharacterId);
     const item = getEquipmentItem(game.shopItemSelect.value);
     const quantity = Number(game.shopQuantity.value);
     const enteredPrice = game.shopPriceOverride.value.trim();
     const unitPrice = enteredPrice === "" ? Number(item?.priceGp || 0) : Number(enteredPrice);
-    if (!character || !item) {
+    if (!item) {
       game.shopResult.textContent = "Selecione um item para comprar.";
       game.shopResult.className = "result-line error";
       return;
     }
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999 ||
-        !Number.isFinite(unitPrice) || unitPrice <= 0) {
-      game.shopResult.textContent = "Informe uma quantidade e um preço unitário válidos em PO.";
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999 || !Number.isFinite(unitPrice) || unitPrice <= 0) {
+      game.shopResult.textContent = "Informe quantidade e preço unitário válidos em PO.";
       game.shopResult.className = "result-line error";
       return;
     }
-    const balance = Number(character.currency?.gp ?? character.gold ?? 0);
+    const inputGold = Math.max(0, Number(startingGoldInput.value || 0));
+    const backgroundGold = Math.max(0, Number(backgroundGoldBonus || 0));
+    const balance = inputGold + backgroundGold;
     const total = Math.round(unitPrice * quantity * 100) / 100;
     if (total > balance) {
       game.shopResult.textContent = "Ouro insuficiente. Faltam " + formatGold(total - balance) + ".";
@@ -5026,18 +5029,23 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
       return;
     }
     try {
-      const added = addEquipmentToInventory(character, { ...item, priceGp: unitPrice }, quantity);
-      const currency = { ...(character.currency || {}), gp: Math.round((balance - total) * 100) / 100 };
-      const updated = { ...added, currency, gold: currency.gp };
-      if (persistCharacter(updated)) {
-        game.shopResult.textContent = quantity + " × " + item.name + " comprado(s) por " + formatGold(total) +
-          ". Saldo restante: " + formatGold(currency.gp) + ".";
-        game.shopResult.className = "result-line";
-        game.shopPriceOverride.value = "";
-        updateGameShopSummary(updated);
-      }
+      const added = addEquipmentToInventory({ inventory: equipmentDraft }, { ...item, priceGp: unitPrice }, quantity);
+      equipmentDraft = added.inventory.map((entry,index) => index === added.inventory.length - 1
+        ? { ...entry, source:"shop", priceGp:unitPrice }
+        : entry);
+      const spentFromInput = Math.min(inputGold,total);
+      startingGoldInput.value = String(Math.round((inputGold-spentFromInput)*100)/100);
+      backgroundGoldBonus = Math.max(0,Math.round((backgroundGold-(total-spentFromInput))*100)/100);
+      game.shopResult.textContent = quantity + " × " + item.name + " adicionado(s) à edição por " + formatGold(total) +
+        ". Saldo restante: " + formatGold(Math.max(0,balance-total)) + ". Salve o personagem para confirmar a compra.";
+      game.shopResult.className = "result-line";
+      game.shopPriceOverride.value = "";
+      game.shopQuantity.value = "1";
+      renderEquipmentEditor();
+      renderGameShopPicker(null);
+      updateGameShopSummary(null);
     } catch (error) {
-      game.shopResult.textContent = error.message || "Não foi possível concluir a compra.";
+      game.shopResult.textContent = error.message || "Não foi possível adicionar o item à edição.";
       game.shopResult.className = "result-line error";
     }
   }
@@ -5046,16 +5054,16 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     const character = findCharacter(selectedCharacterId);
     const amount = Number(game.goldReward.value);
     if (!character || !Number.isFinite(amount) || amount <= 0 || amount > 999999) {
-      game.shopResult.textContent = "Informe uma quantidade positiva e válida de PO recebidos.";
-      game.shopResult.className = "result-line error";
+      game.equipmentResult.textContent = "Informe uma quantidade positiva e válida de PO recebidos.";
+      game.equipmentResult.className = "result-line error";
       return;
     }
     const currency = { ...(character.currency || {}) };
     const balance = Number(currency.gp ?? character.gold ?? 0);
     currency.gp = Math.round((balance + amount) * 100) / 100;
     if (persistCharacter({ ...character, currency, gold: currency.gp })) {
-      game.shopResult.textContent = "Recebidos " + formatGold(amount) + ". Novo saldo: " + formatGold(currency.gp) + ".";
-      game.shopResult.className = "result-line";
+      game.equipmentResult.textContent = "Recebidos " + formatGold(amount) + ". Novo saldo: " + formatGold(currency.gp) + ".";
+      game.equipmentResult.className = "result-line";
       game.goldReward.value = "";
     }
   }
@@ -5101,7 +5109,6 @@ equipmentDraft = equipmentDraft.map((value) => value.instanceId === entry.instan
     game.carryStatus.textContent = encumbrance.message + " Peso das moedas incluído (50 moedas = 1 lb).";
     game.encumbranceToggle.checked = useVariantEncumbrance;
     game.goldBalance.textContent = formatGold(character.currency?.gp ?? character.gold ?? 0);
-    renderGameShopPicker(character);
     game.inventoryList.replaceChildren();
     for (const entry of character.inventory || []) {
       const row = document.createElement("article");
