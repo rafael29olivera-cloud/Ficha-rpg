@@ -5729,6 +5729,18 @@ export async function startApp() {
   game.spellLevelFilter.addEventListener("change", renderSpellOptions);
   game.spellSchoolFilter.addEventListener("change", renderSpellOptions);
   game.spellCast.addEventListener("click", castSelectedSpell);
+  game.attackWeaponSelect.addEventListener("change", () => {
+    const character=findCharacter(selectedCharacterId);
+    if(!character) return;
+    const profile=getAttackProfile();
+    updateActiveCharacter(active=>({...active,attackProfile:profile}),profile.itemInstanceId?"Arma equipada selecionada para combate.":"Ataque manual selecionado.");
+  });
+  game.attackHandMode.addEventListener("change", () => {
+    const character=findCharacter(selectedCharacterId);
+    if(!character || !game.attackWeaponSelect.value) return;
+    const profile=getAttackProfile();
+    updateActiveCharacter(active=>({...active,attackProfile:profile}),"Empunhadura da arma atualizada.");
+  });
   game.attackRoll.addEventListener("click", performWeaponAttack);
   game.damageRoll.addEventListener("click", rollLastAttackDamage);
   game.applyDamage.addEventListener("click", applyDamageToActiveCharacter);
