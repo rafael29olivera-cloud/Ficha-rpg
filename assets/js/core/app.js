@@ -5088,15 +5088,26 @@ export async function startApp() {
       {id:"healing",label:"Poções de cura",emoji:"❤️"},{id:"potion",label:"Outras poções mágicas",emoji:"🧪"},
       {id:"oil",label:"Óleos mágicos",emoji:"🫗"},{id:"elixir",label:"Elixires",emoji:"✨"},
       {id:"mana",label:"Poções de mana (caseiras)",emoji:"🔷"},{id:"poison",label:"Venenos",emoji:"☠️"},
-      {id:"other",label:"Outros consumíveis",emoji:"🧴"}
+      {id:"ointment",label:"Pomadas",emoji:"🧴"},{id:"scroll",label:"Pergaminhos",emoji:"📜"},
+      {id:"powder",label:"Pós mágicos",emoji:"🌫️"},{id:"other",label:"Outros consumíveis",emoji:"🧴"}
     ],
     "magic-item": [
       {id:"boots",label:"Botas e calçados",emoji:"🥾"},{id:"ring",label:"Anéis",emoji:"💍"},
       {id:"belt",label:"Cinturões",emoji:"🧷"},{id:"cloak",label:"Capas e mantos",emoji:"🧥"},
       {id:"amulet",label:"Amuletos e joias",emoji:"📿"},{id:"tattoo",label:"Tatuagens mágicas",emoji:"🌀"},
       {id:"book",label:"Livros e grimórios",emoji:"📚"},{id:"class-focus",label:"Focos de classe",emoji:"🔮"},
-      {id:"instrument",label:"Instrumentos mágicos",emoji:"🎼"},{id:"wand",label:"Varinhas e cajados",emoji:"🪄"},
-      {id:"wondrous",label:"Outros itens maravilhosos",emoji:"✨"},{id:"artifact",label:"Artefatos",emoji:"💠"}
+      {id:"instrument",label:"Instrumentos mágicos",emoji:"🎼"},{id:"wand",label:"Varinhas",emoji:"🪄"},
+      {id:"rod",label:"Bastões",emoji:"🪄"},{id:"staff",label:"Cajados",emoji:"🪄"},
+      {id:"robe",label:"Mantos e vestes",emoji:"🥻"},{id:"gloves",label:"Luvas e manoplas",emoji:"🧤"},
+      {id:"eyes",label:"Óculos e olhos mágicos",emoji:"👁️"},{id:"head",label:"Chapéus e elmos",emoji:"🎩"},
+      {id:"bracers",label:"Braceletes",emoji:"🛡️"},{id:"ioun-stone",label:"Pedras Iônicas",emoji:"💎"},
+      {id:"figurine",label:"Estatuetas mágicas",emoji:"🗿"},{id:"token",label:"Plumas e símbolos",emoji:"🪶"},
+      {id:"gem",label:"Gemas mágicas",emoji:"💎"},{id:"mount-gear",label:"Equipamento de montaria",emoji:"🐎"},
+      {id:"saddle",label:"Selas e arreios",emoji:"🐎"},{id:"container",label:"Recipientes mágicos",emoji:"👜"},
+      {id:"vehicle",label:"Veículos mágicos",emoji:"🛶"},{id:"scroll",label:"Pergaminhos mágicos",emoji:"📜"},
+      {id:"powder",label:"Pós mágicos",emoji:"🌫️"},{id:"ointment",label:"Pomadas mágicas",emoji:"🧴"},
+      {id:"adhesive",label:"Colas e solventes",emoji:"🧪"},{id:"artifact",label:"Artefatos",emoji:"💠"},
+      {id:"wondrous",label:"Outros itens maravilhosos",emoji:"✨"}
     ]
   };
 
