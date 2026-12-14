@@ -2098,6 +2098,36 @@ test("inventário permite guardar e retirar itens da mochila sem ultrapassar sua
   assert.throws(() => moveInventoryItemToContainer(oversized, oversizedId, backpackId, catalog), /não comporta esse peso/);
 });
 
+test("bolsas extradimensionais não podem ser colocadas dentro de outra dimensão extradimensional", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
+  const holding = catalog.find((entry) => entry.id === "bag-of-holding");
+  const backpack = catalog.find((entry) => entry.id === "backpack");
+  let character = addEquipmentToInventory({ inventory: [] }, holding, 1);
+  const holdingId = character.inventory[0].instanceId;
+  character = addEquipmentToInventory(character, backpack, 1, holdingId);
+  const backpackId = character.inventory[1].instanceId;
+  character = addEquipmentToInventory(character, holding, 1);
+  const secondBagId = character.inventory[2].instanceId;
+  assert.throws(() => moveInventoryItemToContainer(character, secondBagId, backpackId, catalog), /dimensão extradimensional/);
+});
+
+test("item amaldiçoado não permite encerrar voluntariamente a sintonização", async () => {
+  const cursed = {
+    id: "cursed-attuned-item",
+    name: "Anel Amaldiçoado",
+    category: "magic-item",
+    attunement: true,
+    cursed: true,
+    magic: true
+  };
+  let character = addEquipmentToInventory({ inventory: [] }, cursed, 1);
+  const instanceId = character.inventory[0].instanceId;
+  character = beginItemAttunement(character, instanceId);
+  character = completeNextItemAttunementAction(character).character;
+  assert.equal(getAttunedItemCount(character), 1);
+  assert.throws(() => beginItemAttunementEnd(character, instanceId), /amaldiçoado/);
+});
+
 test("arma equipada gera perfil automático de ataque com atributo, proficiência e dano", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8")).entries;
   const proficientClass = { id: "fighter", weaponProficiencies: ["Armas simples", "Armas marciais"] };
