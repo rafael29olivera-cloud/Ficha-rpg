@@ -9286,7 +9286,9 @@
       "magicFamily": "bracers",
       "description": "Enquanto não estiver usando armadura nem escudo, recebe +2 de bônus na CA.",
       "equipmentSlot": "bracers",
-      "priceGp": 2750.5
+      "priceGp": 2750.5,
+      "acBonus": 2,
+      "acBonusRequiresNoArmorOrShield": true
     },
     {
       "priceNote": "Preço de referência estimado por raridade para a loja; o Mestre pode ajustar conforme a campanha.",
