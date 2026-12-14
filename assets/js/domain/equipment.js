@@ -15,8 +15,8 @@ function itemForInventory(entry, catalog = []) {
     infusionName: entry.infusion.name,
     infusionEffects: effects,
     magic: true,
-    acBonus: Number(base.acBonus || 0) + Number(effects.acBonusAt10 && artificerLevel >= 10 ? effects.acBonusAt10 : effects.acBonus || 0),
-    magicAcBonus: Number(base.magicAcBonus || 0) + Number(effects.acBonusAt10 && artificerLevel >= 10 ? effects.acBonusAt10 : effects.acBonus || 0),
+    acBonus: Number(base.acBonus || 0) + (base.category === "shield" ? Number(effects.acBonusAt10 && artificerLevel >= 10 ? effects.acBonusAt10 : effects.acBonus || 0) : 0),
+    magicAcBonus: Number(base.magicAcBonus || 0) + (base.category === "armor" ? Number(effects.acBonusAt10 && artificerLevel >= 10 ? effects.acBonusAt10 : effects.acBonus || 0) : 0),
     attackBonus: Number(base.attackBonus || 0) + Number(effects.attackBonusAt10 && artificerLevel >= 10 ? effects.attackBonusAt10 : effects.attackBonus || 0),
     damageBonus: Number(base.damageBonus || 0) + Number(effects.damageBonusAt10 && artificerLevel >= 10 ? effects.damageBonusAt10 : effects.damageBonus || 0),
     spellAttackBonus: Number(base.spellAttackBonus || 0) + Number(effects.spellAttackBonusAt10 && artificerLevel >= 10 ? effects.spellAttackBonusAt10 : effects.spellAttackBonus || 0)
