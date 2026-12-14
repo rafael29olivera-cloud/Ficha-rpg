@@ -3561,6 +3561,51 @@ export async function startApp() {
       card.append(title, description);
       game.featureList.append(card);
     }
+    const selectedFeats = Object.entries(character.advancementChoices || {})
+      .filter(([unlockedLevel, choice]) => Number(unlockedLevel) <= level && choice?.type === "feat" && choice.featId)
+      .map(([unlockedLevel, choice]) => ({
+        unlockedLevel: Number(unlockedLevel),
+        choice,
+        feat: catalogs.feats.find((entry) => entry.id === choice.featId)
+      }))
+      .filter((entry) => entry.feat);
+    for (const entry of selectedFeats) {
+      const card = document.createElement("article");
+      card.className = "resource-rule-card feature-library-card";
+      const title = document.createElement("strong");
+      title.textContent = "Talento · " + entry.feat.name;
+      const activation = document.createElement("span");
+      activation.className = "feature-activation-label " + (entry.feat.activationType || "passive");
+      activation.textContent = entry.feat.activationType === "active" ? "ATIVO" :
+        entry.feat.activationType === "choice" ? "ESCOLHA" : "PASSIVO";
+      const summary = document.createElement("p");
+      summary.textContent = entry.feat.effectSummary || entry.feat.description;
+      const description = document.createElement("p");
+      description.textContent = entry.feat.description;
+      card.append(title, activation, summary, description);
+      if (entry.choice.featAbilityId && entry.feat.abilityScoreIncrease) {
+        const ability = ABILITIES.find((item) => item.id === entry.choice.featAbilityId);
+        if (ability) {
+          const abilityLine = document.createElement("small");
+          abilityLine.className = "resource-rule-note";
+          abilityLine.textContent = "Aumento aplicado: +" + Number(entry.feat.abilityScoreIncrease.amount || 1) + " em " + ability.label + ".";
+          card.append(abilityLine);
+        }
+      }
+      if (entry.feat.actionType) {
+        const action = document.createElement("small");
+        action.className = "resource-rule-note";
+        action.textContent = "Ativação: " + entry.feat.actionType;
+        card.append(action);
+      }
+      if (entry.feat.source) {
+        const source = document.createElement("small");
+        source.className = "resource-rule-note";
+        source.textContent = entry.feat.source;
+        card.append(source);
+      }
+      game.featureList.append(card);
+    }
     if (characterClass?.id === "sorcerer") {
       const selectedIds = character.metamagicIds || getKnownMetamagicIds(character.advancementChoices || {});
       const availableOptions = getMetamagicMilestones(characterClass, level).flatMap(milestone => milestone.options || []);
