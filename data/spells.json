@@ -2879,8 +2879,10 @@
       "durationType": "instantaneous",
       "concentrationDuration": null,
       "ritualCastingTime": "1 hora",
-      "ritualConsumesSlot": null,
-      "ritualAccessClasses": [],
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "cleric"
+      ],
       "materialComponent": "Pó de prata no valor de 25 PO, consumido pela magia",
       "materialCostGp": 25,
       "materialConsumed": true,
