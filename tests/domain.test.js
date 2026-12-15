@@ -131,7 +131,7 @@ test("catálogos incluem raças SRD, Volo e Monstros do Multiverso, subclasses e
   assert.equal(races.entries.length, 54);
   assert.equal(subraces.entries.length, 24);
   assert.equal(classes.entries.length, 13);
-  assert.equal(subclasses.entries.length, 103);
+  assert.equal(subclasses.entries.length, 117);
   assert.ok(races.entries.some((race) => race.source?.includes("Monstros do Multiverso")));
   assert.ok(races.entries.some((race) => race.source?.includes("Guia de Volo")));
   const raceIds = new Set(races.entries.map((race) => race.id));
@@ -312,13 +312,13 @@ test("progressão completa das 13 classes alcança o nível 20 e respeita ASIs",
   assert.deepEqual(mapping, { bard: "charisma", cleric: "wisdom", druid: "wisdom", paladin: "charisma", ranger: "wisdom", sorcerer: "charisma", warlock: "charisma", wizard: "intelligence", artificer: "intelligence" });
 });
 
-test("catálogo reúne 350 magias e mantém cinco magias de linhagem infernal", async () => {
+test("catálogo reúne 444 magias e identifica corretamente as fontes do PHB", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.length, 350);
-  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 350);
+  assert.equal(catalog.entries.length, 444);
+  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 444);
   assert.deepEqual(
     Object.fromEntries(Array.from({ length: 10 }, (_, level) => [level, catalog.entries.filter((spell) => spell.level === level).length])),
-    { 0: 30, 1: 56, 2: 58, 3: 47, 4: 37, 5: 40, 6: 31, 7: 20, 8: 16, 9: 15 }
+    { 0: 38, 1: 69, 2: 67, 3: 62, 4: 48, 5: 54, 6: 44, 7: 25, 8: 19, 9: 18 }
   );
   const fireball = catalog.entries.find((spell) => spell.id === "fireball");
   assert.equal(fireball.level, 3);
@@ -329,7 +329,7 @@ test("catálogo reúne 350 magias e mantém cinco magias de linhagem infernal", 
   assert.ok(fireball.classes.includes("wizard"));
   assert.ok(fireball.classes.includes("sorcerer"));
   assert.match(catalog.license, /SRD 5.1.*CC-BY-4.0/);
-  assert.equal(catalog.sources.find((source) => source.name === "Player\u0027s Handbook 2014").count, 1);
+  assert.equal(catalog.sources.find((source) => source.name === "Player\u0027s Handbook 2014").count, 50);
 });
 
 
@@ -413,7 +413,7 @@ test("Cavaleiro Arcano e Trapaceiro Arcano usam magias de mago e slots de conjur
 
 test("nomes do catálogo indicam corretamente traduções que ainda não foram revisadas", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 349);
+  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 443);
   assert.equal(catalog.entries.find((spell) => spell.id === "clone").localized, false);
 });
 
