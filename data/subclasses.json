@@ -4843,7 +4843,9 @@
             "druid"
           ],
           "level": 3,
-          "required": true
+          "required": true,
+          "spellcastingAbility": "wisdom",
+          "spellcastingAbilityLabel": "Sabedoria"
         }
       ]
     },
