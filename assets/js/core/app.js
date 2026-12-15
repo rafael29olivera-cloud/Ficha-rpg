@@ -2518,14 +2518,14 @@ export async function startApp() {
     ].filter(Boolean);
     editorSpellSelectionSummary.textContent = summary.join(" · ") + (limits.note ? " — " + limits.note : "");
 
-    if (!limits.available) {
+    if (!limits.available && !bonusCantripChoices.length) {
       const note = document.createElement("p");
       note.className = "empty-state";
       note.textContent = "A conjuração desta classe começa no nível " + (rule?.availableAt || 1) + ". A seleção será liberada quando o personagem alcançar esse nível.";
       editorSpellSelectionList.append(note);
       return;
     }
-    if (!rule) {
+    if (!rule && !bonusCantripChoices.length) {
       const note = document.createElement("p");
       note.className = "empty-state";
       note.textContent = "O atributo de conjuração está cadastrado, mas ainda falta configurar os limites de seleção desta classe ou subclasse.";
@@ -3279,8 +3279,14 @@ export async function startApp() {
   function renderSpellCasting(character) {
     const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
     const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId);
-    const bonusCantripAbility = (subclass?.bonusCantripChoices || [])
-      .find((choice) => Number(character.level || 1) >= Number(choice.level || 1) && choice.spellcastingAbility);
+    const selectedBonusCantrips = Object.keys(subclass?.bonusCantripChoices || {}).flatMap((choiceId) => {
+      const selected = character.subclassFeatureChoices?.["bonus-cantrip:" + choiceId];
+      return Array.isArray(selected) ? selected : selected ? [selected] : [];
+    });
+    const bonusCantripAbility = selectedBonusCantrips.length
+      ? (subclass?.bonusCantripChoices || [])
+          .find((choice) => Number(character.level || 1) >= Number(choice.level || 1) && choice.spellcastingAbility)
+      : null;
     const classStats = getSpellcastingStats(character, characterClass, subclass) ||
       (bonusCantripAbility && characterClass
         ? getSpellcastingStats(character, {
@@ -3298,10 +3304,6 @@ export async function startApp() {
     const selection = getCharacterSpellSelection(character);
     const alwaysPrepared = [...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds];
     const bonusCantrips = subclass?.bonusCantripIds || [];
-    const selectedBonusCantrips = Object.keys(subclass?.bonusCantripChoices || {}).flatMap((choiceId) => {
-      const selected = character.subclassFeatureChoices?.["bonus-cantrip:" + choiceId];
-      return Array.isArray(selected) ? selected : selected ? [selected] : [];
-    });
     const classRule = characterClass?.spellcasting?.ritualCasting;
     const spellRule = getCharacterSpellRule(catalogs.spellcastingRules, character);
     const limits = getSpellSelectionLimits(spellRule, character);
@@ -3345,7 +3347,7 @@ export async function startApp() {
     game.spellSelect.dataset.saveDc = String(stats.saveDc);
     game.spellSelect.dataset.attackBonus = String(stats.attackBonus);
     game.spellSelect.dataset.spellcastingModifier = String(stats.modifier);
-    if (!limits.available && racialSpellIds.size === 0) {
+    if (!limits.available && racialSpellIds.size === 0 && selectedBonusCantrips.length === 0) {
       game.spellSelectionSummary.textContent = "A classe recebe conjuração a partir do nível " + (rule?.availableAt || 1) + ".";
       game.spellbookList.replaceChildren();
     } else {
