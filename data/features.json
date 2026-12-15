@@ -13915,7 +13915,7 @@
         "minWarlockLevel": 9
       },
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-beast-speech",
@@ -13934,7 +13934,7 @@
         "minWarlockLevel": 2
       },
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-beguiling-influence",
@@ -13953,7 +13953,7 @@
         "minWarlockLevel": 2
       },
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-bewitching-whispers",
@@ -13983,7 +13983,7 @@
       "usage": "1 uso(s)",
       "recovery": "long-rest",
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-book-of-ancient-secrets",
@@ -14074,7 +14074,7 @@
       "usage": "1 uso(s)",
       "recovery": "long-rest",
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-eldritch-sight",
@@ -14172,7 +14172,7 @@
         "minWarlockLevel": 2
       },
       "invocationGroup": "perception",
-      "invocationGroupLabel": "Percepção"
+      "invocationGroupLabel": "Visão e percepção"
     },
     {
       "id": "warlock-invocation-lifedrinker",
@@ -14212,7 +14212,7 @@
         "minWarlockLevel": 2
       },
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-master-of-myriad-forms",
@@ -14231,7 +14231,7 @@
         "minWarlockLevel": 15
       },
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-minions-of-chaos",
@@ -14261,7 +14261,7 @@
       "usage": "1 uso(s)",
       "recovery": "long-rest",
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-mire-the-mind",
@@ -14291,7 +14291,7 @@
       "usage": "1 uso(s)",
       "recovery": "long-rest",
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-misty-visions",
@@ -14329,7 +14329,7 @@
         "minWarlockLevel": 5
       },
       "invocationGroup": "stealth",
-      "invocationGroupLabel": "Furtividade"
+      "invocationGroupLabel": "Furtividade e disfarce"
     },
     {
       "id": "warlock-invocation-otherworldly-leap",
@@ -14348,7 +14348,7 @@
         "minWarlockLevel": 9
       },
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-repelling-blast",
@@ -14400,7 +14400,7 @@
       "usage": "1 uso(s)",
       "recovery": "long-rest",
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-sign-of-ill-omen",
@@ -14430,7 +14430,7 @@
       "usage": "1 uso(s)",
       "recovery": "long-rest",
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-thief-of-five-fates",
@@ -14460,7 +14460,7 @@
       "usage": "1 uso(s)",
       "recovery": "long-rest",
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-thirsting-blade",
@@ -14500,7 +14500,7 @@
         "minWarlockLevel": 15
       },
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-voice-of-the-chain-master",
@@ -14540,7 +14540,7 @@
         "minWarlockLevel": 9
       },
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-witch-sight",
@@ -14680,7 +14680,7 @@
       "usage": "1 uso(s)",
       "recovery": "long-rest",
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-gift-of-the-ever-living-ones",
@@ -14786,8 +14786,8 @@
         "requiresAnySpellIds": [
           "hex"
         ],
-        "requiresSubclassIds": [
-          "hexblade"
+        "requiresAnyFeatureIds": [
+          "hexblade-level-1"
         ]
       },
       "invocationGroup": "hex",
@@ -14811,8 +14811,8 @@
         "requiresAnySpellIds": [
           "hex"
         ],
-        "requiresSubclassIds": [
-          "hexblade"
+        "requiresAnyFeatureIds": [
+          "hexblade-level-1"
         ]
       },
       "invocationGroup": "hex",
@@ -14876,7 +14876,7 @@
       "usage": "1 uso(s)",
       "recovery": "long-rest",
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-bond-of-the-talisman",
@@ -15084,7 +15084,7 @@
       "usage": "1 uso(s)",
       "recovery": "long-rest",
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "warlock-invocation-shroud-of-shadow",
@@ -15103,7 +15103,7 @@
         "minWarlockLevel": 15
       },
       "invocationGroup": "utility",
-      "invocationGroupLabel": "Utilidade"
+      "invocationGroupLabel": "Utilidade e exploração"
     },
     {
       "id": "battlerager-audit-01",
