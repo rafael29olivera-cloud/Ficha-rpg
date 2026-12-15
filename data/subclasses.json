@@ -4833,6 +4833,18 @@
             "giant-audit-05"
           ]
         }
+      ],
+      "bonusCantripChoices": [
+        {
+          "id": "giant-druid-cantrip",
+          "label": "Truque de Druida do Poder do Gigante",
+          "count": 1,
+          "allowedClassIds": [
+            "druid"
+          ],
+          "level": 3,
+          "required": true
+        }
       ]
     },
     {
@@ -4953,6 +4965,18 @@
             "teleportation-circle"
           ]
         }
+      ],
+      "bonusCantripChoices": [
+        {
+          "id": "arcana-wizard-cantrips",
+          "label": "Dois truques de Mago do Iniciado Arcano",
+          "count": 2,
+          "allowedClassIds": [
+            "wizard"
+          ],
+          "level": 1,
+          "required": true
+        }
       ]
     },
     {
@@ -5042,6 +5066,16 @@
             "antilife-shell",
             "cloudkill"
           ]
+        }
+      ],
+      "bonusCantripChoices": [
+        {
+          "id": "death-reaper-cantrip",
+          "label": "Um truque de Necromancia do Ceifador",
+          "count": 1,
+          "school": "Necromancia",
+          "level": 1,
+          "required": true
         }
       ]
     },
