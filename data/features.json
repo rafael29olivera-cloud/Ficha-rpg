@@ -8,7 +8,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 1,
-      "description": "Você pode entrar em Fúria como ação bônus. Enquanto durar, tem vantagem em testes e salvaguardas de Força, causa dano adicional em ataques corpo a corpo usando Força e recebe resistência a dano contundente, cortante e perfurante. Não pode conjurar nem manter concentração; a Fúria termina se ficar inconsciente, se não atacar nem sofrer dano por uma rodada, ou se escolher encerrá-la. Defesa sem Armadura calcula CA como 10 + Destreza + Constituição enquanto não usa armadura.",
+      "description": "Fúria: como ação bônus, entra em Fúria por até 1 minuto. Enquanto durar, tem vantagem em testes e salvaguardas de Força, resistência a dano contundente, cortante e perfurante e, quando acerta um ataque corpo a corpo usando Força, causa dano adicional de +2 (níveis 1–8), +3 (níveis 9–15) ou +4 (nível 16–20). Não pode conjurar nem manter concentração. A Fúria termina se ficar inconsciente, se encerrar voluntariamente ou se passar seu turno sem atacar uma criatura hostil nem sofrer dano desde o turno anterior. Defesa sem Armadura: sem armadura, sua CA é 10 + modificador de Destreza + modificador de Constituição.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -80,7 +80,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 9,
-      "description": "Quando consegue um acerto crítico com ataque corpo a corpo, rola um dado adicional de dano da arma. Esse dado extra cresce nos níveis 13 e 17.",
+      "description": "Crítico Brutal: quando acerta um crítico com ataque corpo a corpo usando arma, rola um dado adicional de dano da arma. No nível 13, rola dois dados adicionais; no nível 17, três dados adicionais.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -476,7 +476,7 @@
       "category": "class",
       "classId": "monk",
       "level": 3,
-      "description": "Escolhe uma Tradição Monástica. Aparar Projéteis permite reduzir dano de um ataque à distância com reação; se reduzir a zero, pode agarrar o projétil e gastar Ki para arremessá-lo de volta.",
+      "description": "Escolhe uma Tradição Monástica. Aparar Projéteis: quando é atingido por um ataque com arma à distância, usa reação para reduzir o dano em 1d10 + modificador de Destreza + nível de Monge. Se reduzir o dano a 0, pode gastar 1 ponto de Ki para agarrar o projétil e arremessá-lo como parte da mesma reação: ataque à distância com alcance normal de 6 m e longo de 18 m, causando 1d6 + modificador de Destreza de dano se acertar.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1173,7 +1173,7 @@
       "classId": "bard",
       "subclassId": "valor",
       "level": 3,
-      "description": "Recebe proficiência com armaduras médias, escudos e armas marciais. Também aprende Inspiração de Combate, que permite ao aliado usar o dado de Inspiração para aumentar dano de arma ou sua CA contra um ataque.",
+      "description": "Recebe proficiência com armaduras médias, escudos e armas marciais. Inspiração de Combate: quando uma criatura recebe seu dado de Inspiração de Bardo, ela pode adicioná-lo a uma jogada de dano de arma ou, quando for alvo de um ataque, usar reação para somar o dado à CA contra aquele ataque.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1223,7 +1223,7 @@
       "classId": "cleric",
       "subclassId": "knowledge",
       "level": 8,
-      "description": "Adiciona Sabedoria ao dano de truques.",
+      "description": "Conjuração Potente: ao causar dano com um truque de Clérigo, adicione seu modificador de Sabedoria ao dano de um alvo afetado.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1263,7 +1263,7 @@
       "classId": "cleric",
       "subclassId": "life",
       "level": 8,
-      "description": "Acrescenta dano radiante a um ataque com arma.",
+      "description": "Golpe Divino: uma vez em cada um dos seus turnos, quando acerta uma criatura com ataque de arma, causa 1d8 de dano radiante adicional. No nível 14 de Clérigo, o dano adicional passa a 2d8.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1303,7 +1303,7 @@
       "classId": "cleric",
       "subclassId": "light",
       "level": 8,
-      "description": "Adiciona Sabedoria ao dano de truques.",
+      "description": "Conjuração Potente: ao causar dano com um truque de Clérigo, adicione seu modificador de Sabedoria ao dano de um alvo afetado.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1333,7 +1333,7 @@
       "classId": "cleric",
       "subclassId": "nature",
       "level": 6,
-      "description": "Reduz dano elemental recebido por uma criatura próxima.",
+      "description": "Amortecer Elementos: quando você ou uma criatura a até 9 m sofre dano ácido, frio, fogo, elétrico ou trovejante, pode usar sua reação para conceder resistência a esse tipo de dano contra aquela instância de dano.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1343,7 +1343,7 @@
       "classId": "cleric",
       "subclassId": "nature",
       "level": 8,
-      "description": "Acrescenta dano elemental a um ataque com arma.",
+      "description": "Golpe Divino: uma vez em cada um dos seus turnos, quando acerta uma criatura com ataque de arma, causa 1d8 de dano adicional de frio, fogo ou elétrico (escolha ao receber a característica). No nível 14 de Clérigo, o dano adicional passa a 2d8.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1353,7 +1353,7 @@
       "classId": "cleric",
       "subclassId": "tempest",
       "level": 1,
-      "description": "Recebe proficiência com armaduras pesadas e armas marciais. Também pode usar sua reação para causar dano elétrico ou trovejante a uma criatura que o atinja a curta distância.",
+      "description": "Recebe proficiência com armaduras pesadas e armas marciais. Ira da Tormenta: quando uma criatura a até 1,5 m que você possa ver acerta você com um ataque, pode usar sua reação para exigir resistência de Destreza. Em falha, ela sofre 2d8 de dano elétrico ou trovejante (à sua escolha); em sucesso, sofre metade. Usos por descanso longo iguais ao modificador de Sabedoria (mínimo 1).",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1363,7 +1363,7 @@
       "classId": "cleric",
       "subclassId": "tempest",
       "level": 2,
-      "description": "Maximiza dano de trovão ou elétrico por Canalizar Divindade.",
+      "description": "Ira Destruidora: ao rolar dano elétrico ou trovejante, você pode usar Canalizar Divindade para causar o dano máximo possível, em vez de rolar os dados.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1373,7 +1373,7 @@
       "classId": "cleric",
       "subclassId": "tempest",
       "level": 6,
-      "description": "Empurra criaturas grandes ou menores atingidas por dano elétrico.",
+      "description": "Golpe Trovejante: quando causa dano elétrico a uma criatura Grande ou menor, pode empurrá-la até 3 m para longe de você.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1383,7 +1383,7 @@
       "classId": "cleric",
       "subclassId": "tempest",
       "level": 8,
-      "description": "Acrescenta dano trovejante a um ataque com arma.",
+      "description": "Golpe Divino: uma vez em cada um dos seus turnos, quando acerta uma criatura com ataque de arma, causa 1d8 de dano trovejante adicional. No nível 14 de Clérigo, o dano adicional passa a 2d8.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1423,7 +1423,7 @@
       "classId": "cleric",
       "subclassId": "trickery",
       "level": 8,
-      "description": "Acrescenta dano venenoso a um ataque com arma.",
+      "description": "Golpe Divino: uma vez em cada um dos seus turnos, quando acerta uma criatura com ataque de arma, causa 1d8 de dano venenoso adicional. No nível 14 de Clérigo, o dano adicional passa a 2d8.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1463,7 +1463,7 @@
       "classId": "cleric",
       "subclassId": "war",
       "level": 8,
-      "description": "Acrescenta dano extra a um ataque com arma.",
+      "description": "Golpe Divino: uma vez em cada um dos seus turnos, quando acerta uma criatura com ataque de arma, causa 1d8 de dano adicional do mesmo tipo causado pela arma. No nível 14 de Clérigo, o dano adicional passa a 2d8.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -2274,7 +2274,7 @@
       "classId": "warlock",
       "subclassId": "great-old-one",
       "level": 10,
-      "description": "Protege a mente e reflete parte do dano psíquico.",
+      "description": "Escudo de Pensamentos: você tem resistência a dano psíquico. Além disso, sempre que uma criatura causar dano psíquico a você, ela sofre a mesma quantidade de dano psíquico.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -2424,7 +2424,7 @@
       "classId": "wizard",
       "subclassId": "evocation",
       "level": 10,
-      "description": "Adiciona Inteligência ao dano de magias de evocação.",
+      "description": "Evocação Potencializada: quando conjura uma magia de Evocação de Mago que causa dano, pode adicionar seu modificador de Inteligência a uma rolagem de dano daquela magia.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -2564,7 +2564,7 @@
       "classId": "artificer",
       "subclassId": "artillerist",
       "level": 3,
-      "description": "Usando ferramentas de entalhador ou ferreiro, cria um Canhão Místico de tamanho Pequeno ou Minúsculo em espaço desocupado. Escolha Flamífero (cone de fogo), Balista de Força (projétil que causa dano e empurra) ou Protetor (concede PV temporários). Pode comandá-lo com ação bônus; dura 1 hora, até ser destruído ou até criar outro.",
+      "description": "Usando ferramentas de entalhador ou ferreiro, cria um Canhão Místico Pequeno ou Minúsculo em espaço desocupado a até 1,5 m. Escolhe um modo: Flamífero (cone de 4,5 m; resistência de Destreza; 2d8 de dano de fogo, metade no sucesso), Balista de Força (ataque mágico à distância; 2d8 de dano de força e empurra o alvo até 1,5 m) ou Protetor (concede 1d8 + modificador de Inteligência de PV temporários a você e aliados a até 3 m). Com ação bônus, comanda o canhão a se mover e usar o modo escolhido. Dura 1 hora, até ser destruído ou até criar outro.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -2751,7 +2751,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 13,
-      "description": "Crítico Brutal melhora: seus acertos críticos corpo a corpo rolam dois dados adicionais de dano da arma, em vez de um.",
+      "description": "Crítico Brutal: seus acertos críticos com ataques corpo a corpo usando arma rolam dois dados adicionais de dano da arma.",
       "source": "SRD 5.1"
     },
     {
@@ -2787,7 +2787,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 17,
-      "description": "Crítico Brutal melhora novamente: seus acertos críticos corpo a corpo rolam três dados adicionais de dano da arma.",
+      "description": "Crítico Brutal: seus acertos críticos com ataques corpo a corpo usando arma rolam três dados adicionais de dano da arma.",
       "source": "SRD 5.1"
     },
     {
@@ -3246,7 +3246,7 @@
       "category": "class",
       "classId": "monk",
       "level": 18,
-      "description": "Corpo Vazio permite gastar 4 Ki para ficar invisível e resistente a todo dano, exceto força, por 1 minuto. Também pode gastar 8 Ki para conjurar Projeção Astral sobre si sem componentes.",
+      "description": "Corpo Vazio: como ação, gasta 4 pontos de Ki para ficar invisível por 1 minuto e receber resistência a todo dano, exceto dano de força. Além disso, pode gastar 8 pontos de Ki para conjurar Projeção Astral sobre si mesmo, sem componentes materiais; não pode levar outras criaturas.",
       "source": "SRD 5.1"
     },
     {
@@ -3444,7 +3444,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 20,
-      "description": "Adiciona Sabedoria à jogada de ataque ou dano contra um inimigo favorito, uma vez por turno.",
+      "description": "Matador de Inimigos: uma vez em cada um dos seus turnos, adicione seu modificador de Sabedoria à jogada de ataque ou a uma rolagem de dano contra um inimigo favorito.",
       "source": "SRD 5.1"
     },
     {
@@ -4191,7 +4191,7 @@
       "classId": "paladin",
       "subclassId": "devotion",
       "level": 20,
-      "description": "Santo Nimbus: como ação, emana aura sagrada por 1 minuto, iluminando a área e causando dano radiante a inimigos próximos.",
+      "description": "Santo Nimbus: como ação, emana uma aura sagrada por 1 minuto. Você emite luz plena em 9 m e penumbra por mais 9 m; sempre que um inimigo entrar na aura ou começar seu turno nela, sofre 10 pontos de dano radiante. Além disso, ataques feitos por ínferos e mortos-vivos contra você têm desvantagem. Uma vez por descanso longo.",
       "source": "PHB 2014"
     },
     {
@@ -4512,7 +4512,7 @@
       "classId": "wizard",
       "subclassId": "evocation",
       "level": 14,
-      "description": "Sobrecarga: ao conjurar magia de evocação de 1º a 5º círculo que cause dano, pode maximizar os dados de dano e sofrer dano necrótico de retorno.",
+      "description": "Sobrecarga: ao conjurar uma magia de Evocação de 1º a 5º círculo que cause dano, pode maximizar os dados de dano da magia. A primeira utilização após um descanso longo não causa dano de retorno. Cada utilização posterior antes de um descanso longo causa dano necrótico a você igual a 2d12 por círculo da magia; esse dano aumenta em 1d12 por círculo para cada nova utilização após a primeira.",
       "source": "PHB 2014"
     },
     {
@@ -5216,7 +5216,7 @@
       "name": "Manto Necrótico",
       "category": "subrace",
       "subraceId": "aasimar-fallen-volo",
-      "description": "A partir do nível 3, como ação, libera energia necrótica por 1 minuto uma vez por descanso longo. Criaturas próximas podem ficar amedrontadas e seus ataques ou magias causam dano necrótico adicional uma vez por turno.",
+      "description": "Manto Necrótico (Aasimar Caído): a partir do 3º nível, como ação, libera uma transformação sombria por 1 minuto. Criaturas à sua escolha a até 3 m que possam vê-lo fazem resistência de Carisma (CD 8 + bônus de proficiência + modificador de Carisma) ou ficam amedrontadas até o fim do seu próximo turno. Durante a transformação, uma vez em cada um dos seus turnos, quando causar dano a uma criatura com um ataque ou magia, pode acrescentar dano necrótico igual ao seu nível total de personagem a um alvo atingido. Um uso por descanso longo.",
       "source": "Guia de Volo para Monstros (2016)",
       "resource": {
         "id": "aasimar-necrotic-shroud",
@@ -6361,7 +6361,7 @@
       "classId": "warlock",
       "subclassId": "celestial",
       "level": 6,
-      "description": "Recebe resistência a dano radiante e pode acrescentar dano radiante a uma magia ou ataque quando conjura ou acerta um ataque.",
+      "description": "Alma Radiante: você recebe resistência a dano radiante. Além disso, quando conjura uma magia que causa dano radiante ou de fogo, pode adicionar seu modificador de Carisma a uma rolagem de dano dessa magia contra um dos alvos.",
       "source": "Xanathar's Guide to Everything"
     },
     {
@@ -6391,7 +6391,7 @@
       "classId": "warlock",
       "subclassId": "hexblade",
       "level": 1,
-      "description": "Amaldiçoa um alvo para aumentar o dano e a chance de crítico. Também recebe treinamento marcial e pode usar Carisma com a arma vinculada conforme as regras da subclasse.",
+      "description": "Maldição da Lâmina Maldita: como ação bônus, escolha uma criatura que possa ver a até 9 m. Por 1 minuto, seus ataques e magias contra ela recebem bônus de dano igual ao seu bônus de proficiência; suas jogadas de ataque contra ela são acertos críticos com resultado 19 ou 20 no d20; e, se ela morrer, você recupera PV iguais ao seu nível de Bruxo + modificador de Carisma (mínimo 1). A maldição termina antes se o alvo morrer, você morrer ou ficar incapacitado. Você recupera o uso após descanso curto ou longo. Guerreiro Hex: recebe proficiência com armaduras médias, escudos e armas marciais. Ao terminar um descanso longo, toque uma arma com a qual tenha proficiência e que não possua a propriedade Duas Mãos; até o próximo descanso longo, pode usar Carisma em vez de Força ou Destreza nas jogadas de ataque e dano com ela. Ao obter Pacto da Lâmina, esse benefício passa a valer para toda arma de pacto que conjurar, inclusive armas de duas mãos.",
       "source": "Xanathar's Guide to Everything"
     },
     {
@@ -6401,7 +6401,7 @@
       "classId": "warlock",
       "subclassId": "hexblade",
       "level": 6,
-      "description": "Pode prender a essência de um humanoide derrotado e convocá-la como espectro até o próximo descanso longo.",
+      "description": "Espectro Amaldiçoado: quando você derrota um humanoide, pode fazer seu espírito se erguer como um espectro sob seu comando. Ele aparece com PV temporários iguais à metade do seu nível de Bruxo (arredondada para baixo), rola iniciativa própria, obedece a comandos verbais e adiciona seu modificador de Carisma (mínimo +0) às jogadas de ataque. Permanece até o fim do seu próximo descanso longo. Depois de convocar um espectro, só pode usar esta característica novamente após um descanso longo.",
       "source": "Xanathar's Guide to Everything"
     },
     {
@@ -6411,7 +6411,7 @@
       "classId": "warlock",
       "subclassId": "hexblade",
       "level": 10,
-      "description": "Quando o alvo da sua Maldição acerta você, pode tentar fazer o ataque errar por meio de uma reação.",
+      "description": "Armadura de Hexes: quando a criatura afetada pela sua Maldição da Lâmina Maldita acerta você com uma jogada de ataque, pode usar sua reação e rolar 1d6. Com resultado 4, 5 ou 6, o ataque erra você, independentemente do total da jogada.",
       "source": "Xanathar's Guide to Everything"
     },
     {
@@ -6421,7 +6421,7 @@
       "classId": "warlock",
       "subclassId": "hexblade",
       "level": 14,
-      "description": "Ao derrotar o alvo da Maldição, pode transferi-la para outra criatura sem gastar um novo uso.",
+      "description": "Mestre dos Hexes: quando a criatura afetada pela sua Maldição da Lâmina Maldita morre, pode transferir a maldição para outra criatura que consiga ver a até 9 m, desde que não esteja incapacitado. A transferência não consome outro uso da maldição, mas você não recupera PV pela morte do alvo anterior.",
       "source": "Xanathar's Guide to Everything"
     },
     {
@@ -13850,7 +13850,7 @@
       "invocationId": "agonizing-blast",
       "level": 2,
       "minWarlockLevel": 2,
-      "description": "Quando acerta uma criatura com Rajada Mística, adiciona seu modificador de Carisma ao dano causado por esse acerto.",
+      "description": "Explosão Agonizante: quando um raio da sua Rajada Mística acerta, adicione seu modificador de Carisma à rolagem de dano daquele raio. Como Rajada Mística dispara raios separados, o modificador é somado a cada raio que acertar.",
       "source": "Player's Handbook 2014",
       "activationType": "passive",
       "actionType": "Ao acertar com Rajada Mística",
@@ -13859,7 +13859,9 @@
       },
       "requiresSpellIds": [
         "eldritch-blast"
-      ]
+      ],
+      "invocationGroup": "eldritch-blast",
+      "invocationGroupLabel": "Rajada Mística"
     },
     {
       "id": "warlock-invocation-armor-of-shadows",
@@ -13876,7 +13878,9 @@
       "actionType": "Conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "defense",
+      "invocationGroupLabel": "Defesa e resistência"
     },
     {
       "id": "warlock-invocation-ascendant-step",
@@ -13893,7 +13897,9 @@
       "actionType": "Ação · conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 9
-      }
+      },
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-beast-speech",
@@ -13910,7 +13916,9 @@
       "actionType": "Conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-beguiling-influence",
@@ -13927,7 +13935,9 @@
       "actionType": "Benefício contínuo",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-bewitching-whispers",
@@ -13955,7 +13965,9 @@
         "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-book-of-ancient-secrets",
@@ -13974,7 +13986,9 @@
         "minWarlockLevel": 2,
         "pactBoon": "pact-of-tome"
       },
-      "requiresPact": "pact-of-tome"
+      "requiresPact": "pact-of-tome",
+      "invocationGroup": "pact-tome",
+      "invocationGroupLabel": "Pacto do Tomo"
     },
     {
       "id": "warlock-invocation-chains-of-carceri",
@@ -13993,7 +14007,9 @@
         "minWarlockLevel": 15,
         "pactBoon": "pact-of-chain"
       },
-      "requiresPact": "pact-of-chain"
+      "requiresPact": "pact-of-chain",
+      "invocationGroup": "pact-chain",
+      "invocationGroupLabel": "Pacto da Corrente"
     },
     {
       "id": "warlock-invocation-devils-sight",
@@ -14010,7 +14026,9 @@
       "actionType": "Benefício contínuo",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "vision",
+      "invocationGroupLabel": "Visão e percepção"
     },
     {
       "id": "warlock-invocation-dreadful-word",
@@ -14038,7 +14056,9 @@
         "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-eldritch-sight",
@@ -14055,7 +14075,9 @@
       "actionType": "Conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "vision",
+      "invocationGroupLabel": "Visão e percepção"
     },
     {
       "id": "warlock-invocation-eldritch-spear",
@@ -14075,7 +14097,9 @@
       },
       "requiresSpellIds": [
         "eldritch-blast"
-      ]
+      ],
+      "invocationGroup": "eldritch-blast",
+      "invocationGroupLabel": "Rajada Mística"
     },
     {
       "id": "warlock-invocation-eyes-of-the-rune-keeper",
@@ -14092,7 +14116,9 @@
       "actionType": "Benefício contínuo",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "vision",
+      "invocationGroupLabel": "Visão e percepção"
     },
     {
       "id": "warlock-invocation-fiendish-vigor",
@@ -14109,7 +14135,9 @@
       "actionType": "Conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "defense",
+      "invocationGroupLabel": "Defesa e resistência"
     },
     {
       "id": "warlock-invocation-gaze-of-two-minds",
@@ -14126,7 +14154,9 @@
       "actionType": "Ação · vínculo sensorial",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "perception",
+      "invocationGroupLabel": "Percepção"
     },
     {
       "id": "warlock-invocation-lifedrinker",
@@ -14145,7 +14175,9 @@
         "minWarlockLevel": 12,
         "pactBoon": "pact-of-blade"
       },
-      "requiresPact": "pact-of-blade"
+      "requiresPact": "pact-of-blade",
+      "invocationGroup": "pact-blade",
+      "invocationGroupLabel": "Pacto da Lâmina"
     },
     {
       "id": "warlock-invocation-mask-of-many-faces",
@@ -14162,7 +14194,9 @@
       "actionType": "Conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-master-of-myriad-forms",
@@ -14179,7 +14213,9 @@
       "actionType": "Conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 15
-      }
+      },
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-minions-of-chaos",
@@ -14207,7 +14243,9 @@
         "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-mire-the-mind",
@@ -14235,7 +14273,9 @@
         "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-misty-visions",
@@ -14252,7 +14292,9 @@
       "actionType": "Conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "vision",
+      "invocationGroupLabel": "Visão e percepção"
     },
     {
       "id": "warlock-invocation-one-with-shadows",
@@ -14269,7 +14311,9 @@
       "actionType": "Ação · enquanto imóvel em sombra",
       "prerequisites": {
         "minWarlockLevel": 5
-      }
+      },
+      "invocationGroup": "stealth",
+      "invocationGroupLabel": "Furtividade"
     },
     {
       "id": "warlock-invocation-otherworldly-leap",
@@ -14286,7 +14330,9 @@
       "actionType": "Conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 9
-      }
+      },
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-repelling-blast",
@@ -14306,7 +14352,9 @@
       },
       "requiresSpellIds": [
         "eldritch-blast"
-      ]
+      ],
+      "invocationGroup": "eldritch-blast",
+      "invocationGroupLabel": "Rajada Mística"
     },
     {
       "id": "warlock-invocation-sculptor-of-flesh",
@@ -14334,7 +14382,9 @@
         "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-sign-of-ill-omen",
@@ -14362,7 +14412,9 @@
         "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-thief-of-five-fates",
@@ -14390,7 +14442,9 @@
         "notes": "Limite de uma conjuração por descanso longo. A conjuração também consome um espaço de magia de Bruxo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-thirsting-blade",
@@ -14409,7 +14463,9 @@
         "minWarlockLevel": 5,
         "pactBoon": "pact-of-blade"
       },
-      "requiresPact": "pact-of-blade"
+      "requiresPact": "pact-of-blade",
+      "invocationGroup": "pact-blade",
+      "invocationGroupLabel": "Pacto da Lâmina"
     },
     {
       "id": "warlock-invocation-visions-of-distant-realms",
@@ -14426,7 +14482,9 @@
       "actionType": "Ação · conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 15
-      }
+      },
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-voice-of-the-chain-master",
@@ -14445,7 +14503,9 @@
         "minWarlockLevel": 2,
         "pactBoon": "pact-of-chain"
       },
-      "requiresPact": "pact-of-chain"
+      "requiresPact": "pact-of-chain",
+      "invocationGroup": "pact-chain",
+      "invocationGroupLabel": "Pacto da Corrente"
     },
     {
       "id": "warlock-invocation-whispers-of-the-grave",
@@ -14462,7 +14522,9 @@
       "actionType": "Conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 9
-      }
+      },
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-witch-sight",
@@ -14479,7 +14541,9 @@
       "actionType": "Benefício contínuo",
       "prerequisites": {
         "minWarlockLevel": 15
-      }
+      },
+      "invocationGroup": "vision",
+      "invocationGroupLabel": "Visão e percepção"
     },
     {
       "id": "warlock-invocation-aspect-of-the-moon",
@@ -14498,7 +14562,9 @@
         "minWarlockLevel": 2,
         "pactBoon": "pact-of-tome"
       },
-      "requiresPact": "pact-of-tome"
+      "requiresPact": "pact-of-tome",
+      "invocationGroup": "pact-tome",
+      "invocationGroupLabel": "Pacto do Tomo"
     },
     {
       "id": "warlock-invocation-cloak-of-flies",
@@ -14515,7 +14581,9 @@
       "actionType": "Ação bônus · dura até incapacitação ou encerramento · 1 uso por descanso curto ou longo",
       "prerequisites": {
         "minWarlockLevel": 5
-      }
+      },
+      "invocationGroup": "combat",
+      "invocationGroupLabel": "Combate"
     },
     {
       "id": "warlock-invocation-eldritch-smite",
@@ -14526,7 +14594,7 @@
       "invocationId": "eldritch-smite",
       "level": 5,
       "minWarlockLevel": 5,
-      "description": "Uma vez por turno, quando acerta uma criatura com sua arma do pacto, pode gastar um espaço de magia de Bruxo para causar dano de força adicional: 1d8, mais 1d8 por nível do espaço gasto. Se o alvo for Enorme ou menor, também pode derrubá-lo no chão.",
+      "description": "Golpe Místico (Pacto da Lâmina): uma vez por turno, quando acerta uma criatura com sua arma do pacto, pode gastar um espaço de Magia de Pacto para causar dano de força adicional igual a 1d8 + 1d8 por nível do espaço gasto: 2d8 com espaço de 1º círculo, 3d8 com 2º, 4d8 com 3º, 5d8 com 4º ou 6d8 com 5º. Se o alvo for Enorme ou menor e sofrer esse dano, pode derrubá-lo no chão.",
       "source": "Xanathar's Guide to Everything",
       "activationType": "active",
       "actionType": "Ao acertar com arma do pacto; gasta espaço de Bruxo",
@@ -14534,7 +14602,9 @@
         "minWarlockLevel": 5,
         "pactBoon": "pact-of-blade"
       },
-      "requiresPact": "pact-of-blade"
+      "requiresPact": "pact-of-blade",
+      "invocationGroup": "pact-blade",
+      "invocationGroupLabel": "Pacto da Lâmina"
     },
     {
       "id": "warlock-invocation-ghostly-gaze",
@@ -14562,7 +14632,9 @@
         "notes": "O olhar fantasmagórico é recuperado em descanso curto ou longo."
       },
       "usage": "1 uso(s)",
-      "recovery": "short-or-long-rest"
+      "recovery": "short-or-long-rest",
+      "invocationGroup": "vision",
+      "invocationGroupLabel": "Visão e percepção"
     },
     {
       "id": "warlock-invocation-gift-of-the-depths",
@@ -14590,7 +14662,9 @@
         "notes": "A conjuração gratuita de Respirar na Água é recuperada no descanso longo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-gift-of-the-ever-living-ones",
@@ -14609,7 +14683,9 @@
         "minWarlockLevel": 2,
         "pactBoon": "pact-of-chain"
       },
-      "requiresPact": "pact-of-chain"
+      "requiresPact": "pact-of-chain",
+      "invocationGroup": "pact-chain",
+      "invocationGroupLabel": "Pacto da Corrente"
     },
     {
       "id": "warlock-invocation-grasp-of-hadar",
@@ -14629,7 +14705,9 @@
       },
       "requiresSpellIds": [
         "eldritch-blast"
-      ]
+      ],
+      "invocationGroup": "eldritch-blast",
+      "invocationGroupLabel": "Rajada Mística"
     },
     {
       "id": "warlock-invocation-improved-pact-weapon",
@@ -14648,7 +14726,9 @@
         "minWarlockLevel": 2,
         "pactBoon": "pact-of-blade"
       },
-      "requiresPact": "pact-of-blade"
+      "requiresPact": "pact-of-blade",
+      "invocationGroup": "pact-blade",
+      "invocationGroupLabel": "Pacto da Lâmina"
     },
     {
       "id": "warlock-invocation-lance-of-lethargy",
@@ -14668,7 +14748,9 @@
       },
       "requiresSpellIds": [
         "eldritch-blast"
-      ]
+      ],
+      "invocationGroup": "eldritch-blast",
+      "invocationGroupLabel": "Rajada Mística"
     },
     {
       "id": "warlock-invocation-maddening-hex",
@@ -14691,7 +14773,9 @@
         "requiresSubclassIds": [
           "hexblade"
         ]
-      }
+      },
+      "invocationGroup": "hex",
+      "invocationGroupLabel": "Maldições (Bruxaria)"
     },
     {
       "id": "warlock-invocation-relentless-hex",
@@ -14714,7 +14798,9 @@
         "requiresSubclassIds": [
           "hexblade"
         ]
-      }
+      },
+      "invocationGroup": "hex",
+      "invocationGroupLabel": "Maldições (Bruxaria)"
     },
     {
       "id": "warlock-invocation-tomb-of-levistus",
@@ -14742,7 +14828,9 @@
         "notes": "A reação é recuperada após descanso curto ou longo."
       },
       "usage": "1 uso(s)",
-      "recovery": "short-or-long-rest"
+      "recovery": "short-or-long-rest",
+      "invocationGroup": "defense",
+      "invocationGroupLabel": "Defesa e resistência"
     },
     {
       "id": "warlock-invocation-tricksters-escape",
@@ -14770,7 +14858,9 @@
         "notes": "A conjuração gratuita de Remover Maldição é recuperada no descanso longo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-bond-of-the-talisman",
@@ -14800,7 +14890,9 @@
         "recovery": "long-rest",
         "activation": "Ação",
         "notes": "Usos iguais ao bônus de proficiência; recupera todos no descanso longo."
-      }
+      },
+      "invocationGroup": "pact-talisman",
+      "invocationGroupLabel": "Pacto do Talismã"
     },
     {
       "id": "warlock-invocation-eldritch-mind",
@@ -14817,7 +14909,9 @@
       "actionType": "Enquanto concentrado",
       "prerequisites": {
         "minWarlockLevel": 2
-      }
+      },
+      "invocationGroup": "defense",
+      "invocationGroupLabel": "Defesa e resistência"
     },
     {
       "id": "warlock-invocation-far-scribe",
@@ -14836,7 +14930,9 @@
         "minWarlockLevel": 5,
         "pactBoon": "pact-of-tome"
       },
-      "requiresPact": "pact-of-tome"
+      "requiresPact": "pact-of-tome",
+      "invocationGroup": "pact-tome",
+      "invocationGroupLabel": "Pacto do Tomo"
     },
     {
       "id": "warlock-invocation-gift-of-the-protectors",
@@ -14866,7 +14962,9 @@
         "notes": "A proteção contra cair a 0 PV se recupera no descanso longo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "pact-tome",
+      "invocationGroupLabel": "Pacto do Tomo"
     },
     {
       "id": "warlock-invocation-investment-of-the-chain-master",
@@ -14885,7 +14983,9 @@
         "minWarlockLevel": 2,
         "pactBoon": "pact-of-chain"
       },
-      "requiresPact": "pact-of-chain"
+      "requiresPact": "pact-of-chain",
+      "invocationGroup": "pact-chain",
+      "invocationGroupLabel": "Pacto da Corrente"
     },
     {
       "id": "warlock-invocation-protection-of-the-talisman",
@@ -14915,7 +15015,9 @@
         "notes": "Usos iguais ao bônus de proficiência; recupera todos no descanso longo."
       },
       "usage": "Usos iguais ao bônus de proficiência",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "pact-talisman",
+      "invocationGroupLabel": "Pacto do Talismã"
     },
     {
       "id": "warlock-invocation-rebuke-of-the-talisman",
@@ -14934,7 +15036,9 @@
         "minWarlockLevel": 2,
         "pactBoon": "pact-of-talisman"
       },
-      "requiresPact": "pact-of-talisman"
+      "requiresPact": "pact-of-talisman",
+      "invocationGroup": "pact-talisman",
+      "invocationGroupLabel": "Pacto do Talismã"
     },
     {
       "id": "warlock-invocation-undying-servitude",
@@ -14962,7 +15066,9 @@
         "notes": "A conjuração gratuita de Animar Mortos é recuperada no descanso longo."
       },
       "usage": "1 uso(s)",
-      "recovery": "long-rest"
+      "recovery": "long-rest",
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "warlock-invocation-shroud-of-shadow",
@@ -14979,7 +15085,9 @@
       "actionType": "Ação · conjuração à vontade",
       "prerequisites": {
         "minWarlockLevel": 15
-      }
+      },
+      "invocationGroup": "utility",
+      "invocationGroupLabel": "Utilidade"
     },
     {
       "id": "battlerager-audit-01",
