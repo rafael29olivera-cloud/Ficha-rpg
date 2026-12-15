@@ -572,7 +572,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Você desenha um selo protetor no ar. Até o fim do seu próximo turno, recebe resistência contra dano contundente, cortante e perfurante causado por ataques com armas.",
+      "description": "Você desenha um selo protetor no ar. Até o fim do seu próximo turno, recebe resistência contra dano contundente, cortante e perfurante causado por ataques com armas. Esta magia não causa dano.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "fixed",
@@ -6210,7 +6210,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Uma criatura com Inteligência 4 ou maior faz um teste de resistência de Sabedoria. Em falha, cai no chão, fica incapacitada e não consegue se levantar enquanto rir. Ela repete o teste ao fim de cada turno; sofrer dano concede vantagem no teste.",
+      "description": "Uma criatura com Inteligência 4 ou maior faz resistência de Sabedoria. Em falha, cai no chão, fica incapacitada e não consegue se levantar enquanto rir; repete o teste no fim de cada turno e sempre que sofrer dano. Sofrer dano concede vantagem no teste. A magia não causa dano por si só.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias",
       "durationType": "concentration",
@@ -9202,8 +9202,11 @@
           "bySlotLevel": {
             "2": "3d6",
             "4": "4d6",
+            "5": "4d6",
             "6": "5d6",
-            "8": "6d6"
+            "7": "5d6",
+            "8": "6d6",
+            "9": "6d6"
           },
           "byCharacterLevel": {},
           "addsSpellcastingModifier": false
@@ -9215,14 +9218,17 @@
         "bySlotLevel": {
           "2": "3d6",
           "4": "4d6",
+          "5": "4d6",
           "6": "5d6",
-          "8": "6d6"
+          "7": "5d6",
+          "8": "6d6",
+          "9": "6d6"
         },
         "byCharacterLevel": {},
         "addsSpellcastingModifier": false
       },
       "healing": null,
-      "description": "Causa 3d6 de dano fogo.",
+      "description": "Cria uma lâmina de fogo em sua mão por até 10 minutos (concentração). Como ação, faça um ataque mágico corpo a corpo com a lâmina; em acerto, causa 3d6 de dano de fogo. Com espaço de 4º ou 5º círculo, o dano aumenta para 4d6; com 6º ou 7º, 5d6; com 8º ou 9º, 6d6. A lâmina emite luz plena em 3 m e penumbra por mais 3 m. A conjuração não causa dano por si só.",
       "source": "SRD 5.1",
       "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
       "durationType": "concentration",
@@ -9238,7 +9244,8 @@
         "ability": "constitution",
         "dc": "10 ou metade do dano sofrido, o que for maior",
         "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
-      }
+      },
+      "damageTrigger": "bonus-action-melee-spell-attack-with-flame-blade"
     },
     {
       "id": "levitate",
@@ -11758,7 +11765,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Toca uma criatura voluntária e a coloca em um estado cataléptico que parece morte. Enquanto durar, ela fica cega e incapacitada, recebe resistência a todo dano exceto psíquico, e venenos e doenças ficam suspensos.",
+      "description": "Toca uma criatura voluntária e a coloca em estado cataléptico que parece morte. Enquanto durar, ela fica cega e incapacitada, recebe resistência a todo dano exceto psíquico, e venenos e doenças ficam suspensos. A magia não causa dano.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "fixed",
@@ -12054,7 +12061,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Protege uma criatura contra dano psíquico e efeitos que ataquem mente ou emoções.",
+      "description": "Protege uma criatura contra dano psíquico e efeitos que ataquem mente ou emoções. Concede vantagem em testes de resistência de Inteligência, Sabedoria e Carisma. Não causa dano.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -14442,7 +14449,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Você emana uma aura num raio de 9 m. Aliados na área têm resistência a dano necrótico e recuperam 1 ponto de vida no início do turno se estiverem com 0 PV.",
+      "description": "Você emana uma aura num raio de 9 m. Aliados na área têm resistência a dano necrótico e recuperam 1 PV no início do turno se estiverem com 0 PV. A aura não causa dano.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -15973,10 +15980,24 @@
       "savingThrow": "constitution",
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "escolhido",
+          "formula": "2d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "escolhido",
+        "formula": "2d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Escolha ácido, frio, fogo, elétrico ou trovejante. O alvo faz resistência de Constituição. Em falha, perde resistência ao tipo escolhido pela duração; além disso, a primeira vez em cada um dos seus turnos que sofrer dano desse tipo, sofre 2d6 de dano adicional do mesmo tipo. A magia não causa dano no momento da conjuração.",
+      "description": "Escolha ácido, frio, fogo, elétrico ou trovejante. O alvo faz resistência de Constituição. Em falha, perde resistência ao tipo escolhido enquanto a magia durar; além disso, a primeira vez em cada turno que sofrer dano desse tipo, sofre 2d6 de dano adicional do mesmo tipo. Com espaço de 5º círculo ou superior, pode afetar uma criatura adicional por círculo acima do 4º. A magia não causa dano no momento da conjuração.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -15987,7 +16008,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "first-time-per-turn-target-takes-chosen-type"
     },
     {
       "id": "shadowofmoil",
@@ -17299,7 +17321,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Você emana uma aura num raio de 9 m. Aliados na área têm vantagem em testes de resistência contra magias e efeitos mágicos e, em um sucesso que normalmente causaria metade do dano, não sofrem dano.",
+      "description": "Você emana uma aura num raio de 9 m. Aliados na área têm vantagem em testes de resistência contra magias e efeitos mágicos e, em um sucesso que normalmente causaria metade do dano, não sofrem dano. A aura não causa dano.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -21183,7 +21205,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Seu corpo fica coberto por rocha e recebe resistência a dano contundente, perfurante e cortante de ataques não mágicos. Como ação, provoca um pequeno terremoto num raio de 4,5 m; criaturas no chão fazem resistência de Destreza ou caem no chão. Você atravessa terreno difícil de pedra/terra sem custo extra e pode atravessar pedra como se fosse ar, mas não pode terminar o movimento dentro dela. Esta magia não causa dano diretamente: o terremoto derruba, mas não tira PV.",
+      "description": "Seu corpo fica coberto por rocha e recebe resistência a dano contundente, perfurante e cortante de ataques não mágicos. Como ação, provoca um pequeno terremoto num raio de 4,5 m; criaturas no chão fazem resistência de Destreza ou caem no chão. Você atravessa terreno difícil de pedra/terra sem custo extra e pode atravessar pedra como se fosse ar, mas não pode terminar o movimento dentro dela. A magia não causa dano diretamente.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "concentration",
@@ -22552,7 +22574,7 @@
         "addsSpellcastingModifier": false
       },
       "healing": null,
-      "description": "Cria uma espada flutuante de força. Como ação bônus, você pode movê-la até 6 m e realizar um ataque mágico corpo a corpo contra um alvo a até 1,5 m dela; ao acertar, causa 3d10 de dano de força.",
+      "description": "Cria uma espada flutuante de força num espaço desocupado que possa ver a até 18 m. Como ação bônus, move a espada até 6 m e faz um ataque mágico corpo a corpo contra uma criatura a até 1,5 m dela; em acerto, causa 3d10 de dano de força. A espada pode atacar novamente com sua ação bônus em turnos seguintes enquanto a magia durar. A conjuração não causa dano por si só.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias",
       "durationType": "concentration",
@@ -22563,7 +22585,8 @@
       "materialComponent": "Uma espada de platina em miniatura com cabo e pomo de cobre e zinco, no valor de 250 PO.",
       "materialCostGp": 250,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "damageTrigger": "bonus-action-melee-spell-attack-with-sword"
     },
     {
       "id": "etherealness",
