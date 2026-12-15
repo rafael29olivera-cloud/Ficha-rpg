@@ -2388,6 +2388,14 @@
           "maximum": 1,
           "recovery": "long-rest-or-repair",
           "notes": "Pode reconstruí-lo ao concluir descanso longo; também pode usar uma ação e espaço de magia para restaurá-lo, conforme a característica."
+        },
+        {
+          "id": "arcane-jolt",
+          "name": "Abalo Arcano",
+          "availableAt": 9,
+          "maximum": "Usos iguais ao modificador de Inteligência (mínimo 1)",
+          "recovery": "long-rest",
+          "notes": "Uma vez por turno, quando você ou o Defensor de Aço acerta, gaste 1 uso para causar 2d6 de dano de força adicional ao alvo ou curar 2d6 PV em uma criatura/objeto que possa ver a até 9 m do alvo. No nível 15, dano e cura aumentam para 4d6."
         }
       ]
     },
@@ -3196,23 +3204,41 @@
           "level": 7,
           "featureIds": [
             "arcane-archer-supp-03",
-            "arcane-archer-supp-04"
+            "arcane-archer-supp-04",
+            "arcane-archer-shot-choice-7"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "arcane-archer-shot-choice-10"
           ]
         },
         {
           "level": 15,
           "featureIds": [
-            "arcane-archer-supp-05"
+            "arcane-archer-supp-05",
+            "arcane-archer-shot-choice-15"
           ]
         },
         {
           "level": 18,
           "featureIds": [
-            "arcane-archer-supp-06"
+            "arcane-archer-supp-06",
+            "arcane-archer-shot-choice-18"
           ]
         }
       ],
-      "resourcePools": []
+      "resourcePools": [
+        {
+          "id": "arcane-shot",
+          "name": "Disparos Arcanos",
+          "availableAt": 3,
+          "maximum": "2 usos; 3 usos a partir do nível 15 de Guerreiro",
+          "recovery": "short-or-long-rest",
+          "notes": "Uma vez por turno, quando acerta um ataque à distância com arma com a propriedade Munição, pode gastar 1 uso para aplicar uma opção. CD das resistências: 8 + bônus de proficiência + modificador de Inteligência. No nível 15, passa a ter 3 usos."
+        }
+      ]
     },
     {
       "id": "cavalier",
