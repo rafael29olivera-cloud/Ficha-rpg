@@ -2931,6 +2931,9 @@ test("Invocações do Bruxo são agrupadas, respeitam o pacto e só aparecem no 
   assert.equal(byId("devils-sight").invocationGroupLabel, "Visão e percepção");
   assert.equal(byId("book-of-ancient-secrets").invocationGroupLabel, "Pacto do Tomo");
   assert.equal(byId("thirsting-blade").invocationGroupLabel, "Pacto da Lâmina");
+  assert.match(app, /Dano atual do Manto de Moscas/);
+  assert.match(app, /Dano atual da Maldição Enlouquecedora/);
+  assert.match(app, /Dano atual da Repreensão do Talismã/);
   assert.match(app, /if \(minimumLevel > unlockedLevel\) continue/);
   assert.match(app, /if \(requiredPact && requiredPact !== selectedPact\) continue/);
   assert.match(app, /const groupOrder = \[/);
@@ -3031,6 +3034,9 @@ test("Invocações do Bruxo são agrupadas, respeitam o pacto e só aparecem no 
   assert.equal(byId("devils-sight").invocationGroupLabel, "Visão e percepção");
   assert.equal(byId("book-of-ancient-secrets").invocationGroupLabel, "Pacto do Tomo");
   assert.equal(byId("thirsting-blade").invocationGroupLabel, "Pacto da Lâmina");
+  assert.match(app, /Dano atual do Manto de Moscas/);
+  assert.match(app, /Dano atual da Maldição Enlouquecedora/);
+  assert.match(app, /Dano atual da Repreensão do Talismã/);
   assert.match(app, /if \(minimumLevel > unlockedLevel\) continue/);
   assert.match(app, /if \(requiredPact && requiredPact !== selectedPact\) continue/);
   assert.match(app, /const groupOrder = \[/);
