@@ -557,7 +557,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 2,
-      "description": "Escolhe Estilo de Luta, aprende magias de Paladino usando Carisma e recebe Destruição Divina: ao acertar com arma corpo a corpo, pode gastar espaço de magia para causar dano radiante adicional, maior em espaços de nível superior e contra mortos-vivos ou corruptores.",
+      "description": "Escolhe um Estilo de Luta, aprende magias de Paladino usando Carisma e recebe Destruição Divina. Uma vez por turno, quando acerta uma criatura com ataque corpo a corpo com arma, pode gastar um espaço de magia para causar 2d8 de dano radiante adicional com espaço de 1º círculo, mais 1d8 por círculo acima do 1º. O dano adicional máximo é 5d8; contra mortos-vivos ou corruptores, acrescente mais 1d8 (máximo 6d8).",
       "source": "Player's Handbook 2014"
     },
     {
@@ -4356,7 +4356,7 @@
       "classId": "rogue",
       "subclassId": "assassin",
       "level": 17,
-      "description": "Golpe Mortal: quando atinge uma criatura surpreendida, o ataque pode se tornar crítico; o alvo faz teste de Constituição ou sofre dano dobrado.",
+      "description": "Golpe Mortal: quando acerta uma criatura surpreendida, o ataque é crítico. Além disso, o alvo faz resistência de Constituição contra CD 8 + seu modificador de Destreza + bônus de proficiência. Em falha, todo o dano do ataque é dobrado, incluindo os dados de crítico e Ataque Furtivo.",
       "source": "PHB 2014"
     },
     {
@@ -5198,7 +5198,7 @@
       "name": "Consumo Radiante",
       "category": "subrace",
       "subraceId": "aasimar-scourge-volo",
-      "description": "A partir do nível 3, como ação, emana energia radiante por 1 minuto uma vez por descanso longo. Você ilumina a área, causa dano radiante a criaturas próximas ao fim de seus turnos e sofre dano radiante também.",
+      "description": "Consumo Radiante: a partir do nível 3, como ação, transforma-se por 1 minuto (pode encerrar como ação bônus). Emite luz plena em 3 m e penumbra por mais 3 m. Ao final de cada um dos seus turnos, você e todas as criaturas a até 3 m sofrem dano radiante igual à metade do seu nível total, arredondada para cima. Além disso, uma vez em cada um dos seus turnos, quando causar dano com ataque ou magia, pode adicionar dano radiante igual ao seu nível total a um alvo atingido. Um uso por descanso longo.",
       "source": "Guia de Volo para Monstros (2016)",
       "resource": {
         "id": "aasimar-radiant-consumption",
@@ -5276,7 +5276,7 @@
       "name": "Traços de Goblin (Volo)",
       "category": "race",
       "raceId": "goblin-volo",
-      "description": "Você possui Visão no Escuro e Fuga Ágil, que permite Esconder-se ou Desengajar como ação bônus. Fúria dos Pequenos: quando acerta criatura maior que você, pode causar dano adicional igual ao seu nível; recupera o uso após descanso curto ou longo.",
+      "description": "Traços de Goblin (Volo): possui Visão no Escuro e Fuga Ágil, que permite Esconder-se ou Desengajar como ação bônus. Fúria dos Pequenos: uma vez por turno, quando causar dano a uma criatura de tamanho maior que o seu, pode acrescentar dano adicional igual ao seu nível total de personagem. Depois de usar, recupera o traço após descanso curto ou longo.",
       "source": "Guia de Volo para Monstros (2016), com errata oficial aplicada",
       "resource": {
         "id": "fury-of-the-small-volo",
@@ -7169,7 +7169,7 @@
       "classId": "barbarian",
       "subclassId": "ancestral-guardian",
       "level": 3,
-      "description": "O primeiro alvo atingido em cada turno durante a Fúria fica marcado por espíritos; seus ataques contra outros alvos são prejudicados e causam menos dano.",
+      "description": "Protetores Ancestrais: enquanto estiver em Fúria, a primeira criatura que você acertar com um ataque em cada um dos seus turnos fica marcada até o início do seu próximo turno. Enquanto estiver marcada, ela tem desvantagem nas jogadas de ataque contra qualquer alvo que não seja você. Além disso, quando a criatura marcada acerta outra criatura, o alvo desse ataque tem resistência a todo o dano causado pelo ataque.",
       "source": "Xanathar's Guide to Everything (2017)",
       "activationType": "passive",
       "actionType": "Benefício contínuo",
@@ -7346,7 +7346,7 @@
       "classId": "barbarian",
       "subclassId": "storm-herald",
       "level": 14,
-      "description": "Tempestade Furiosa (nível 14): o efeito depende do ambiente escolhido para sua Aura da Tempestade. Deserto: quando uma criatura na aura acerta você com um ataque, pode usar reação para exigir resistência de Destreza; em falha, ela sofre dano de fogo igual ao seu nível de Bárbaro. Mar: quando acerta uma criatura na aura com um ataque, pode usar reação para exigir resistência de Força; em falha, o alvo cai no chão. Tundra: quando ativa o efeito da Aura da Tempestade, escolha uma criatura na aura; ela faz resistência de Força ou fica com deslocamento 0 até o início do seu próximo turno.",
+      "description": "Tempestade Furiosa (nível 14): o efeito depende do ambiente escolhido para sua Aura da Tempestade. Deserto: quando uma criatura na aura acerta você com um ataque, pode usar reação para exigir resistência de Destreza; em falha, ela sofre dano de fogo igual ao seu nível de Bárbaro, e em sucesso sofre metade. Mar: quando acerta uma criatura na aura com um ataque, pode usar reação para exigir resistência de Força; em falha, o alvo cai no chão. Tundra: quando ativa o efeito da Aura da Tempestade, escolha uma criatura na aura; ela faz resistência de Força ou fica com deslocamento 0 até o início do seu próximo turno.",
       "source": "Xanathar's Guide to Everything (2017)",
       "activationType": "passive",
       "actionType": "Enquanto em Fúria",
@@ -11433,7 +11433,7 @@
       "classId": "cleric",
       "subclassId": "peace-domain",
       "level": 6,
-      "description": "Quando criatura vinculada sofre dano, outro membro pode usar reação para se teleportar e dividir o dano.",
+      "description": "Vínculo Protetor: quando uma criatura vinculada está prestes a sofrer dano, outra criatura vinculada pode usar sua reação para teleportar-se para um espaço desocupado a até 1,5 m dela e receber todo o dano no lugar dela. O dano transferido não pode ser reduzido nem prevenido. Isso não divide o dano: a criatura que usou a reação recebe o dano integral.",
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "passive",
       "actionType": "Benefício contínuo",
