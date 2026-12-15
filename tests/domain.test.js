@@ -2869,7 +2869,7 @@ test("habilidades de patrono, raça e subclasses informam valores concretos de d
   assert.match(byId("hexblade-level-1").description, /Carisma em vez de Força ou Destreza/);
   assert.match(byId("hexblade-level-6").description, /PV temporários iguais à metade do seu nível de Bruxo/);
   assert.match(byId("hexblade-level-10").description, /1d6/);
-  assert.match(byId("hexblade-level-14").description, /sem outro uso/);
+  assert.match(byId("hexblade-level-14").description, /não consome outro uso/);
   assert.match(byId("aasimar-necrotic-shroud").description, /dano necrótico igual ao seu nível total de personagem/);
   assert.match(byId("zealot-supp-01").description, /1d6 \+ metade do seu nível de Bárbaro/);
   assert.match(byId("whispers-supp-01").description, /2d6.*3d6.*5d6.*8d6/);
