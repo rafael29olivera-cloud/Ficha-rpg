@@ -2525,7 +2525,7 @@ export async function startApp() {
         ? "Arcanos Místicos: " + WARLOCK_MYSTIC_ARCANUM.filter((entry) => Number(character.level || 1) >= entry.unlockedAtLevel)
           .map((entry) => entry.spellLevel + "º " + (mysticArcanumDraft[String(entry.spellLevel)] ? "escolhido" : "pendente")).join(" · ")
         : "",
-      autoPrepared.size ? autoPrepared.size + " magia(s) sempre preparadas (não consomem o limite)" : "
+      autoPrepared.size ? autoPrepared.size + " magia(s) sempre preparadas (não consomem o limite)" : "",
       limits.changeTiming ? "Alteração: " + limits.changeTiming.toLocaleLowerCase("pt-BR") : ""
     ].filter(Boolean);
     editorSpellSelectionSummary.textContent = summary.join(" · ") + (limits.note ? " — " + limits.note : "");
