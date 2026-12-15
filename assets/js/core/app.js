@@ -1294,12 +1294,6 @@ export async function startApp() {
       const pactBoon = Number(level) >= 3
         ? (advancementChoices[3]?.featureChoices?.["warlock-pact-boon"] || "")
         : "";
-      const selectedSpellIds = [
-        ...(spellSelectionDraft.cantripIds || []),
-        ...(spellSelectionDraft.knownSpellIds || []),
-        ...(spellSelectionDraft.preparedSpellIds || []),
-        ...(spellSelectionDraft.spellbookSpellIds || [])
-      ];
       const subclassIds = subclassSelect.value ? [subclassSelect.value] : [];
       const invocationOptionRefreshers = [];
       const refreshAllInvocationOptions = () => {
@@ -1329,6 +1323,14 @@ export async function startApp() {
             : "Selecione uma invocação disponível para ver o que ela faz e como funciona.";
         };
         const refreshOptions = () => {
+          // Releia o rascunho a cada atualização: as seleções podem mudar depois
+          // que a lista de invocações foi montada.
+          const selectedSpellIds = [
+            ...(spellSelectionDraft.cantripIds || []),
+            ...(spellSelectionDraft.knownSpellIds || []),
+            ...(spellSelectionDraft.preparedSpellIds || []),
+            ...(spellSelectionDraft.spellbookSpellIds || [])
+          ];
           const currentPicks = selects.map((select) => select.value).filter(Boolean);
           const priorIds = getWarlockInvocationIdsBeforeLevel(advancementChoices, unlockedLevel);
           selects.forEach((select, index) => {
