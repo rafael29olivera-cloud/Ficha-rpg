@@ -14,7 +14,7 @@ import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js"
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationIdsBeforeLevel, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../domain/warlock.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationIdsBeforeLevel, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections, hasWarlockInvocation, getHexbladeCurseBonuses, getLifedrinkerDamageBonus } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
 import { getFeatEligibilityReasons } from "../domain/feats.js";
 import { getArtificerInfusionMilestones, getKnownInfusionIds, validateInfusionSelections, applyInfusionToInventory, removeInfusionFromInventory, getActiveInfusionLimit, toggleItemAttunement, getAttunementLimit, getSpellStoringItemUses, validateSpellStoringChoice } from "../domain/artificer.js";
@@ -185,6 +185,7 @@ export async function startApp() {
     attackHandMode: document.querySelector("#game-attack-hand-mode"),
     attackAbility: document.querySelector("#game-attack-ability"),
     attackAC: document.querySelector("#game-attack-ac"),
+    attackTargetName: document.querySelector("#game-attack-target-name"),
     attackDamage: document.querySelector("#game-attack-damage"),
     attackDamageType: document.querySelector("#game-attack-damage-type"),
     attackProficient: document.querySelector("#game-attack-proficient"),
@@ -208,6 +209,7 @@ export async function startApp() {
     deathSaveStatus: document.querySelector("#game-death-save-status"),
     spellTargetControls: document.querySelector("#game-spell-target-controls"),
     spellTargetAC: document.querySelector("#game-spell-target-ac"),
+    spellTargetName: document.querySelector("#game-spell-target-name"),
     spellSaveOutcome: document.querySelector("#game-spell-save-outcome"),
     racialFeatureList: document.querySelector("#game-racial-feature-list"),
     featureList: document.querySelector("#game-feature-list"),
@@ -1372,7 +1374,12 @@ export async function startApp() {
                 subclassIds,
                 knownInvocationIds: known,
                 invocationCatalog,
-                spellCatalog: catalogs.spells
+                spellCatalog: catalogs.spells,
+                featureCatalog: catalogs.features,
+                availableFeatureIds: catalogs.features
+                  .filter((feature) => feature.subclassId && subclassIds.includes(feature.subclassId) &&
+                    Number(feature.level || 1) <= unlockedLevel)
+                  .map((feature) => feature.id)
               }, invocationCatalog);
               const groupLabel = invocation.invocationGroupLabel || "Outras invocações";
               if (!groupedOptions.has(groupLabel)) groupedOptions.set(groupLabel, []);
@@ -1381,7 +1388,8 @@ export async function startApp() {
             const groupOrder = [
               "Pacto da Lâmina", "Pacto da Corrente", "Pacto do Tomo", "Pacto do Talismã",
               "Rajada Mística", "Maldições (Bruxaria)", "Visão e percepção",
-              "Defesa e resistência", "Combate", "Furtividade", "Percepção", "Utilidade", "Outras invocações"
+              "Defesa e resistência", "Combate", "Furtividade e disfarce", "Movimento e deslocamento",
+              "Utilidade e exploração", "Outras invocações"
             ];
             for (const [groupLabel, items] of [...groupedOptions].sort((a, b) => {
               const first = groupOrder.indexOf(a[0]);
@@ -2177,7 +2185,7 @@ export async function startApp() {
       }
       card.append(title, details);
       const noteParts = [
-        isActiveMagic ? resource.featureDescription : "",
+        resource.featureDescription || "",
         resource.activation,
         resource.duration,
         resource.saveDC ? "CD: " + resource.saveDC : "",
@@ -2190,6 +2198,92 @@ export async function startApp() {
         note.className = "resource-rule-note";
         note.textContent = noteParts.join(" · ");
         card.append(note);
+      }
+      if (resource.id === "hexblades-curse" && current) {
+        const storedCurse = character.activeHexbladeCurse;
+        const expiry = storedCurse?.expiresAt ? Date.parse(storedCurse.expiresAt) : NaN;
+        const curseActive = Boolean(storedCurse?.targetName && (!Number.isFinite(expiry) || expiry > Date.now()));
+        const cursePanel = document.createElement("div");
+        cursePanel.className = "resource-spend-controls";
+        if (curseActive) {
+          const activeNote = document.createElement("p");
+          activeNote.className = "resource-rule-note";
+          activeNote.textContent = "Alvo amaldiçoado: " + storedCurse.targetName +
+            " · termina às " + new Date(storedCurse.expiresAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) +
+            " · ataques e magias contra ele recebem +" + Number(character.proficiencyBonus || getProficiencyBonus(level)) +
+            nootable(" de dano e acerto crítico com 19–20 no d20.");
+          cursePanel.append(activeNote);
+          const defeated = document.createElement("button");
+          defeated.type = "button";
+          defeated.className = "delete-button";
+          defeated.textContent = "O alvo amaldiçoado foi derrotado · recuperar PV";
+          defeated.addEventListener("click", () => {
+            updateActiveCharacter((active) => {
+              const curse = active.activeHexbladeCurse;
+              const deadline = curse?.expiresAt ? Date.parse(curse.expiresAt) : NaN;
+              if (!curse?.targetName || (Number.isFinite(deadline) && deadline <= Date.now())) {
+                throw new Error("A Maldição da Lâmina Maldita já terminou.");
+              }
+              const healing = Math.max(1, Number(active.level || 1) +
+                getAbilityModifier(Number(active.abilityScores?.charisma ?? 10)));
+              return {
+                ...applyHealingToCharacter(active, healing),
+                activeHexbladeCurse: null
+              };
+            }, "O alvo foi derrotado. A Maldição da Lâmina Maldita terminou e você recuperou PV iguais ao seu nível de Bruxo + Carisma.");
+          });
+          const endCurse = document.createElement("button");
+          endCurse.type = "button";
+          endCurse.className = "delete-button";
+          endCurse.textContent = "Encerrar maldição";
+          endCurse.addEventListener("click", () => {
+            updateActiveCharacter((active) => ({ ...active, activeHexbladeCurse: null }), "Maldição da Lâmina Maldita encerrada.");
+          });
+          cursePanel.append(defeated, endCurse);
+        } else {
+          const targetLabel = document.createElement("label");
+          targetLabel.textContent = "Nome do alvo visível a até 9 m";
+          const targetInput = document.createElement("input");
+          targetInput.type = "text";
+          targetInput.placeholder = "Ex.: Orc Chefe";
+          targetInput.maxLength = 80;
+          const activate = document.createElement("button");
+          activate.type = "button";
+          activate.className = "button button-secondary";
+          activate.textContent = "Ativar Maldição da Lâmina Maldita";
+          activate.disabled = current.remaining <= 0;
+          activate.addEventListener("click", () => {
+            const targetName = targetInput.value.trim();
+            if (!targetName) {
+              targetInput.focus();
+              game.restResult.textContent = "Informe o nome do alvo visível a até 9 metros.";
+              game.restResult.className = "result-line error";
+              return;
+            }
+            updateActiveCharacter((active) => {
+              const freshDefinitions = getCharacterResourceDefinitions(active);
+              const freshDefinition = freshDefinitions.find((entry) => entry.resource.id === "hexblades-curse");
+              if (!freshDefinition) throw new Error("Recurso Maldição da Lâmina Maldita não encontrado.");
+              const freshState = getResourceStateForCharacter(active, freshDefinitions);
+              if (!freshState[freshDefinition.key] || freshState[freshDefinition.key].remaining < 1) {
+                throw new Error("A Maldição da Lâmina Maldita já foi usada. Recupere-a em descanso curto ou longo.");
+              }
+              const spent = spendResource({ ...active, resourceState: freshState }, freshDefinition.key, 1, freshDefinitions);
+              const startedAt = new Date();
+              return {
+                ...spent,
+                activeHexbladeCurse: {
+                  targetName,
+                  startedAt: startedAt.toISOString(),
+                  expiresAt: new Date(startedAt.getTime() + 60 * 1000).toISOString()
+                }
+              };
+            }, "Maldição da Lâmina Maldita ativada contra " + targetName + " por 1 minuto.");
+          });
+          targetLabel.append(targetInput);
+          cursePanel.append(targetLabel, activate);
+        }
+        card.append(cursePanel);
       }
       appendSpellSlotRecoveryControls(card, resource, character);
       const spendKey = current ? key : sharedState ? sharedDefinition.key : null;
@@ -2222,7 +2316,7 @@ export async function startApp() {
         });
         card.append(recovery);
       }
-      if (spendKey && spendPool && spendPool.maximum > 0 && !resource.spellId) {
+      if (spendKey && spendPool && spendPool.maximum > 0 && !resource.spellId && resource.id !== "hexblades-curse") {
         const controls = document.createElement("div");
         controls.className = "resource-spend-controls";
         const amount = document.createElement("input");
@@ -4525,9 +4619,13 @@ export async function startApp() {
     }
     const attackBonus = abilityModifier + proficiency + Number(profile.flatAttackBonus || 0);
     const characterSubclass = getSelectedCharacterSubclass(character);
-    const criticalThreshold = characterSubclass?.id === "champion"
+    const targetName = game.attackTargetName?.value.trim() || "";
+    const curseBonuses = getHexbladeCurseBonuses(character, targetName);
+    const classCriticalThreshold = characterSubclass?.id === "champion"
       ? (Number(character.level) >= 15 ? 18 : 19)
       : 20;
+    const criticalThreshold = Math.min(classCriticalThreshold, curseBonuses.criticalThreshold);
+    const lifedrinkerBonus = getLifedrinkerDamageBonus(character, profile);
     const result = rollAttack({ attackBonus, targetAC, mode: getRollMode(), criticalThreshold });
     const summary = profile.name + ": d20 [" + result.rolls.join(", ") + "] " +
       (attackBonus >= 0 ? "+" : "−") + " " + Math.abs(attackBonus) + " = " + result.total +
@@ -4549,6 +4647,9 @@ export async function startApp() {
       flatDamageBonus: Number(profile.flatDamageBonus || 0),
       itemInstanceId: profile.itemInstanceId || "",
       pactWeapon: Boolean(profile.pactWeapon),
+      targetName,
+      hexbladeCurseDamageBonus: curseBonuses.damageBonus,
+      lifedrinkerDamageBonus: result.hit === false ? 0 : lifedrinkerBonus,
       eldritchSmiteDamage: 0,
       summary
     };
@@ -4576,13 +4677,17 @@ export async function startApp() {
       const modifier = getAbilityModifier(Number(character.abilityScores?.[attack.ability] ?? 10));
       const result = rollDamageFormula(attack.damageFormula, { modifier, critical: Boolean(attack.critical) });
       const smiteDamage = Number(attack.eldritchSmiteDamage || 0);
-      const totalDamage = result.total + Number(attack.flatDamageBonus || 0) + smiteDamage;
+      const curseDamage = Number(attack.hexbladeCurseDamageBonus || 0);
+      const lifedrinkerDamage = Number(attack.lifedrinkerDamageBonus || 0);
+      const totalDamage = result.total + Number(attack.flatDamageBonus || 0) + smiteDamage + curseDamage + lifedrinkerDamage;
       const rolls = result.rolls.map((term) => term.rolls.join(", ")).join(" | ");
       const label = attack.critical ? "DANO CRÍTICO" : "DANO";
       const bonusNote = Number(attack.flatDamageBonus || 0) ? " + bônus do equipamento " + Number(attack.flatDamageBonus || 0) : "";
-      const smiteNote = smiteDamage ? " + Golpe Místico " + smiteDamage : "";
+      const smiteNote = smiteDamage ? " + Golpe Místico " + smiteDamage + " de força" : "";
+      const curseNote = curseDamage ? " + Maldição da Lâmina +" + curseDamage : "";
+      const lifedrinkerNote = lifedrinkerDamage ? " + Bebedor de Vida +" + lifedrinkerDamage + " necrótico" : "";
       const text = label + " · " + attack.name + " · " + attack.damageType + ": " +
-        attack.damageFormula + " → " + (rolls || "sem dados") + " + modificadores" + bonusNote + smiteNote + " = " + totalDamage + ".";
+        attack.damageFormula + " → " + (rolls || "sem dados") + " + modificadores" + bonusNote + smiteNote + curseNote + lifedrinkerNote + " = " + totalDamage + ".";
       game.attackResult.textContent = text;
       game.attackResult.className = "result-line";
       updateActiveCharacter((active) => ({
