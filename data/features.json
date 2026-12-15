@@ -2584,7 +2584,7 @@
       "classId": "artificer",
       "subclassId": "battle-smith",
       "level": 3,
-      "description": "Você recebe proficiência com armas marciais. Quando ataca com arma mágica, pode usar Inteligência no lugar de Força ou Destreza. Constrói um Defensor de Aço que age no seu turno e pode atacar ou proteger aliados; você o comanda com ação bônus.",
+      "description": "Você recebe proficiência com armas marciais e pode usar Inteligência em vez de Força ou Destreza nas jogadas de ataque e dano com armas mágicas. Constrói um Defensor de Aço, que age logo depois de você. Você pode usar ação bônus para comandá-lo a atacar. O ataque Rasgar Potencializado por Energia é um ataque corpo a corpo usando seu bônus de ataque mágico; se acertar, causa 1d8 + seu bônus de proficiência de dano de força.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -2724,7 +2724,7 @@
       "classId": "artificer",
       "subclassId": "battle-smith",
       "level": 9,
-      "description": "O Defensor de Aço recebe melhorias de combate e pode proteger seus aliados com maior eficácia.",
+      "description": "Abalo Arcano: uma vez por turno, quando você acerta uma criatura com um ataque usando arma mágica ou quando seu Defensor de Aço acerta uma criatura, pode liberar energia para escolher um efeito: causar 2d6 de dano de força adicional ao alvo; ou escolher uma criatura ou objeto que possa ver a até 9 m do alvo para recuperar 2d6 PV. Usos iguais ao seu modificador de Inteligência (mínimo 1), recuperados em descanso longo.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -4582,7 +4582,7 @@
       "classId": "artificer",
       "subclassId": "battle-smith",
       "level": 15,
-      "description": "Defensor Aprimorado: o Defensor de Aço causa dano adicional e aprimora sua proteção, podendo punir ataques dirigidos a aliados.",
+      "description": "Defensor Aprimorado: o dano adicional e a cura do Abalo Arcano aumentam de 2d6 para 4d6. Além disso, quando o Defensor de Aço usa sua reação para desviar um ataque contra outra criatura, o atacante sofre 1d4 + seu modificador de Inteligência de dano de força.",
       "source": "Tasha's Cauldron of Everything"
     },
     {
@@ -4873,7 +4873,7 @@
       "name": "Arma de Sopro",
       "category": "race",
       "raceId": "dragonborn",
-      "description": "Como ação, expele energia destrutiva em linha ou cone conforme a ancestralidade. Os alvos fazem teste de resistência de Destreza ou Constituição (definido pela ancestralidade), sofrendo dano do tipo associado.",
+      "description": "Arma de Sopro: como ação, expele energia em cone de 4,5 m ou linha de 1,5 m por 9 m, conforme sua ancestralidade. Cada criatura na área faz o teste de resistência indicado pela ancestralidade, contra CD 8 + bônus de proficiência + modificador de Constituição. Em falha, sofre 2d6 do tipo de dano da ancestralidade; em sucesso, metade. O dano aumenta para 3d6 no nível 6, 4d6 no 11 e 5d6 no 16. Depois de usar, recupera a característica em descanso curto ou longo.",
       "source": "Player's Handbook 2014",
       "resource": {
         "id": "breath-weapon",
@@ -7262,7 +7262,7 @@
       "classId": "barbarian",
       "subclassId": "storm-herald",
       "level": 3,
-      "description": "Ação bônus ao entrar em Fúria para criar uma aura de deserto, mar ou tundra, com efeito ofensivo ou protetor.",
+      "description": "Aura da Tempestade: ao entrar em Fúria, sua aura se manifesta num raio de 3 m e permanece enquanto a Fúria durar. Escolha Desert, Mar ou Tundra ao adquirir a característica. Deserto: inimigos diferentes de você que terminem o turno na aura sofrem dano de fogo igual a 2 + um quarto do seu nível de Bárbaro (arredondado para baixo). Mar: no fim de cada um dos seus turnos, escolha uma criatura na aura; ela faz resistência de Destreza contra CD 8 + bônus de proficiência + Constituição e sofre 1d6 de dano elétrico em falha ou metade em sucesso. Tundra: ao ativar a aura, criaturas à sua escolha nela recebem 2 PV temporários. Os valores aumentam conforme o nível de Bárbaro: Deserto e Tundra passam a 3 no nível 5, 4 no 10, 5 no 15 e 6 no 20; Mar passa a 2d6 no 10, 3d6 no 15 e 4d6 no 20.",
       "source": "Xanathar's Guide to Everything (2017)",
       "activationType": "active",
       "actionType": "Ação bônus",
@@ -7346,7 +7346,7 @@
       "classId": "barbarian",
       "subclassId": "storm-herald",
       "level": 14,
-      "description": "A aura ganha efeito adicional de dano ou controle conforme o ambiente escolhido.",
+      "description": "Tempestade Furiosa (nível 14): o efeito depende do ambiente escolhido para sua Aura da Tempestade. Deserto: quando uma criatura na aura acerta você com um ataque, pode usar reação para exigir resistência de Destreza; em falha, ela sofre dano de fogo igual ao seu nível de Bárbaro. Mar: quando acerta uma criatura na aura com um ataque, pode usar reação para exigir resistência de Força; em falha, o alvo cai no chão. Tundra: quando ativa o efeito da Aura da Tempestade, escolha uma criatura na aura; ela faz resistência de Força ou fica com deslocamento 0 até o início do seu próximo turno.",
       "source": "Xanathar's Guide to Everything (2017)",
       "activationType": "passive",
       "actionType": "Enquanto em Fúria",
@@ -9907,7 +9907,7 @@
       "classId": "rogue",
       "subclassId": "inquisitive",
       "level": 17,
-      "description": "Ataque Furtivo causa dano extra contra alvo observado pela Luta Perspicaz.",
+      "description": "Fraqueza Exposta: enquanto sua característica Luta Perspicaz estiver ativa contra uma criatura, seus dados de Ataque Furtivo contra ela causam 3d6 de dano adicional. Esse bônus é somado ao Ataque Furtivo normal e não consome outro uso da característica.",
       "source": "Xanathar's Guide to Everything (2017)",
       "activationType": "passive",
       "actionType": "Benefício contínuo",
@@ -10602,7 +10602,7 @@
       "classId": "sorcerer",
       "subclassId": "storm-sorcery",
       "level": 14,
-      "description": "Reação ao ser atingido corpo a corpo causa dano e pode afastar atacante.",
+      "description": "Fúria da Tempestade: quando uma criatura acerta você com um ataque corpo a corpo, pode usar sua reação para causar a ela dano elétrico igual ao seu nível total de Feiticeiro. O atacante também faz resistência de Força contra sua CD de magia; em falha, é empurrado até 6 m diretamente para longe de você.",
       "source": "Xanathar's Guide to Everything (2017)",
       "activationType": "active",
       "actionType": "Reação",
@@ -10791,7 +10791,7 @@
       "classId": "barbarian",
       "subclassId": "beast",
       "level": 10,
-      "description": "Ao acertar durante Fúria, infecta alvo com fúria sobrenatural, causando dano ou provocando ataque contra outra criatura.",
+      "description": "Fúria Infecciosa: enquanto estiver em Fúria, quando acertar uma criatura com uma arma natural, pode forçá-la a fazer resistência de Sabedoria contra CD 8 + bônus de proficiência + modificador de Constituição. Em falha, escolha: o alvo usa a reação para realizar um ataque corpo a corpo contra outra criatura à sua escolha que possa ver; ou sofre 2d12 de dano psíquico. Usos iguais ao bônus de proficiência, recuperados em descanso longo.",
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "active",
       "actionType": "Gatilho sem ação adicional",
@@ -10821,7 +10821,7 @@
       "classId": "barbarian",
       "subclassId": "beast",
       "level": 14,
-      "description": "Ação bônus concede PV temporários e dano adicional aos aliados contra inimigos próximos.",
+      "description": "Chamado da Caçada: quando entra em Fúria, escolha até um número de criaturas voluntárias igual ao seu modificador de Constituição (mínimo 1) que você veja a até 9 m. Você recebe 5 PV temporários por criatura que aceitar. Enquanto a Fúria durar, cada criatura escolhida pode, uma vez em cada um dos seus turnos, rolar 1d6 e somar o resultado ao dano de um ataque que acertar.",
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "active",
       "actionType": "Ação bônus",
@@ -11657,7 +11657,7 @@
       "classId": "druid",
       "subclassId": "spores",
       "level": 2,
-      "description": "Reação libera esporos necróticos contra criatura próxima.",
+      "description": "Halo de Esporos: quando uma criatura que você possa ver se move para um espaço a até 3 m de você ou começa o turno nessa distância, pode usar sua reação para exigir resistência de Constituição contra sua CD de magia. Em falha, sofre 1d4 de dano necrótico. O dado aumenta para 1d6 no nível 6 de Druida, 1d8 no nível 10 e 1d10 no nível 14. Em sucesso, não sofre dano.",
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "active",
       "actionType": "Reação",
@@ -11678,7 +11678,7 @@
       "classId": "druid",
       "subclassId": "spores",
       "level": 2,
-      "description": "Gasta Forma Selvagem para ganhar PV temporários e fortalecer ataques e esporos.",
+      "description": "Entidade Simbiótica: como ação, gaste um uso de Forma Selvagem para despertar seus esporos em vez de se transformar. Recebe 4 PV temporários por nível de Druida. Por 10 minutos, enquanto esses PV temporários durarem, quando causar dano com Halo de Esporos, role o dado de dano duas vezes e some os resultados; além disso, seus ataques corpo a corpo com arma causam 1d6 de dano necrótico adicional.",
       "source": "Tasha's Cauldron of Everything (2020)",
       "activationType": "active",
       "actionType": "Gatilho/uso conforme a descrição",
@@ -11741,7 +11741,7 @@
         "uses": "Consulte o texto da característica.",
         "recovery": "Sem recuperação limitada própria"
       },
-      "description": "Ação bônus cria nuvem de esporos que causa dano e controla espaço."
+      "description": "Esporos Disseminados: enquanto Entidade Simbiótica estiver ativa, como ação bônus, lance esporos até 9 m de distância para formar um cubo de 3 m por até 1 minuto. Uma criatura que entre na área ou comece o turno nela faz resistência de Constituição contra sua CD de magia; em falha, sofre o mesmo dano do Halo de Esporos (1d4, aumentando para 1d6 no nível 6 de Druida, 1d8 no 10 e 1d10 no 14). Se Entidade Simbiótica ainda estiver ativa, o dano do Halo é rolado duas vezes e somado. Uma criatura só pode sofrer esse dano uma vez por turno. Enquanto o cubo existir, você não pode usar a reação do Halo de Esporos."
     },
     {
       "id": "spores-supp-06",
@@ -12819,7 +12819,7 @@
         "uses": "Consulte o texto da característica.",
         "recovery": "Sem recuperação limitada própria"
       },
-      "description": "Reação causa dano ao atacante quando criatura próxima sofre dano."
+      "description": "Repreensão Vigilante: quando você ou uma criatura que possa ver a até 9 m obtém sucesso em um teste de resistência contra uma magia, pode usar sua reação para causar ao conjurador 2d8 + seu modificador de Carisma de dano de força."
     },
     {
       "id": "watchers-supp-06",
@@ -15921,7 +15921,7 @@
       "classId": "paladin",
       "subclassId": "oathbreaker",
       "level": 20,
-      "description": "Como ação, cria uma aura sombria de 9 m por 1 minuto. A área fica em penumbra; inimigos sofrem dano psíquico ao iniciar o turno nela e têm dificuldade para atacar você. Como ação bônus, pode causar dano psíquico adicional a uma criatura na aura. Uma vez por descanso longo.",
+      "description": "Senhor do Terror: como ação, cria uma aura de penumbra num raio de 9 m por 1 minuto. Inimigos amedrontados por você que comecem o turno na aura sofrem 4d10 de dano psíquico. Além disso, como ação bônus, faça um ataque mágico corpo a corpo contra uma criatura na aura; em acerto, ela sofre 3d10 + seu modificador de Carisma de dano necrótico. Uma vez por descanso longo.",
       "source": "Dungeon Master's Guide 2014",
       "activationType": "active",
       "actionType": "Conforme descrito na característica",
