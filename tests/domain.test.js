@@ -2721,3 +2721,42 @@ test("subclasses com truques bônus configuráveis validam e disponibilizam suas
   assert.match(app, /incompleteBonusCantripChoice/);
   assert.match(app, /selectedBonusCantrips/);
 });
+
+
+test("catálogo inclui as 36 magias oficiais ausentes de Xanathar e permite selecionar Bruxaria (Hex)", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const expected = [
+    ["control-flames",["druid","sorcerer","wizard"]],["gust",["druid","sorcerer","wizard"]],
+    ["mold-earth",["druid","sorcerer","wizard"]],["primal-savagery",["druid"]],
+    ["shape-water",["druid","sorcerer","wizard"]],["word-of-radiance",["cleric"]],
+    ["beast-bond",["druid","ranger"]],["ceremony",["cleric","paladin"]],
+    ["chaos-bolt",["sorcerer"]],["earth-tremor",["bard","druid","sorcerer"]],
+    ["ice-knife",["druid","sorcerer","wizard"]],["zephyr-strike",["ranger"]],
+    ["aganazzars-scorcher",["sorcerer","wizard"]],["dragons-breath",["sorcerer","wizard"]],
+    ["dust-devil",["druid","sorcerer","wizard"]],["healing-spirit",["druid","ranger"]],
+    ["maximilians-earthen-grasp",["sorcerer","wizard"]],["snillocs-snowball-swarm",["sorcerer","wizard"]],
+    ["warding-wind",["bard","druid","sorcerer"]],["erupting-earth",["druid","sorcerer","wizard"]],
+    ["melfs-minute-meteors",["sorcerer","wizard"]],["tidal-wave",["druid","wizard"]],
+    ["wall-of-sand",["wizard"]],["wall-of-water",["druid","sorcerer","wizard"]],
+    ["find-greater-steed",["paladin"]],["guardian-of-nature",["druid","ranger"]],
+    ["storm-sphere",["sorcerer","wizard"]],["vitriolic-sphere",["sorcerer","wizard"]],
+    ["watery-sphere",["druid","sorcerer","wizard"]],["control-winds",["druid","sorcerer","wizard"]],
+    ["dawn",["cleric","wizard"]],["holy-weapon",["cleric","paladin"]],
+    ["immolation",["sorcerer","wizard"]],["maelstrom",["druid"]],
+    ["steel-wind-strike",["ranger","wizard"]],["wrath-of-nature",["druid","ranger"]]
+  ];
+  assert.equal(catalog.total,catalog.entries.length);
+  assert.equal(new Set(catalog.entries.map((spell)=>spell.id)).size,catalog.entries.length);
+  for(const [id,classes] of expected){
+    const spell=catalog.entries.find((entry)=>entry.id===id);
+    assert.ok(spell,"magia ausente: "+id);
+    assert.equal(spell.source,"Xanathar's Guide to Everything",id);
+    assert.deepEqual(spell.classes,classes,id);
+    assert.ok(spell.description && spell.castingTime && spell.range && spell.duration,id+" precisa ter dados básicos");
+  }
+  const hex=catalog.entries.find((spell)=>spell.id==="hex");
+  assert.equal(hex?.name,"Bruxaria");
+  assert.equal(hex?.englishName,"Hex");
+  const warlock=getSpellsForCharacter(catalog.entries,{classId:"warlock",level:1,spellSlots:{max:{1:1}}});
+  assert.ok(warlock.some((spell)=>spell.id==="hex"),"Bruxaria precisa aparecer para seleção do Bruxo no nível 1");
+});
