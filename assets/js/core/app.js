@@ -2568,7 +2568,7 @@ export async function startApp() {
         row.className = "spell-library-row";
         const info = document.createElement("div");
         const title = document.createElement("strong");
-        title.textContent = (schoolEmoji[spell.school] || "✨") + " " + spell.name;
+        title.textContent = (schoolEmoji[spell.school] || "✨") + " " + spell.name + (spell.englishName && spell.englishName !== spell.name ? " (" + spell.englishName + ")" : "");
         const details = document.createElement("small");
         details.textContent = (spell.level === 0 ? "Truque" : spell.level + "º círculo") +
           " · " + spell.school + (spell.ritual ? " · Ritual" : "");
@@ -3121,7 +3121,7 @@ export async function startApp() {
     for (const spell of filtered.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, "pt-BR"))) {
       const option = document.createElement("option");
       option.value = spell.id;
-      option.textContent = (spell.level === 0 ? "Truque" : spell.level + "º círculo") + " · " + spell.name;
+      option.textContent = (spell.level === 0 ? "Truque" : spell.level + "º círculo") + " · " + spell.name + (spell.englishName && spell.englishName !== spell.name ? " (" + spell.englishName + ")" : "");
       game.spellSelect.append(option);
     }
     game.spellSelect.value = filtered.some((spell) => spell.id === selected) ? selected : "";
