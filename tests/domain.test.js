@@ -3031,7 +3031,7 @@ test("Arqueiro Arcano informa as oito opções, danos e progressão de Disparo A
   }
   assert.match(features.entries.find((entry) => entry.id === "arcane-archer-supp-06").description, /2d6.*4d6/);
   assert.match(app, /alreadyChosenArcaneShots/);
-  assert.match(app, /savedKey\.includes\("\\:arcane-shot-"\)/);
+  assert.match(app, /savedKey\.includes\(":arcane-shot-"\)/);
   assert.match(app, /isArcaneShotChoice/);
   assert.match(app, /renderClassFeatureChoices\(characterClass, Number\(levelInput\.value\) \|\| level\)/);
 });
