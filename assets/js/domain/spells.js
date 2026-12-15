@@ -71,6 +71,7 @@ export function getSpellsForCharacter(spells, character, subclassEntry = null) {
       .filter(([choiceId]) => selectedSubclassFeatureChoices["genie-level-1:genie-kind"] === choiceId)
       .flatMap(([, ids]) => ids || [])
   );
+  // O catálogo usa uma lista de escolhas; também aceita o formato objeto legado.
   const bonusCantripChoices = Array.isArray(subclassEntry?.bonusCantripChoices)
     ? subclassEntry.bonusCantripChoices
     : Object.entries(subclassEntry?.bonusCantripChoices || {}).map(([id, choice]) => ({ id, ...choice }));
