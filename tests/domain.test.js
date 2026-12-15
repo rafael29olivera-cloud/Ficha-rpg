@@ -312,13 +312,13 @@ test("progressão completa das 13 classes alcança o nível 20 e respeita ASIs",
   assert.deepEqual(mapping, { bard: "charisma", cleric: "wisdom", druid: "wisdom", paladin: "charisma", ranger: "wisdom", sorcerer: "charisma", warlock: "charisma", wizard: "intelligence", artificer: "intelligence" });
 });
 
-test("catálogo reúne 444 magias e identifica corretamente as fontes do PHB", async () => {
+test("catálogo reúne 480 magias e identifica corretamente as fontes do PHB e de Xanathar", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.length, 444);
-  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 444);
+  assert.equal(catalog.entries.length, 480);
+  assert.equal(new Set(catalog.entries.map((spell) => spell.id)).size, 480);
   assert.deepEqual(
     Object.fromEntries(Array.from({ length: 10 }, (_, level) => [level, catalog.entries.filter((spell) => spell.level === level).length])),
-    { 0: 38, 1: 69, 2: 67, 3: 62, 4: 48, 5: 54, 6: 44, 7: 25, 8: 19, 9: 18 }
+    { 0: 44, 1: 75, 2: 74, 3: 67, 4: 53, 5: 61, 6: 44, 7: 25, 8: 19, 9: 18 }
   );
   const fireball = catalog.entries.find((spell) => spell.id === "fireball");
   assert.equal(fireball.level, 3);
@@ -413,7 +413,7 @@ test("Cavaleiro Arcano e Trapaceiro Arcano usam magias de mago e slots de conjur
 
 test("nomes do catálogo indicam corretamente traduções que ainda não foram revisadas", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 443);
+  assert.equal(catalog.entries.filter((spell) => spell.localized).length, 479);
   assert.equal(catalog.entries.find((spell) => spell.id === "clone").localized, false);
 });
 
@@ -565,7 +565,7 @@ test("recursos de classe e subclasse documentam quantidade, gatilho e recuperaç
 
 test("todas as magias têm dados de duração, concentração, ritual e componentes", async () => {
   const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(spells.entries.length, 444);
+  assert.equal(spells.entries.length, 480);
   for (const spell of spells.entries) {
     assert.ok(spell.duration, spell.id);
     assert.ok(spell.castingTime, spell.id);
