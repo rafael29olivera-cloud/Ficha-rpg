@@ -143,7 +143,7 @@
       "category": "class",
       "classId": "bard",
       "level": 6,
-      "description": "Aprende Contracanto: como ação, inicia uma atuação até o fim do próximo turno, concedendo vantagem a aliados a até 9 m em testes para resistir a amedrontado ou enfeitiçado. Também recebe a característica de 6º nível do Colégio escolhido.",
+      "description": "Contracanto: como ação, você inicia uma apresentação que dura até o fim do seu próximo turno. Você e criaturas aliadas a até 9 m que possam ouvir você recebem vantagem em testes de resistência contra as condições amedrontado e enfeitiçado durante esse período. A característica de 6º nível do Colégio escolhido é apresentada separadamente na seção da subclasse.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -197,7 +197,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 2,
-      "description": "Recebe Canalizar Divindade, que permite ativar efeitos do domínio e Expulsar Mortos-Vivos. No início possui um uso por descanso curto ou longo; também recebe a característica de 2º nível do domínio.",
+      "description": "Canalizar Divindade: você recebe 1 uso, recuperado ao terminar um descanso curto ou longo. Gasta esse uso para Expulsar Mortos-Vivos ou ativar uma opção concedida pelo seu Domínio Divino. A característica própria de 2º nível do Domínio é apresentada separadamente na seção da subclasse.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -251,7 +251,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 8,
-      "description": "Escolhe aumento de atributo ou talento e recebe a característica de 8º nível do domínio. Destruir Mortos-Vivos agora também destrói alvos de ND 1 ou inferior que falhem contra Expulsar Mortos-Vivos.",
+      "description": "Escolha um Aumento de Atributo ou Talento. Além disso, Destruir Mortos-Vivos melhora: criaturas mortas-vivas de ND 1 ou inferior que falharem no teste de resistência contra Expulsar Mortos-Vivos são destruídas. A característica própria de 8º nível do Domínio é apresentada separadamente na seção da subclasse.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -503,7 +503,7 @@
       "category": "class",
       "classId": "monk",
       "level": 6,
-      "description": "Seus ataques desarmados contam como mágicos para superar resistência e imunidade a ataques não mágicos. Também recebe a característica de 6º nível da Tradição Monástica.",
+      "description": "Golpes com Ki: seus ataques desarmados passam a contar como mágicos para superar resistência e imunidade a dano de ataques não mágicos. A característica própria de 6º nível da Tradição Monástica é apresentada separadamente na seção da subclasse.",
       "source": "Player's Handbook 2014"
     },
     {
