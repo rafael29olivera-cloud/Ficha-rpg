@@ -4066,6 +4066,35 @@ export async function startApp() {
       const description = document.createElement("p");
       description.textContent = feature.description || "Característica cadastrada sem descrição detalhada.";
       card.append(title, activation, description);
+      if (feature.id === "warlock-invocation-armor-of-shadows") {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button button-secondary";
+        button.textContent = "Ativar Armadura de Sombras";
+        button.addEventListener("click", () => {
+          const active = findCharacter(selectedCharacterId);
+          const wearingArmor = (active?.inventory || []).some((entry) => {
+            if (!entry.equipped) return false;
+            const item = getEquipmentItem(entry.itemId) || entry.snapshot || entry;
+            return item?.category === "armor";
+          });
+          if (wearingArmor) {
+            game.restResult.textContent = "Armadura de Sombras não funciona enquanto você usa armadura. Um escudo é permitido.";
+            game.restResult.className = "result-line error";
+            return;
+          }
+          const now = new Date();
+          updateActiveCharacter((current) => ({
+            ...current,
+            activeSpellEffects: [
+              ...(current.activeSpellEffects || []).filter((effect) => effect.spellId !== "mage-armor"),
+              { spellId: "mage-armor", spellName: "Armadura Arcana (Armadura de Sombras)",
+                startedAt: now.toISOString(), expiresAt: new Date(now.getTime() + 8 * 60 * 60 * 1000).toISOString() }
+            ]
+          }), "Armadura de Sombras ativada: CA base 13 + modificador de Destreza por 8 horas, sem gastar espaço de magia.");
+        });
+        card.append(button);
+      }
       if (feature.id === "hexblade-level-1") {
         const weapons = (character.inventory || []).map((entry) => ({
           entry,
@@ -5845,8 +5874,11 @@ export async function startApp() {
       if (effect.spellId === "mage-armor") {
         detail.textContent = "Ativa: CA base 13 + modificador de Destreza. Duração restante até 8 horas; termina ao vestir armadura.";
       } else if (effect.spellId === "crownofstars") {
-        detail.textContent = "Estrelas restantes: " + Number(effect.remainingMotes || 0) + " de " +
-          Number(effect.totalMotes || 7) + " · cada estrela: ataque mágico à distância e 4d12 de dano radiante.";
+        const remaining = Number(effect.remainingMotes || 0);
+        detail.textContent = "Estrelas restantes: " + remaining + " de " +
+          Number(effect.totalMotes || 7) + " · cada estrela: ação bônus, ataque mágico à distância e 4d12 de dano radiante. " +
+          (remaining >= 4 ? "Emite luz plena em 9 m e penumbra por mais 9 m." :
+            remaining > 0 ? "Emite penumbra em 9 m." : "Todas as estrelas foram lançadas; não há mais luz emitida.");
       } else {
         detail.textContent = effect.description || "Efeito mágico ativo.";
       }
@@ -6012,6 +6044,7 @@ export async function startApp() {
         " de força [" + damage.rolls.map((item) => item.rolls.join(", ")).join(" + ") + "] = " + extra +
         " de dano adicional. " + (prone.checked ? "O alvo também cai no chão se for Enorme ou menor. " : "") +
         "Espaço de " + level + "º círculo gasto.";
+      lastWeaponAttack = updatedAttack;
       persistCharacter({
         ...slotUpdated,
         lastAttack: updatedAttack
