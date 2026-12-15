@@ -2393,9 +2393,10 @@
           "id": "arcane-jolt",
           "name": "Abalo Arcano",
           "availableAt": 9,
-          "maximum": "Usos iguais ao modificador de Inteligência (mínimo 1)",
           "recovery": "long-rest",
-          "notes": "Uma vez por turno, quando você ou o Defensor de Aço acerta, gaste 1 uso para causar 2d6 de dano de força adicional ao alvo ou curar 2d6 PV em uma criatura/objeto que possa ver a até 9 m do alvo. No nível 15, dano e cura aumentam para 4d6."
+          "notes": "Uma vez por turno, quando você ou o Defensor de Aço acerta, gaste 1 uso para causar 2d6 de dano de força adicional ao alvo ou curar 2d6 PV em uma criatura/objeto que possa ver a até 9 m do alvo. No nível 15, dano e cura aumentam para 4d6.",
+          "maximumByAbility": "intelligence",
+          "minimum": 1
         }
       ]
     },
@@ -3234,9 +3235,22 @@
           "id": "arcane-shot",
           "name": "Disparos Arcanos",
           "availableAt": 3,
-          "maximum": "2 usos; 3 usos a partir do nível 15 de Guerreiro",
+          "maximum": {
+            "byLevel": [
+              {
+                "from": 3,
+                "to": 14,
+                "value": 2
+              },
+              {
+                "from": 15,
+                "value": 3
+              }
+            ]
+          },
           "recovery": "short-or-long-rest",
-          "notes": "Uma vez por turno, quando acerta um ataque à distância com arma com a propriedade Munição, pode gastar 1 uso para aplicar uma opção. CD das resistências: 8 + bônus de proficiência + modificador de Inteligência. No nível 15, passa a ter 3 usos."
+          "notes": "Uma vez por turno, quando acerta um ataque à distância com arma com a propriedade Munição, pode gastar 1 uso para aplicar uma opção. CD das resistências: 8 + bônus de proficiência + modificador de Inteligência. No nível 15, passa a ter 3 usos.",
+          "unit": "uso(s)"
         }
       ]
     },
