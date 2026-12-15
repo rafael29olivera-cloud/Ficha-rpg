@@ -150,6 +150,7 @@ export function getSpellEffectPlans(spell, slotLevel, characterLevel, spellcasti
     makePlan(effect, "damage", effect.type || "mágico");
   }
   if (spell?.healing) makePlan(spell.healing, "healing", "cura");
+  if (spell?.temporaryHp) makePlan(spell.temporaryHp, "temporaryHp", "PV temporários");
   return plans;
 }
 
