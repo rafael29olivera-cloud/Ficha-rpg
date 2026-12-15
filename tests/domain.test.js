@@ -565,7 +565,7 @@ test("recursos de classe e subclasse documentam quantidade, gatilho e recuperaç
 
 test("todas as magias têm dados de duração, concentração, ritual e componentes", async () => {
   const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
-  assert.equal(spells.entries.length, 350);
+  assert.equal(spells.entries.length, 444);
   for (const spell of spells.entries) {
     assert.ok(spell.duration, spell.id);
     assert.ok(spell.castingTime, spell.id);
@@ -1609,7 +1609,7 @@ test("catálogo inclui as 53 subclasses suplementares de Xanathar e Tasha", asyn
     entry.source === "Xanathar's Guide to Everything (2017)" ||
     entry.source === "Tasha's Cauldron of Everything (2020)"
   );
-  assert.equal(subclasses.entries.length, 103);
+  assert.equal(subclasses.entries.length, 117);
   assert.equal(added.filter((entry) => entry.source.startsWith("Xanathar")).length, 29);
   assert.equal(added.filter((entry) => entry.source.startsWith("Tasha")).length, 24);
 });
