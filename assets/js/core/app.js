@@ -3193,11 +3193,14 @@ export async function startApp() {
     const plans = getSpellEffectPlans(spell, slotLevel, Number(character?.level || 1), modifier);
     const effects = document.createElement("p");
     effects.className = "spell-detail-effects";
-    effects.textContent = plans.length
-      ? plans.map((plan) => (plan.kind === "healing" ? "Cura" : "Dano " + plan.type) + ": " +
-          plan.formula.replaceAll("MOD", "mod. de conjuração")).join(" · ") +
-        (spell.level > 0 ? " · Lançada no " + slotLevel + "º círculo" : " · Truque")
-      : "Sem fórmula automática de dano ou cura cadastrada; consulte a descrição para resolver o efeito.";
+    effects.textContent = spell.id === "crownofstars"
+      ? "Cada estrela lançada como ação bônus: ataque mágico à distância; 4d12 de dano radiante em acerto. A estrela é consumida mesmo se errar. A conjuração cria as estrelas, mas não causa dano imediatamente."
+      : plans.length
+        ? plans.map((plan) => (plan.kind === "healing" ? "Cura" :
+            plan.kind === "temporaryHp" ? "PV temporários" : "Dano " + plan.type) + ": " +
+            plan.formula.replaceAll("MOD", "mod. de conjuração")).join(" · ") +
+          (spell.level > 0 ? " · Lançada no " + slotLevel + "º círculo" : " · Truque")
+        : "Sem fórmula automática de dano ou cura cadastrada; consulte a descrição para resolver o efeito.";
 
     const resolution = document.createElement("p");
     resolution.className = "game-muted";
@@ -4390,6 +4393,9 @@ export async function startApp() {
       game.attackWeaponSelect.append(option);
     }
     let selectedEntry=equippedWeapons.find(entry=>entry.instanceId===storedProfile.itemInstanceId);
+    if(!selectedEntry && character.hexWarriorWeaponInstanceId) {
+      selectedEntry=equippedWeapons.find(entry=>entry.instanceId===character.hexWarriorWeaponInstanceId)||null;
+    }
     if(!selectedEntry) selectedEntry=equippedWeapons.find(entry=>entry.pactWeapon)||equippedWeapons[0]||null;
     game.attackWeaponSelect.value=selectedEntry?.instanceId||"";
     let profile=selectedEntry
