@@ -36,6 +36,13 @@ const CLASS_PRESENTATION = {
   artificer: { emoji: "⚙️", description: "Combina engenho, ferramentas e magia para criar soluções e itens especiais." }
 };
 
+const WARLOCK_MYSTIC_ARCANUM = Object.freeze([
+  { spellLevel: 6, unlockedAtLevel: 11 },
+  { spellLevel: 7, unlockedAtLevel: 13 },
+  { spellLevel: 8, unlockedAtLevel: 15 },
+  { spellLevel: 9, unlockedAtLevel: 17 }
+]);
+
 function createId() {
   return globalThis.crypto?.randomUUID?.() || `character-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
@@ -397,6 +404,7 @@ export async function startApp() {
   let availableSpellsForCharacter = [];
   let spellCatalogForCharacter = [];
   let spellSelectionDraft = { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
+  let mysticArcanumDraft = {};
   let refreshWarlockInvocationOptions = () => {};
   let backgroundGoldBonus = 0;
   let activeGameTab = "home";
@@ -2513,7 +2521,11 @@ export async function startApp() {
         return (choice.label || "Truques bônus") + ": " + chosen.length + "/" + Number(choice.count || 1);
       }),
       spellLimitSummary,
-      autoPrepared.size ? autoPrepared.size + " magia(s) sempre preparadas (não consomem o limite)" : "",
+      characterClass.id === "warlock" && Number(character.level || 1) >= 11
+        ? "Arcanos Místicos: " + WARLOCK_MYSTIC_ARCANUM.filter((entry) => Number(character.level || 1) >= entry.unlockedAtLevel)
+          .map((entry) => entry.spellLevel + "º " + (mysticArcanumDraft[String(entry.spellLevel)] ? "escolhido" : "pendente")).join(" · ")
+        : "",
+      autoPrepared.size ? autoPrepared.size + " magia(s) sempre preparadas (não consomem o limite)" : "
       limits.changeTiming ? "Alteração: " + limits.changeTiming.toLocaleLowerCase("pt-BR") : ""
     ].filter(Boolean);
     editorSpellSelectionSummary.textContent = summary.join(" · ") + (limits.note ? " — " + limits.note : "");
@@ -2670,6 +2682,70 @@ export async function startApp() {
       }
       editorSpellSelectionList.append(section);
     }
+    if (characterClass.id === "warlock") {
+      const arcanumMilestones = WARLOCK_MYSTIC_ARCANUM.filter((entry) =>
+        Number(character.level || 1) >= entry.unlockedAtLevel
+      );
+      if (arcanumMilestones.length) {
+        const section = document.createElement("section");
+        section.className = "spellbook-group warlock-arcanum-group";
+        const heading = document.createElement("h4");
+        heading.textContent = "🔮 Arcanos Místicos";
+        const note = document.createElement("p");
+        note.className = "field-hint";
+        note.textContent = "Escolha uma magia da lista do bruxo em cada círculo liberado. Cada Arcano pode ser conjurado uma vez por descanso longo, sem gastar espaço de magia.";
+        section.append(heading, note);
+        for (const milestone of arcanumMilestones) {
+          const spellLevel = milestone.spellLevel;
+          const options = catalogs.spells
+            .filter((spell) => Number(spell.level) === spellLevel && (spell.classes || []).includes("warlock"))
+            .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+          const savedId = mysticArcanumDraft[String(spellLevel)] || "";
+          const savedSpell = options.find((spell) => spell.id === savedId);
+          if (!savedSpell && savedId) delete mysticArcanumDraft[String(spellLevel)];
+          const row = document.createElement("article");
+          row.className = "spell-library-row";
+          const info = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = "Nível " + milestone.unlockedAtLevel + " · Arcano de " + spellLevel + "º círculo";
+          const description = document.createElement("small");
+          description.className = "spell-library-summary";
+          description.textContent = savedSpell
+            ? savedSpell.name + " · " + savedSpell.school + " · " + (savedSpell.source || "Fonte não identificada") + " — " + getSpellQuickSummary(savedSpell)
+            : "Nenhuma magia escolhida ainda.";
+          info.append(title, description);
+          const field = document.createElement("div");
+          field.className = "field";
+          const label = document.createElement("label");
+          const selectId = "warlock-mystic-arcanum-" + spellLevel;
+          label.htmlFor = selectId;
+          label.textContent = "Magia de " + spellLevel + "º círculo";
+          const select = document.createElement("select");
+          select.id = selectId;
+          select.setAttribute("aria-label", "Escolher Arcano Místico de " + spellLevel + "º círculo");
+          const placeholder = document.createElement("option");
+          placeholder.value = "";
+          placeholder.textContent = "Escolha uma magia...";
+          select.append(placeholder);
+          for (const spell of options) {
+            const option = document.createElement("option");
+            option.value = spell.id;
+            option.textContent = spell.name + " · " + spell.school + (spell.source ? " · " + spell.source : "");
+            select.append(option);
+          }
+          select.value = savedSpell?.id || "";
+          select.addEventListener("change", () => {
+            if (select.value) mysticArcanumDraft[String(spellLevel)] = select.value;
+            else delete mysticArcanumDraft[String(spellLevel)];
+            renderEditorSpellSelection();
+          });
+          field.append(label, select);
+          row.append(info, field);
+          section.append(row);
+        }
+        editorSpellSelectionList.append(section);
+      }
+    }
     if (!editorSpellSelectionList.children.length) {
       const empty = document.createElement("p");
       empty.className = "empty-state";
@@ -2816,6 +2892,7 @@ export async function startApp() {
     equipmentDraft = [];
     classEquipmentSelections = {};
     spellSelectionDraft = { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
+    mysticArcanumDraft = {};
     backgroundGoldBonus = 0;
     editorSpellSearch.value = "";
     equipmentStartMode.value = "gold";
@@ -2851,6 +2928,7 @@ export async function startApp() {
     subraceSelect.value = character.subraceId || (character.raceId === "tiefling" ? "tiefling-asmodeus" : "");
     classSelect.value = character.classId || "";
     spellSelectionDraft = getCharacterSpellSelection(character);
+    mysticArcanumDraft = { ...(character.mysticArcanum || {}) };
     editorSpellSearch.value = "";
     updateClassChoiceSelection();
     backgroundSelect.value = character.backgroundId || "";
@@ -3183,6 +3261,11 @@ export async function startApp() {
     const racialSpellIds = new Set(getCharacterRacialSpellIds(character));
     const autoPrepared = new Set([...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds]);
     const preparedCount = selection.preparedSpellIds.filter(id => !autoPrepared.has(id)).length;
+    const arcanumSummary = Object.entries(character.mysticArcanum || {}).map(([tier, spellId]) => {
+      const spell = catalogs.spells.find((entry) => entry.id === spellId);
+      const used = Boolean(character.mysticArcanumSpent?.[tier]);
+      return "Arcano Místico " + tier + "º: " + (spell?.name || "Magia selecionada") + (used ? " · uso gasto" : " · 1 uso disponível");
+    });
     const preparedSummary = limits.mode === "spellbook"
       ? "Magias no grimório: " + selection.spellbookSpellIds.length + "/" + limits.spellbook + " · Preparadas: " + preparedCount + "/" + limits.prepared
       : limits.mode === "prepared"
@@ -3193,6 +3276,7 @@ export async function startApp() {
       "Truques escolhidos: " + selection.cantripIds.length + "/" + limits.cantrips,
       preparedSummary,
       autoPrepared.size ? autoPrepared.size + " magia(s) sempre preparadas (não consomem o limite)" : "",
+      ...arcanumSummary,
       limits.changeTiming ? "Alteração: " + limits.changeTiming.toLocaleLowerCase("pt-BR") : ""
     ].filter(Boolean).join(" · ") + (limits.note ? " — " + limits.note : "");
 
@@ -3228,8 +3312,12 @@ export async function startApp() {
         const title = document.createElement("strong");
         title.textContent = (schoolEmoji[spell.school] || "✨") + " " + spell.name;
         const subtitle = document.createElement("small");
+        const arcanumTier = Object.entries(character.mysticArcanum || {}).find(([tier, spellId]) =>
+          spellId === spell.id && Number(tier) === Number(spell.level)
+        );
         subtitle.textContent = (spell.level === 0 ? "Truque" : spell.level + "º círculo") +
-          " · " + spell.school + (spell.ritual ? " · Ritual" : "");
+          " · " + spell.school + (spell.ritual ? " · Ritual" : "") +
+          (arcanumTier ? " · Arcano Místico · 1 uso por descanso longo" : "");
         const summary = document.createElement("small");
         summary.className = "spell-library-summary";
         summary.textContent = getSpellQuickSummary(spell);
@@ -3300,7 +3388,16 @@ export async function startApp() {
         : null);
     const racialSpellIds = new Set(getCharacterRacialSpellIds(character));
     const stats = classStats || (racialSpellIds.size ? getRacialSpellcastingStats(character) : null);
-    spellCatalogForCharacter = stats ? getSpellsForCharacter(catalogs.spells, character, subclass) : [];
+    const arcanumSpellIds = characterClass?.id === "warlock"
+      ? Object.values(character.mysticArcanum || {}).filter(Boolean)
+      : [];
+    const regularSpellCatalog = stats ? getSpellsForCharacter(catalogs.spells, character, subclass) : [];
+    spellCatalogForCharacter = stats
+      ? [...new Map([
+          ...regularSpellCatalog,
+          ...catalogs.spells.filter((spell) => arcanumSpellIds.includes(spell.id))
+        ].map((spell) => [spell.id, spell])).values()]
+      : [];
     const selection = getCharacterSpellSelection(character);
     const alwaysPrepared = [...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds];
     const bonusCantrips = subclass?.bonusCantripIds || [];
@@ -3317,6 +3414,7 @@ export async function startApp() {
       ...(limits.mode === "known" ? selection.knownSpellIds : []),
       ...(limits.mode === "prepared" || limits.mode === "spellbook" ? selection.preparedSpellIds : []),
       ...alwaysPrepared,
+      ...arcanumSpellIds,
       ...wizardRitualIds
     ]);
     availableSpellsForCharacter = spellCatalogForCharacter.filter(spell => castableIds.has(spell.id));
@@ -3420,6 +3518,23 @@ export async function startApp() {
       renderSpellDetails();
       return;
     }
+    const arcanumTier = Object.entries(character.mysticArcanum || {}).find(([tier, spellId]) =>
+      spellId === spell.id && Number(tier) === Number(spell.level)
+    );
+    if (arcanumTier) {
+      const alreadySpent = Boolean(character.mysticArcanumSpent?.[arcanumTier[0]]);
+      const option = document.createElement("option");
+      option.value = "mystic-arcanum";
+      option.textContent = alreadySpent
+        ? "Arcano Místico · uso gasto (recupera no descanso longo)"
+        : "Arcano Místico · conjurar sem gastar espaço (1 uso/descanso longo)";
+      game.spellSlotSelect.append(option);
+      game.spellSlotSelect.value = "mystic-arcanum";
+      game.spellSlotSelect.disabled = true;
+      game.spellCast.disabled = alreadySpent;
+      renderSpellDetails();
+      return;
+    }
     const racialGrant = getCharacterRacialSpellResource(character, spell.id);
     const racialRemaining = racialGrant?.state?.remaining || 0;
     if (racialGrant && racialRemaining > 0) {
@@ -3459,17 +3574,26 @@ export async function startApp() {
     const ritualInfo = getSpellRitualAccess(spell, character);
     const useRitual = spell.level > 0 && game.spellRitual.checked && ritualInfo.allowed;
     const useRacialFree = spell.level > 0 && game.spellSlotSelect.value === "racial-free";
+    const arcanumTier = Object.entries(character.mysticArcanum || {}).find(([tier, spellId]) =>
+      spellId === spell.id && Number(tier) === Number(spell.level)
+    );
+    const useMysticArcanum = spell.level > 0 && game.spellSlotSelect.value === "mystic-arcanum" && Boolean(arcanumTier);
     const storedItem = options.storedItemId
       ? character.spellStoringItem?.itemInstanceId === options.storedItemId ? character.spellStoringItem : null
       : null;
     const useStoredItem = Boolean(storedItem);
-    const slotLevel = spell.level === 0 || useRitual || useRacialFree || useStoredItem ? 0 : Number(game.spellSlotSelect.value);
+    const slotLevel = spell.level === 0 || useRitual || useRacialFree || useStoredItem || useMysticArcanum ? 0 : Number(game.spellSlotSelect.value);
+    if (useMysticArcanum && character.mysticArcanumSpent?.[arcanumTier[0]]) {
+      game.spellCastResult.textContent = "O uso deste Arcano Místico já foi gasto. Ele retorna após um descanso longo.";
+      game.spellCastResult.className = "result-line error";
+      return;
+    }
     if (useStoredItem && (!storedItem.remaining || storedItem.spellId !== spell.id)) {
       game.spellCastResult.textContent = "O item não tem cargas restantes para esta magia.";
       game.spellCastResult.className = "result-line error";
       return;
     }
-    if (spell.level > 0 && !useRitual && !useRacialFree && !useStoredItem && (!Number.isInteger(slotLevel) || slotLevel < spell.level)) {
+    if (spell.level > 0 && !useRitual && !useRacialFree && !useStoredItem && !useMysticArcanum && (!Number.isInteger(slotLevel) || slotLevel < spell.level)) {
       game.spellCastResult.textContent = "Escolha um espaço de nível adequado.";
       return;
     }
@@ -3491,6 +3615,14 @@ export async function startApp() {
             remaining: Math.max(0,Number(storedItem.remaining||0)-1)
           }
         };
+      } else if (useMysticArcanum) {
+        updated = {
+          ...character,
+          mysticArcanumSpent: {
+            ...(character.mysticArcanumSpent || {}),
+            [arcanumTier[0]]: true
+          }
+        };
       } else if (useRacialFree) {
         racialGrant = getCharacterRacialSpellResource(character, spell.id);
         if (!racialGrant?.state?.remaining) throw new Error("O uso gratuito desta magia racial já foi gasto até o próximo descanso longo.");
@@ -3507,6 +3639,7 @@ export async function startApp() {
           (useStoredItem ? " pelo Item Armazenador de Magia (carga do objeto; sem gastar espaço)." :
            useRitual ? " como ritual (+10 minutos, sem gastar espaço)." :
            useRacialFree ? " pelo legado racial, sem gastar espaço de magia." :
+           useMysticArcanum ? " pelo Arcano Místico, sem gastar espaço (1 uso por descanso longo)." :
            slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")
       ];
       let critical = false;
@@ -3547,7 +3680,7 @@ export async function startApp() {
         lines.push("Nenhum dano rolado porque o ataque errou; a concentração desta magia não foi iniciada.");
       }
 
-      const plans = getSpellEffectPlans(spell, useRacialFree || useStoredItem ? spell.level : slotLevel, character.level, modifier);
+      const plans = getSpellEffectPlans(spell, useRacialFree || useStoredItem || useMysticArcanum ? spell.level : slotLevel, character.level, modifier);
       if (!spell.attackType || attackHit) {
         if (plans.length) {
           for (const plan of plans) {
@@ -5717,6 +5850,7 @@ export async function startApp() {
     skillSelections.subclassTools = {};
     classEquipmentSelections = {};
     spellSelectionDraft = { cantripIds: [], knownSpellIds: [], preparedSpellIds: [], spellbookSpellIds: [] };
+    mysticArcanumDraft = {};
     renderClassProgression(false);
     updateHitDieFromClass();
     renderSkillChoices();
@@ -6352,6 +6486,21 @@ export async function startApp() {
       slotLevel,
       Math.min(Number(previous?.spellSlots?.spent?.[slotLevel] || 0), Number(maximum || 0))
     ]));
+    const mysticArcanum = {};
+    if (characterClass?.id === "warlock") {
+      for (const milestone of WARLOCK_MYSTIC_ARCANUM) {
+        if (level < milestone.unlockedAtLevel) continue;
+        const spellId = mysticArcanumDraft[String(milestone.spellLevel)];
+        const spell = catalogs.spells.find((entry) => entry.id === spellId);
+        if (spell && Number(spell.level) === milestone.spellLevel && (spell.classes || []).includes("warlock")) {
+          mysticArcanum[String(milestone.spellLevel)] = spell.id;
+        }
+      }
+    }
+    const mysticArcanumSpent = Object.fromEntries(Object.entries(mysticArcanum).map(([tier, spellId]) => [
+      tier,
+      previous?.mysticArcanum?.[tier] === spellId && Boolean(previous?.mysticArcanumSpent?.[tier])
+    ]));
     const spellSelection = {
       cantripIds: [...new Set(spellSelectionDraft.cantripIds || [])],
       knownSpellIds: [...new Set(spellSelectionDraft.knownSpellIds || [])],
@@ -6417,6 +6566,8 @@ export async function startApp() {
         die: classHitDie
       },
       spellSelection,
+      mysticArcanum,
+      mysticArcanumSpent,
       spellSlots: {
         max: spellSlotsMax,
         spent: spellSlotsSpent,
@@ -6434,7 +6585,7 @@ export async function startApp() {
       size: race?.size || race?.sizeCategory || "Medium",
       resourceState: {},
       createdAt: previous?.createdAt || new Date().toISOString(),
-      schemaVersion: 11
+      schemaVersion: 12
     };
     character.resourceState = buildResourceState(character, getCharacterResourceDefinitions(character), previous?.resourceState || {});
 
@@ -6513,7 +6664,10 @@ export async function startApp() {
     const message = Number.isInteger(character?.maxHp)
       ? "Descanso longo concluído: PV restaurados, parte dos dados de vida recuperada e espaços de magia renovados."
       : "Descanso longo concluído: dados de vida e espaços de magia recuperados. Selecione uma classe para calcular os PV automaticamente.";
-    updateActiveCharacter((current) => completeLongRest(current), message);
+    updateActiveCharacter((current) => ({
+      ...completeLongRest(current),
+      mysticArcanumSpent: {}
+    }), message);
   });
 
   game.diceRoll.addEventListener("click", () => {
