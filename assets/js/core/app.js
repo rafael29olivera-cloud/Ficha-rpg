@@ -191,6 +191,8 @@ export async function startApp() {
     attackRoll: document.querySelector("#game-attack-roll"),
     damageRoll: document.querySelector("#game-damage-roll"),
     attackResult: document.querySelector("#game-attack-result"),
+    attackEffects: document.querySelector("#game-attack-effects"),
+    activeSpellEffects: document.querySelector("#game-active-spell-effects"),
     healingAmount: document.querySelector("#game-healing-amount"),
     applyHealing: document.querySelector("#game-apply-healing"),
     healingResult: document.querySelector("#game-healing-result"),
@@ -4080,6 +4082,7 @@ export async function startApp() {
       }
       game.featureList.append(card);
     }
+    renderGameAttackEffects(character);
     if (characterClass?.id === "sorcerer") {
       const selectedIds = character.metamagicIds || getKnownMetamagicIds(character.advancementChoices || {});
       const availableOptions = getMetamagicMilestones(characterClass, level).flatMap(milestone => milestone.options || []);
@@ -5675,6 +5678,201 @@ export async function startApp() {
     }
   }
 
+  function renderGameActiveSpellEffects(character) {
+    if (!game.activeSpellEffects) return;
+    game.activeSpellEffects.replaceChildren();
+    const now = Date.now();
+    const effects = (character.activeSpellEffects || []).filter((effect) => {
+      return !effect.expiresAt || Date.parse(effect.expiresAt) > now;
+    });
+    const addEffect = (effect) => {
+      const card = document.createElement("article");
+      card.className = "resource-rule-card active-spell-effect-card";
+      const title = document.createElement("strong");
+      title.textContent = effect.spellName || (effect.spellId === "mage-armor" ? "Armadura Arcana" : "Coroa de Estrelas");
+      const detail = document.createElement("p");
+      detail.className = "resource-rule-note";
+      if (effect.spellId === "mage-armor") {
+        detail.textContent = "Ativa: CA base 13 + modificador de Destreza. Duração restante até 8 horas; termina ao vestir armadura.";
+      } else if (effect.spellId === "crownofstars") {
+        detail.textContent = "Estrelas restantes: " + Number(effect.remainingMotes || 0) + " de " +
+          Number(effect.totalMotes || 7) + " · cada estrela: ataque mágico à distância e 4d12 de dano radiante.";
+      } else {
+        detail.textContent = effect.description || "Efeito mágico ativo.";
+      }
+      card.append(title, detail);
+
+      if (effect.spellId === "crownofstars") {
+        const controls = document.createElement("div");
+        controls.className = "field-row";
+        const field = document.createElement("div");
+        field.className = "field";
+        const label = document.createElement("label");
+        label.textContent = "CA do alvo da estrela";
+        const acInput = document.createElement("input");
+        acInput.type = "number";
+        acInput.min = "0";
+        acInput.max = "100";
+        acInput.placeholder = "CA do alvo";
+        acInput.value = String(game.spellTargetAC.value || "");
+        field.append(label, acInput);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button button-secondary";
+        button.textContent = "Arremessar estrela · 4d12 radiante";
+        button.disabled = Number(effect.remainingMotes || 0) <= 0;
+        button.addEventListener("click", () => {
+          const targetAC = Number(acInput.value);
+          if (!acInput.value.trim() || !Number.isInteger(targetAC) || targetAC < 0 || targetAC > 100) {
+            game.attackResult.textContent = "Informe uma CA válida entre 0 e 100 para o alvo da estrela.";
+            game.attackResult.className = "result-line error";
+            return;
+          }
+          const active = findCharacter(selectedCharacterId);
+          const liveEffect = active?.activeSpellEffects?.find((item) => item.spellId === "crownofstars");
+          if (!active || !liveEffect || Number(liveEffect.remainingMotes || 0) <= 0 ||
+              (liveEffect.expiresAt && Date.parse(liveEffect.expiresAt) <= Date.now())) {
+            game.attackResult.textContent = "Coroa de Estrelas não está ativa ou não restam estrelas.";
+            game.attackResult.className = "result-line error";
+            return;
+          }
+          const characterClass = getSelectedCharacterClass(active);
+          const subclass = getSelectedCharacterSubclass(active);
+          const stats = getSpellcastingStats(active, characterClass, subclass);
+          if (!stats) {
+            game.attackResult.textContent = "Não foi possível calcular o bônus de ataque mágico.";
+            game.attackResult.className = "result-line error";
+            return;
+          }
+          const attack = rollAttack({ attackBonus: stats.attackBonus, targetAC, mode: getRollMode() });
+          const lines = ["Coroa de Estrelas: d20 [" + attack.rolls.join(", ") + "] + " +
+            stats.attackBonus + " = " + attack.total + " contra CA " + targetAC + ": " +
+            (attack.hit ? (attack.critical ? "ACERTO CRÍTICO" : "ACERTO") : "ERRO") + "."];
+          if (attack.hit) {
+            const damage = rollDamageFormula("4d12", { critical: attack.critical });
+            lines.push("Dano radiante: " + (attack.critical ? "8d12" : "4d12") +
+              " [" + damage.rolls.map((item) => item.rolls.join(", ")).join(" + ") + "] = " + damage.total + ".");
+          } else {
+            lines.push("A estrela foi consumida, mas não causou dano porque o ataque errou.");
+          }
+          const remaining = Number(liveEffect.remainingMotes || 0) - 1;
+          updateActiveCharacter((current) => ({
+            ...current,
+            activeSpellEffects: (current.activeSpellEffects || []).map((item) =>
+              item.spellId === "crownofstars" ? { ...item, remainingMotes: remaining } : item
+            )
+          }), "Uma estrela da Coroa de Estrelas foi consumida. Restam " + remaining + ".");
+          game.attackResult.textContent = lines.join(" ");
+          game.attackResult.className = "result-line";
+        });
+        controls.append(field, button);
+        card.append(controls);
+      }
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "delete-button";
+      remove.textContent = "Encerrar efeito";
+      remove.addEventListener("click", () => {
+        updateActiveCharacter((current) => ({
+          ...current,
+          activeSpellEffects: (current.activeSpellEffects || []).filter((item) => item !== effect &&
+            !(item.spellId === effect.spellId && item.startedAt === effect.startedAt))
+        }), (effect.spellName || "Efeito mágico") + " encerrado.");
+      });
+      card.append(remove);
+      game.activeSpellEffects.append(card);
+    };
+    for (const effect of effects) addEffect(effect);
+    if (!effects.length) {
+      const note = document.createElement("p");
+      note.className = "game-muted";
+      note.textContent = "Nenhum efeito mágico temporário ativo.";
+      game.activeSpellEffects.append(note);
+    }
+  }
+
+  function renderGameAttackEffects(character) {
+    if (!game.attackEffects) return;
+    game.attackEffects.replaceChildren();
+    const selectedIds = [...new Set([
+      ...(character.invocationIds || []),
+      ...getKnownWarlockInvocationIds(character.advancementChoices || {})
+    ])];
+    const smiteId = "warlock-invocation-eldritch-smite";
+    const attack = lastWeaponAttack || character.lastAttack;
+    if (!selectedIds.includes(smiteId) || !attack?.pactWeapon || attack.hit === false) return;
+    const availableSlots = Object.keys(character.spellSlots?.max || {})
+      .map(Number)
+      .filter((level) => Number(character.spellSlots.max[level] || 0) > Number(character.spellSlots.spent?.[level] || 0))
+      .sort((a, b) => a - b);
+    const card = document.createElement("article");
+    card.className = "resource-rule-card";
+    const title = document.createElement("strong");
+    title.textContent = "Golpe Místico · Pacto da Lâmina";
+    const detail = document.createElement("p");
+    detail.textContent = "Ao acertar com a arma do pacto, uma vez por turno, gaste um espaço de Magia de Pacto para causar 1d8 + 1d8 por círculo do espaço (2d8 a 1º até 6d8 a 5º). Em crítico, dobre os dados. Alvos Enormes ou menores podem ser derrubados.";
+    const field = document.createElement("div");
+    field.className = "field";
+    const label = document.createElement("label");
+    label.textContent = "Espaço de Magia de Pacto a gastar";
+    const select = document.createElement("select");
+    for (const level of availableSlots) {
+      const option = document.createElement("option");
+      option.value = String(level);
+      option.textContent = "Espaço de " + level + "º círculo";
+      select.append(option);
+    }
+    if (!availableSlots.length) {
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = "Sem espaços de Magia de Pacto disponíveis";
+      select.append(option);
+      select.disabled = true;
+    }
+    field.append(label, select);
+    const proneLabel = document.createElement("label");
+    proneLabel.className = "ritual-toggle";
+    const prone = document.createElement("input");
+    prone.type = "checkbox";
+    proneLabel.append(prone, document.createTextNode("Derrubar o alvo (se for Enorme ou menor)"));
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button button-secondary";
+    button.textContent = "Aplicar Golpe Místico";
+    button.disabled = !availableSlots.length || Number(attack.eldritchSmiteDamage || 0) > 0;
+    button.addEventListener("click", () => {
+      const level = Number(select.value);
+      if (!Number.isInteger(level) || !availableSlots.includes(level)) return;
+      const fresh = findCharacter(selectedCharacterId);
+      const savedAttack = fresh?.lastAttack || attack;
+      if (!fresh || !savedAttack.pactWeapon || savedAttack.hit === false ||
+          Number(savedAttack.eldritchSmiteDamage || 0) > 0) return;
+      const damage = rollDamageFormula((1 + level) + "d8", { critical: Boolean(savedAttack.critical) });
+      const slotUpdated = spendSpellSlot(fresh, level);
+      const extra = damage.total;
+      const alreadyRolled = Number(savedAttack.damageTotal || 0) > 0;
+      const updatedAttack = {
+        ...savedAttack,
+        eldritchSmiteDamage: extra,
+        damageTotal: alreadyRolled ? Number(savedAttack.damageTotal) + extra : savedAttack.damageTotal,
+        eldritchSmiteProne: Boolean(prone.checked)
+      };
+      const totalText = "Golpe Místico: " + (savedAttack.critical ? (1 + level) * 2 + "d8 (crítico)" : (1 + level) + "d8") +
+        " de força [" + damage.rolls.map((item) => item.rolls.join(", ")).join(" + ") + "] = " + extra +
+        " de dano adicional. " + (prone.checked ? "O alvo também cai no chão se for Enorme ou menor. " : "") +
+        "Espaço de " + level + "º círculo gasto.";
+      persistCharacter({
+        ...slotUpdated,
+        lastAttack: updatedAttack
+      });
+      game.attackResult.textContent = totalText;
+      game.attackResult.className = "result-line";
+    });
+    card.append(title, detail, field, proneLabel, button);
+    game.attackEffects.append(card);
+  }
+
   function renderGameEquipment(character) {
     const characterClass = getSelectedCharacterClass(character);
     const subclass = getSelectedCharacterSubclass(character);
@@ -5691,6 +5889,7 @@ export async function startApp() {
     game.acFormula.textContent = ac.formula + " · " + ac.armorName + " · " + ac.shieldName;
     game.acWarnings.textContent = ac.warnings.join(" ") || "Nenhuma penalidade de armadura ou escudo.";
     game.acWarnings.className = ac.warnings.length ? "result-line error" : "result-line";
+    renderGameActiveSpellEffects(character);
     game.carriedWeight.textContent = carried.toFixed(1).replace(/\.0$/, "");
     game.carryCapacity.textContent = capacity.toFixed(1).replace(/\.0$/, "");
     game.carryStatus.textContent = encumbrance.message + " Peso das moedas incluído (50 moedas = 1 lb).";
