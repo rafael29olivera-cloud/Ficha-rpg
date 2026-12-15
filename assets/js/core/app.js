@@ -3307,14 +3307,32 @@ export async function startApp() {
     const plans = getSpellEffectPlans(spell, slotLevel, Number(character?.level || 1), modifier);
     const effects = document.createElement("p");
     effects.className = "spell-detail-effects";
-    effects.textContent = spell.id === "crownofstars"
-      ? "Cada estrela lançada como ação bônus: ataque mágico à distância; 4d12 de dano radiante em acerto. A estrela é consumida mesmo se errar. A conjuração cria as estrelas, mas não causa dano imediatamente."
-      : plans.length
-        ? plans.map((plan) => (plan.kind === "healing" ? "Cura" :
-            plan.kind === "temporaryHp" ? "PV temporários" : "Dano " + plan.type) + ": " +
-            plan.formula.replaceAll("MOD", "mod. de conjuração")).join(" · ") +
-          (spell.level > 0 ? " · Lançada no " + slotLevel + "º círculo" : " · Truque")
-        : "Sem fórmula automática de dano ou cura cadastrada; consulte a descrição para resolver o efeito.";
+    const detailInvocationIds = new Set([
+      ...(character?.invocationIds || []),
+      ...getKnownWarlockInvocationIds(character?.advancementChoices || {})
+    ]);
+    const hasAgonizingBlast = character?.classId === "warlock" &&
+      detailInvocationIds.has("warlock-invocation-agonizing-blast");
+    const eldritchRayCount = Number(character?.level || 1) >= 17 ? 4 :
+      Number(character?.level || 1) >= 11 ? 3 :
+      Number(character?.level || 1) >= 5 ? 2 : 1;
+    const charismaModifier = getAbilityModifier(Number(character?.abilityScores?.charisma ?? 10));
+    effects.textContent = spell.id === "eldritch-blast"
+      ? "Cada raio faz um ataque mágico à distância separado e causa 1d10 de dano de força ao acertar. Você dispara " +
+        eldritchRayCount + " raio(s) por conjuração no nível atual. " +
+        (hasAgonizingBlast
+          ? "Explosão Agonizante ativa: acrescente seu Carisma (" + formatModifier(charismaModifier) +
+            ") ao dano de CADA raio que acertar; em dois acertos, o bônus é somado duas vezes."
+          : "Sem Explosão Agonizante: a magia não soma Carisma ao dano.") +
+        " Em acerto crítico, dobre os dados do raio."
+      : spell.id === "crownofstars"
+        ? "A conjuração cria 7 estrelas (mais 2 por círculo acima do 7º) e não causa dano imediatamente. Depois, como ação bônus, faça um ataque mágico à distância contra uma criatura ou objeto a até 36,5 m. Em acerto, a estrela causa 4d12 de dano radiante; em crítico, 8d12. A estrela é consumida mesmo se errar."
+        : plans.length
+          ? plans.map((plan) => (plan.kind === "healing" ? "Cura" :
+              plan.kind === "temporaryHp" ? "PV temporários" : "Dano " + plan.type) + ": " +
+              plan.formula.replaceAll("MOD", "mod. de conjuração")).join(" · ") +
+            (spell.level > 0 ? " · Lançada no " + slotLevel + "º círculo" : " · Truque")
+          : "Sem fórmula automática de dano ou cura cadastrada; consulte a descrição para resolver o efeito.";
 
     const resolution = document.createElement("p");
     resolution.className = "game-muted";
@@ -3757,6 +3775,17 @@ export async function startApp() {
     try {
       const modifier = Number(game.spellSelect.dataset.spellcastingModifier || 0);
       const saveDc = Number(game.spellSelect.dataset.saveDc || 0);
+      const spellTargetName = game.attackTargetName?.value.trim() || "";
+      const spellCurse = getHexbladeCurseBonuses(character, spellTargetName);
+      const spellCurseDamage = spellCurse.active ? spellCurse.damageBonus : 0;
+      const activeShroud = (character.activeRacialEffects || []).find((effect) =>
+        effect.featureId === "aasimar-necrotic-shroud" &&
+        !effect.usedThisTurn &&
+        (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+      );
+      const shroudBonus = activeShroud ? Number(character.level || 1) : 0;
+      let shroudApplied = false;
+      let curseDamageApplied = false;
       let updated = character;
       let racialGrant = null;
       if (useStoredItem) {
@@ -3831,33 +3860,55 @@ export async function startApp() {
           ...getKnownWarlockInvocationIds(character.advancementChoices || {})
         ]);
         const agonizing = invocationIds.has("warlock-invocation-agonizing-blast");
+        const charismaDamageModifier = getAbilityModifier(Number(character.abilityScores?.charisma ?? 10));
         let hits = 0;
         let damageTotal = 0;
         for (let ray = 1; ray <= rayCount; ray++) {
-          const attack = rollAttack({ attackBonus, targetAC, mode: getRollMode() });
+          const attack = rollAttack({
+            attackBonus, targetAC, mode: getRollMode(),
+            criticalThreshold: spellCurse.criticalThreshold
+          });
           const hit = attack.hit === true;
           lines.push("Raio " + ray + "/" + rayCount + ": d20 [" + attack.rolls.join(", ") + "] + " +
             attackBonus + " = " + attack.total + " contra CA " + targetAC + ": " +
             (hit ? (attack.critical ? "ACERTO CRÍTICO" : "ACERTO") : "ERRO") + ".");
           if (!hit) continue;
           hits += 1;
+          const perRayModifier = (agonizing ? charismaDamageModifier : 0) + spellCurseDamage;
           const damage = rollDamageFormula("1d10", {
-            modifier: agonizing ? modifier : 0,
+            modifier: perRayModifier,
             critical: attack.critical
           });
           damageTotal += damage.total;
           lines.push("Dano do raio: " + (attack.critical ? "2d10" : "1d10") +
-            (agonizing && modifier ? " + Carisma (" + formatModifier(modifier) + ")" : "") +
+            (agonizing ? " + Carisma (" + formatModifier(charismaDamageModifier) + ")" : "") +
+            (spellCurseDamage ? " + Maldição da Lâmina (" + spellCurseDamage + ")" : "") +
             " → [" + damage.rolls.map((item) => item.rolls.join(", ")).join(" + ") + "]" +
             (damage.modifier ? " + " + damage.modifier : "") + " = " + damage.total + " de força.");
         }
         attackHit = hits > 0;
         critical = false;
+        if (hits > 0 && shroudBonus > 0) {
+          damageTotal += shroudBonus;
+          shroudApplied = true;
+          lines.push("Manto Necrótico: +" + shroudBonus + " de dano necrótico adicional a um dos alvos atingidos (uma vez neste turno).");
+          updated = {
+            ...updated,
+            activeRacialEffects: (updated.activeRacialEffects || []).map((effect) =>
+              effect.featureId === "aasimar-necrotic-shroud"
+                ? { ...effect, usedThisTurn: true }
+                : effect
+            )
+          };
+        }
         lines.push("Rajada Mística: " + hits + " de " + rayCount + " raio(s) acertaram; dano total causado: " + damageTotal + ".");
       } else if (spell.attackType) {
         const targetAC = Number(game.spellTargetAC.value);
         const attackBonus = Number(game.spellSelect.dataset.attackBonus || 0);
-        const attack = rollAttack({ attackBonus, targetAC, mode: getRollMode() });
+        const attack = rollAttack({
+          attackBonus, targetAC, mode: getRollMode(),
+          criticalThreshold: spellCurse.criticalThreshold
+        });
         critical = attack.critical;
         attackHit = attack.hit === true;
         lines.push("Ataque mágico: d20 [" + attack.rolls.join(", ") + "] " +
@@ -3914,6 +3965,25 @@ export async function startApp() {
             if (savePassed && spell.savingThrowSuccess === "half") total = Math.floor(total / 2);
             if (savePassed && spell.savingThrowSuccess === "none") total = 0;
             if (savePassed && spell.savingThrowSuccess === "other") continue;
+            if (plan.kind === "damage" && spellCurseDamage > 0 && !curseDamageApplied) {
+              total += spellCurseDamage;
+              curseDamageApplied = true;
+              lines.push("Maldição da Lâmina Maldita: +" + spellCurseDamage + " de dano contra " +
+                (spellTargetName || "o alvo amaldiçoado") + ".");
+            }
+            if (plan.kind === "damage" && shroudBonus > 0 && !shroudApplied) {
+              total += shroudBonus;
+              shroudApplied = true;
+              lines.push("Manto Necrótico: +" + shroudBonus + " de dano necrótico adicional a um único alvo atingido (uma vez neste turno).");
+              updated = {
+                ...updated,
+                activeRacialEffects: (updated.activeRacialEffects || []).map((effect) =>
+                  effect.featureId === "aasimar-necrotic-shroud"
+                    ? { ...effect, usedThisTurn: true }
+                    : effect
+                )
+              };
+            }
             if (plan.kind === "healing") game.healingAmount.value = String(total);
             if (plan.kind === "temporaryHp") rolledTemporaryHp = total;
             lines.push(typeLabel + ": " + plan.formula + (critical ? " (crítico; dados dobrados)" : "") +
@@ -4455,6 +4525,101 @@ export async function startApp() {
           card.append(note);
         }
       }
+      if (feature.id === "aasimar-necrotic-shroud") {
+        const active = (character.activeRacialEffects || []).find((effect) =>
+          effect.featureId === "aasimar-necrotic-shroud" &&
+          (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+        );
+        const controls = document.createElement("div");
+        controls.className = "resource-spend-controls";
+        const state = document.createElement("p");
+        state.className = "resource-rule-note";
+        if (active) {
+          state.textContent = "Manto Necrótico ativo até " +
+            new Date(active.expiresAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) +
+            " · bônus disponível: " + (active.usedThisTurn ? "já usado neste turno" : "+" + Number(character.level || 1) + " de dano necrótico uma vez neste turno.");
+          controls.append(state);
+          if (active.usedThisTurn) {
+            const reset = document.createElement("button");
+            reset.type = "button";
+            reset.className = "button button-secondary";
+            reset.textContent = "Novo turno · liberar bônus necrótico";
+            reset.addEventListener("click", () => updateActiveCharacter((current) => ({
+              ...current,
+              activeRacialEffects: (current.activeRacialEffects || []).map((effect) =>
+                effect.featureId === "aasimar-necrotic-shroud"
+                  ? { ...effect, usedThisTurn: false }
+                  : effect
+              )
+            }), "Novo turno registrado: o bônus do Manto Necrótico está disponível novamente."));
+            controls.append(reset);
+          }
+          const end = document.createElement("button");
+          end.type = "button";
+          end.className = "delete-button";
+          end.textContent = "Encerrar Manto Necrótico";
+          end.addEventListener("click", () => updateActiveCharacter((current) => ({
+            ...current,
+            activeRacialEffects: (current.activeRacialEffects || []).filter((effect) =>
+              effect.featureId !== "aasimar-necrotic-shroud"
+            )
+          }), "Manto Necrótico encerrado."));
+          controls.append(end);
+        } else {
+          const activate = document.createElement("button");
+          activate.type = "button";
+          activate.className = "button button-secondary";
+          activate.textContent = "Ativar Manto Necrótico · 1 uso";
+          const definitions = getCharacterResourceDefinitions(character);
+          const definition = definitions.find((entry) => entry.resource.id === "aasimar-necrotic-shroud");
+          const currentState = getResourceStateForCharacter(character, definitions);
+          activate.disabled = Number(character.level || 1) < 3 ||
+            !definition || Number(currentState[definition.key]?.remaining || 0) < 1;
+          activate.addEventListener("click", () => {
+            try {
+              updateActiveCharacter((current) => {
+                const freshDefinitions = getCharacterResourceDefinitions(current);
+                const freshDefinition = freshDefinitions.find((entry) => entry.resource.id === "aasimar-necrotic-shroud");
+                if (!freshDefinition) throw new Error("Recurso Manto Necrótico não encontrado.");
+                const freshState = getResourceStateForCharacter(current, freshDefinitions);
+                if (Number(freshState[freshDefinition.key]?.remaining || 0) < 1) {
+                  throw new Error("Manto Necrótico já foi usado. Recupere-o em descanso longo.");
+                }
+                const spent = spendResource({ ...current, resourceState: freshState },
+                  freshDefinition.key, 1, freshDefinitions);
+                const started = new Date();
+                return {
+                  ...spent,
+                  activeRacialEffects: [
+                    ...(spent.activeRacialEffects || []).filter((effect) =>
+                      effect.featureId !== "aasimar-necrotic-shroud"
+                    ),
+                    {
+                      featureId: "aasimar-necrotic-shroud",
+                      featureName: "Manto Necrótico",
+                      usedThisTurn: false,
+                      startedAt: started.toISOString(),
+                      expiresAt: new Date(started.getTime() + 60 * 1000).toISOString()
+                    }
+                  ]
+                };
+              }, "Manto Necrótico ativado por 1 minuto. Uma vez por turno, um ataque ou magia que cause dano pode receber +" +
+                Number(character.level || 1) + " de dano necrótico contra um único alvo atingido.");
+            } catch (error) {
+              game.restResult.textContent = error.message || "Não foi possível ativar o Manto Necrótico.";
+              game.restResult.className = "result-line error";
+            }
+          });
+          controls.append(activate);
+          if (Number(character.level || 1) < 3) {
+            const requirement = document.createElement("p");
+            requirement.className = "resource-rule-note";
+            requirement.textContent = "Desbloqueia no 3º nível.";
+            controls.append(requirement);
+          }
+        }
+        card.append(controls);
+      }
       game.racialFeatureList.append(card);
     }
   }
@@ -4491,7 +4656,7 @@ export async function startApp() {
     const infusion=entry.infusion?.effects||{};
     const infusionAttack=Number(infusion.attackBonusAt10&&Number(character.level)>=10?infusion.attackBonusAt10:infusion.attackBonus||0);
     const infusionDamage=Number(infusion.damageBonusAt10&&Number(character.level)>=10?infusion.damageBonusAt10:infusion.damageBonus||0);
-    const improvedPact=Boolean(entry.pactWeapon && (character.invocationIds||[]).includes("warlock-invocation-improved-pact-weapon"));
+    const improvedPact=Boolean(entry.pactWeapon && hasWarlockInvocation(character, "improved-pact-weapon"));
     const itemAttackBonus=Number(item.attackBonus||0);
     const itemDamageBonus=Number(item.damageBonus||0);
     const hasExistingMagicBonus=itemAttackBonus>0||itemDamageBonus>0||infusionAttack>0||infusionDamage>0;
@@ -4679,19 +4844,34 @@ export async function startApp() {
       const smiteDamage = Number(attack.eldritchSmiteDamage || 0);
       const curseDamage = Number(attack.hexbladeCurseDamageBonus || 0);
       const lifedrinkerDamage = Number(attack.lifedrinkerDamageBonus || 0);
-      const totalDamage = result.total + Number(attack.flatDamageBonus || 0) + smiteDamage + curseDamage + lifedrinkerDamage;
+      const activeShroud = (character.activeRacialEffects || []).find((effect) =>
+        effect.featureId === "aasimar-necrotic-shroud" &&
+        !effect.usedThisTurn &&
+        (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+      );
+      const shroudDamage = activeShroud ? Number(character.level || 1) : 0;
+      const totalDamage = result.total + Number(attack.flatDamageBonus || 0) +
+        smiteDamage + curseDamage + lifedrinkerDamage + shroudDamage;
       const rolls = result.rolls.map((term) => term.rolls.join(", ")).join(" | ");
       const label = attack.critical ? "DANO CRÍTICO" : "DANO";
       const bonusNote = Number(attack.flatDamageBonus || 0) ? " + bônus do equipamento " + Number(attack.flatDamageBonus || 0) : "";
       const smiteNote = smiteDamage ? " + Golpe Místico " + smiteDamage + " de força" : "";
       const curseNote = curseDamage ? " + Maldição da Lâmina +" + curseDamage : "";
       const lifedrinkerNote = lifedrinkerDamage ? " + Bebedor de Vida +" + lifedrinkerDamage + " necrótico" : "";
+      const shroudNote = shroudDamage ? " + Manto Necrótico +" + shroudDamage + " necrótico (1 alvo, 1 vez no turno)" : "";
       const text = label + " · " + attack.name + " · " + attack.damageType + ": " +
-        attack.damageFormula + " → " + (rolls || "sem dados") + " + modificadores" + bonusNote + smiteNote + curseNote + lifedrinkerNote + " = " + totalDamage + ".";
+        attack.damageFormula + " → " + (rolls || "sem dados") + " + modificadores" + bonusNote + smiteNote + curseNote + lifedrinkerNote + shroudNote + " = " + totalDamage + ".";
       game.attackResult.textContent = text;
       game.attackResult.className = "result-line";
       updateActiveCharacter((active) => ({
         ...active,
+        activeRacialEffects: shroudDamage
+          ? (active.activeRacialEffects || []).map((effect) =>
+              effect.featureId === "aasimar-necrotic-shroud"
+                ? { ...effect, usedThisTurn: true }
+                : effect
+            )
+          : (active.activeRacialEffects || []),
         lastAttack: { ...(active.lastAttack || attack), damageRolls: result.rolls, damageTotal: totalDamage }
       }), "Rolagem de dano registrada.");
       game.attackResult.textContent = text;
@@ -5997,7 +6177,15 @@ export async function startApp() {
       const detail = document.createElement("p");
       detail.className = "resource-rule-note";
       if (effect.spellId === "mage-armor") {
-        detail.textContent = "Ativa: CA base 13 + modificador de Destreza. Duração restante até 8 horas; termina ao vestir armadura.";
+        const characterClass = getSelectedCharacterClass(character);
+        const subclass = getSelectedCharacterSubclass(character);
+        const currentAC = calculateArmorClass(
+          character,
+          catalogs.equipment,
+          getEquipmentClassProfile(characterClass, subclass)
+        );
+        detail.textContent = "Ativa: CA base 13 + modificador de Destreza. CA atual calculada: " +
+          currentAC.value + ". Duração restante até 8 horas; termina ao vestir armadura ou ao encerrar o efeito.";
       } else if (effect.spellId === "crownofstars") {
         const remaining = Number(effect.remainingMotes || 0);
         detail.textContent = "Estrelas restantes: " + remaining + " de " +
@@ -6051,14 +6239,28 @@ export async function startApp() {
             game.attackResult.className = "result-line error";
             return;
           }
-          const attack = rollAttack({ attackBonus: stats.attackBonus, targetAC, mode: getRollMode() });
+          const targetName = game.attackTargetName?.value.trim() || "";
+          const curse = getHexbladeCurseBonuses(active, targetName);
+          const shroud = (active.activeRacialEffects || []).find((item) =>
+            item.featureId === "aasimar-necrotic-shroud" && !item.usedThisTurn &&
+            (!item.expiresAt || Date.parse(item.expiresAt) > Date.now())
+          );
+          const shroudDamage = shroud ? Number(active.level || 1) : 0;
+          const attack = rollAttack({
+            attackBonus: stats.attackBonus, targetAC, mode: getRollMode(),
+            criticalThreshold: curse.criticalThreshold
+          });
           const lines = ["Coroa de Estrelas: d20 [" + attack.rolls.join(", ") + "] + " +
             stats.attackBonus + " = " + attack.total + " contra CA " + targetAC + ": " +
             (attack.hit ? (attack.critical ? "ACERTO CRÍTICO" : "ACERTO") : "ERRO") + "."];
           if (attack.hit) {
-            const damage = rollDamageFormula("4d12", { critical: attack.critical });
+            const flatBonus = (curse.active ? curse.damageBonus : 0) + shroudDamage;
+            const damage = rollDamageFormula("4d12", { modifier: flatBonus, critical: attack.critical });
             lines.push("Dano radiante: " + (attack.critical ? "8d12" : "4d12") +
-              " [" + damage.rolls.map((item) => item.rolls.join(", ")).join(" + ") + "] = " + damage.total + ".");
+              " [" + damage.rolls.map((item) => item.rolls.join(", ")).join(" + ") + "]" +
+              (curse.active ? " + Maldição da Lâmina " + curse.damageBonus : "") +
+              (shroudDamage ? " + Manto Necrótico " + shroudDamage + " necrótico" : "") +
+              " = " + damage.total + ".");
           } else {
             lines.push("A estrela foi consumida, mas não causou dano porque o ataque errou.");
           }
@@ -6067,7 +6269,14 @@ export async function startApp() {
             ...current,
             activeSpellEffects: (current.activeSpellEffects || []).map((item) =>
               item.spellId === "crownofstars" ? { ...item, remainingMotes: remaining } : item
-            )
+            ),
+            activeRacialEffects: attack.hit && shroudDamage
+              ? (current.activeRacialEffects || []).map((item) =>
+                  item.featureId === "aasimar-necrotic-shroud"
+                    ? { ...item, usedThisTurn: true }
+                    : item
+                )
+              : (current.activeRacialEffects || [])
           }), "Uma estrela da Coroa de Estrelas foi consumida. Restam " + remaining + ".");
           game.attackResult.textContent = lines.join(" ");
           game.attackResult.className = "result-line";
