@@ -71,9 +71,12 @@ export function getSpellsForCharacter(spells, character, subclassEntry = null) {
       .filter(([choiceId]) => selectedSubclassFeatureChoices["genie-level-1:genie-kind"] === choiceId)
       .flatMap(([, ids]) => ids || [])
   );
+  const bonusCantripChoices = Array.isArray(subclassEntry?.bonusCantripChoices)
+    ? subclassEntry.bonusCantripChoices
+    : Object.entries(subclassEntry?.bonusCantripChoices || {}).map(([id, choice]) => ({ id, ...choice }));
   const selectedBonusCantripIds = new Set(
-    Object.keys(subclassEntry?.bonusCantripChoices || {}).flatMap((choiceId) => {
-      const selected = selectedSubclassFeatureChoices["bonus-cantrip:" + choiceId];
+    bonusCantripChoices.flatMap((choice) => {
+      const selected = selectedSubclassFeatureChoices["bonus-cantrip:" + choice.id];
       return Array.isArray(selected) ? selected : selected ? [selected] : [];
     })
   );
