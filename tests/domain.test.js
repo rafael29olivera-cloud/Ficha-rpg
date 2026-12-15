@@ -3075,3 +3075,41 @@ test("Disparos Arcanos têm 2 usos até o nível 14 e 3 a partir do nível 15", 
   assert.equal(resolveResourceMaximum(resource, { level: 15 }), 3);
   assert.equal(resource.recovery, "short-or-long-rest");
 });
+
+
+test("Bruxaria, Marca do Caçador, Favor Divino e Golpes de Paladino causam dano apenas no acerto", async () => {
+  const [catalog, app] = await Promise.all([
+    readFile(new URL("../data/spells.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8")
+  ]);
+  const byId = (id) => catalog.entries.find((spell) => spell.id === id);
+  for (const [id, trigger, formula] of [
+    ["hex", "weapon-hit-against-hex-target", "1d6"],
+    ["hunters-mark", "weapon-hit-against-marked-target", "1d6"],
+    ["divine-favor", "weapon-hit-while-favor-active", "1d4"],
+    ["wrathful-smite", "next-melee-weapon-hit", "1d6"],
+    ["thunderous-smite", "next-melee-weapon-hit", "2d6"],
+    ["branding-smite", "next-melee-weapon-hit", "2d6"],
+    ["blinding-smite", "next-melee-weapon-hit", "3d8"],
+    ["banishing-smite", "next-weapon-hit", "5d10"]
+  ]) {
+    assert.equal(byId(id).damageTrigger, trigger, id);
+    assert.equal(byId(id).damageEffects[0].formula, formula, id);
+    assert.match(byId(id).description, /não causa dano no momento da conjuração|não causa dano ao conjurar/i, id);
+  }
+  assert.match(app, /if \(!isEldritchBlast && !spell\.damageTrigger && \(!spell\.attackType \|\| attackHit\)\)/);
+  assert.match(app, /Esta magia prepara um efeito de dano que acontece depois/);
+});
+
+test("Elemental Bane, Lâmina Flamejante e Espada de Mordenkainen mostram dano no gatilho correto", async () => {
+  const spells = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8")).entries;
+  const byId = (id) => spells.find((spell) => spell.id === id);
+  assert.equal(byId("elemental-bane").damageEffects[0].formula, "2d6");
+  assert.equal(byId("elemental-bane").damageTrigger, "first-time-per-turn-target-takes-chosen-type");
+  assert.equal(byId("flame-blade").damageEffects[0].formula, "3d6");
+  assert.equal(byId("flame-blade").damageTrigger, "bonus-action-melee-spell-attack-with-flame-blade");
+  assert.equal(byId("mordenkainens-sword").damageEffects[0].formula, "3d10");
+  assert.equal(byId("mordenkainens-sword").damageTrigger, "bonus-action-melee-spell-attack-with-sword");
+  assert.match(byId("shape-water").description, /Não causa dano diretamente/);
+  assert.match(byId("tashas-hideous-laughter").description, /não causa dano por si só/);
+});
