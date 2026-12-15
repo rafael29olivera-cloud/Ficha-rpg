@@ -23665,6 +23665,7 @@
       "level": 9,
       "school": "Ilusão",
       "classes": [
+        "warlock",
         "wizard"
       ],
       "subclasses": [],
@@ -24010,6 +24011,7 @@
       "classes": [
         "cleric",
         "sorcerer",
+        "warlock",
         "wizard"
       ],
       "subclasses": [],
