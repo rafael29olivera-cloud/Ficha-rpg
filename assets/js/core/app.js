@@ -1344,27 +1344,41 @@ export async function startApp() {
             placeholder.value = "";
             placeholder.textContent = "Selecione uma invocação";
             select.append(placeholder);
+            const groupedOptions = new Map();
             for (const invocation of sortedInvocations) {
-              // Uma invocação já escolhida em um nível anterior ou em outro espaço
-              // não deve voltar a aparecer como opção neste seletor.
+              // Opções de nível futuro ainda não aparecem; pactos diferentes do escolhido são ocultados.
+              const minimumLevel = Number(invocation.prerequisites?.minWarlockLevel || invocation.minWarlockLevel || invocation.level || 2);
+              if (minimumLevel > unlockedLevel) continue;
+              const requiredPact = invocation.prerequisites?.pactBoon || invocation.requiresPact || "";
+              const selectedPact = unlockedLevel >= 3 ? pactBoon : "";
+              if (requiredPact && requiredPact !== selectedPact) continue;
               if (known.includes(invocation.id) && invocation.id !== current) continue;
               const reasons = getWarlockInvocationEligibilityReasons(invocation, {
                 warlockLevel: unlockedLevel,
-                pactBoon: unlockedLevel >= 3 ? pactBoon : "",
+                pactBoon: selectedPact,
                 selectedSpellIds,
                 subclassIds,
                 knownInvocationIds: known,
                 invocationCatalog,
                 spellCatalog: catalogs.spells
               }, invocationCatalog);
-              const option = document.createElement("option");
-              option.value = invocation.id;
-              option.disabled = reasons.length > 0;
-              option.textContent = invocation.name +
-                (reasons.length ? " · 🔒 " + reasons.join(" ") : "") +
-                (invocation.source ? " · " + invocation.source : "");
-              if (reasons.length) option.title = reasons.join(" ");
-              select.append(option);
+              const groupLabel = invocation.invocationGroupLabel || "Outras invocações";
+              if (!groupedOptions.has(groupLabel)) groupedOptions.set(groupLabel, []);
+              groupedOptions.get(groupLabel).push({ invocation, reasons });
+            }
+            for (const [groupLabel, items] of groupedOptions) {
+              const group = document.createElement("optgroup");
+              group.label = groupLabel;
+              for (const { invocation, reasons } of items) {
+                const option = document.createElement("option");
+                option.value = invocation.id;
+                option.disabled = reasons.length > 0;
+                option.textContent = invocation.name +
+                  (reasons.length ? " · 🔒 " + reasons.join(" ") : "");
+                if (reasons.length) option.title = reasons.join(" ");
+                group.append(option);
+              }
+              select.append(group);
             }
             select.value = current && [...select.options].some((option) => option.value === current) ? current : "";
           });
@@ -3835,7 +3849,10 @@ export async function startApp() {
     const characterClass = getSelectedCharacterClass(character);
     const subclass = getSelectedCharacterSubclass(character);
     const level = Number(character.level || 1);
-    const selectedInvocationIds = character.invocationIds || getKnownWarlockInvocationIds(character.advancementChoices || {});
+    const selectedInvocationIds = [...new Set([
+      ...(character.invocationIds || []),
+      ...getKnownWarlockInvocationIds(character.advancementChoices || {})
+    ])];
     const selectedInvocations = catalogs.features.filter((entry) =>
       entry.featureType === "warlock-invocation" &&
       selectedInvocationIds.includes(entry.id) &&
