@@ -7262,11 +7262,11 @@
       "classId": "barbarian",
       "subclassId": "storm-herald",
       "level": 3,
-      "description": "Aura da Tempestade: ao entrar em Fúria, sua aura se manifesta num raio de 3 m e permanece enquanto a Fúria durar. Escolha Desert, Mar ou Tundra ao adquirir a característica. Deserto: inimigos diferentes de você que terminem o turno na aura sofrem dano de fogo igual a 2 + um quarto do seu nível de Bárbaro (arredondado para baixo). Mar: no fim de cada um dos seus turnos, escolha uma criatura na aura; ela faz resistência de Destreza contra CD 8 + bônus de proficiência + Constituição e sofre 1d6 de dano elétrico em falha ou metade em sucesso. Tundra: ao ativar a aura, criaturas à sua escolha nela recebem 2 PV temporários. Os valores aumentam conforme o nível de Bárbaro: Deserto e Tundra passam a 3 no nível 5, 4 no 10, 5 no 15 e 6 no 20; Mar passa a 2d6 no 10, 3d6 no 15 e 4d6 no 20.",
+      "description": "Aura da Tempestade: enquanto estiver em Fúria, você emana uma aura de 3 m que não atravessa cobertura total. Quando entra em Fúria, escolha Deserto, Mar ou Tundra; o efeito ativa ao entrar em Fúria e pode ser ativado novamente em cada um dos seus turnos como ação bônus. Você pode trocar o ambiente sempre que ganhar um nível de Bárbaro. CD de resistência: 8 + bônus de proficiência + modificador de Constituição. Deserto: quando ativa, todas as outras criaturas na aura sofrem 2 de dano de fogo; aumenta para 3 no nível 5, 4 no 10, 5 no 15 e 6 no 20. Mar: escolha uma criatura visível na aura; ela faz resistência de Destreza, sofrendo 1d6 de dano elétrico em falha ou metade em sucesso; aumenta para 2d6 no nível 10, 3d6 no 15 e 4d6 no 20. Tundra: as criaturas que escolher na aura recebem 2 PV temporários; aumenta para 3 no nível 5, 4 no 10, 5 no 15 e 6 no 20.",
       "source": "Xanathar's Guide to Everything (2017)",
       "activationType": "active",
       "actionType": "Ação bônus",
-      "activation": "Ação bônus",
+      "activation": "Ao entrar em Fúria e, depois, como ação bônus em cada turno enquanto a Fúria durar.",
       "usage": "",
       "recovery": "",
       "documentation": {
@@ -8308,7 +8308,7 @@
       "classId": "fighter",
       "subclassId": "arcane-archer",
       "level": 3,
-      "description": "Escolhe duas técnicas mágicas de flecha; os disparos têm efeitos diferentes de dano e controle.",
+      "description": "Disparo Arcano: aprenda duas opções no nível 3 e mais uma nos níveis 7, 10, 15 e 18. Pode substituir uma opção conhecida sempre que aprende outra. Uma vez por turno, quando acertar uma criatura com ataque à distância usando uma arma com a propriedade Munição, pode aplicar uma opção. Tem 2 usos, que retornam após descanso curto ou longo; no nível 15 de Guerreiro, passa a ter 3 usos. CD das resistências: 8 + bônus de proficiência + modificador de Inteligência. As descrições de cada opção informam seus dados de dano; no nível 18, vários danos aumentam para 4d6 e os dados de 1d6 aumentam para 2d6.",
       "source": "Xanathar's Guide to Everything (2017)",
       "activationType": "choice",
       "actionType": "Escolha durante a criação/nível indicado",
@@ -8329,35 +8329,43 @@
           "options": [
             {
               "id": "shot-0",
-              "name": "Banimento"
+              "name": "Banimento",
+              "description": "Banimento: depois que sua flecha acerta uma criatura, ela faz resistência de Carisma contra sua CD de Disparo Arcano. Em falha, é banida para um local inofensivo no Reino das Fadas; fica incapacitada e com deslocamento 0 até o fim do próximo turno, quando reaparece no espaço de onde saiu ou no mais próximo desocupado. No nível 18 de Guerreiro, o acerto também causa 2d6 de dano de força."
             },
             {
               "id": "shot-1",
-              "name": "Flecha Enfraquecedora"
+              "name": "Flecha Enfraquecedora",
+              "description": "Flecha Enfraquecedora: ao acertar, causa 2d6 de dano necrótico adicional. O alvo faz resistência de Constituição contra sua CD de Disparo Arcano; em falha, o dano de seus ataques com arma é reduzido à metade até o início do seu próximo turno. No nível 18, o dano necrótico adicional aumenta para 4d6."
             },
             {
               "id": "shot-2",
-              "name": "Flecha Agarradora"
+              "name": "Flecha Agarradora",
+              "description": "Flecha Agarradora: ao acertar, causa 2d6 de dano venenoso adicional e reduz o deslocamento do alvo em 3 m. Na primeira vez em cada turno em que o alvo se mover pelo menos 30 cm sem se teleportar, sofre 2d6 de dano cortante. O alvo ou uma criatura ao alcance pode usar ação e passar em teste de Força (Atletismo) contra sua CD de Disparo Arcano para remover os espinhos. No nível 18, os danos venenoso e cortante aumentam para 4d6."
             },
             {
               "id": "shot-3",
-              "name": "Flecha Explosiva"
+              "name": "Flecha Explosiva",
+              "description": "Flecha Explosiva: ao acertar, a flecha explode. O alvo e cada criatura a até 3 m dele sofrem 2d6 de dano de força. No nível 18, esse dano aumenta para 4d6."
             },
             {
               "id": "shot-4",
-              "name": "Flecha Perfurante"
+              "name": "Flecha Perfurante",
+              "description": "Flecha Perfurante: não faz jogada de ataque. A munição atravessa uma linha de 9 m de comprimento e 30 cm de largura, ignorando cobertura e objetos sólidos. Cada criatura na linha faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingida pela flecha mais 1d6 de dano perfurante; em sucesso, metade desse dano. No nível 18, o dano perfurante adicional aumenta para 2d6."
             },
             {
               "id": "shot-5",
-              "name": "Flecha Buscadora"
+              "name": "Flecha Buscadora",
+              "description": "Flecha Buscadora: não faz jogada de ataque. Escolha uma criatura que tenha visto no último minuto. Se estiver dentro do alcance longo da arma e houver caminho suficiente para a flecha, o alvo faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingido pela flecha mais 1d6 de dano de força, e você descobre sua localização atual; em sucesso, sofre metade e você não descobre a localização. No nível 18, o dano de força adicional aumenta para 2d6."
             },
             {
               "id": "shot-6",
-              "name": "Flecha Sombria"
+              "name": "Flecha Sombria",
+              "description": "Flecha Sombria: ao acertar, causa 2d6 de dano psíquico adicional. O alvo faz resistência de Sabedoria contra sua CD de Disparo Arcano; em falha, não consegue enxergar nada a mais de 1,5 m até o início do seu próximo turno. No nível 18, o dano psíquico adicional aumenta para 4d6."
             },
             {
               "id": "shot-7",
-              "name": "Flecha de Rajada"
+              "name": "Flecha de Rajada",
+              "description": "Flecha de Rajada: ao acertar, a flecha detona em energia de força. O alvo e todas as criaturas a até 3 m dele sofrem 2d6 de dano de força cada. No nível 18, esse dano aumenta para 4d6."
             }
           ]
         },
@@ -8368,35 +8376,43 @@
           "options": [
             {
               "id": "shot-0",
-              "name": "Banimento"
+              "name": "Banimento",
+              "description": "Banimento: depois que sua flecha acerta uma criatura, ela faz resistência de Carisma contra sua CD de Disparo Arcano. Em falha, é banida para um local inofensivo no Reino das Fadas; fica incapacitada e com deslocamento 0 até o fim do próximo turno, quando reaparece no espaço de onde saiu ou no mais próximo desocupado. No nível 18 de Guerreiro, o acerto também causa 2d6 de dano de força."
             },
             {
               "id": "shot-1",
-              "name": "Flecha Enfraquecedora"
+              "name": "Flecha Enfraquecedora",
+              "description": "Flecha Enfraquecedora: ao acertar, causa 2d6 de dano necrótico adicional. O alvo faz resistência de Constituição contra sua CD de Disparo Arcano; em falha, o dano de seus ataques com arma é reduzido à metade até o início do seu próximo turno. No nível 18, o dano necrótico adicional aumenta para 4d6."
             },
             {
               "id": "shot-2",
-              "name": "Flecha Agarradora"
+              "name": "Flecha Agarradora",
+              "description": "Flecha Agarradora: ao acertar, causa 2d6 de dano venenoso adicional e reduz o deslocamento do alvo em 3 m. Na primeira vez em cada turno em que o alvo se mover pelo menos 30 cm sem se teleportar, sofre 2d6 de dano cortante. O alvo ou uma criatura ao alcance pode usar ação e passar em teste de Força (Atletismo) contra sua CD de Disparo Arcano para remover os espinhos. No nível 18, os danos venenoso e cortante aumentam para 4d6."
             },
             {
               "id": "shot-3",
-              "name": "Flecha Explosiva"
+              "name": "Flecha Explosiva",
+              "description": "Flecha Explosiva: ao acertar, a flecha explode. O alvo e cada criatura a até 3 m dele sofrem 2d6 de dano de força. No nível 18, esse dano aumenta para 4d6."
             },
             {
               "id": "shot-4",
-              "name": "Flecha Perfurante"
+              "name": "Flecha Perfurante",
+              "description": "Flecha Perfurante: não faz jogada de ataque. A munição atravessa uma linha de 9 m de comprimento e 30 cm de largura, ignorando cobertura e objetos sólidos. Cada criatura na linha faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingida pela flecha mais 1d6 de dano perfurante; em sucesso, metade desse dano. No nível 18, o dano perfurante adicional aumenta para 2d6."
             },
             {
               "id": "shot-5",
-              "name": "Flecha Buscadora"
+              "name": "Flecha Buscadora",
+              "description": "Flecha Buscadora: não faz jogada de ataque. Escolha uma criatura que tenha visto no último minuto. Se estiver dentro do alcance longo da arma e houver caminho suficiente para a flecha, o alvo faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingido pela flecha mais 1d6 de dano de força, e você descobre sua localização atual; em sucesso, sofre metade e você não descobre a localização. No nível 18, o dano de força adicional aumenta para 2d6."
             },
             {
               "id": "shot-6",
-              "name": "Flecha Sombria"
+              "name": "Flecha Sombria",
+              "description": "Flecha Sombria: ao acertar, causa 2d6 de dano psíquico adicional. O alvo faz resistência de Sabedoria contra sua CD de Disparo Arcano; em falha, não consegue enxergar nada a mais de 1,5 m até o início do seu próximo turno. No nível 18, o dano psíquico adicional aumenta para 4d6."
             },
             {
               "id": "shot-7",
-              "name": "Flecha de Rajada"
+              "name": "Flecha de Rajada",
+              "description": "Flecha de Rajada: ao acertar, a flecha detona em energia de força. O alvo e todas as criaturas a até 3 m dele sofrem 2d6 de dano de força cada. No nível 18, esse dano aumenta para 4d6."
             }
           ]
         }
@@ -8472,7 +8488,7 @@
       "classId": "fighter",
       "subclassId": "arcane-archer",
       "level": 18,
-      "description": "Aumenta a potência dos efeitos de suas flechas mágicas.",
+      "description": "Disparo Arcano Aprimorado: no nível 18 de Guerreiro, os danos adicionais de 2d6 das Flechas Enfraquecedora, Agarradora, Explosiva, Sombria e de Rajada aumentam para 4d6; o dano perfurante e o dano de força adicional das Flechas Perfurante e Buscadora aumentam de 1d6 para 2d6. Banimento passa a causar 2d6 de dano de força adicional.",
       "source": "Xanathar's Guide to Everything (2017)",
       "activationType": "passive",
       "actionType": "Benefício contínuo",
@@ -16138,6 +16154,262 @@
       "activation": "Consulte a ação indicada na descrição",
       "usage": "",
       "recovery": ""
+    },
+    {
+      "id": "arcane-archer-shot-choice-7",
+      "name": "Nova Opção de Disparo Arcano",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "arcane-archer",
+      "level": 7,
+      "description": "Aprende uma terceira opção de Disparo Arcano. Escolha uma opção ainda não conhecida. Ao adquirir uma nova opção, também pode substituir uma opção que já conhece.",
+      "source": "Xanathar's Guide to Everything (2017)",
+      "activationType": "choice",
+      "actionType": "Escolha de característica",
+      "activation": "Ao alcançar o nível indicado",
+      "usage": "Aprende mais uma opção, acumulando 3 no nível 7, 4 no 10, 5 no 15 e 6 no 18.",
+      "recovery": "Não se aplica",
+      "choices": [
+        {
+          "id": "arcane-shot-choice-7",
+          "label": "Nova opção de Disparo Arcano",
+          "required": true,
+          "options": [
+            {
+              "id": "shot-0",
+              "name": "Banimento",
+              "description": "Banimento: depois que sua flecha acerta uma criatura, ela faz resistência de Carisma contra sua CD de Disparo Arcano. Em falha, é banida para um local inofensivo no Reino das Fadas; fica incapacitada e com deslocamento 0 até o fim do próximo turno, quando reaparece no espaço de onde saiu ou no mais próximo desocupado. No nível 18 de Guerreiro, o acerto também causa 2d6 de dano de força."
+            },
+            {
+              "id": "shot-1",
+              "name": "Flecha Enfraquecedora",
+              "description": "Flecha Enfraquecedora: ao acertar, causa 2d6 de dano necrótico adicional. O alvo faz resistência de Constituição contra sua CD de Disparo Arcano; em falha, o dano de seus ataques com arma é reduzido à metade até o início do seu próximo turno. No nível 18, o dano necrótico adicional aumenta para 4d6."
+            },
+            {
+              "id": "shot-2",
+              "name": "Flecha Agarradora",
+              "description": "Flecha Agarradora: ao acertar, causa 2d6 de dano venenoso adicional e reduz o deslocamento do alvo em 3 m. Na primeira vez em cada turno em que o alvo se mover pelo menos 30 cm sem se teleportar, sofre 2d6 de dano cortante. O alvo ou uma criatura ao alcance pode usar ação e passar em teste de Força (Atletismo) contra sua CD de Disparo Arcano para remover os espinhos. No nível 18, os danos venenoso e cortante aumentam para 4d6."
+            },
+            {
+              "id": "shot-3",
+              "name": "Flecha Explosiva",
+              "description": "Flecha Explosiva: ao acertar, a flecha explode. O alvo e cada criatura a até 3 m dele sofrem 2d6 de dano de força. No nível 18, esse dano aumenta para 4d6."
+            },
+            {
+              "id": "shot-4",
+              "name": "Flecha Perfurante",
+              "description": "Flecha Perfurante: não faz jogada de ataque. A munição atravessa uma linha de 9 m de comprimento e 30 cm de largura, ignorando cobertura e objetos sólidos. Cada criatura na linha faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingida pela flecha mais 1d6 de dano perfurante; em sucesso, metade desse dano. No nível 18, o dano perfurante adicional aumenta para 2d6."
+            },
+            {
+              "id": "shot-5",
+              "name": "Flecha Buscadora",
+              "description": "Flecha Buscadora: não faz jogada de ataque. Escolha uma criatura que tenha visto no último minuto. Se estiver dentro do alcance longo da arma e houver caminho suficiente para a flecha, o alvo faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingido pela flecha mais 1d6 de dano de força, e você descobre sua localização atual; em sucesso, sofre metade e você não descobre a localização. No nível 18, o dano de força adicional aumenta para 2d6."
+            },
+            {
+              "id": "shot-6",
+              "name": "Flecha Sombria",
+              "description": "Flecha Sombria: ao acertar, causa 2d6 de dano psíquico adicional. O alvo faz resistência de Sabedoria contra sua CD de Disparo Arcano; em falha, não consegue enxergar nada a mais de 1,5 m até o início do seu próximo turno. No nível 18, o dano psíquico adicional aumenta para 4d6."
+            },
+            {
+              "id": "shot-7",
+              "name": "Flecha de Rajada",
+              "description": "Flecha de Rajada: ao acertar, a flecha detona em energia de força. O alvo e todas as criaturas a até 3 m dele sofrem 2d6 de dano de força cada. No nível 18, esse dano aumenta para 4d6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcane-archer-shot-choice-10",
+      "name": "Nova Opção de Disparo Arcano",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "arcane-archer",
+      "level": 10,
+      "description": "Aprende uma quarta opção de Disparo Arcano. Escolha uma opção ainda não conhecida. Ao adquirir uma nova opção, também pode substituir uma opção que já conhece.",
+      "source": "Xanathar's Guide to Everything (2017)",
+      "activationType": "choice",
+      "actionType": "Escolha de característica",
+      "activation": "Ao alcançar o nível indicado",
+      "usage": "Aprende mais uma opção, acumulando 3 no nível 7, 4 no 10, 5 no 15 e 6 no 18.",
+      "recovery": "Não se aplica",
+      "choices": [
+        {
+          "id": "arcane-shot-choice-10",
+          "label": "Nova opção de Disparo Arcano",
+          "required": true,
+          "options": [
+            {
+              "id": "shot-0",
+              "name": "Banimento",
+              "description": "Banimento: depois que sua flecha acerta uma criatura, ela faz resistência de Carisma contra sua CD de Disparo Arcano. Em falha, é banida para um local inofensivo no Reino das Fadas; fica incapacitada e com deslocamento 0 até o fim do próximo turno, quando reaparece no espaço de onde saiu ou no mais próximo desocupado. No nível 18 de Guerreiro, o acerto também causa 2d6 de dano de força."
+            },
+            {
+              "id": "shot-1",
+              "name": "Flecha Enfraquecedora",
+              "description": "Flecha Enfraquecedora: ao acertar, causa 2d6 de dano necrótico adicional. O alvo faz resistência de Constituição contra sua CD de Disparo Arcano; em falha, o dano de seus ataques com arma é reduzido à metade até o início do seu próximo turno. No nível 18, o dano necrótico adicional aumenta para 4d6."
+            },
+            {
+              "id": "shot-2",
+              "name": "Flecha Agarradora",
+              "description": "Flecha Agarradora: ao acertar, causa 2d6 de dano venenoso adicional e reduz o deslocamento do alvo em 3 m. Na primeira vez em cada turno em que o alvo se mover pelo menos 30 cm sem se teleportar, sofre 2d6 de dano cortante. O alvo ou uma criatura ao alcance pode usar ação e passar em teste de Força (Atletismo) contra sua CD de Disparo Arcano para remover os espinhos. No nível 18, os danos venenoso e cortante aumentam para 4d6."
+            },
+            {
+              "id": "shot-3",
+              "name": "Flecha Explosiva",
+              "description": "Flecha Explosiva: ao acertar, a flecha explode. O alvo e cada criatura a até 3 m dele sofrem 2d6 de dano de força. No nível 18, esse dano aumenta para 4d6."
+            },
+            {
+              "id": "shot-4",
+              "name": "Flecha Perfurante",
+              "description": "Flecha Perfurante: não faz jogada de ataque. A munição atravessa uma linha de 9 m de comprimento e 30 cm de largura, ignorando cobertura e objetos sólidos. Cada criatura na linha faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingida pela flecha mais 1d6 de dano perfurante; em sucesso, metade desse dano. No nível 18, o dano perfurante adicional aumenta para 2d6."
+            },
+            {
+              "id": "shot-5",
+              "name": "Flecha Buscadora",
+              "description": "Flecha Buscadora: não faz jogada de ataque. Escolha uma criatura que tenha visto no último minuto. Se estiver dentro do alcance longo da arma e houver caminho suficiente para a flecha, o alvo faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingido pela flecha mais 1d6 de dano de força, e você descobre sua localização atual; em sucesso, sofre metade e você não descobre a localização. No nível 18, o dano de força adicional aumenta para 2d6."
+            },
+            {
+              "id": "shot-6",
+              "name": "Flecha Sombria",
+              "description": "Flecha Sombria: ao acertar, causa 2d6 de dano psíquico adicional. O alvo faz resistência de Sabedoria contra sua CD de Disparo Arcano; em falha, não consegue enxergar nada a mais de 1,5 m até o início do seu próximo turno. No nível 18, o dano psíquico adicional aumenta para 4d6."
+            },
+            {
+              "id": "shot-7",
+              "name": "Flecha de Rajada",
+              "description": "Flecha de Rajada: ao acertar, a flecha detona em energia de força. O alvo e todas as criaturas a até 3 m dele sofrem 2d6 de dano de força cada. No nível 18, esse dano aumenta para 4d6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcane-archer-shot-choice-15",
+      "name": "Nova Opção de Disparo Arcano",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "arcane-archer",
+      "level": 15,
+      "description": "Aprende uma quinta opção de Disparo Arcano. Escolha uma opção ainda não conhecida. Ao adquirir uma nova opção, também pode substituir uma opção que já conhece.",
+      "source": "Xanathar's Guide to Everything (2017)",
+      "activationType": "choice",
+      "actionType": "Escolha de característica",
+      "activation": "Ao alcançar o nível indicado",
+      "usage": "Aprende mais uma opção, acumulando 3 no nível 7, 4 no 10, 5 no 15 e 6 no 18.",
+      "recovery": "Não se aplica",
+      "choices": [
+        {
+          "id": "arcane-shot-choice-15",
+          "label": "Nova opção de Disparo Arcano",
+          "required": true,
+          "options": [
+            {
+              "id": "shot-0",
+              "name": "Banimento",
+              "description": "Banimento: depois que sua flecha acerta uma criatura, ela faz resistência de Carisma contra sua CD de Disparo Arcano. Em falha, é banida para um local inofensivo no Reino das Fadas; fica incapacitada e com deslocamento 0 até o fim do próximo turno, quando reaparece no espaço de onde saiu ou no mais próximo desocupado. No nível 18 de Guerreiro, o acerto também causa 2d6 de dano de força."
+            },
+            {
+              "id": "shot-1",
+              "name": "Flecha Enfraquecedora",
+              "description": "Flecha Enfraquecedora: ao acertar, causa 2d6 de dano necrótico adicional. O alvo faz resistência de Constituição contra sua CD de Disparo Arcano; em falha, o dano de seus ataques com arma é reduzido à metade até o início do seu próximo turno. No nível 18, o dano necrótico adicional aumenta para 4d6."
+            },
+            {
+              "id": "shot-2",
+              "name": "Flecha Agarradora",
+              "description": "Flecha Agarradora: ao acertar, causa 2d6 de dano venenoso adicional e reduz o deslocamento do alvo em 3 m. Na primeira vez em cada turno em que o alvo se mover pelo menos 30 cm sem se teleportar, sofre 2d6 de dano cortante. O alvo ou uma criatura ao alcance pode usar ação e passar em teste de Força (Atletismo) contra sua CD de Disparo Arcano para remover os espinhos. No nível 18, os danos venenoso e cortante aumentam para 4d6."
+            },
+            {
+              "id": "shot-3",
+              "name": "Flecha Explosiva",
+              "description": "Flecha Explosiva: ao acertar, a flecha explode. O alvo e cada criatura a até 3 m dele sofrem 2d6 de dano de força. No nível 18, esse dano aumenta para 4d6."
+            },
+            {
+              "id": "shot-4",
+              "name": "Flecha Perfurante",
+              "description": "Flecha Perfurante: não faz jogada de ataque. A munição atravessa uma linha de 9 m de comprimento e 30 cm de largura, ignorando cobertura e objetos sólidos. Cada criatura na linha faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingida pela flecha mais 1d6 de dano perfurante; em sucesso, metade desse dano. No nível 18, o dano perfurante adicional aumenta para 2d6."
+            },
+            {
+              "id": "shot-5",
+              "name": "Flecha Buscadora",
+              "description": "Flecha Buscadora: não faz jogada de ataque. Escolha uma criatura que tenha visto no último minuto. Se estiver dentro do alcance longo da arma e houver caminho suficiente para a flecha, o alvo faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingido pela flecha mais 1d6 de dano de força, e você descobre sua localização atual; em sucesso, sofre metade e você não descobre a localização. No nível 18, o dano de força adicional aumenta para 2d6."
+            },
+            {
+              "id": "shot-6",
+              "name": "Flecha Sombria",
+              "description": "Flecha Sombria: ao acertar, causa 2d6 de dano psíquico adicional. O alvo faz resistência de Sabedoria contra sua CD de Disparo Arcano; em falha, não consegue enxergar nada a mais de 1,5 m até o início do seu próximo turno. No nível 18, o dano psíquico adicional aumenta para 4d6."
+            },
+            {
+              "id": "shot-7",
+              "name": "Flecha de Rajada",
+              "description": "Flecha de Rajada: ao acertar, a flecha detona em energia de força. O alvo e todas as criaturas a até 3 m dele sofrem 2d6 de dano de força cada. No nível 18, esse dano aumenta para 4d6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcane-archer-shot-choice-18",
+      "name": "Nova Opção de Disparo Arcano",
+      "category": "subclass",
+      "classId": "fighter",
+      "subclassId": "arcane-archer",
+      "level": 18,
+      "description": "Aprende uma sexta opção de Disparo Arcano. Escolha uma opção ainda não conhecida. Ao adquirir uma nova opção, também pode substituir uma opção que já conhece.",
+      "source": "Xanathar's Guide to Everything (2017)",
+      "activationType": "choice",
+      "actionType": "Escolha de característica",
+      "activation": "Ao alcançar o nível indicado",
+      "usage": "Aprende mais uma opção, acumulando 3 no nível 7, 4 no 10, 5 no 15 e 6 no 18.",
+      "recovery": "Não se aplica",
+      "choices": [
+        {
+          "id": "arcane-shot-choice-18",
+          "label": "Nova opção de Disparo Arcano",
+          "required": true,
+          "options": [
+            {
+              "id": "shot-0",
+              "name": "Banimento",
+              "description": "Banimento: depois que sua flecha acerta uma criatura, ela faz resistência de Carisma contra sua CD de Disparo Arcano. Em falha, é banida para um local inofensivo no Reino das Fadas; fica incapacitada e com deslocamento 0 até o fim do próximo turno, quando reaparece no espaço de onde saiu ou no mais próximo desocupado. No nível 18 de Guerreiro, o acerto também causa 2d6 de dano de força."
+            },
+            {
+              "id": "shot-1",
+              "name": "Flecha Enfraquecedora",
+              "description": "Flecha Enfraquecedora: ao acertar, causa 2d6 de dano necrótico adicional. O alvo faz resistência de Constituição contra sua CD de Disparo Arcano; em falha, o dano de seus ataques com arma é reduzido à metade até o início do seu próximo turno. No nível 18, o dano necrótico adicional aumenta para 4d6."
+            },
+            {
+              "id": "shot-2",
+              "name": "Flecha Agarradora",
+              "description": "Flecha Agarradora: ao acertar, causa 2d6 de dano venenoso adicional e reduz o deslocamento do alvo em 3 m. Na primeira vez em cada turno em que o alvo se mover pelo menos 30 cm sem se teleportar, sofre 2d6 de dano cortante. O alvo ou uma criatura ao alcance pode usar ação e passar em teste de Força (Atletismo) contra sua CD de Disparo Arcano para remover os espinhos. No nível 18, os danos venenoso e cortante aumentam para 4d6."
+            },
+            {
+              "id": "shot-3",
+              "name": "Flecha Explosiva",
+              "description": "Flecha Explosiva: ao acertar, a flecha explode. O alvo e cada criatura a até 3 m dele sofrem 2d6 de dano de força. No nível 18, esse dano aumenta para 4d6."
+            },
+            {
+              "id": "shot-4",
+              "name": "Flecha Perfurante",
+              "description": "Flecha Perfurante: não faz jogada de ataque. A munição atravessa uma linha de 9 m de comprimento e 30 cm de largura, ignorando cobertura e objetos sólidos. Cada criatura na linha faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingida pela flecha mais 1d6 de dano perfurante; em sucesso, metade desse dano. No nível 18, o dano perfurante adicional aumenta para 2d6."
+            },
+            {
+              "id": "shot-5",
+              "name": "Flecha Buscadora",
+              "description": "Flecha Buscadora: não faz jogada de ataque. Escolha uma criatura que tenha visto no último minuto. Se estiver dentro do alcance longo da arma e houver caminho suficiente para a flecha, o alvo faz resistência de Destreza; em falha, sofre dano como se tivesse sido atingido pela flecha mais 1d6 de dano de força, e você descobre sua localização atual; em sucesso, sofre metade e você não descobre a localização. No nível 18, o dano de força adicional aumenta para 2d6."
+            },
+            {
+              "id": "shot-6",
+              "name": "Flecha Sombria",
+              "description": "Flecha Sombria: ao acertar, causa 2d6 de dano psíquico adicional. O alvo faz resistência de Sabedoria contra sua CD de Disparo Arcano; em falha, não consegue enxergar nada a mais de 1,5 m até o início do seu próximo turno. No nível 18, o dano psíquico adicional aumenta para 4d6."
+            },
+            {
+              "id": "shot-7",
+              "name": "Flecha de Rajada",
+              "description": "Flecha de Rajada: ao acertar, a flecha detona em energia de força. O alvo e todas as criaturas a até 3 m dele sofrem 2d6 de dano de força cada. No nível 18, esse dano aumenta para 4d6."
+            }
+          ]
+        }
+      ]
     }
   ],
   "entryFields": {
