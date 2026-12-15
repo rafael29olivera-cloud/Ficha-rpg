@@ -3053,10 +3053,23 @@ test("Ferreiro de Batalha registra as utilizações e melhora do Abalo Arcano", 
   const smith = subclasses.entries.find((entry) => entry.id === "battle-smith");
   const pool = smith.resourcePools.find((entry) => entry.id === "arcane-jolt");
   assert.equal(pool.availableAt, 9);
-  assert.match(pool.maximum, /modificador de Inteligência/);
+  assert.equal(pool.maximumByAbility, "intelligence");
+  assert.equal(pool.minimum, 1);
+  assert.equal(resolveResourceMaximum(pool, { level: 9, abilityScores: { intelligence: 14 } }), 2);
+  assert.equal(resolveResourceMaximum(pool, { level: 9, abilityScores: { intelligence: 8 } }), 1);
   assert.equal(pool.recovery, "long-rest");
   assert.match(pool.notes, /2d6/);
   assert.match(pool.notes, /4d6/);
   assert.match(features.entries.find((entry) => entry.id === "battle-smith-level-9").description, /2d6/);
   assert.match(features.entries.find((entry) => entry.id === "battle-smith-level-15").description, /4d6/);
+});
+
+test("Disparos Arcanos têm 2 usos até o nível 14 e 3 a partir do nível 15", async () => {
+  const subclasses = JSON.parse(await readFile(new URL("../data/subclasses.json", import.meta.url), "utf8"));
+  const archer = subclasses.entries.find((entry) => entry.id === "arcane-archer");
+  const resource = archer.resourcePools.find((entry) => entry.id === "arcane-shot");
+  assert.equal(resolveResourceMaximum(resource, { level: 3 }), 2);
+  assert.equal(resolveResourceMaximum(resource, { level: 14 }), 2);
+  assert.equal(resolveResourceMaximum(resource, { level: 15 }), 3);
+  assert.equal(resource.recovery, "short-or-long-rest");
 });
