@@ -225,6 +225,16 @@ export function calculateArmorClass(character, equipment = [], classEntry = null
     base = 10 + dexterity + wisdom;
     formula = "10 + Destreza + Sabedoria (Defesa sem Armadura)";
   }
+  const mageArmorActive = !armor && (character?.activeSpellEffects || []).some((effect) =>
+    effect.spellId === "mage-armor" && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+  );
+  if (mageArmorActive) {
+    const mageArmorBase = 13 + dexterity;
+    if (mageArmorBase > base) {
+      base = mageArmorBase;
+      formula = "Armadura Arcana (13 + Destreza)";
+    }
+  }
   const shieldBonus = shield ? Number(shield.acBonus || 2) + Number(shield.magicAcBonus || 0) : 0;
   const armorProficient = !armor || isArmorProficient(classEntry, armor);
   const shieldProficient = !shield || isArmorProficient(classEntry, shield);
