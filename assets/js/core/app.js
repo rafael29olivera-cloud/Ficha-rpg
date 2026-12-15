@@ -1368,7 +1368,17 @@ export async function startApp() {
               if (!groupedOptions.has(groupLabel)) groupedOptions.set(groupLabel, []);
               groupedOptions.get(groupLabel).push({ invocation, reasons });
             }
-            for (const [groupLabel, items] of groupedOptions) {
+            const groupOrder = [
+              "Pacto da Lâmina", "Pacto da Corrente", "Pacto do Tomo", "Pacto do Talismã",
+              "Rajada Mística", "Maldições (Bruxaria)", "Visão e percepção",
+              "Defesa e resistência", "Combate", "Furtividade", "Percepção", "Utilidade", "Outras invocações"
+            ];
+            for (const [groupLabel, items] of [...groupedOptions].sort((a, b) => {
+              const first = groupOrder.indexOf(a[0]);
+              const second = groupOrder.indexOf(b[0]);
+              return (first < 0 ? groupOrder.length : first) - (second < 0 ? groupOrder.length : second) ||
+                a[0].localeCompare(b[0], "pt-BR");
+            })) {
               const group = document.createElement("optgroup");
               group.label = groupLabel;
               for (const { invocation, reasons } of items) {
