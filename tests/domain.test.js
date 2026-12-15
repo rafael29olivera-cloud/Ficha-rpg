@@ -1,7 +1,7 @@
 
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../assets/js/domain/metamagic.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../assets/js/domain/wild-magic.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationIdsBeforeLevel, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections } from "../assets/js/domain/warlock.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationIdsBeforeLevel, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections, hasWarlockInvocation, getHexbladeCurseBonuses, getLifedrinkerDamageBonus } from "../assets/js/domain/warlock.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
@@ -2280,6 +2280,43 @@ test("pré-requisito de outra invocação bloqueia a escolha e duplicatas no mes
   assert.ok(duplicateAtSameMilestone.errors.some((error) => error.type === "duplicate"));
 });
 
+
+test("Lâmina Maldita, Guerreiro Hex e Bebedor de Vida aplicam seus bônus ao alvo correto", () => {
+  const character = {
+    classId:"warlock",
+    subclassId:"hexblade",
+    level:12,
+    proficiencyBonus:4,
+    abilityScores:{charisma:18},
+    invocationIds:["warlock-invocation-lifedrinker"],
+    activeHexbladeCurse:{targetName:"Orc Chefe",expiresAt:"2099-01-01T00:00:00.000Z"}
+  };
+  assert.deepEqual(getHexbladeCurseBonuses(character,"orc chefe",Date.parse("2026-01-01T00:00:00Z")),{
+    active:true,damageBonus:4,criticalThreshold:19
+  });
+  assert.deepEqual(getHexbladeCurseBonuses(character,"outro orc",Date.parse("2026-01-01T00:00:00Z")),{
+    active:false,damageBonus:0,criticalThreshold:20
+  });
+  assert.deepEqual(getHexbladeCurseBonuses(character,"Orc Chefe",Date.parse("2100-01-01T00:00:00Z")),{
+    active:false,damageBonus:0,criticalThreshold:20
+  });
+  assert.equal(getLifedrinkerDamageBonus(character,{pactWeapon:true}),4);
+  assert.equal(getLifedrinkerDamageBonus(character,{pactWeapon:false}),0);
+  assert.equal(hasWarlockInvocation(character,"lifedrinker"),true);
+  assert.equal(getLifedrinkerDamageBonus({...character,abilityScores:{charisma:8}},{pactWeapon:true}),1);
+});
+
+test("Maldições Enlouquecedora e Implacável aceitam Hex ou a característica de Maldição da Lâmina Maldita", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries;
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  for (const id of ["maddening-hex","relentless-hex"]) {
+    const invocation = features.find((entry) => entry.invocationId === id);
+    assert.deepEqual(invocation.prerequisites.requiresAnySpellIds,["hex"]);
+    assert.deepEqual(invocation.prerequisites.requiresAnyFeatureIds,["hexblade-level-1"]);
+    assert.equal(invocation.prerequisites.requiresSubclassIds,undefined);
+  }
+  assert.match(app,/availableFeatureIds/);
+});
 
 test("catálogo de itens mágicos foi expandido com fontes, famílias, botas, anéis e cinturões", async () => {
   const catalog = JSON.parse(await readFile(new URL("../data/equipment.json", import.meta.url), "utf8"));
