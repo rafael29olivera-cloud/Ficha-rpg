@@ -651,7 +651,8 @@
               <div class="hp-readout"><output id="game-ac-value">10</output><span>CA</span></div>
               <p id="game-ac-formula" class="game-muted">10 + modificador de Destreza</p>
               <p id="game-ac-warnings" class="result-line"></p>
-              <p class="game-muted">Atualizada automaticamente conforme armadura, escudo, atributos e itens equipados.</p>
+              <div id="game-active-spell-effects" class="magic-feature-list"></div>
+              <p class="game-muted">A CA é atualizada conforme armadura, escudo, atributos, itens e magias ativas como Armadura Arcana.</p>
             </section>
           </div>
           </section>
@@ -810,7 +811,8 @@
               <button class="button button-secondary" id="game-damage-roll" type="button" disabled>Rolar dano</button>
             </div>
             <p id="game-attack-result" class="result-line" role="status"></p>
-            <p class="game-muted">Este é o motor genérico. Depois, armas e equipamentos poderão preencher automaticamente esses campos.</p>
+            <div id="game-attack-effects" class="magic-feature-list"></div>
+            <p class="game-muted">O bônus de Carisma da Explosão Agonizante e o Golpe Místico do Pacto da Lâmina são aplicados nas rolagens quando as condições forem atendidas.</p>
           </section>
 
           <details class="game-disclosure">
