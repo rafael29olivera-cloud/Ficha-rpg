@@ -1267,7 +1267,7 @@ export async function startApp() {
         const isArcaneShotChoice = selectedSubclass?.id === "arcane-archer" && choice.id === "arcane-shot-choice";
         const alreadyChosenArcaneShots = new Set(isArcaneShotChoice
           ? Object.entries(subclassFeatureChoices)
-              .filter(([savedKey, savedValue]) => savedKey.endsWith(":arcane-shot-choice") && savedKey !== key && savedValue)
+              .filter(([savedKey, savedValue]) => savedKey.includes(":arcane-shot-") && savedKey !== key && savedValue)
               .map(([, savedValue]) => savedValue)
           : []);
         for (const item of choice.options || []) {
@@ -1288,6 +1288,9 @@ export async function startApp() {
         select.addEventListener("change", () => {
           subclassFeatureChoices[key] = select.value;
           updateSelectedDetail();
+          if (selectedSubclass?.id === "arcane-archer" && choice.id.startsWith("arcane-shot-")) {
+            renderClassFeatureChoices(characterClass, Number(levelInput.value) || level);
+          }
           renderEditorSpellSelection();
         });
         field.append(label, select);
