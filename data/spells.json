@@ -22397,7 +22397,7 @@
         "id": "crown-of-stars",
         "type": "motes",
         "initialMotes": 7,
-        "additionalMotesPerSlotAbove": 7,
+        "additionalMotesPerSlotAbove": 2,
         "attackType": "ranged-spell",
         "range": "36,5 m",
         "damageFormula": "4d12",
