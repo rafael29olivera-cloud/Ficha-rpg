@@ -79,15 +79,20 @@ export function getWarlockInvocationEligibilityReasons(invocation, context = {},
   const spellAlternatives = prerequisites.requiresAnySpellIds || invocation.requiresAnySpellIds || [];
   const subclassAlternatives = prerequisites.requiresSubclassIds || invocation.requiresSubclassIds || [];
   const invocationAlternatives = prerequisites.requiresAnyInvocationIds || invocation.requiresAnyInvocationIds || [];
-  if (spellAlternatives.length || subclassAlternatives.length || invocationAlternatives.length) {
+  const featureAlternatives = prerequisites.requiresAnyFeatureIds || invocation.requiresAnyFeatureIds || [];
+  const featureCatalog = context.featureCatalog || [];
+  const featureName = (id) => featureCatalog.find((entry) => entry.id === id)?.name || id;
+  if (spellAlternatives.length || subclassAlternatives.length || invocationAlternatives.length || featureAlternatives.length) {
     const hasSpellAlternative = spellAlternatives.some((id) => spellIds.has(id));
     const hasSubclassAlternative = subclassAlternatives.some((id) => subclassIds.has(id));
     const hasInvocationAlternative = invocationAlternatives.some((id) => knownIds.has(id));
-    if (!hasSpellAlternative && !hasSubclassAlternative && !hasInvocationAlternative) {
+    const hasFeatureAlternative = featureAlternatives.some((id) => (context.availableFeatureIds || []).includes(id));
+    if (!hasSpellAlternative && !hasSubclassAlternative && !hasInvocationAlternative && !hasFeatureAlternative) {
       const alternatives = [
         ...spellAlternatives.map((id) => "magia " + spellName(id)),
         ...subclassAlternatives.map((id) => "subclasse " + subclassName(id)),
-        ...invocationAlternatives.map((id) => "invocação " + invocationName(id))
+        ...invocationAlternatives.map((id) => "invocação " + invocationName(id)),
+        ...featureAlternatives.map((id) => "característica " + featureName(id))
       ];
       reasons.push("Requer pelo menos uma destas opções: " + alternatives.join(", ") + ".");
     }
