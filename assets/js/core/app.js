@@ -3310,7 +3310,7 @@ export async function startApp() {
         row.className = "spellbook-row";
         const copy = document.createElement("div");
         const title = document.createElement("strong");
-        title.textContent = (schoolEmoji[spell.school] || "✨") + " " + spell.name;
+        title.textContent = (schoolEmoji[spell.school] || "✨") + " " + spell.name + (spell.englishName && spell.englishName !== spell.name ? " (" + spell.englishName + ")" : "");
         const subtitle = document.createElement("small");
         const arcanumTier = Object.entries(character.mysticArcanum || {}).find(([tier, spellId]) =>
           spellId === spell.id && Number(tier) === Number(spell.level)
@@ -3367,14 +3367,19 @@ export async function startApp() {
   function renderSpellCasting(character) {
     const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
     const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId);
-    const selectedBonusCantrips = Object.keys(subclass?.bonusCantripChoices || {}).flatMap((choiceId) => {
-      const selected = character.subclassFeatureChoices?.["bonus-cantrip:" + choiceId];
+    const bonusCantripChoices = Array.isArray(subclass?.bonusCantripChoices)
+      ? subclass.bonusCantripChoices
+      : Object.entries(subclass?.bonusCantripChoices || {}).map(([id, choice]) => ({ id, ...choice }));
+    const selectedBonusCantripChoices = bonusCantripChoices.filter((choice) => {
+      const selected = character.subclassFeatureChoices?.["bonus-cantrip:" + choice.id];
+      return Array.isArray(selected) ? selected.length > 0 : Boolean(selected);
+    });
+    const selectedBonusCantrips = selectedBonusCantripChoices.flatMap((choice) => {
+      const selected = character.subclassFeatureChoices?.["bonus-cantrip:" + choice.id];
       return Array.isArray(selected) ? selected : selected ? [selected] : [];
     });
-    const bonusCantripAbility = selectedBonusCantrips.length
-      ? (subclass?.bonusCantripChoices || [])
-          .find((choice) => Number(character.level || 1) >= Number(choice.level || 1) && choice.spellcastingAbility)
-      : null;
+    const bonusCantripAbility = selectedBonusCantripChoices
+      .find((choice) => Number(character.level || 1) >= Number(choice.level || 1) && choice.spellcastingAbility) || null;
     const classStats = getSpellcastingStats(character, characterClass, subclass) ||
       (bonusCantripAbility && characterClass
         ? getSpellcastingStats(character, {
