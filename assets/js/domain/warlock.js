@@ -138,4 +138,46 @@ export function validateWarlockInvocationSelections(classEntry, level, advanceme
   return { valid: errors.length === 0, errors, selectedIds: [...seen] };
 }
 
+
+function normalizeTargetName(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .trim()
+    .replace(/\\s+/g, " ")
+    .toLocaleLowerCase("pt-BR");
+}
+
+export function hasWarlockInvocation(character, invocationId) {
+  const normalizedId = String(invocationId || "").startsWith("warlock-invocation-")
+    ? String(invocationId)
+    : "warlock-invocation-" + String(invocationId || "");
+  const selected = new Set([
+    ...(Array.isArray(character?.invocationIds) ? character.invocationIds : []),
+    ...getKnownWarlockInvocationIds(character?.advancementChoices || {})
+  ]);
+  return selected.has(normalizedId);
+}
+
+export function getHexbladeCurseBonuses(character, targetName, now = Date.now()) {
+  const curse = character?.activeHexbladeCurse;
+  const sameTarget = normalizeTargetName(targetName) !== "" &&
+    normalizeTargetName(targetName) === normalizeTargetName(curse?.targetName);
+  const expiresAt = curse?.expiresAt ? Date.parse(curse.expiresAt) : NaN;
+  const active = Boolean(curse?.targetName && sameTarget &&
+    (!Number.isFinite(expiresAt) || expiresAt > Number(now)));
+  return {
+    active,
+    damageBonus: active ? Math.max(0, Number(character?.proficiencyBonus || 0)) : 0,
+    criticalThreshold: active ? 19 : 20
+  };
+}
+
+export function getLifedrinkerDamageBonus(character, attack = {}) {
+  if (!attack?.pactWeapon || !hasWarlockInvocation(character, "lifedrinker")) return 0;
+  const charisma = Number(character?.abilityScores?.charisma ?? 10);
+  return Math.max(1, Math.floor((charisma - 10) / 2));
+}
+
+
 export { INVOCATION_MILESTONES };
