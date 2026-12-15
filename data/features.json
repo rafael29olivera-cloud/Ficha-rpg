@@ -5216,7 +5216,7 @@
       "name": "Manto Necrótico",
       "category": "subrace",
       "subraceId": "aasimar-fallen-volo",
-      "description": "Manto Necrótico (Aasimar Caído): a partir do 3º nível, como ação, libera uma transformação sombria por 1 minuto. Criaturas à sua escolha a até 3 m que possam vê-lo fazem resistência de Carisma (CD 8 + bônus de proficiência + modificador de Carisma) ou ficam amedrontadas até o fim do seu próximo turno. Durante a transformação, uma vez em cada um dos seus turnos, quando causar dano a uma criatura com um ataque ou magia, pode acrescentar dano necrótico igual ao seu nível total de personagem a um alvo atingido. Um uso por descanso longo.",
+      "description": "Manto Necrótico (Aasimar Caído): a partir do 3º nível, como ação, libera uma transformação sombria por 1 minuto (1 uso por descanso longo). Criaturas à sua escolha a até 3 m que possam vê-lo fazem resistência de Carisma (CD 8 + bônus de proficiência + modificador de Carisma) ou ficam amedrontadas até o fim do seu próximo turno. Durante a transformação, uma vez em cada um dos seus turnos, quando causar dano a uma criatura com um ataque ou magia, pode acrescentar dano necrótico igual ao seu nível total de personagem a um alvo atingido (por exemplo, personagem de nível 5: +5 de dano necrótico). Esse bônus é aplicado somente a um alvo por turno.",
       "source": "Guia de Volo para Monstros (2016)",
       "resource": {
         "id": "aasimar-necrotic-shroud",
@@ -5226,8 +5226,10 @@
         "recovery": "long-rest",
         "activation": "Ação",
         "duration": "1 minuto",
-        "notes": "O traço de sub-raça Aasimar de Volo é uma transformação de 1 minuto, com efeito específico conforme a linhagem."
-      }
+        "notes": "Durante 1 minuto, uma vez por turno, acrescente dano necrótico igual ao seu nível total a um único alvo atingido por ataque ou magia. Um uso por descanso longo."
+      },
+      "activationType": "active",
+      "actionType": "Ação · transformação por 1 minuto"
     },
     {
       "id": "aasimar-volo-base",
@@ -6391,8 +6393,10 @@
       "classId": "warlock",
       "subclassId": "hexblade",
       "level": 1,
-      "description": "Maldição da Lâmina Maldita: como ação bônus, escolha uma criatura que possa ver a até 9 m. Por 1 minuto, seus ataques e magias contra ela recebem bônus de dano igual ao seu bônus de proficiência; suas jogadas de ataque contra ela são acertos críticos com resultado 19 ou 20 no d20; e, se ela morrer, você recupera PV iguais ao seu nível de Bruxo + modificador de Carisma (mínimo 1). A maldição termina antes se o alvo morrer, você morrer ou ficar incapacitado. Você recupera o uso após descanso curto ou longo. Guerreiro Hex: recebe proficiência com armaduras médias, escudos e armas marciais. Ao terminar um descanso longo, toque uma arma com a qual tenha proficiência e que não possua a propriedade Duas Mãos; até o próximo descanso longo, pode usar Carisma em vez de Força ou Destreza nas jogadas de ataque e dano com ela. Ao obter Pacto da Lâmina, esse benefício passa a valer para toda arma de pacto que conjurar, inclusive armas de duas mãos.",
-      "source": "Xanathar's Guide to Everything"
+      "description": "Maldição da Lâmina Maldita — ação bônus: escolha uma criatura que possa ver a até 9 m. Durante 1 minuto, seus ataques e magias contra esse alvo recebem dano adicional igual ao seu bônus de proficiência; suas jogadas de ataque contra ele são acertos críticos com 19 ou 20 natural no d20. Quando o alvo morre, você recupera PV iguais ao seu nível de Bruxo + modificador de Carisma (mínimo 1). A maldição termina antes se o alvo morrer, você morrer ou ficar incapacitado. Você recupera o uso após descanso curto ou longo. Guerreiro Hex — passivo: recebe proficiência com armaduras médias, escudos e armas marciais. Ao terminar um descanso longo, toque uma arma com a qual tenha proficiência e que não possua a propriedade Duas Mãos; até o próximo descanso longo, usa Carisma em vez de Força ou Destreza nas jogadas de ataque e dano com essa arma. Ao obter Pacto da Lâmina, Guerreiro Hex passa a valer para toda arma de pacto que conjurar, inclusive armas de duas mãos.",
+      "source": "Xanathar's Guide to Everything",
+      "activationType": "choice",
+      "actionType": "Maldição: ação bônus · Guerreiro Hex: passivo; escolha da arma após descanso longo"
     },
     {
       "id": "hexblade-level-6",
@@ -6401,7 +6405,7 @@
       "classId": "warlock",
       "subclassId": "hexblade",
       "level": 6,
-      "description": "Espectro Amaldiçoado: quando você derrota um humanoide, pode fazer seu espírito se erguer como um espectro sob seu comando. Ele aparece com PV temporários iguais à metade do seu nível de Bruxo (arredondada para baixo), rola iniciativa própria, obedece a comandos verbais e adiciona seu modificador de Carisma (mínimo +0) às jogadas de ataque. Permanece até o fim do seu próximo descanso longo. Depois de convocar um espectro, só pode usar esta característica novamente após um descanso longo.",
+      "description": "Espectro Amaldiçoado: quando você derrota um humanoide, pode erguer o espírito como um espectro sob seu comando. O espectro tem CA 12, 22 PV (5d8), deslocamento de voo 15 m e deslocamento terrestre 0 m. Ele age na iniciativa própria, obedece a comandos verbais, tem bônus +4 nos ataques e, quando acerta com Drenar Vida, causa 3d6 de dano necrótico. O alvo atingido faz resistência de Constituição CD 10; se falhar, seu máximo de PV é reduzido pela quantidade de dano necrótico sofrido até concluir um descanso longo. O espectro permanece até o fim do seu próximo descanso longo. Depois de convocá-lo, só pode usar esta característica novamente após um descanso longo.",
       "source": "Xanathar's Guide to Everything"
     },
     {
@@ -13866,7 +13870,7 @@
       "invocationId": "agonizing-blast",
       "level": 2,
       "minWarlockLevel": 2,
-      "description": "Explosão Agonizante: quando um raio da sua Rajada Mística acerta, adicione seu modificador de Carisma à rolagem de dano daquele raio. Como Rajada Mística dispara raios separados, o modificador é somado a cada raio que acertar.",
+      "description": "Explosão Agonizante: quando um raio da sua Rajada Mística acerta, some seu modificador de Carisma à rolagem de dano daquele raio. O bônus é aplicado separadamente a cada raio que acertar (por exemplo, Carisma +4 e dois raios acertados: +4 em cada raio, totalizando +8). Não se aplica aos raios que errarem.",
       "source": "Player's Handbook 2014",
       "activationType": "passive",
       "actionType": "Ao acertar com Rajada Mística",
@@ -14610,7 +14614,7 @@
       "invocationId": "eldritch-smite",
       "level": 5,
       "minWarlockLevel": 5,
-      "description": "Golpe Místico (Pacto da Lâmina): uma vez por turno, quando acerta uma criatura com sua arma do pacto, pode gastar um espaço de Magia de Pacto para causar dano de força adicional igual a 1d8 + 1d8 por nível do espaço gasto: 2d8 com espaço de 1º círculo, 3d8 com 2º, 4d8 com 3º, 5d8 com 4º ou 6d8 com 5º. Se o alvo for Enorme ou menor e sofrer esse dano, pode derrubá-lo no chão.",
+      "description": "Golpe Místico: uma vez em cada um dos seus turnos, quando acertar uma criatura com sua arma do Pacto da Lâmina, você pode gastar um espaço de magia de Bruxo para causar dano de força adicional: 2d8 com espaço de 1º círculo, 3d8 com 2º, 4d8 com 3º, 5d8 com 4º ou 6d8 com 5º. Contra um alvo Enorme ou menor, você também pode derrubá-lo. Em acerto crítico, dobre todos os dados deste dano adicional. O espaço é gasto mesmo se o alvo for imune ou resistir ao dano.",
       "source": "Xanathar's Guide to Everything",
       "activationType": "active",
       "actionType": "Ao acertar com arma do pacto; gasta espaço de Bruxo",
