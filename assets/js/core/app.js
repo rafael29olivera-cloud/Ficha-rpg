@@ -2445,9 +2445,25 @@ export async function startApp() {
     const racialSpellIds = new Set(character.racialSpellIds || []);
     const autoPrepared = new Set([...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds]);
     const bonusCantrips = new Set(subclass?.bonusCantripIds || []);
+    const bonusCantripChoices = (subclass?.bonusCantripChoices || [])
+      .filter((choice) => Number(character.level || 1) >= Number(choice.level || 1));
+    const selectedBonusCantripIds = new Set(
+      bonusCantripChoices.flatMap((choice) => {
+        const selected = subclassFeatureChoices["bonus-cantrip:" + choice.id];
+        return Array.isArray(selected) ? selected : selected ? [selected] : [];
+      })
+    );
     const maximumSpellLevel = Math.max(0, ...Object.entries(character.spellSlots?.max || {})
       .filter(([, count]) => Number(count) > 0).map(([slotLevel]) => Number(slotLevel)));
     let eligibleSpells = getSpellsForCharacter(catalogs.spells, character, subclass);
+    // Adiciona à lista de edição os candidatos das escolhas bônus, mesmo antes de selecionar.
+    const bonusCantripCandidates = catalogs.spells.filter((spell) =>
+      Number(spell.level) === 0 && bonusCantripChoices.some((choice) =>
+        (!choice.allowedClassIds?.length || choice.allowedClassIds.some((id) => (spell.classes || []).includes(id))) &&
+        (!choice.school || spell.school === choice.school)
+      )
+    );
+    eligibleSpells = [...new Map([...eligibleSpells, ...bonusCantripCandidates].map((spell) => [spell.id, spell])).values()];
     // Artífice usa a lista própria da classe; não deve depender de uma associação de subclasse.
     if (characterClass.id === "artificer" && eligibleSpells.length === 0) {
       eligibleSpells = catalogs.spells.filter((spell) =>
@@ -2483,7 +2499,13 @@ export async function startApp() {
     const summary = [
       characterClass.id === "artificer" ? "Lista do Artífice: " + eligibleSpells.length + " magias disponíveis" : "",
       "Truques escolhidos: " + selection.cantripIds.length + "/" + limits.cantrips,
-      bonusCantrips.size ? bonusCantrips.size + " truque(s) adicional(is) do Patrono (não consomem o limite)" : "",
+      bonusCantrips.size ? bonusCantrips.size + " truque(s) adicional(is) automático(s) da subclasse (não consomem o limite)" : "",
+      ...bonusCantripChoices.map((choice) => {
+        const chosen = Array.isArray(subclassFeatureChoices["bonus-cantrip:" + choice.id])
+          ? subclassFeatureChoices["bonus-cantrip:" + choice.id]
+          : [];
+        return (choice.label || "Truques bônus") + ": " + chosen.length + "/" + Number(choice.count || 1);
+      }),
       spellLimitSummary,
       autoPrepared.size ? autoPrepared.size + " magia(s) sempre preparadas (não consomem o limite)" : "",
       limits.changeTiming ? "Alteração: " + limits.changeTiming.toLocaleLowerCase("pt-BR") : ""
@@ -2548,11 +2570,20 @@ export async function startApp() {
           actions.append(button);
         };
         const isCantrip = spell.level === 0;
-        const selectedCantrip = selection.cantripIds.includes(spell.id) || bonusCantrips.has(spell.id);
+        const selectedCantrip = selection.cantripIds.includes(spell.id);
         const selectedKnown = selection.knownSpellIds.includes(spell.id);
         const selectedPrepared = selection.preparedSpellIds.includes(spell.id);
         const selectedBook = selection.spellbookSpellIds.includes(spell.id);
         const always = autoPrepared.has(spell.id);
+        const bonusChoice = isCantrip ? bonusCantripChoices.find((choice) =>
+          (!choice.allowedClassIds?.length || choice.allowedClassIds.some((id) => (spell.classes || []).includes(id))) &&
+          (!choice.school || spell.school === choice.school)
+        ) : null;
+        const choiceKey = bonusChoice ? "bonus-cantrip:" + bonusChoice.id : "";
+        const chosenBonusIds = bonusChoice
+          ? (Array.isArray(subclassFeatureChoices[choiceKey]) ? subclassFeatureChoices[choiceKey] : [])
+          : [];
+        const selectedAsBonus = chosenBonusIds.includes(spell.id);
         if (always) {
           const badge = document.createElement("span");
           badge.className = "spellbook-status";
@@ -2561,16 +2592,34 @@ export async function startApp() {
         } else if (bonusCantrips.has(spell.id)) {
           const badge = document.createElement("span");
           badge.className = "spellbook-status";
-          badge.textContent = "Truque adicional do Patrono";
+          badge.textContent = "Truque adicional da subclasse";
           actions.append(badge);
         } else if (isCantrip) {
-          makeButton(selectedCantrip ? "Remover" : "Adicionar", !selectedCantrip && selection.cantripIds.length >= limits.cantrips, () => {
-            if (!selectedCantrip && selection.cantripIds.length >= limits.cantrips) return;
-            spellSelectionDraft.cantripIds = selectedCantrip
-              ? selection.cantripIds.filter((id) => id !== spell.id)
-              : [...selection.cantripIds, spell.id];
-            renderEditorSpellSelection();
-          });
+          if (bonusChoice) {
+            makeButton(selectedAsBonus ? "Remover bônus" : "Escolher como bônus",
+              !selectedAsBonus && (chosenBonusIds.length >= Number(bonusChoice.count || 1) || selectedCantrip),
+              () => {
+                const current = Array.isArray(subclassFeatureChoices[choiceKey]) ? subclassFeatureChoices[choiceKey] : [];
+                if (selectedAsBonus) {
+                  subclassFeatureChoices[choiceKey] = current.filter((id) => id !== spell.id);
+                } else {
+                  if (current.length >= Number(bonusChoice.count || 1) || selection.cantripIds.includes(spell.id)) return;
+                  subclassFeatureChoices[choiceKey] = [...current, spell.id];
+                }
+                renderEditorSpellSelection();
+              });
+          }
+          if (!selectedAsBonus) {
+            makeButton(selectedCantrip ? "Remover" : "Adicionar",
+              !selectedCantrip && selection.cantripIds.length >= limits.cantrips,
+              () => {
+                if (!selectedCantrip && selection.cantripIds.length >= limits.cantrips) return;
+                spellSelectionDraft.cantripIds = selectedCantrip
+                  ? selection.cantripIds.filter((id) => id !== spell.id)
+                  : [...selection.cantripIds, spell.id];
+                renderEditorSpellSelection();
+              });
+          }
         } else if (limits.mode === "known") {
           makeButton(selectedKnown ? "Remover" : "Adicionar", !selectedKnown && selection.knownSpellIds.length >= limits.spells, () => {
             if (!selectedKnown && selection.knownSpellIds.length >= limits.spells) return;
@@ -3231,6 +3280,10 @@ export async function startApp() {
     const selection = getCharacterSpellSelection(character);
     const alwaysPrepared = [...getAlwaysPreparedSpellIds(subclass, character.level), ...racialSpellIds];
     const bonusCantrips = subclass?.bonusCantripIds || [];
+    const selectedBonusCantrips = Object.keys(subclass?.bonusCantripChoices || {}).flatMap((choiceId) => {
+      const selected = character.subclassFeatureChoices?.["bonus-cantrip:" + choiceId];
+      return Array.isArray(selected) ? selected : selected ? [selected] : [];
+    });
     const classRule = characterClass?.spellcasting?.ritualCasting;
     const spellRule = getCharacterSpellRule(catalogs.spellcastingRules, character);
     const limits = getSpellSelectionLimits(spellRule, character);
@@ -3240,6 +3293,7 @@ export async function startApp() {
     const castableIds = new Set([
       ...selection.cantripIds,
       ...bonusCantrips,
+      ...selectedBonusCantrips,
       ...(limits.mode === "known" ? selection.knownSpellIds : []),
       ...(limits.mode === "prepared" || limits.mode === "spellbook" ? selection.preparedSpellIds : []),
       ...alwaysPrepared,
@@ -5988,6 +6042,12 @@ export async function startApp() {
     const incompleteSubclassFeatureChoice = getUnlockedSubclassFeatures(selectedSubclass, level, catalogs.features)
       .flatMap((feature) => (feature.choices || []).map((choice) => ({ feature, choice })))
       .find(({ feature, choice }) => (choice.availableFromLevel || choice.level || feature.level || 1) <= level && choice.required !== false && !subclassFeatureChoices[feature.id + ":" + choice.id]);
+    const incompleteBonusCantripChoice = (selectedSubclass?.bonusCantripChoices || [])
+      .filter((choice) => Number(choice.level || 1) <= level && choice.required !== false)
+      .find((choice) => {
+        const selected = subclassFeatureChoices["bonus-cantrip:" + choice.id];
+        return (Array.isArray(selected) ? selected.length : selected ? 1 : 0) !== Number(choice.count || 1);
+      });
     const incompleteExpertise = (characterClass?.expertiseChoices || []).find((milestone) =>
       milestone.level <= level && (skillSelections.expertise?.[milestone.id] || []).length !== milestone.count
     );
@@ -6176,6 +6236,13 @@ export async function startApp() {
       feedback.textContent = "Complete a escolha da característica " + incompleteSubclassFeatureChoice.feature.name + " antes de salvar.";
       feedback.className = "feedback error";
       classFeatureChoiceList.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (incompleteBonusCantripChoice) {
+      setEditorStep("class", false);
+      feedback.textContent = "Complete a escolha de truque bônus: " + (incompleteBonusCantripChoice.label || "truques da subclasse") + ".";
+      feedback.className = "feedback error";
+      editorSpellSelectionPanel.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (incompleteASI) {
