@@ -3625,6 +3625,18 @@ export async function startApp() {
       game.spellCastResult.className = "result-line error";
       return;
     }
+    if (spell.id === "mage-armor") {
+      const wearingArmor = (character.inventory || []).some((entry) => {
+        if (!entry.equipped) return false;
+        const item = getEquipmentItem(entry.itemId) || entry.snapshot || entry;
+        return item?.category === "armor";
+      });
+      if (wearingArmor) {
+        game.spellCastResult.textContent = "Armadura Arcana só pode ser conjurada em uma criatura que não esteja usando armadura. Um escudo é permitido.";
+        game.spellCastResult.className = "result-line error";
+        return;
+      }
+    }
     try {
       const modifier = Number(game.spellSelect.dataset.spellcastingModifier || 0);
       const saveDc = Number(game.spellSelect.dataset.saveDc || 0);
@@ -3665,9 +3677,67 @@ export async function startApp() {
            useMysticArcanum ? " pelo Arcano Místico, sem gastar espaço (1 uso por descanso longo)." :
            slotLevel ? " usando espaço de " + slotLevel + "º círculo." : " como truque.")
       ];
+      const startedAt = new Date();
+      if (spell.id === "mage-armor") {
+        updated = {
+          ...updated,
+          activeSpellEffects: [
+            ...(updated.activeSpellEffects || []).filter((effect) => effect.spellId !== "mage-armor"),
+            { spellId: "mage-armor", spellName: spell.name, startedAt: startedAt.toISOString(),
+              expiresAt: new Date(startedAt.getTime() + 8 * 60 * 60 * 1000).toISOString() }
+          ]
+        };
+        lines.push("Efeito aplicado: CA base 13 + modificador de Destreza por 8 horas. O escudo continua permitido; vestir armadura encerra a proteção.");
+      }
+      if (spell.id === "crownofstars") {
+        const motes = 7 + Math.max(0, slotLevel - 7) * 2;
+        updated = {
+          ...updated,
+          activeSpellEffects: [
+            ...(updated.activeSpellEffects || []).filter((effect) => effect.spellId !== "crownofstars"),
+            { spellId: "crownofstars", spellName: spell.name, remainingMotes: motes, totalMotes: motes,
+              startedAt: startedAt.toISOString(), expiresAt: new Date(startedAt.getTime() + 60 * 60 * 1000).toISOString() }
+          ]
+        };
+        lines.push("Sete estrelas começam a orbitar por 1 hora (mais 2 estrelas por círculo acima do 7º). Cada estrela é lançada depois como ação bônus: ataque mágico à distância; 4d12 de dano radiante em acerto. A estrela é consumida mesmo se errar. Use o controle de efeito ativo na seção de CA para arremessar.");
+      }
       let critical = false;
       let attackHit = true;
-      if (spell.attackType) {
+      const isEldritchBlast = spell.id === "eldritch-blast";
+      if (isEldritchBlast) {
+        const targetAC = Number(game.spellTargetAC.value);
+        const attackBonus = Number(game.spellSelect.dataset.attackBonus || 0);
+        const characterLevel = Number(character.level || 1);
+        const rayCount = characterLevel >= 17 ? 4 : characterLevel >= 11 ? 3 : characterLevel >= 5 ? 2 : 1;
+        const invocationIds = new Set([
+          ...(character.invocationIds || []),
+          ...getKnownWarlockInvocationIds(character.advancementChoices || {})
+        ]);
+        const agonizing = invocationIds.has("warlock-invocation-agonizing-blast");
+        let hits = 0;
+        let damageTotal = 0;
+        for (let ray = 1; ray <= rayCount; ray++) {
+          const attack = rollAttack({ attackBonus, targetAC, mode: getRollMode() });
+          const hit = attack.hit === true;
+          lines.push("Raio " + ray + "/" + rayCount + ": d20 [" + attack.rolls.join(", ") + "] + " +
+            attackBonus + " = " + attack.total + " contra CA " + targetAC + ": " +
+            (hit ? (attack.critical ? "ACERTO CRÍTICO" : "ACERTO") : "ERRO") + ".");
+          if (!hit) continue;
+          hits += 1;
+          const damage = rollDamageFormula("1d10", {
+            modifier: agonizing ? modifier : 0,
+            critical: attack.critical
+          });
+          damageTotal += damage.total;
+          lines.push("Dano do raio: " + (attack.critical ? "2d10" : "1d10") +
+            (agonizing && modifier ? " + Carisma (" + formatModifier(modifier) + ")" : "") +
+            " → [" + damage.rolls.map((item) => item.rolls.join(", ")).join(" + ") + "]" +
+            (damage.modifier ? " + " + damage.modifier : "") + " = " + damage.total + " de força.");
+        }
+        attackHit = hits > 0;
+        critical = false;
+        lines.push("Rajada Mística: " + hits + " de " + rayCount + " raio(s) acertaram; dano total causado: " + damageTotal + ".");
+      } else if (spell.attackType) {
         const targetAC = Number(game.spellTargetAC.value);
         const attackBonus = Number(game.spellSelect.dataset.attackBonus || 0);
         const attack = rollAttack({ attackBonus, targetAC, mode: getRollMode() });
@@ -3704,7 +3774,7 @@ export async function startApp() {
       }
 
       const plans = getSpellEffectPlans(spell, useRacialFree || useStoredItem || useMysticArcanum ? spell.level : slotLevel, character.level, modifier);
-      if (!spell.attackType || attackHit) {
+      if (!isEldritchBlast && !spell.damageTrigger && (!spell.attackType || attackHit)) {
         if (plans.length) {
           for (const plan of plans) {
             if (manualSaveResolution) {
@@ -3721,18 +3791,24 @@ export async function startApp() {
                 rolls.push(count + "d" + term.sides + " [" + rolled.rolls.join(", ") + "]");
               }
             }
-            const typeLabel = plan.kind === "healing" ? "Cura" : "Dano " + plan.type;
+            const typeLabel = plan.kind === "healing" ? "Cura" :
+              plan.kind === "temporaryHp" ? "PV temporários" : "Dano " + plan.type;
             if (savePassed && spell.savingThrowSuccess === "half") total = Math.floor(total / 2);
             if (savePassed && spell.savingThrowSuccess === "none") total = 0;
             if (savePassed && spell.savingThrowSuccess === "other") continue;
             if (plan.kind === "healing") game.healingAmount.value = String(total);
+            if (plan.kind === "temporaryHp") game.temporaryHpInput.value = String(total);
             lines.push(typeLabel + ": " + plan.formula + (critical ? " (crítico; dados dobrados)" : "") +
               " → " + (rolls.length ? rolls.join(" + ") : "valor fixo") + " = " + total +
-              (savePassed && spell.savingThrowSuccess === "half" ? " (metade pelo sucesso na resistência)" : "") + ".");
+              (plan.kind === "temporaryHp" ? ". Revise o valor no campo PV temporários e pressione 'Atualizar PV temporários'; eles não se acumulam." :
+                savePassed && spell.savingThrowSuccess === "half" ? " (metade pelo sucesso na resistência)." : "."));
           }
         } else {
           lines.push(spell.description || "Magia sem rolagem automática cadastrada.");
         }
+      }
+      if (spell.damageTrigger && !isEldritchBlast) {
+        lines.push("Esta magia prepara um efeito de dano que acontece depois, não no momento da conjuração. Consulte a descrição e o gatilho para aplicar a rolagem quando a condição ocorrer.");
       }
       if (spell.savingThrowSuccess === "other" && spell.savingThrow) {
         lines.push("A condição de sucesso desta magia tem efeito especial; consulte a descrição e resolva manualmente.");
