@@ -3985,6 +3985,53 @@ export async function startApp() {
       const description = document.createElement("p");
       description.textContent = feature.description || "Característica cadastrada sem descrição detalhada.";
       card.append(title, activation, description);
+      if (feature.id === "hexblade-level-1") {
+        const weapons = (character.inventory || []).map((entry) => ({
+          entry,
+          item: getEquipmentItem(entry.itemId) || entry.snapshot || entry
+        })).filter(({ item }) => item?.category === "weapon" &&
+          item.handedness !== "two-handed" &&
+          !(item.properties || []).some((property) => /duas m[aã]os|two-handed/i.test(String(property))));
+        const weaponField = document.createElement("div");
+        weaponField.className = "field";
+        const weaponLabel = document.createElement("label");
+        weaponLabel.textContent = "Arma escolhida para Guerreiro Hex (após descanso longo)";
+        const weaponSelect = document.createElement("select");
+        const emptyWeapon = document.createElement("option");
+        emptyWeapon.value = "";
+        emptyWeapon.textContent = "Escolha uma arma de uma mão ou versátil";
+        weaponSelect.append(emptyWeapon);
+        for (const { entry, item } of weapons) {
+          const option = document.createElement("option");
+          option.value = entry.instanceId;
+          option.textContent = entry.name || item.name;
+          weaponSelect.append(option);
+        }
+        weaponSelect.value = character.hexWarriorWeaponInstanceId || "";
+        const saveWeapon = document.createElement("button");
+        saveWeapon.type = "button";
+        saveWeapon.className = "button button-secondary";
+        saveWeapon.textContent = "Confirmar arma de Guerreiro Hex";
+        saveWeapon.disabled = !weapons.length;
+        saveWeapon.addEventListener("click", () => {
+          const chosen = weapons.find(({ entry }) => entry.instanceId === weaponSelect.value);
+          if (!chosen) {
+            game.restResult.textContent = "Escolha uma arma válida do inventário.";
+            game.restResult.className = "result-line error";
+            return;
+          }
+          updateActiveCharacter((active) => ({
+            ...active,
+            hexWarriorWeaponInstanceId: chosen.entry.instanceId
+          }), "Guerreiro Hex: " + (chosen.entry.name || chosen.item.name) +
+            " escolhida. Use Carisma nas jogadas de ataque e dano com essa arma.");
+        });
+        weaponField.append(weaponLabel, weaponSelect, saveWeapon);
+        const weaponNote = document.createElement("p");
+        weaponNote.className = "resource-rule-note";
+        weaponNote.textContent = "A arma escolhida não pode ter a propriedade Duas Mãos. Com o Pacto da Lâmina, Guerreiro Hex também permite usar Carisma com sua arma de pacto, inclusive armas de duas mãos.";
+        card.append(weaponField, weaponNote);
+      }
       if (feature.actionType) {
         const action = document.createElement("small");
         action.className = "resource-rule-note";
@@ -4245,6 +4292,13 @@ export async function startApp() {
     };
   }
 
+  function isHexbladeWeaponUsingCharisma(character, inventoryEntry) {
+    if (character?.subclassId !== "hexblade" || !inventoryEntry) return false;
+    const pactBoon = character.advancementChoices?.[3]?.featureChoices?.["warlock-pact-boon"] || "";
+    return inventoryEntry.instanceId === character.hexWarriorWeaponInstanceId ||
+      (pactBoon === "pact-of-blade" && Boolean(inventoryEntry.pactWeapon));
+  }
+
   function renderAttackProfile(character) {
     const equippedWeapons=(character.inventory||[]).filter(entry=>entry.equipped&&(getEquipmentItem(entry.itemId)||entry).category==="weapon");
     const storedProfile=character.attackProfile||{};
@@ -4269,9 +4323,16 @@ export async function startApp() {
         } : (character.attackProfile||{
           name:"Ataque desarmado",ability:"strength",proficient:true,damageFormula:"1 + MOD",damageType:"contundente"
         }));
+    const knownInvocationIds = [...new Set([
+      ...(character.invocationIds || []),
+      ...getKnownWarlockInvocationIds(character.advancementChoices || {})
+    ])];
     if(selectedEntry && selectedEntry.pactWeapon && profile.flatAttackBonus===0 && profile.flatDamageBonus===0 &&
-      (character.invocationIds||[]).includes("warlock-invocation-improved-pact-weapon")) {
+      knownInvocationIds.includes("warlock-invocation-improved-pact-weapon")) {
       profile=getEquippedWeaponProfile(character,selectedEntry,storedProfile.handedness||"one");
+    }
+    if (selectedEntry && isHexbladeWeaponUsingCharisma(character, selectedEntry)) {
+      profile.ability = "charisma";
     }
     const item=selectedEntry?getEquipmentItem(selectedEntry.itemId)||selectedEntry:null;
     const versatile=item?.handedness==="versatile"||Boolean(item?.versatileDamage);
@@ -4293,10 +4354,11 @@ export async function startApp() {
     const character=findCharacter(selectedCharacterId);
     const selectedEntry=character?.inventory?.find(entry=>entry.instanceId===game.attackWeaponSelect.value&&entry.equipped);
     if(selectedEntry) {
+      const base = getEquippedWeaponProfile(character,selectedEntry,game.attackHandMode.value||"one");
       return {
-        ...getEquippedWeaponProfile(character,selectedEntry,game.attackHandMode.value||"one"),
+        ...base,
         name:game.attackName.value.trim()||selectedEntry.name,
-        ability:game.attackAbility.value,
+        ability:isHexbladeWeaponUsingCharisma(character, selectedEntry) ? "charisma" : game.attackAbility.value,
         proficient:game.attackProficient.checked,
         damageFormula:game.attackDamage.value.trim(),
         damageType:game.attackDamageType.value
@@ -4353,6 +4415,8 @@ export async function startApp() {
       damageType: profile.damageType,
       flatDamageBonus: Number(profile.flatDamageBonus || 0),
       itemInstanceId: profile.itemInstanceId || "",
+      pactWeapon: Boolean(profile.pactWeapon),
+      eldritchSmiteDamage: 0,
       summary
     };
     lastWeaponAttack = attackState;
@@ -4378,12 +4442,14 @@ export async function startApp() {
     try {
       const modifier = getAbilityModifier(Number(character.abilityScores?.[attack.ability] ?? 10));
       const result = rollDamageFormula(attack.damageFormula, { modifier, critical: Boolean(attack.critical) });
-      const totalDamage = result.total + Number(attack.flatDamageBonus || 0);
+      const smiteDamage = Number(attack.eldritchSmiteDamage || 0);
+      const totalDamage = result.total + Number(attack.flatDamageBonus || 0) + smiteDamage;
       const rolls = result.rolls.map((term) => term.rolls.join(", ")).join(" | ");
       const label = attack.critical ? "DANO CRÍTICO" : "DANO";
       const bonusNote = Number(attack.flatDamageBonus || 0) ? " + bônus do equipamento " + Number(attack.flatDamageBonus || 0) : "";
+      const smiteNote = smiteDamage ? " + Golpe Místico " + smiteDamage : "";
       const text = label + " · " + attack.name + " · " + attack.damageType + ": " +
-        attack.damageFormula + " → " + (rolls || "sem dados") + " + modificadores" + bonusNote + " = " + totalDamage + ".";
+        attack.damageFormula + " → " + (rolls || "sem dados") + " + modificadores" + bonusNote + smiteNote + " = " + totalDamage + ".";
       game.attackResult.textContent = text;
       game.attackResult.className = "result-line";
       updateActiveCharacter((active) => ({
