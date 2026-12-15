@@ -1,8 +1,8 @@
 {
   "schemaVersion": 3,
-  "catalog": "Magias D&D 5e 2014 — 319 entradas SRD 5.1 + Sentido Bestial (PHB 2014)",
+  "catalog": "Magias D&D 5e 2014 — SRD 5.1 + Player's Handbook 2014 (listas por classe)",
   "ruleset": "D&D 5e 2014",
-  "total": 350,
+  "total": 381,
   "classes": [
     "artificer",
     "bard",
@@ -15,16 +15,16 @@
     "wizard"
   ],
   "levels": {
-    "0": 24,
-    "1": 49,
-    "2": 55,
-    "3": 42,
-    "4": 31,
-    "5": 37,
-    "6": 31,
+    "0": 31,
+    "1": 66,
+    "2": 60,
+    "3": 54,
+    "4": 41,
+    "5": 45,
+    "6": 32,
     "7": 20,
     "8": 16,
-    "9": 15
+    "9": 16
   },
   "entryFields": [
     "id",
@@ -5453,7 +5453,8 @@
       "school": "Evocação",
       "classes": [
         "druid",
-        "artificer"
+        "artificer",
+        "bard"
       ],
       "subclasses": [
         "lore"
@@ -17420,7 +17421,8 @@
       "level": 3,
       "school": "Transmutação",
       "classes": [
-        "artificer"
+        "artificer",
+        "paladin"
       ],
       "subclasses": [],
       "castingTime": "1 ação",
@@ -17931,6 +17933,1585 @@
       "materialCostGp": null,
       "materialConsumed": false,
       "materialRequired": false
+    },
+    {
+      "id": "blade-ward",
+      "name": "Defesa da Lâmina",
+      "englishName": "Blade Ward",
+      "localized": true,
+      "level": 0,
+      "school": "Abjuração",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Pessoal",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "1 rodada",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Você desenha um selo protetor no ar. Até o fim do seu próximo turno, recebe resistência contra dano contundente, cortante e perfurante causado por ataques com armas.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "arms-of-hadar",
+      "name": "Braços de Hadar",
+      "englishName": "Arms of Hadar",
+      "localized": true,
+      "level": 1,
+      "school": "Conjuração",
+      "classes": [
+        "warlock"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Pessoal",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Instantânea",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": "strength",
+      "savingThrowSuccess": "none",
+      "areaOfEffect": {
+        "type": "sphere",
+        "sizeMeters": 3
+      },
+      "damageEffects": [
+        {
+          "type": "necrótico",
+          "formula": "2d6",
+          "bySlotLevel": {
+            "2": "3d6",
+            "3": "4d6",
+            "5": "6d6"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "necrótico",
+        "formula": "2d6",
+        "bySlotLevel": {
+          "2": "3d6",
+          "3": "4d6",
+          "4": "5d6",
+          "5": "6d6",
+          "6": "7d6",
+          "7": "8d6",
+          "8": "9d6",
+          "9": "10d6"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "Tentáculos sombrios explodem ao seu redor. Criaturas a até 3 m fazem um teste de Força; em falha sofrem 2d6 de dano necrótico e não podem usar reações até o próximo turno. Em sucesso, não sofrem dano.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "hex",
+      "name": "Bruxaria",
+      "englishName": "Hex",
+      "localized": true,
+      "level": 1,
+      "school": "Encantamento",
+      "classes": [
+        "warlock"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "27 m",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "Concentração, até 1 hora",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [
+        {
+          "type": "necrótico",
+          "formula": "1d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "necrótico",
+        "formula": "1d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "Amaldiçoa uma criatura visível. Enquanto durar, seus ataques contra ela causam 1d6 de dano necrótico adicional e ela tem desvantagem nos testes de habilidade do atributo escolhido. Se o alvo cair a 0 PV, você pode transferir a maldição para outra criatura com uma ação bônus.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Até 1 hora; com espaço de 3º ou 4º círculo, até 8 horas; com espaço de 5º círculo ou superior, até 24 horas.",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": "O olho petrificado de uma salamandra.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
+    },
+    {
+      "id": "witch-bolt",
+      "name": "Raio Bruxo",
+      "englishName": "Witch Bolt",
+      "localized": true,
+      "level": 1,
+      "school": "Evocação",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "9 m",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": "ranged-spell",
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [
+        {
+          "type": "elétrico",
+          "formula": "1d12",
+          "bySlotLevel": {
+            "2": "2d12",
+            "3": "3d12",
+            "4": "4d12"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "elétrico",
+        "formula": "1d12",
+        "bySlotLevel": {
+          "2": "2d12",
+          "3": "3d12",
+          "4": "4d12",
+          "5": "5d12",
+          "6": "6d12",
+          "7": "7d12",
+          "8": "8d12",
+          "9": "9d12"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "Faça um ataque mágico à distância. Ao acertar, o alvo sofre 1d12 de dano elétrico e você pode usar sua ação nos turnos seguintes para causar 1d12 automaticamente enquanto permanecer no alcance e sem cobertura total.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": "Um galho de árvore atingida por um raio.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
+    },
+    {
+      "id": "dissonant-whispers",
+      "name": "Sussurros Dissonantes",
+      "englishName": "Dissonant Whispers",
+      "localized": true,
+      "level": 1,
+      "school": "Encantamento",
+      "classes": [
+        "bard"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "18 m",
+      "components": [
+        "V"
+      ],
+      "duration": "Instantânea",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": "wisdom",
+      "savingThrowSuccess": "half",
+      "areaOfEffect": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "3d6",
+          "bySlotLevel": {
+            "2": "4d6",
+            "3": "5d6"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "3d6",
+        "bySlotLevel": {
+          "2": "4d6",
+          "3": "5d6",
+          "4": "6d6",
+          "5": "7d6",
+          "6": "8d6",
+          "7": "9d6",
+          "8": "10d6",
+          "9": "11d6"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "Sussurra uma melodia perturbadora que só uma criatura escolhida pode ouvir. Ela faz um teste de Sabedoria; em falha sofre 3d6 de dano psíquico e usa sua reação para afastar-se de você. Em sucesso, sofre metade do dano e não se move.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "chromatic-orb",
+      "name": "Orbe Cromático",
+      "englishName": "Chromatic Orb",
+      "localized": true,
+      "level": 1,
+      "school": "Evocação",
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "27 m",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "Instantânea",
+      "concentration": false,
+      "ritual": false,
+      "attackType": "ranged-spell",
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [
+        {
+          "type": "variável",
+          "formula": "3d8",
+          "bySlotLevel": {
+            "2": "4d8",
+            "3": "5d8"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "variável",
+        "formula": "3d8",
+        "bySlotLevel": {
+          "2": "4d8",
+          "3": "5d8",
+          "4": "6d8",
+          "5": "7d8",
+          "6": "8d8",
+          "7": "9d8",
+          "8": "10d8",
+          "9": "11d8"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "Faça um ataque mágico à distância e escolha ácido, frio, fogo, elétrico, veneno ou trovejante. Ao acertar, causa 3d8 de dano do tipo escolhido.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": "Um diamante no valor mínimo de 50 PO.",
+      "materialCostGp": 50,
+      "materialConsumed": false,
+      "materialRequired": true
+    },
+    {
+      "id": "cloud-of-daggers",
+      "name": "Nuvem de Adagas",
+      "englishName": "Cloud of Daggers",
+      "localized": true,
+      "level": 2,
+      "school": "Conjuração",
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "18 m",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": {
+        "type": "cube",
+        "sizeMeters": 1.5
+      },
+      "damageEffects": [
+        {
+          "type": "cortante",
+          "formula": "4d4",
+          "bySlotLevel": {
+            "3": "6d4",
+            "4": "8d4"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "cortante",
+        "formula": "4d4",
+        "bySlotLevel": {
+          "3": "6d4",
+          "4": "8d4",
+          "5": "10d4",
+          "6": "12d4",
+          "7": "14d4",
+          "8": "16d4",
+          "9": "18d4"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "Cria uma nuvem de lâminas giratórias em um cubo de 1,5 m. Uma criatura sofre 4d4 de dano cortante ao entrar na área pela primeira vez no turno ou começar seu turno nela.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": "Uma lasca de vidro.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
+    },
+    {
+      "id": "tensers-floating-disk",
+      "name": "Disco Flutuante de Tenser",
+      "englishName": "Tenser's Floating Disk",
+      "localized": true,
+      "level": 1,
+      "school": "Conjuração",
+      "classes": [
+        "wizard"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "9 m",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "1 hora",
+      "concentration": false,
+      "ritual": true,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Cria um disco horizontal de força com 90 cm de diâmetro, que flutua a cerca de 90 cm do chão e pode carregar até 250 kg. Ele acompanha você e desaparece se ficar longe demais.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "wizard"
+      ],
+      "materialComponent": "Uma gota de mercúrio.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
+    },
+    {
+      "id": "feign-death",
+      "name": "Fingir Morte",
+      "englishName": "Feign Death",
+      "localized": true,
+      "level": 3,
+      "school": "Necromancia",
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "wizard"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Toque",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "1 hora",
+      "concentration": false,
+      "ritual": true,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Toca uma criatura voluntária e a coloca em um estado cataléptico que parece morte. Enquanto durar, ela fica cega e incapacitada, recebe resistência a todo dano exceto psíquico, e venenos e doenças ficam suspensos.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": "10 minutos adicionais ao tempo normal",
+      "ritualConsumesSlot": false,
+      "ritualAccessClasses": [
+        "bard",
+        "cleric",
+        "druid",
+        "wizard"
+      ],
+      "materialComponent": "Uma pitada de terra de cemitério.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
+    },
+    {
+      "id": "hunger-of-hadar",
+      "name": "Fome de Hadar",
+      "englishName": "Hunger of Hadar",
+      "localized": true,
+      "level": 3,
+      "school": "Conjuração",
+      "classes": [
+        "warlock"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "45 m",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": {
+        "type": "sphere",
+        "sizeMeters": 6
+      },
+      "damageEffects": [
+        {
+          "type": "frio",
+          "formula": "2d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        },
+        {
+          "type": "ácido",
+          "formula": "2d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "frio",
+        "formula": "2d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "Abre uma esfera de escuridão sobrenatural e frio intenso. O terreno fica difícil e a área é totalmente escura; criaturas dentro sofrem frio no início do turno e podem sofrer ácido ao terminar o turno.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": "Um tentáculo de polvo em conserva.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
+    },
+    {
+      "id": "arcane-gate",
+      "name": "Portal Arcano",
+      "englishName": "Arcane Gate",
+      "localized": true,
+      "level": 6,
+      "school": "Conjuração",
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "150 m",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Concentração, até 10 minutos",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Cria dois portais circulares conectados em pontos que você possa ver dentro do alcance. Uma criatura que entra em um portal sai pelo outro, podendo atravessar nos dois sentidos.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "power-word-heal",
+      "name": "Palavra de Poder: Curar",
+      "englishName": "Power Word Heal",
+      "localized": true,
+      "level": 9,
+      "school": "Evocação",
+      "classes": [
+        "bard"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Toque",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Instantânea",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Uma onda de energia curativa restaura todos os pontos de vida do alvo e encerra as condições cego, surdo e qualquer doença. O alvo também pode se levantar imediatamente usando sua reação.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "thunderous-smite",
+      "name": "Golpe Trovejante",
+      "englishName": "Thunderous Smite",
+      "localized": true,
+      "level": 1,
+      "school": "Evocação",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [
+        {
+          "type": "trovejante",
+          "formula": "2d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "trovejante",
+        "formula": "2d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "A próxima vez que acertar uma criatura com um ataque corpo a corpo com arma, o golpe causa 2d6 de dano trovejante adicional. O alvo faz um teste de Força ou é empurrado 3 m e fica caído.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "wrathful-smite",
+      "name": "Golpe Colérico",
+      "englishName": "Wrathful Smite",
+      "localized": true,
+      "level": 1,
+      "school": "Evocação",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": "wisdom",
+      "savingThrowSuccess": "none",
+      "areaOfEffect": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "1d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "1d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "A próxima vez que acertar uma criatura com um ataque corpo a corpo com arma, o golpe causa 1d6 de dano psíquico adicional. O alvo faz um teste de Sabedoria ou fica amedrontado até a magia terminar.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "aura-of-vitality",
+      "name": "Aura de Vitalidade",
+      "englishName": "Aura of Vitality",
+      "localized": true,
+      "level": 3,
+      "school": "Evocação",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": {
+        "formula": "2d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "description": "Você emana uma aura de energia curativa num raio de 9 m. Como ação bônus em cada turno, pode restaurar 2d6 pontos de vida de uma criatura dentro da aura.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "blinding-smite",
+      "name": "Golpe Cegante",
+      "englishName": "Blinding Smite",
+      "localized": true,
+      "level": 3,
+      "school": "Evocação",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": "constitution",
+      "savingThrowSuccess": "none",
+      "areaOfEffect": null,
+      "damageEffects": [
+        {
+          "type": "radiante",
+          "formula": "3d8",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "radiante",
+        "formula": "3d8",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "A próxima vez que acertar uma criatura com um ataque corpo a corpo com arma, o golpe causa 3d8 de dano radiante adicional. O alvo faz um teste de Constituição ou fica cego até a magia terminar.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "crusaders-mantle",
+      "name": "Manto do Cruzado",
+      "englishName": "Crusader's Mantle",
+      "localized": true,
+      "level": 3,
+      "school": "Evocação",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Você emana uma aura sagrada num raio de 9 m. Os ataques com arma de você e de aliados na aura causam 1d4 de dano radiante adicional.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "aura-of-life",
+      "name": "Aura de Vida",
+      "englishName": "Aura of Life",
+      "localized": true,
+      "level": 4,
+      "school": "Abjuração",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 10 minutos",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Você emana uma aura num raio de 9 m. Aliados na área têm resistência a dano necrótico e recuperam 1 ponto de vida no início do turno se estiverem com 0 PV.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "aura-of-purity",
+      "name": "Aura de Pureza",
+      "englishName": "Aura of Purity",
+      "localized": true,
+      "level": 4,
+      "school": "Abjuração",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 10 minutos",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Você emana uma aura num raio de 9 m. Aliados na área têm vantagem em testes de resistência contra efeitos que causem várias condições debilitantes e não podem contrair doenças.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "staggering-smite",
+      "name": "Golpe Atordoante",
+      "englishName": "Staggering Smite",
+      "localized": true,
+      "level": 4,
+      "school": "Evocação",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "A próxima vez que acertar uma criatura com um ataque corpo a corpo com arma, o golpe causa 4d6 de dano psíquico adicional. O alvo faz um teste de Constituição ou tem desvantagem em ataques e testes de habilidade e não pode usar reações até o fim do próximo turno.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "banishing-smite",
+      "name": "Golpe Banidor",
+      "englishName": "Banishing Smite",
+      "localized": true,
+      "level": 5,
+      "school": "Abjuração",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [
+        {
+          "type": "força",
+          "formula": "5d10",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "força",
+        "formula": "5d10",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "A próxima vez que acertar uma criatura com um ataque com arma, o golpe causa 5d10 de dano de força adicional. Se o alvo ficar com 50 PV ou menos, também pode ser banido temporariamente para um semiplano inofensivo.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "circle-of-power",
+      "name": "Círculo de Poder",
+      "englishName": "Circle of Power",
+      "localized": true,
+      "level": 5,
+      "school": "Abjuração",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 10 minutos",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Você emana uma aura num raio de 9 m. Aliados na área têm vantagem em testes de resistência contra magias e efeitos mágicos e, em um sucesso que normalmente causaria metade do dano, não sofrem dano.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 10 minutos",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "destructive-wave",
+      "name": "Onda Destrutiva",
+      "englishName": "Destructive Wave",
+      "localized": true,
+      "level": 5,
+      "school": "Evocação",
+      "classes": [
+        "paladin"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Instantânea",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": "constitution",
+      "savingThrowSuccess": "half",
+      "areaOfEffect": {
+        "type": "sphere",
+        "sizeMeters": 9
+      },
+      "damageEffects": [
+        {
+          "type": "trovejante",
+          "formula": "5d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        },
+        {
+          "type": "radiante ou necrótico",
+          "formula": "5d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "trovejante e radiante/necrótico",
+        "formula": "10d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "Energia trovejante se espalha a partir de você. Criaturas escolhidas num raio de 9 m fazem um teste de Constituição; em falha sofrem 5d6 de dano trovejante e 5d6 radiante ou necrótico e ficam caídas. Em sucesso, sofrem metade e não caem.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "ensnaring-strike",
+      "name": "Golpe Enredante",
+      "englishName": "Ensnaring Strike",
+      "localized": true,
+      "level": 1,
+      "school": "Conjuração",
+      "classes": [
+        "ranger"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "A próxima vez que acertar uma criatura com um ataque com arma, vinhas espinhosas tentam restringi-la. O alvo faz um teste de Força; em falha fica impedido e sofre dano perfurante no início dos turnos até se libertar.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "hail-of-thorns",
+      "name": "Chuva de Espinhos",
+      "englishName": "Hail of Thorns",
+      "localized": true,
+      "level": 1,
+      "school": "Conjuração",
+      "classes": [
+        "ranger"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "Pessoal",
+      "components": [
+        "V"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": "dexterity",
+      "savingThrowSuccess": "half",
+      "areaOfEffect": null,
+      "damageEffects": [
+        {
+          "type": "perfurante",
+          "formula": "1d10",
+          "bySlotLevel": {
+            "2": "2d10",
+            "3": "3d10"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "perfurante",
+        "formula": "1d10",
+        "bySlotLevel": {
+          "2": "2d10",
+          "3": "3d10",
+          "4": "4d10",
+          "5": "5d10",
+          "6": "6d10",
+          "7": "7d10",
+          "8": "8d10",
+          "9": "9d10"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "A próxima vez que acertar uma criatura com um ataque à distância, uma chuva de espinhos atinge o alvo e criaturas próximas. Elas fazem um teste de Destreza; em falha sofrem 1d10 de dano perfurante, ou metade em sucesso.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "cordon-of-arrows",
+      "name": "Cordão de Flechas",
+      "englishName": "Cordon of Arrows",
+      "localized": true,
+      "level": 2,
+      "school": "Transmutação",
+      "classes": [
+        "ranger"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "1,5 m",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "8 horas",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Você posiciona quatro munições numa área. Quando uma criatura se aproxima, uma flecha dispara contra ela, realizando um ataque à distância e causando 1d6 de dano perfurante se acertar.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": "Quatro ou mais flechas ou virotes.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
+    },
+    {
+      "id": "conjure-barrage",
+      "name": "Conjurar Barragem",
+      "englishName": "Conjure Barrage",
+      "localized": true,
+      "level": 3,
+      "school": "Conjuração",
+      "classes": [
+        "ranger"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "Pessoal (cone de 18 m)",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "Instantânea",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": "dexterity",
+      "savingThrowSuccess": "half",
+      "areaOfEffect": {
+        "type": "cone",
+        "sizeMeters": 18
+      },
+      "damageEffects": [
+        {
+          "type": "tipo da munição",
+          "formula": "3d8",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "tipo da munição",
+        "formula": "3d8",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "Você arremessa uma peça de munição ou uma arma e cria uma barragem de projéteis idênticos. Criaturas no cone fazem um teste de Destreza e sofrem 3d8 de dano do tipo da munição em falha, ou metade em sucesso.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": "Uma peça de munição ou uma arma de arremesso.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
+    },
+    {
+      "id": "lightning-arrow",
+      "name": "Flecha Relampejante",
+      "englishName": "Lightning Arrow",
+      "localized": true,
+      "level": 3,
+      "school": "Transmutação",
+      "classes": [
+        "ranger"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "Pessoal",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Transforma a próxima munição disparada em eletricidade. Ao acertar, o alvo sofre 4d8 de dano elétrico adicional; criaturas próximas podem sofrer dano elétrico com um teste de Destreza para reduzir o dano.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "grasping-vine",
+      "name": "Videira Agarradora",
+      "englishName": "Grasping Vine",
+      "localized": true,
+      "level": 4,
+      "school": "Conjuração",
+      "classes": [
+        "druid",
+        "ranger"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "9 m",
+      "components": [
+        "V",
+        "S"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Conjura uma videira que surge de uma superfície dentro do alcance. Como ação bônus nos turnos seguintes, ordena que ela agarre uma criatura próxima; o alvo faz um teste de Destreza ou é puxado até 6 m.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": false
+    },
+    {
+      "id": "conjure-volley",
+      "name": "Conjurar Saraivada",
+      "englishName": "Conjure Volley",
+      "localized": true,
+      "level": 5,
+      "school": "Conjuração",
+      "classes": [
+        "ranger"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação",
+      "range": "45 m",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "Instantânea",
+      "concentration": false,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": "dexterity",
+      "savingThrowSuccess": "half",
+      "areaOfEffect": {
+        "type": "cylinder",
+        "sizeMeters": 12
+      },
+      "damageEffects": [
+        {
+          "type": "tipo da munição",
+          "formula": "8d8",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "tipo da munição",
+        "formula": "8d8",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "healing": null,
+      "description": "Você dispara uma munição para o alto e uma chuva de projéteis cai numa área ampla. Criaturas na área fazem um teste de Destreza e sofrem 8d8 de dano do tipo da munição em falha, ou metade em sucesso.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": "Uma peça de munição ou uma arma de arremesso.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
+    },
+    {
+      "id": "swift-quiver",
+      "name": "Aljava Veloz",
+      "englishName": "Swift Quiver",
+      "localized": true,
+      "level": 5,
+      "school": "Transmutação",
+      "classes": [
+        "ranger"
+      ],
+      "subclasses": [],
+      "castingTime": "1 ação bônus",
+      "range": "Toque",
+      "components": [
+        "V",
+        "S",
+        "M"
+      ],
+      "duration": "Concentração, até 1 minuto",
+      "concentration": true,
+      "ritual": false,
+      "attackType": null,
+      "savingThrow": null,
+      "savingThrowSuccess": null,
+      "areaOfEffect": null,
+      "damageEffects": [],
+      "damage": null,
+      "healing": null,
+      "description": "Transmuta sua aljava para produzir munição mágica. Até a magia terminar, você pode usar uma ação bônus em cada turno para realizar dois ataques com arma usando munição dessa aljava.",
+      "source": "Player's Handbook 2014",
+      "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
+      "durationType": "concentration",
+      "concentrationDuration": "Concentração, até 1 minuto",
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": null,
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true
     }
   ],
   "notes": [
