@@ -4766,7 +4766,698 @@
         }
       ],
       "resourcePools": []
+    },
+    {
+      "id": "battlerager",
+      "classId": "barbarian",
+      "name": "Caminho do Combatente Espinhoso",
+      "source": "Sword Coast Adventurer's Guide",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "battlerager-audit-01",
+            "battlerager-audit-02"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "battlerager-audit-03"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "battlerager-audit-04"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "battlerager-audit-05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "giant",
+      "classId": "barbarian",
+      "name": "Caminho do Gigante",
+      "source": "Bigby's Glory of the Giants",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "giant-audit-01",
+            "giant-audit-02"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "giant-audit-03"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "giant-audit-04"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "giant-audit-05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spirits",
+      "classId": "bard",
+      "name": "Colégio dos Espíritos",
+      "source": "Van Richten's Guide to Ravenloft",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "spirits-audit-01",
+            "spirits-audit-02",
+            "spirits-audit-03"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "spirits-audit-04"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "spirits-audit-05"
+          ]
+        }
+      ],
+      "bonusCantripIds": [
+        "guidance"
+      ]
+    },
+    {
+      "id": "arcana-domain",
+      "classId": "cleric",
+      "name": "Domínio da Arcana",
+      "source": "Sword Coast Adventurer's Guide",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "arcana-domain-audit-01"
+          ]
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "arcana-domain-audit-02"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "arcana-domain-audit-03"
+          ]
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "arcana-domain-audit-04"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "arcana-domain-audit-05"
+          ]
+        }
+      ],
+      "expandedSpellIds": [
+        "detect-magic",
+        "magic-missile",
+        "magic-weapon",
+        "nystuls-magic-aura",
+        "dispel-magic",
+        "magic-circle",
+        "arcane-eye",
+        "leomunds-secret-chest",
+        "planar-binding",
+        "teleportation-circle"
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "detect-magic",
+            "magic-missile"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "magic-weapon",
+            "nystuls-magic-aura"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "dispel-magic",
+            "magic-circle"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "arcane-eye",
+            "leomunds-secret-chest"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "planar-binding",
+            "teleportation-circle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "death-domain",
+      "classId": "cleric",
+      "name": "Domínio da Morte",
+      "source": "Dungeon Master's Guide 2014",
+      "selectionLevel": 1,
+      "levels": [
+        {
+          "level": 1,
+          "featureIds": [
+            "death-domain-audit-01",
+            "death-domain-audit-02"
+          ]
+        },
+        {
+          "level": 2,
+          "featureIds": [
+            "death-domain-audit-03"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "death-domain-audit-04"
+          ]
+        },
+        {
+          "level": 8,
+          "featureIds": [
+            "death-domain-audit-05"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "death-domain-audit-06"
+          ]
+        }
+      ],
+      "description": "Opção do Guia do Mestre, normalmente reservada a antagonistas ou personagens autorizados pelo Mestre.",
+      "expandedSpellIds": [
+        "false-life",
+        "ray-of-sickness",
+        "blindness-deafness",
+        "ray-of-enfeeblement",
+        "animate-dead",
+        "vampiric-touch",
+        "blight",
+        "death-ward",
+        "antilife-shell",
+        "cloudkill"
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "false-life",
+            "ray-of-sickness"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "blindness-deafness",
+            "ray-of-enfeeblement"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "animate-dead",
+            "vampiric-touch"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "blight",
+            "death-ward"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "antilife-shell",
+            "cloudkill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purple-dragon-knight",
+      "classId": "fighter",
+      "name": "Cavaleiro do Dragão Púrpura (Bannerete)",
+      "source": "Sword Coast Adventurer's Guide",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "purple-dragon-knight-audit-01"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "purple-dragon-knight-audit-02"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "purple-dragon-knight-audit-03"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "purple-dragon-knight-audit-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo-knight",
+      "classId": "fighter",
+      "name": "Cavaleiro do Eco",
+      "source": "Explorer's Guide to Wildemount",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "echo-knight-audit-01",
+            "echo-knight-audit-02"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "echo-knight-audit-03"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "echo-knight-audit-04"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "echo-knight-audit-05"
+          ]
+        },
+        {
+          "level": 18,
+          "featureIds": [
+            "echo-knight-audit-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-death",
+      "classId": "monk",
+      "name": "Caminho da Longa Morte",
+      "source": "Sword Coast Adventurer's Guide",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "long-death-audit-01"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "long-death-audit-02"
+          ]
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "long-death-audit-03"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "long-death-audit-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ascendant-dragon",
+      "classId": "monk",
+      "name": "Caminho do Dragão Ascendente",
+      "source": "Fizban's Treasury of Dragons",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "ascendant-dragon-audit-01",
+            "ascendant-dragon-audit-02"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "ascendant-dragon-audit-03"
+          ]
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "ascendant-dragon-audit-04"
+          ]
+        },
+        {
+          "level": 17,
+          "featureIds": [
+            "ascendant-dragon-audit-05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crown",
+      "classId": "paladin",
+      "name": "Juramento da Coroa",
+      "source": "Sword Coast Adventurer's Guide",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "crown-audit-01",
+            "crown-audit-02",
+            "crown-audit-03"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "crown-audit-04"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "crown-audit-05"
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "crown-audit-06"
+          ]
+        }
+      ],
+      "expandedSpellIds": [
+        "command",
+        "compelled-duel",
+        "warding-bond",
+        "zone-of-truth",
+        "aura-of-vitality",
+        "spirit-guardians",
+        "banishment",
+        "guardian-of-faith",
+        "circle-of-power",
+        "geas"
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 3,
+          "spellIds": [
+            "command",
+            "compelled-duel"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "warding-bond",
+            "zone-of-truth"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "aura-of-vitality",
+            "spirit-guardians"
+          ]
+        },
+        {
+          "level": 13,
+          "spellIds": [
+            "banishment",
+            "guardian-of-faith"
+          ]
+        },
+        {
+          "level": 17,
+          "spellIds": [
+            "circle-of-power",
+            "geas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oathbreaker",
+      "classId": "paladin",
+      "name": "Quebrador de Juramento",
+      "source": "Dungeon Master's Guide 2014",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "oathbreaker-audit-01",
+            "oathbreaker-audit-02"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "oathbreaker-audit-03"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "oathbreaker-audit-04"
+          ]
+        },
+        {
+          "level": 20,
+          "featureIds": [
+            "oathbreaker-audit-05"
+          ]
+        }
+      ],
+      "description": "Opção do Guia do Mestre para paladinos que romperam seu juramento. Normalmente exige autorização do Mestre e é destinada a personagens vilanescos ou campanhas sombrias.",
+      "expandedSpellIds": [
+        "hellish-rebuke",
+        "inflict-wounds",
+        "crown-of-madness",
+        "darkness",
+        "animate-dead",
+        "bestow-curse",
+        "blight",
+        "confusion",
+        "contagion",
+        "dominate-person"
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 3,
+          "spellIds": [
+            "hellish-rebuke",
+            "inflict-wounds"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "crown-of-madness",
+            "darkness"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "animate-dead",
+            "bestow-curse"
+          ]
+        },
+        {
+          "level": 13,
+          "spellIds": [
+            "blight",
+            "confusion"
+          ]
+        },
+        {
+          "level": 17,
+          "spellIds": [
+            "contagion",
+            "dominate-person"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drakewarden",
+      "classId": "ranger",
+      "name": "Guardião dos Dracos",
+      "source": "Fizban's Treasury of Dragons",
+      "selectionLevel": 3,
+      "levels": [
+        {
+          "level": 3,
+          "featureIds": [
+            "drakewarden-audit-01",
+            "drakewarden-audit-02"
+          ]
+        },
+        {
+          "level": 7,
+          "featureIds": [
+            "drakewarden-audit-03"
+          ]
+        },
+        {
+          "level": 11,
+          "featureIds": [
+            "drakewarden-audit-04"
+          ]
+        },
+        {
+          "level": 15,
+          "featureIds": [
+            "drakewarden-audit-05"
+          ]
+        }
+      ],
+      "bonusCantripIds": [
+        "thaumaturgy"
+      ]
+    },
+    {
+      "id": "chronurgy-magic",
+      "classId": "wizard",
+      "name": "Magia da Cronurgia",
+      "source": "Explorer's Guide to Wildemount",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "chronurgy-magic-audit-01",
+            "chronurgy-magic-audit-02"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "chronurgy-magic-audit-03"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "chronurgy-magic-audit-04"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "chronurgy-magic-audit-05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graviturgy-magic",
+      "classId": "wizard",
+      "name": "Magia da Gravituria",
+      "source": "Explorer's Guide to Wildemount",
+      "selectionLevel": 2,
+      "levels": [
+        {
+          "level": 2,
+          "featureIds": [
+            "graviturgy-magic-audit-01"
+          ]
+        },
+        {
+          "level": 6,
+          "featureIds": [
+            "graviturgy-magic-audit-02"
+          ]
+        },
+        {
+          "level": 10,
+          "featureIds": [
+            "graviturgy-magic-audit-03"
+          ]
+        },
+        {
+          "level": 14,
+          "featureIds": [
+            "graviturgy-magic-audit-04"
+          ]
+        }
+      ]
     }
   ],
-  "notes": "44 subclasses cadastradas; marcos de progressão ampliados até o nível 20 conforme a classe.,Características descritas em resumos; escolhas internas complexas ainda serão detalhadas.,Cavaleiro Arcano e Trapaceiro Arcano usam Inteligência para conjuração; Quatro Elementos usa Sabedoria para CD. Cavaleiro Arcano e Trapaceiro Arcano usam progressão de conjuração de um terço e lista-base de mago no primeiro lote; a escolha individual de magias será automatizada depois."
+  "notes": "44 subclasses cadastradas; marcos de progressão ampliados até o nível 20 conforme a classe.,Características descritas em resumos; escolhas internas complexas ainda serão detalhadas.,Cavaleiro Arcano e Trapaceiro Arcano usam Inteligência para conjuração; Quatro Elementos usa Sabedoria para CD. Cavaleiro Arcano e Trapaceiro Arcano usam progressão de conjuração de um terço e lista-base de mago no primeiro lote; a escolha individual de magias será automatizada depois.",
+  "total": 117
 }
