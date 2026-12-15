@@ -4250,6 +4250,38 @@ export async function startApp() {
       const description = document.createElement("p");
       description.textContent = feature.description || "Característica cadastrada sem descrição detalhada.";
       card.append(title, activation, description);
+      if (feature.id === "warlock-invocation-cloak-of-flies") {
+        const currentDamage = Math.max(0, getAbilityModifier(Number(character.abilityScores?.charisma ?? 10)));
+        const note = document.createElement("p");
+        note.className = "resource-rule-note";
+        note.textContent = "Dano atual do Manto de Moscas: " + currentDamage +
+          " de veneno por criatura que começar o turno na aura (raio de 1,5 m). Carisma 10 ou menor: 0 de dano.";
+        card.append(note);
+      }
+      if (feature.id === "warlock-invocation-maddening-hex") {
+        const currentDamage = Math.max(1, getAbilityModifier(Number(character.abilityScores?.charisma ?? 10)));
+        const note = document.createElement("p");
+        note.className = "resource-rule-note";
+        note.textContent = "Dano atual da Maldição Enlouquecedora: " + currentDamage +
+          " de dano psíquico ao alvo amaldiçoado e a cada criatura escolhida a até 1,5 m dele.";
+        card.append(note);
+      }
+      if (feature.id === "warlock-invocation-rebuke-of-the-talisman") {
+        const currentDamage = Number(character.proficiencyBonus || getProficiencyBonus(level));
+        const note = document.createElement("p");
+        note.className = "resource-rule-note";
+        note.textContent = "Dano atual da Repreensão do Talismã: " + currentDamage +
+          " de dano psíquico com sua reação; depois empurra o atacante até 3 m.";
+        card.append(note);
+      }
+      if (feature.id === "warlock-invocation-lifedrinker") {
+        const currentDamage = getLifedrinkerDamageBonus(character, { pactWeapon: true });
+        const note = document.createElement("p");
+        note.className = "resource-rule-note";
+        note.textContent = "Bônus atual do Bebedor de Vida: +" + currentDamage +
+          " de dano necrótico em cada acerto com a arma do pacto.";
+        card.append(note);
+      }
       if (feature.id === "warlock-invocation-armor-of-shadows") {
         const button = document.createElement("button");
         button.type = "button";
