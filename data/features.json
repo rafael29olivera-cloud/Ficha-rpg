@@ -6405,7 +6405,7 @@
       "classId": "warlock",
       "subclassId": "hexblade",
       "level": 6,
-      "description": "Espectro Amaldiçoado: quando você derrota um humanoide, pode erguer o espírito como um espectro sob seu comando. O espectro tem CA 12, 22 PV (5d8) e ganha PV temporários iguais à metade do seu nível de Bruxo (arredondada para baixo). Possui deslocamento de voo 15 m e deslocamento terrestre 0 m. Ele age na iniciativa própria, obedece a comandos verbais, tem bônus +4 nos ataques e, quando acerta com Drenar Vida, causa 3d6 de dano necrótico. O alvo atingido faz resistência de Constituição CD 10; se falhar, seu máximo de PV é reduzido pela quantidade de dano necrótico sofrido até concluir um descanso longo. O espectro permanece até o fim do seu próximo descanso longo. Depois de convocá-lo, só pode usar esta característica novamente após um descanso longo.",
+      "description": "Quando você derrota um humanoide, pode erguer o espírito como um espectro sob seu comando. O espectro tem CA 12, 22 PV (5d8) e ganha PV temporários iguais à metade do seu nível de Bruxo (arredondada para baixo). Possui deslocamento de voo 15 m e deslocamento terrestre 0 m. Ele age na iniciativa própria, obedece a comandos verbais, tem bônus +4 nos ataques e, quando acerta com Drenar Vida, causa 3d6 de dano necrótico. O alvo atingido faz resistência de Constituição CD 10; se falhar, seu máximo de PV é reduzido pela quantidade de dano necrótico sofrido até concluir um descanso longo. O espectro permanece até o fim do seu próximo descanso longo. Depois de convocá-lo, só pode usar esta característica novamente após um descanso longo.",
       "source": "Xanathar's Guide to Everything"
     },
     {
