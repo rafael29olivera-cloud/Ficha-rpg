@@ -2396,7 +2396,8 @@
           "recovery": "long-rest",
           "notes": "Uma vez por turno, quando você ou o Defensor de Aço acerta, gaste 1 uso para causar 2d6 de dano de força adicional ao alvo ou curar 2d6 PV em uma criatura/objeto que possa ver a até 9 m do alvo. No nível 15, dano e cura aumentam para 4d6.",
           "maximumByAbility": "intelligence",
-          "minimum": 1
+          "minimum": 1,
+          "maximum": "Modificador de Inteligência (mínimo 1)"
         }
       ]
     },
