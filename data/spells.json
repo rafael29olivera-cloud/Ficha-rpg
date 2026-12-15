@@ -2990,7 +2990,7 @@
         "addsSpellcastingModifier": false
       },
       "healing": null,
-      "description": "Amaldiçoa uma criatura visível. Enquanto durar, seus ataques contra ela causam 1d6 de dano necrótico adicional e ela tem desvantagem nos testes de habilidade do atributo escolhido. Se o alvo cair a 0 PV, você pode transferir a maldição para outra criatura com uma ação bônus.",
+      "description": "Como ação bônus, amaldiçoa uma criatura visível a até 27 m por até 1 hora (concentração). Sempre que você acertar o alvo com um ataque, ele sofre 1d6 de dano necrótico adicional. Escolha um atributo; o alvo tem desvantagem em testes de habilidade feitos com esse atributo. Se o alvo cair a 0 PV antes da magia terminar, pode usar uma ação bônus em um turno posterior para transferir a maldição para outra criatura. Com espaço de 3º ou 4º círculo, dura até 8 horas; com 5º círculo ou superior, até 24 horas. A magia não causa dano ao conjurar.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -3001,7 +3001,8 @@
       "materialComponent": "O olho petrificado de uma salamandra.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "damageTrigger": "weapon-hit-against-hex-target"
     },
     {
       "id": "catapult",
@@ -4218,9 +4219,7 @@
         {
           "type": "radiante",
           "formula": "1d4",
-          "bySlotLevel": {
-            "1": "1d4"
-          },
+          "bySlotLevel": {},
           "byCharacterLevel": {},
           "addsSpellcastingModifier": false
         }
@@ -4228,14 +4227,12 @@
       "damage": {
         "type": "radiante",
         "formula": "1d4",
-        "bySlotLevel": {
-          "1": "1d4"
-        },
+        "bySlotLevel": {},
         "byCharacterLevel": {},
         "addsSpellcastingModifier": false
       },
       "healing": null,
-      "description": "Causa 1d4 de dano radiante.",
+      "description": "Como ação bônus, invoca uma bênção divina por até 1 minuto (concentração). Enquanto durar, sempre que acertar com ataque com arma, causa 1d4 de dano radiante adicional. A magia não causa dano no momento da conjuração.",
       "source": "SRD 5.1",
       "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
       "durationType": "concentration",
@@ -4251,7 +4248,8 @@
         "ability": "constitution",
         "dc": "10 ou metade do dano sofrido, o que for maior",
         "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
-      }
+      },
+      "damageTrigger": "weapon-hit-while-favor-active"
     },
     {
       "id": "faerie-fire",
@@ -4418,7 +4416,7 @@
         "addsSpellcastingModifier": false
       },
       "healing": null,
-      "description": "A próxima vez que acertar uma criatura com um ataque corpo a corpo com arma, o golpe causa 1d6 de dano psíquico adicional. O alvo faz um teste de Sabedoria ou fica amedrontado até a magia terminar.",
+      "description": "Como ação bônus, prepara seu próximo ataque corpo a corpo com arma. Na próxima vez que acertar uma criatura antes do fim da magia, o ataque causa 1d6 de dano psíquico adicional. O alvo faz resistência de Sabedoria; em falha, fica amedrontado por você enquanto a magia durar. A magia exige concentração e não causa dano no momento da conjuração.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -4429,7 +4427,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "next-melee-weapon-hit"
     },
     {
       "id": "zephyr-strike",
@@ -4599,7 +4598,7 @@
         "addsSpellcastingModifier": false
       },
       "healing": null,
-      "description": "A próxima vez que acertar uma criatura com um ataque corpo a corpo com arma, o golpe causa 2d6 de dano trovejante adicional. O alvo faz um teste de Força ou é empurrado 3 m e fica caído.",
+      "description": "Como ação bônus, prepara seu próximo ataque corpo a corpo com arma. Na próxima vez que acertar uma criatura antes do fim da magia, o ataque causa 2d6 de dano trovejante adicional. O alvo faz resistência de Força; em falha, é empurrado até 3 m para longe de você e cai no chão. O estrondo pode ser ouvido a até 90 m. A magia não causa dano no momento da conjuração.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -4610,7 +4609,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "next-melee-weapon-hit"
     },
     {
       "id": "grease",
@@ -5114,10 +5114,24 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "perfurante",
+          "formula": "1d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "perfurante",
+        "formula": "1d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "1º círculo de adivinhação: revela informações, presságios ou localizações. Alcance 27.5 m. Exige concentração.",
+      "description": "Como ação bônus, marca uma criatura que possa ver a até 27 m por até 1 hora (concentração). Sempre que acertar o alvo com um ataque com arma, causa 1d6 de dano adicional. Você tem vantagem em testes de Sabedoria (Percepção) e Sabedoria (Sobrevivência) para encontrá-lo. Se o alvo cair a 0 PV, pode usar ação bônus para transferir a marca para outra criatura. Com espaço de 3º ou 4º círculo, dura até 8 horas; com 5º círculo ou superior, até 24 horas. Não causa dano ao conjurar.",
       "source": "SRD 5.1",
       "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
       "durationType": "concentration",
@@ -5133,7 +5147,8 @@
         "ability": "constitution",
         "dc": "10 ou metade do dano sofrido, o que for maior",
         "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
-      }
+      },
+      "damageTrigger": "weapon-hit-against-marked-target"
     },
     {
       "id": "bane",
@@ -8831,6 +8846,7 @@
           "type": "radiante",
           "formula": "2d6",
           "bySlotLevel": {
+            "1": "2d6",
             "2": "2d6",
             "3": "3d6",
             "4": "4d6",
@@ -8848,6 +8864,7 @@
         "type": "radiante",
         "formula": "2d6",
         "bySlotLevel": {
+          "1": "2d6",
           "2": "2d6",
           "3": "3d6",
           "4": "4d6",
@@ -8861,7 +8878,7 @@
         "addsSpellcastingModifier": false
       },
       "healing": null,
-      "description": "Causa 2d6 de dano radiante.",
+      "description": "Como ação bônus, prepara seu próximo ataque com arma. Na próxima vez que acertar uma criatura antes do fim da magia, o ataque causa 2d6 de dano radiante adicional. O alvo passa a emitir luz tênue e não pode ficar invisível até a magia terminar. O dano aumenta em 1d6 por círculo acima do 2º. A magia não causa dano no momento da conjuração.",
       "source": "SRD 5.1",
       "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
       "durationType": "concentration",
@@ -8877,7 +8894,8 @@
         "ability": "constitution",
         "dc": "10 ou metade do dano sofrido, o que for maior",
         "endsWhen": "A concentração termina ao falhar no teste ou ao conjurar outra magia de concentração."
-      }
+      },
+      "damageTrigger": "next-melee-weapon-hit"
     },
     {
       "id": "mirror-image",
@@ -12182,7 +12200,7 @@
         "addsSpellcastingModifier": false
       },
       "healing": null,
-      "description": "A próxima vez que acertar uma criatura com um ataque corpo a corpo com arma, o golpe causa 3d8 de dano radiante adicional. O alvo faz um teste de Constituição ou fica cego até a magia terminar.",
+      "description": "Como ação bônus, prepara seu próximo ataque corpo a corpo com arma. Na próxima vez que acertar uma criatura antes do fim da magia, o ataque causa 3d8 de dano radiante adicional. O alvo faz resistência de Constituição; em falha, fica cego enquanto a magia durar. No fim de cada um dos turnos dele, pode repetir o teste. A magia exige concentração e não causa dano no momento da conjuração.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -12193,7 +12211,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "next-melee-weapon-hit"
     },
     {
       "id": "spirit-guardians",
@@ -18328,7 +18347,7 @@
         "addsSpellcastingModifier": false
       },
       "healing": null,
-      "description": "A próxima vez que acertar uma criatura com um ataque com arma, o golpe causa 5d10 de dano de força adicional. Se o alvo ficar com 50 PV ou menos, também pode ser banido temporariamente para um semiplano inofensivo.",
+      "description": "Como ação bônus, prepara seu próximo ataque com arma. Na próxima vez que acertar uma criatura antes do fim da magia, o ataque causa 5d10 de dano de força adicional. Se, após sofrer esse dano, o alvo tiver 50 PV ou menos, faz resistência de Carisma; em falha, é banido para um semiplano inofensivo. Se não for nativo do plano em que vocês estão, desaparece e retorna ao seu plano natal. A magia não causa dano no momento da conjuração.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -18339,7 +18358,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "next-weapon-hit"
     },
     {
       "id": "steel-wind-strike",
