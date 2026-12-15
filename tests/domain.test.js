@@ -2629,3 +2629,95 @@ test("selecionar invocação em um marco atualiza também as listas de todos os 
   assert.match(app, /if \(known\.includes\(invocation\.id\) && invocation\.id !== current\) continue/);
   assert.match(app, /refreshAllInvocationOptions\(\)/);
 });
+
+
+test("catálogo de magias inclui Bruxaria e mantém listas de classe corrigidas", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const spells = catalog.entries;
+  const ids = spells.map((spell) => spell.id);
+  assert.equal(new Set(ids).size, ids.length, "IDs de magias não podem se repetir");
+  assert.equal(catalog.total, spells.length);
+  const hex = spells.find((spell) => spell.id === "hex");
+  assert.ok(hex, "Bruxaria (Hex) deve estar cadastrada");
+  assert.equal(hex.name, "Bruxaria");
+  assert.equal(hex.level, 1);
+  assert.deepEqual(hex.classes, ["warlock"]);
+  assert.equal(hex.concentration, true);
+  assert.ok(hex.damageEffects.some((effect) => effect.type === "necrótico"));
+  const classSpell = (id, classId) => spells.find((spell) => spell.id === id)?.classes?.includes(classId);
+  assert.equal(classSpell("blade-ward", "warlock"), true);
+  assert.equal(classSpell("arms-of-hadar", "warlock"), true);
+  assert.equal(classSpell("hunger-of-hadar", "warlock"), true);
+  assert.equal(classSpell("dissonant-whispers", "bard"), true);
+  assert.equal(classSpell("compelled-duel", "paladin"), true);
+  assert.equal(classSpell("tsunami", "druid"), true);
+  assert.equal(classSpell("phantasmal-force", "sorcerer"), true);
+  assert.equal(classSpell("evards-black-tentacles", "wizard"), true);
+});
+
+test("catálogo de magias não tem áreas com formatos fora do esquema da ficha", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const validAreaTypes = new Set(["sphere", "cone", "cube", "line", "cylinder"]);
+  for (const spell of catalog.entries) {
+    if (spell.areaOfEffect?.type) {
+      assert.ok(validAreaTypes.has(spell.areaOfEffect.type), spell.id + " usa formato de área inválido");
+    }
+  }
+});
+
+test("subclasses e características têm referências válidas e contagens consistentes", async () => {
+  const [subclasses, features, spells] = await Promise.all([
+    readFile(new URL("../data/subclasses.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../data/features.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../data/spells.json", import.meta.url), "utf8").then(JSON.parse)
+  ]);
+  const featureIds = new Set(features.entries.map((feature) => feature.id));
+  const spellIds = new Set(spells.entries.map((spell) => spell.id));
+  assert.equal(new Set(features.entries.map((feature) => feature.id)).size, features.entries.length);
+  assert.equal(new Set(subclasses.entries.map((subclass) => subclass.id)).size, subclasses.entries.length);
+  assert.equal(features.total, features.entries.length);
+  assert.equal(subclasses.total, subclasses.entries.length);
+  for (const subclass of subclasses.entries) {
+    for (const level of subclass.levels || []) {
+      for (const id of level.featureIds || []) assert.ok(featureIds.has(id), subclass.id + " referencia característica ausente: " + id);
+    }
+    for (const id of subclass.expandedSpellIds || []) assert.ok(spellIds.has(id), subclass.id + " referencia magia ausente: " + id);
+    for (const level of subclass.alwaysPreparedSpells || []) {
+      for (const id of level.spellIds || []) assert.ok(spellIds.has(id), subclass.id + " prepara magia ausente: " + id);
+    }
+  }
+});
+
+test("subclasses com truques bônus configuráveis validam e disponibilizam suas escolhas", async () => {
+  const [subclasses, spells, domain, app] = await Promise.all([
+    readFile(new URL("../data/subclasses.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../data/spells.json", import.meta.url), "utf8").then(JSON.parse),
+    import("../assets/js/domain/spells.js"),
+    readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8")
+  ]);
+  const catalog = new Map(spells.entries.map((spell) => [spell.id, spell]));
+  for (const id of ["giant", "arcana-domain", "death-domain"]) {
+    const subclass = subclasses.entries.find((entry) => entry.id === id);
+    assert.ok(subclass?.bonusCantripChoices?.length, id + " precisa configurar a escolha de truque bônus");
+    for (const choice of subclass.bonusCantripChoices) {
+      assert.ok(choice.count > 0);
+      const validOptions = spells.entries.filter((spell) =>
+        spell.level === 0 &&
+        (!choice.school || spell.school === choice.school) &&
+        (!choice.allowedClassIds?.length || choice.allowedClassIds.some((classId) => spell.classes.includes(classId)))
+      );
+      assert.ok(validOptions.length >= choice.count, id + " não tem opções suficientes para " + choice.id);
+    }
+  }
+  const selected = {
+    classId: "barbarian",
+    subclassId: "giant",
+    level: 3,
+    subclassFeatureChoices: { "bonus-cantrip:giant-druid-cantrip": ["druidcraft"] }
+  };
+  const available = domain.getSpellsForCharacter(spells.entries, selected, subclasses.entries.find((entry) => entry.id === "giant"));
+  assert.ok(available.some((spell) => spell.id === "druidcraft"), "truque bônus escolhido precisa aparecer na lista de conjuração");
+  assert.match(app, /bonus-cantrip:/);
+  assert.match(app, /incompleteBonusCantripChoice/);
+  assert.match(app, /selectedBonusCantrips/);
+});
