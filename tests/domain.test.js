@@ -3009,3 +3009,54 @@ test("Explosão Agonizante é aplicada a cada raio acertado de Rajada Mística",
   assert.match(app, /Ativar Armadura de Sombras/);
   assert.match(app, /Aplicar Golpe Místico/);
 });
+
+
+test("Arqueiro Arcano informa as oito opções, danos e progressão de Disparo Arcano", async () => {
+  const [subclasses, features, app] = await Promise.all([
+    readFile(new URL("../data/subclasses.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../data/features.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8")
+  ]);
+  const archer = subclasses.entries.find((entry) => entry.id === "arcane-archer");
+  const options = features.entries.find((entry) => entry.id === "arcane-archer-supp-02");
+  assert.equal(options.choices[0].options.length, 8);
+  for (const option of options.choices[0].options) assert.ok(option.description, option.name);
+  assert.match(options.description, /2 usos/);
+  assert.match(options.description, /3 usos/);
+  assert.match(options.description, /descanso curto ou longo/);
+  assert.match(options.description, /8 \+ bônus de proficiência \+ modificador de Inteligência/);
+  assert.ok(archer.resourcePools.some((pool) => pool.id === "arcane-shot" && pool.recovery === "short-or-long-rest"));
+  for (const level of [7, 10, 15, 18]) {
+    assert.ok(archer.levels.find((entry) => entry.level === level)?.featureIds.includes("arcane-archer-shot-choice-" + level));
+  }
+  assert.match(features.entries.find((entry) => entry.id === "arcane-archer-supp-06").description, /2d6.*4d6/);
+  assert.match(app, /alreadyChosenArcaneShots/);
+  assert.match(app, /isArcaneShotChoice/);
+});
+
+test("Aura da Tempestade usa ação bônus e os valores corretos de Deserto, Mar e Tundra", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries;
+  const aura = features.find((entry) => entry.id === "storm-herald-supp-01");
+  assert.equal(aura.actionType, "Ação bônus");
+  assert.match(aura.description, /ao entrar em Fúria/);
+  assert.match(aura.description, /novamente em cada um dos seus turnos como ação bônus/);
+  assert.match(aura.description, /2 de dano de fogo.*3 no nível 5.*4 no 10.*5 no 15.*6 no 20/);
+  assert.match(aura.description, /1d6 de dano elétrico.*2d6 no nível 10.*3d6 no 15.*4d6 no 20/);
+  assert.match(aura.description, /2 PV temporários.*3 no nível 5.*4 no 10.*5 no 15.*6 no 20/);
+});
+
+test("Ferreiro de Batalha registra as utilizações e melhora do Abalo Arcano", async () => {
+  const [subclasses, features] = await Promise.all([
+    readFile(new URL("../data/subclasses.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../data/features.json", import.meta.url), "utf8").then(JSON.parse)
+  ]);
+  const smith = subclasses.entries.find((entry) => entry.id === "battle-smith");
+  const pool = smith.resourcePools.find((entry) => entry.id === "arcane-jolt");
+  assert.equal(pool.availableAt, 9);
+  assert.match(pool.maximum, /modificador de Inteligência/);
+  assert.equal(pool.recovery, "long-rest");
+  assert.match(pool.notes, /2d6/);
+  assert.match(pool.notes, /4d6/);
+  assert.match(features.entries.find((entry) => entry.id === "battle-smith-level-9").description, /2d6/);
+  assert.match(features.entries.find((entry) => entry.id === "battle-smith-level-15").description, /4d6/);
+});
