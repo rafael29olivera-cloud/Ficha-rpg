@@ -498,13 +498,37 @@
       "concentration": true,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "dexterity",
+      "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "fogo",
+          "formula": "1d8",
+          "bySlotLevel": {},
+          "byCharacterLevel": {
+            "1": "1d8",
+            "5": "2d8",
+            "11": "3d8",
+            "17": "4d8"
+          },
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "fogo",
+        "formula": "1d8",
+        "bySlotLevel": {},
+        "byCharacterLevel": {
+          "1": "1d8",
+          "5": "2d8",
+          "11": "3d8",
+          "17": "4d8"
+        },
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Cria uma fogueira mágica em um espaço no chão; criaturas que entram ou terminam o turno ali podem sofrer dano de fogo.",
+      "description": "Cria uma fogueira mágica em um cubo de 1,5 m no chão. Uma criatura faz resistência de Destreza quando entra no espaço pela primeira vez em um turno ou começa o turno nele; em falha, sofre 1d8 de dano de fogo. O dano aumenta para 2d8 no nível de personagem 5, 3d8 no 11 e 4d8 no 17. Exige concentração.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -515,7 +539,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "enter-or-start-turn-in-area"
     },
     {
       "id": "blade-ward",
@@ -627,12 +652,36 @@
       "ritual": false,
       "attackType": null,
       "savingThrow": "constitution",
-      "savingThrowSuccess": null,
+      "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "trovejante",
+          "formula": "1d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {
+            "1": "1d6",
+            "5": "2d6",
+            "11": "3d6",
+            "17": "4d6"
+          },
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "trovejante",
+        "formula": "1d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {
+          "1": "1d6",
+          "5": "2d6",
+          "11": "3d6",
+          "17": "4d6"
+        },
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Um estrondo atinge criaturas próximas; cada alvo faz teste de Constituição para evitar dano trovejante.",
+      "description": "Um estrondo atinge todas as criaturas diferentes de você a até 1,5 m. Cada alvo faz resistência de Constituição; em falha, sofre 1d6 de dano trovejante. O dano aumenta para 2d6 no nível de personagem 5, 3d6 no 11 e 4d6 no 17. O som pode ser ouvido a até 30 m.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -1566,10 +1615,24 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "contundente",
+          "formula": "1d6 + MOD",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": true
+        }
+      ],
+      "damage": {
+        "type": "contundente",
+        "formula": "1d6 + MOD",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": true
+      },
       "healing": null,
-      "description": "Encanta até três pedras pequenas; uma criatura pode arremessá-las usando seu modificador de conjuração para ataque e dano.",
+      "description": "Toca até três pedrinhas e as encanta. Uma criatura pode arremessar uma pedra como ataque mágico à distância; usa seu modificador de conjuração para ataque e dano. Em acerto, causa 1d6 + seu modificador de conjuração de dano contundente. A magia termina para uma pedra depois que ela acerta ou erra.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -1580,7 +1643,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "thrown-magic-stone-hit"
     },
     {
       "id": "spare-the-dying",
@@ -2655,10 +2719,44 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "frio",
+          "formula": "5",
+          "bySlotLevel": {
+            "1": "5",
+            "2": "10",
+            "3": "15",
+            "4": "20",
+            "5": "25",
+            "6": "30",
+            "7": "35",
+            "8": "40",
+            "9": "45"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "frio",
+        "formula": "5",
+        "bySlotLevel": {
+          "1": "5",
+          "2": "10",
+          "3": "15",
+          "4": "20",
+          "5": "25",
+          "6": "30",
+          "7": "35",
+          "8": "40",
+          "9": "45"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Concede 5 PV temporários. Enquanto ainda os tiver, uma criatura que acerte você com ataque corpo a corpo sofre 5 de dano de frio. O efeito aumenta em 5 por círculo acima do 1º.",
+      "description": "Você recebe 5 PV temporários por 1 hora. Enquanto ainda tiver qualquer um desses PV temporários, uma criatura que acerte você com ataque corpo a corpo sofre 5 de dano de frio. Ao conjurar com espaço de 2º círculo ou superior, os PV temporários e o dano de frio aumentam em 5 por círculo acima do 1º (10 no 2º, 15 no 3º, até 45 no 9º). PV temporários não se acumulam.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Mordenkainen's Tome of Foes",
       "durationType": "fixed",
@@ -2669,7 +2767,24 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "temporaryHp": {
+        "formula": "5",
+        "bySlotLevel": {
+          "1": "5",
+          "2": "10",
+          "3": "15",
+          "4": "20",
+          "5": "25",
+          "6": "30",
+          "7": "35",
+          "8": "40",
+          "9": "45"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
+      "damageTrigger": "melee-hit-while-temporary-hp"
     },
     {
       "id": "goodberry",
@@ -4339,10 +4454,24 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "força",
+          "formula": "1d8",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "força",
+        "formula": "1d8",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Seus movimentos ficam mais velozes e não provocam ataques de oportunidade. Uma vez antes da magia terminar, você pode obter vantagem em um ataque com arma; no acerto, ele causa 1d8 extra de dano de força e você pode se deslocar imediatamente.",
+      "description": "Até a magia terminar, seus movimentos não provocam ataques de oportunidade. Uma vez antes do fim da magia, pode ter vantagem em uma jogada de ataque com arma. Se acertar, o ataque causa 1d8 de dano de força adicional, e você pode se mover imediatamente até 9 m sem provocar ataques de oportunidade. A magia termina após esse ataque.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -4353,7 +4482,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "next-weapon-hit"
     },
     {
       "id": "ensnaring-strike",
@@ -6706,10 +6836,44 @@
       "savingThrow": "strength",
       "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "contundente",
+          "formula": "2d6",
+          "bySlotLevel": {
+            "1": "2d6",
+            "2": "2d6",
+            "3": "3d6",
+            "4": "4d6",
+            "5": "5d6",
+            "6": "6d6",
+            "7": "7d6",
+            "8": "8d6",
+            "9": "9d6"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "contundente",
+        "formula": "2d6",
+        "bySlotLevel": {
+          "1": "2d6",
+          "2": "2d6",
+          "3": "3d6",
+          "4": "4d6",
+          "5": "5d6",
+          "6": "6d6",
+          "7": "7d6",
+          "8": "8d6",
+          "9": "9d6"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Uma mão de terra surge em um espaço próximo e tenta agarrar uma criatura. O alvo faz resistência de Força; se falhar, fica impedido. Enquanto durar, você pode usar uma ação para esmagá-lo, causando 2d6 de dano contundente.",
+      "description": "Uma mão de terra tenta agarrar uma criatura Grande ou menor a até 9 m. O alvo faz resistência de Força; em falha, fica impedido. Enquanto a magia durar, você pode usar uma ação para esmagá-lo: ele faz outro teste de Força e, em falha, sofre 2d6 de dano contundente. Espaço de 3º círculo ou superior aumenta o dano do esmagamento em 1d6 por círculo acima do 2º.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -6720,7 +6884,8 @@
       "materialComponent": "Uma mão em miniatura de argila",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "damageTrigger": "action-crush-restrained-target"
     },
     {
       "id": "enhance-ability",
@@ -7617,10 +7782,24 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "perfurante",
+          "formula": "1d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "perfurante",
+        "formula": "1d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Você posiciona quatro munições numa área. Quando uma criatura se aproxima, uma flecha dispara contra ela, realizando um ataque à distância e causando 1d6 de dano perfurante se acertar.",
+      "description": "Você prepara quatro munições no chão. Quando uma criatura que não seja você se aproxima a até 9 m das munições, uma delas dispara: faça um ataque mágico à distância contra ela; em acerto, causa 1d6 de dano perfurante. A magia termina quando todas forem disparadas. Espaços de 3º círculo ou superior criam duas munições adicionais por círculo acima do 2º.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "fixed",
@@ -7631,7 +7810,8 @@
       "materialComponent": "Quatro ou mais flechas ou virotes.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "damageTrigger": "triggered-ranged-attack"
     },
     {
       "id": "crown-of-madness",
@@ -8919,10 +9099,44 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "2d8",
+          "bySlotLevel": {
+            "1": "2d8",
+            "2": "2d8",
+            "3": "2d8",
+            "4": "2d8",
+            "5": "3d8",
+            "6": "3d8",
+            "7": "4d8",
+            "8": "4d8",
+            "9": "4d8"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "2d8",
+        "bySlotLevel": {
+          "1": "2d8",
+          "2": "2d8",
+          "3": "2d8",
+          "4": "2d8",
+          "5": "3d8",
+          "6": "3d8",
+          "7": "4d8",
+          "8": "4d8",
+          "9": "4d8"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Cria uma lâmina de sombra que causa dano psíquico e é especialmente eficaz em penumbra ou escuridão.",
+      "description": "Cria uma lâmina de sombra que conta como arma simples corpo a corpo, leve, acuidade e arremesso (alcance 6/18 m). Em um acerto, causa 2d8 de dano psíquico, mais o modificador do atributo usado no ataque. Você tem vantagem no ataque se estiver em luz fraca ou escuridão. Espaço de 3º ou 4º círculo aumenta o dano para 3d8; espaço de 5º círculo ou superior aumenta para 4d8.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "concentration",
@@ -8933,7 +9147,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "weapon-hit-with-shadow-blade"
     },
     {
       "id": "flame-blade",
@@ -10572,10 +10787,44 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "elemental escolhido",
+          "formula": "1d4",
+          "bySlotLevel": {
+            "1": "1d4",
+            "2": "1d4",
+            "3": "1d4",
+            "4": "1d4",
+            "5": "2d4",
+            "6": "2d4",
+            "7": "3d4",
+            "8": "3d4",
+            "9": "3d4"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "elemental escolhido",
+        "formula": "1d4",
+        "bySlotLevel": {
+          "1": "1d4",
+          "2": "1d4",
+          "3": "1d4",
+          "4": "1d4",
+          "5": "2d4",
+          "6": "2d4",
+          "7": "3d4",
+          "8": "3d4",
+          "9": "3d4"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Torna uma arma mágica e acrescenta bônus de ataque e dano elemental.",
+      "description": "Uma arma tocada torna-se mágica e recebe +1 nas jogadas de ataque e dano; além disso, cada acerto causa 1d4 de dano adicional do tipo ácido, frio, fogo, elétrico ou trovejante, escolhido ao conjurar. Com espaço de 5º ou 6º círculo, o bônus passa a +2 e o dano extra a 2d4; com 7º círculo ou superior, +3 e 3d4.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -10586,7 +10835,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "weapon-hit-with-elemental-weapon"
     },
     {
       "id": "aura-of-vitality",
@@ -11607,10 +11857,24 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "fogo",
+          "formula": "1d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "fogo",
+        "formula": "1d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Encanta munição para que os próximos acertos causem dano de fogo adicional.",
+      "description": "Encanta 12 munições. Cada vez que uma delas acerta com ataque à distância, o alvo sofre 1d6 de dano de fogo adicional. A magia termina quando todas as munições forem usadas ou a duração acabar. Espaços de 4º círculo ou superior encantam mais duas munições por círculo acima do 3º.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -11621,7 +11885,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "ranged-weapon-hit-with-enchanted-ammo"
     },
     {
       "id": "hunger-of-hadar",
@@ -12414,10 +12679,24 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "radiante",
+          "formula": "1d4",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "radiante",
+        "formula": "1d4",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Você emana uma aura sagrada num raio de 9 m. Os ataques com arma de você e de aliados na aura causam 1d4 de dano radiante adicional.",
+      "description": "Você emana uma aura sagrada em um raio de 9 m por 1 minuto. Enquanto você ou um aliado estiver na aura, cada acerto com ataque com arma causa 1d4 de dano radiante adicional.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -12428,7 +12707,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "weapon-hit-within-aura"
     },
     {
       "id": "fear",
@@ -12629,10 +12909,44 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "escolhido (necrótico, radiante ou frio)",
+          "formula": "1d8",
+          "bySlotLevel": {
+            "1": "1d8",
+            "2": "1d8",
+            "3": "1d8",
+            "4": "1d8",
+            "5": "2d8",
+            "6": "2d8",
+            "7": "3d8",
+            "8": "3d8",
+            "9": "3d8"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "escolhido (necrótico, radiante ou frio)",
+        "formula": "1d8",
+        "bySlotLevel": {
+          "1": "1d8",
+          "2": "1d8",
+          "3": "1d8",
+          "4": "1d8",
+          "5": "2d8",
+          "6": "2d8",
+          "7": "3d8",
+          "8": "3d8",
+          "9": "3d8"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Espíritos envolvem você; seus ataques causam dano adicional escolhido e dificultam que os alvos recuperem pontos de vida.",
+      "description": "Espíritos envolvem você por até 1 minuto. Quando acerta uma criatura a até 3 m com um ataque, ela sofre 1d8 de dano adicional do tipo escolhido (necrótico, radiante ou frio). A velocidade do alvo é reduzida em 3 m até o início do seu próximo turno e ele não pode recuperar PV até lá. Espaço de 5º ou 6º círculo aumenta o dano a 2d8; espaço de 7º círculo ou superior, a 3d8.",
       "source": "Tasha's Cauldron of Everything",
       "sourceReference": "Tasha's Cauldron of Everything (2020) — listas opcionais expandidas de magias; SCAG para truques de lâmina",
       "durationType": "concentration",
@@ -12643,7 +12957,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "weapon-or-spell-attack-hit-within-3m"
     },
     {
       "id": "wall-of-water",
@@ -12678,7 +12993,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Cria uma parede de água em um ponto escolhido. Atravessá-la custa movimento adicional, ataques com armas à distância que passam por ela sofrem desvantagem e dano de fogo que a atravesse é reduzido.",
+      "description": "Cria uma parede de água que dificulta movimento e ataques à distância que a atravessam. Dano de fogo que atravesse a parede é reduzido pela metade. A muralha não causa dano por si só.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -15642,7 +15957,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Escolhe uma criatura e um elemento; reduz resistência a esse dano e faz ataques desse tipo causarem dano extra.",
+      "description": "Escolha ácido, frio, fogo, elétrico ou trovejante. O alvo faz resistência de Constituição. Em falha, perde resistência ao tipo escolhido pela duração; além disso, a primeira vez em cada um dos seus turnos que sofrer dano desse tipo, sofre 2d6 de dano adicional do mesmo tipo. A magia não causa dano no momento da conjuração.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -18766,13 +19081,47 @@
       "concentration": true,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "constitution",
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "radiante",
+          "formula": "4d8",
+          "bySlotLevel": {
+            "1": "4d8",
+            "2": "4d8",
+            "3": "4d8",
+            "4": "4d8",
+            "5": "4d8",
+            "6": "5d8",
+            "7": "6d8",
+            "8": "7d8",
+            "9": "8d8"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "radiante",
+        "formula": "4d8",
+        "bySlotLevel": {
+          "1": "4d8",
+          "2": "4d8",
+          "3": "4d8",
+          "4": "4d8",
+          "5": "4d8",
+          "6": "5d8",
+          "7": "6d8",
+          "8": "7d8",
+          "9": "8d8"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Cria uma parede brilhante que cega e causa dano radiante, além de permitir disparar raios de luz.",
+      "description": "Cria uma parede de luz de até 18 m de comprimento, 3 m de altura e 1,5 m de espessura. Quando surge, cada criatura na área faz resistência de Constituição: sofre 4d8 de dano radiante em falha ou metade em sucesso; em falha também fica cega por 1 minuto. Uma criatura que termine o turno dentro da parede sofre 4d8 radiante. Como ação, você pode disparar um raio contra uma criatura que veja a até 18 m da parede; faça ataque mágico à distância e, em acerto, cause 4d8 radiante. Cada raio encurta a parede em 3 m. Espaços de 6º círculo ou superior aumentam esses danos em 1d8 por círculo acima do 5º.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "concentration",
@@ -20814,7 +21163,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Seu corpo fica resistente como pedra, recebe resistência a dano de armas não mágicas e pode atravessar rocha.",
+      "description": "Seu corpo fica coberto por rocha e recebe resistência a dano contundente, perfurante e cortante de ataques não mágicos. Como ação, provoca um pequeno terremoto num raio de 4,5 m; criaturas no chão fazem resistência de Destreza ou caem no chão. Você atravessa terreno difícil de pedra/terra sem custo extra e pode atravessar pedra como se fosse ar, mas não pode terminar o movimento dentro dela. Esta magia não causa dano diretamente: o terremoto derruba, mas não tira PV.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "concentration",
@@ -20937,13 +21286,27 @@
       "concentration": true,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "constitution",
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "contundente",
+          "formula": "2d10",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "contundente",
+        "formula": "2d10",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Ventos envolvem seu corpo, concedendo voo e resistência a dano elétrico e trovejante, além de uma rajada de vento.",
+      "description": "O vento lhe concede voo de 18 m e impõe desvantagem a ataques à distância feitos contra você. Como ação, crie um cubo de vento de 4,5 m a até 18 m. Cada criatura na área faz resistência de Constituição: sofre 2d10 de dano contundente em falha ou metade em sucesso; uma criatura Grande ou menor que falhe também é empurrada até 3 m para longe do centro.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "concentration",
@@ -20954,7 +21317,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "action-wind-cube"
     },
     {
       "id": "instant-summons",
@@ -22544,7 +22908,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Uma palavra de poder causa dor extrema a uma criatura com poucos pontos de vida e impõe penalidades severas.",
+      "description": "Você pronuncia uma palavra de poder que atinge uma criatura visível com 100 PV ou menos. O alvo faz resistência de Constituição ou sofre dor incapacitante, com desvantagem em testes de ataque, testes de habilidade e salvaguardas, além de ter deslocamento reduzido. A magia não causa dano diretamente; ela impõe penalidades até o alvo superar a resistência.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "fixed",
@@ -24369,10 +24733,24 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "força",
+          "formula": "4d12",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "força",
+        "formula": "4d12",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Cria uma lâmina de força que atravessa defesas e pode causar ferimentos devastadores.",
+      "description": "Cria uma lâmina-fenda em um espaço desocupado visível a até 18 m. Ao conjurar, faça até dois ataques mágicos corpo a corpo contra criaturas, objetos ou estruturas a até 1,5 m da lâmina; cada acerto causa 4d12 de dano de força. A lâmina consegue crítico com resultado 18, 19 ou 20 no d20; nesse crítico, causa 12d12 de dano total. Em turnos seguintes, como ação bônus, mova a lâmina até 9 m e faça novamente até dois ataques. Concentração, até 1 minuto.",
       "source": "Tasha's Cauldron of Everything",
       "sourceReference": "Tasha's Cauldron of Everything (2020) — listas opcionais expandidas de magias; SCAG para truques de lâmina",
       "durationType": "concentration",
@@ -24383,7 +24761,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "melee-spell-attacks-by-blade"
     },
     {
       "id": "true-polymorph",
