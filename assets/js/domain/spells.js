@@ -71,10 +71,17 @@ export function getSpellsForCharacter(spells, character, subclassEntry = null) {
       .filter(([choiceId]) => selectedSubclassFeatureChoices["genie-level-1:genie-kind"] === choiceId)
       .flatMap(([, ids]) => ids || [])
   );
+  const selectedBonusCantripIds = new Set(
+    Object.keys(subclassEntry?.bonusCantripChoices || {}).flatMap((choiceId) => {
+      const selected = selectedSubclassFeatureChoices["bonus-cantrip:" + choiceId];
+      return Array.isArray(selected) ? selected : selected ? [selected] : [];
+    })
+  );
   return (spells || []).filter((spell) => {
     const belongsToClass = (spell.classes || []).includes(classId);
     const belongsToSubclass = subclassId && (spell.subclasses || []).includes(subclassId);
     const belongsToExpandedList = expandedSpellIds.has(spell.id) || choiceSpellIds.has(spell.id) ||
+      selectedBonusCantripIds.has(spell.id) ||
       (spell.level === 0 && bonusCantripIds.has(spell.id));
     const usesWizardList = ["eldritch-knight", "arcane-trickster"].includes(subclassId) && (spell.classes || []).includes("wizard");
     const alwaysPrepared = alwaysPreparedIds.has(spell.id);
