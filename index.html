@@ -764,6 +764,10 @@
                 <input id="game-attack-name" type="text" value="Ataque desarmado">
               </div>
               <div class="field">
+                <label for="game-attack-target-name">Nome do alvo (para maldições)</label>
+                <input id="game-attack-target-name" type="text" placeholder="Nome da criatura alvo">
+              </div>
+              <div class="field">
                 <label for="game-attack-ability">Atributo do ataque</label>
                 <select id="game-attack-ability">
                   <option value="strength">Força</option>
@@ -957,6 +961,10 @@
             <select id="game-spell-select" hidden aria-hidden="true"><option value="">Selecione uma magia</option></select>
             <div id="game-spell-detail" class="spell-detail-card">Selecione uma magia para consultar o efeito, alcance, duração e escalonamento.</div>
             <label class="ritual-toggle"><input id="game-spell-ritual" type="checkbox" disabled> <span>Lançar como ritual (10 minutos adicionais, sem gastar espaço de magia)</span></label>
+            <div class="field">
+              <label for="game-spell-target-name">Nome do alvo da magia (para maldições)</label>
+              <input id="game-spell-target-name" type="text" placeholder="Nome da criatura alvo">
+            </div>
             <div id="game-spell-target-controls" class="spell-filter-grid" hidden>
               <div class="field">
                 <label for="game-spell-target-ac">CA do alvo (magia com ataque)</label>
