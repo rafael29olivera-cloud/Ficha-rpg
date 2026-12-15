@@ -1264,7 +1264,14 @@ export async function startApp() {
         placeholder.value = "";
         placeholder.textContent = "Selecione uma opção";
         select.append(placeholder);
+        const isArcaneShotChoice = selectedSubclass?.id === "arcane-archer" && choice.id === "arcane-shot-choice";
+        const alreadyChosenArcaneShots = new Set(isArcaneShotChoice
+          ? Object.entries(subclassFeatureChoices)
+              .filter(([savedKey, savedValue]) => savedKey.endsWith(":arcane-shot-choice") && savedKey !== key && savedValue)
+              .map(([, savedValue]) => savedValue)
+          : []);
         for (const item of choice.options || []) {
+          if (isArcaneShotChoice && alreadyChosenArcaneShots.has(item.id) && item.id !== subclassFeatureChoices[key]) continue;
           const option = document.createElement("option");
           option.value = item.id;
           option.textContent = item.name;
