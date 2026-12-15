@@ -2811,3 +2811,102 @@ test("catálogo inclui as 36 magias oficiais ausentes de Xanathar e permite sele
   const warlock=getSpellsForCharacter(catalog.entries,{classId:"warlock",level:1,spellSlots:{max:{1:1}}});
   assert.ok(warlock.some((spell)=>spell.id==="hex"),"Bruxaria precisa aparecer para seleção do Bruxo no nível 1");
 });
+
+
+test("Armadura Arcana atualiza CA, permite escudo e deixa de valer com armadura ou após expirar", async () => {
+  const [classes, equipment] = await Promise.all([
+    readFile(new URL("../data/classes.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../data/equipment.json", import.meta.url), "utf8").then(JSON.parse)
+  ]);
+  const fighter = classes.entries.find((entry) => entry.id === "fighter");
+  const base = {
+    classId: "fighter",
+    abilityScores: { strength: 10, dexterity: 16, constitution: 10, wisdom: 10 },
+    inventory: [],
+    activeSpellEffects: [{ spellId: "mage-armor", expiresAt: "2099-01-01T00:00:00.000Z" }]
+  };
+  const mageArmor = calculateArmorClass(base, equipment.entries, fighter);
+  assert.equal(mageArmor.value, 16);
+  assert.match(mageArmor.formula, /Armadura Arcana/);
+  const withShield = calculateArmorClass({
+    ...base,
+    inventory: [{ instanceId: "shield", itemId: "wooden-shield", equipped: true }]
+  }, equipment.entries, fighter);
+  assert.equal(withShield.value, 18);
+  const expired = calculateArmorClass({
+    ...base,
+    activeSpellEffects: [{ spellId: "mage-armor", expiresAt: "2000-01-01T00:00:00.000Z" }]
+  }, equipment.entries, fighter);
+  assert.equal(expired.value, 13);
+  const wearingArmor = calculateArmorClass({
+    ...base,
+    inventory: [{ instanceId: "armor", itemId: "chain-mail", equipped: true }]
+  }, equipment.entries, fighter);
+  assert.equal(wearingArmor.value, 16);
+  assert.doesNotMatch(wearingArmor.formula, /Armadura Arcana/);
+});
+
+test("Vida Falsa gera PV temporários e Coroa de Estrelas informa dano por estrela", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const falseLife = catalog.entries.find((spell) => spell.id === "false-life");
+  assert.equal(falseLife.healing, null);
+  assert.equal(getSpellEffectPlans(falseLife, 1, 1, 2)[0].kind, "temporaryHp");
+  assert.equal(getSpellEffectPlans(falseLife, 1, 1, 2)[0].formula, "1d4 + 4");
+  assert.equal(getSpellEffectPlans(falseLife, 3, 1, 2)[0].formula, "1d4 + 14");
+  const crown = catalog.entries.find((spell) => spell.id === "crownofstars");
+  assert.equal(crown.damageTrigger, "bonus-action-after-cast");
+  assert.equal(crown.damageEffects[0].formula, "4d12");
+  assert.equal(crown.activeEffect.initialMotes, 7);
+  assert.equal(crown.activeEffect.damageType, "radiante");
+  assert.equal(crown.activeEffect.action, "ação bônus");
+});
+
+test("habilidades de patrono, raça e subclasses informam valores concretos de dano", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries;
+  const byId = (id) => features.find((entry) => entry.id === id);
+  assert.match(byId("hexblade-level-1").description, /19 ou 20/);
+  assert.match(byId("hexblade-level-1").description, /nível de Bruxo \+ modificador de Carisma/);
+  assert.match(byId("hexblade-level-1").description, /Carisma em vez de Força ou Destreza/);
+  assert.match(byId("hexblade-level-6").description, /PV temporários iguais à metade do seu nível de Bruxo/);
+  assert.match(byId("hexblade-level-10").description, /1d6/);
+  assert.match(byId("hexblade-level-14").description, /sem outro uso/);
+  assert.match(byId("aasimar-necrotic-shroud").description, /dano necrótico igual ao seu nível total de personagem/);
+  assert.match(byId("zealot-supp-01").description, /1d6 \+ metade do seu nível de Bárbaro/);
+  assert.match(byId("whispers-supp-01").description, /2d6.*3d6.*5d6.*8d6/);
+  assert.match(byId("ancestral-guardian-supp-02").description, /2d6.*3d6.*4d6/);
+  assert.match(byId("sun-soul-supp-03").description, /2d6.*8d6/);
+  assert.match(byId("conquest-supp-04").description, /metade do seu nível de Paladino/);
+  assert.match(byId("swarmkeeper-supp-01").description, /1d6.*1d8/);
+  assert.match(byId("war-magic-supp-03").description, /metade do seu nível de Mago/);
+  assert.match(byId("rune-knight-supp-03").description, /1d6.*1d8.*1d10/);
+  assert.match(byId("mercy-supp-03").description, /dado de Artes Marciais \+ seu modificador de Sabedoria/);
+});
+
+test("Invocações do Bruxo são agrupadas, respeitam o pacto e só aparecem no nível liberado", async () => {
+  const [features, app] = await Promise.all([
+    readFile(new URL("../data/features.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8")
+  ]);
+  const invocations = features.entries.filter((entry) => entry.featureType === "warlock-invocation");
+  const byId = (id) => invocations.find((entry) => entry.id === "warlock-invocation-" + id);
+  assert.equal(byId("agonizing-blast").invocationGroupLabel, "Rajada Mística");
+  assert.equal(byId("maddening-hex").invocationGroupLabel, "Maldições (Bruxaria)");
+  assert.equal(byId("devils-sight").invocationGroupLabel, "Visão e percepção");
+  assert.equal(byId("book-of-ancient-secrets").invocationGroupLabel, "Pacto do Tomo");
+  assert.equal(byId("thirsting-blade").invocationGroupLabel, "Pacto da Lâmina");
+  assert.match(app, /if \(minimumLevel > unlockedLevel\) continue/);
+  assert.match(app, /if \(requiredPact && requiredPact !== selectedPact\) continue/);
+  assert.match(app, /const groupOrder = \[/);
+  assert.match(app, /document\.createElement\("optgroup"\)/);
+});
+
+test("Explosão Agonizante é aplicada a cada raio acertado de Rajada Mística", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /const isEldritchBlast = spell\.id === "eldritch-blast"/);
+  assert.match(app, /const agonizing = invocationIds\.has\("warlock-invocation-agonizing-blast"\)/);
+  assert.match(app, /modifier: agonizing \? modifier : 0/);
+  assert.match(app, /Dano do raio/);
+  assert.match(app, /rayCount = characterLevel >= 17 \? 4 : characterLevel >= 11 \? 3 : characterLevel >= 5 \? 2 : 1/);
+  assert.match(app, /Ativar Armadura de Sombras/);
+  assert.match(app, /Aplicar Golpe Místico/);
+});
