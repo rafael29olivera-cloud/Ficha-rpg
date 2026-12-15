@@ -2634,10 +2634,41 @@ test("aprender Rajada Mística atualiza os pré-requisitos das invocações imed
   assert.ok(dependent.length >= 5, "As invocações dependentes de Rajada Mística devem estar cadastradas");
   for (const invocation of dependent) {
     assert.deepEqual(invocation.requiresSpellIds, ["eldritch-blast"]);
+    assert.equal(isWarlockInvocationEligible(invocation, { warlockLevel: 2, selectedSpellIds: [] }), false,
+      invocation.name + " deve ficar bloqueada sem Rajada Mística");
+    assert.equal(isWarlockInvocationEligible(invocation, { warlockLevel: 2, selectedSpellIds: ["eldritch-blast"] }), true,
+      invocation.name + " deve liberar ao aprender Rajada Mística");
   }
+  const warlockBlock = app.indexOf('if (characterClass?.id === "warlock")');
+  const refreshOptions = app.indexOf("const refreshOptions = () => {", warlockBlock);
+  const selectedSpellIds = app.indexOf("const selectedSpellIds = [", warlockBlock);
+  assert.ok(refreshOptions >= 0 && selectedSpellIds > refreshOptions,
+    "A lista de magias precisa ser lida novamente dentro de cada atualização das invocações");
   assert.match(app, /let refreshWarlockInvocationOptions = \(\) => \{\}/);
   assert.match(app, /refreshWarlockInvocationOptions = refreshAllInvocationOptions/);
   assert.match(app, /refreshWarlockInvocationOptions\(\);/);
+});
+test("invocações ligadas a Bruxaria liberam ao aprender Hex e respeitam o nível mínimo", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8")).entries;
+  const byId = (id) => features.find((entry) => entry.id === "warlock-invocation-" + id);
+  for (const id of ["maddening-hex", "relentless-hex"]) {
+    const invocation = byId(id);
+    assert.ok(invocation, "Invocação de Hex ausente: " + id);
+    assert.equal(isWarlockInvocationEligible(invocation, {
+      warlockLevel: id === "maddening-hex" ? 5 : 7,
+      selectedSpellIds: []
+    }), false, invocation.name + " deve ficar bloqueada sem Bruxaria");
+    assert.equal(isWarlockInvocationEligible(invocation, {
+      warlockLevel: id === "maddening-hex" ? 5 : 7,
+      selectedSpellIds: ["hex"]
+    }), true, invocation.name + " deve liberar quando Bruxaria estiver escolhida");
+  }
+  assert.equal(isWarlockInvocationEligible(byId("maddening-hex"), {
+    warlockLevel: 4, selectedSpellIds: ["hex"]
+  }), false, "Maldição Enlouquecedora exige Bruxo de nível 5");
+  assert.equal(isWarlockInvocationEligible(byId("relentless-hex"), {
+    warlockLevel: 6, selectedSpellIds: ["hex"]
+  }), false, "Maldição Implacável exige Bruxo de nível 7");
 });
 
 test("selecionar invocação em um marco atualiza também as listas de todos os níveis seguintes", async () => {
