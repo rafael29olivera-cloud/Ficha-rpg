@@ -19965,7 +19965,7 @@
       "savingThrow": "dexterity",
       "savingThrowSuccess": "none",
       "areaOfEffect": {
-        "type": "square",
+        "type": "cube",
         "sizeMeters": 6
       },
       "damageEffects": [
