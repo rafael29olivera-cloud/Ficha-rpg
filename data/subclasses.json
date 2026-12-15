@@ -4799,7 +4799,8 @@
             "battlerager-audit-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "giant",
@@ -4847,7 +4848,8 @@
           "spellcastingAbility": "wisdom",
           "spellcastingAbilityLabel": "Sabedoria"
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "spirits",
@@ -4879,7 +4881,8 @@
       ],
       "bonusCantripIds": [
         "guidance"
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "arcana-domain",
@@ -4979,7 +4982,8 @@
           "level": 1,
           "required": true
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "death-domain",
@@ -5079,7 +5083,8 @@
           "level": 1,
           "required": true
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "purple-dragon-knight",
@@ -5112,7 +5117,8 @@
             "purple-dragon-knight-audit-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "echo-knight",
@@ -5152,7 +5158,8 @@
             "echo-knight-audit-06"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "long-death",
@@ -5185,7 +5192,8 @@
             "long-death-audit-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "ascendant-dragon",
@@ -5219,7 +5227,8 @@
             "ascendant-dragon-audit-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "crown",
@@ -5303,7 +5312,8 @@
             "geas"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "oathbreaker",
@@ -5387,7 +5397,8 @@
             "dominate-person"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "drakewarden",
@@ -5424,7 +5435,8 @@
       ],
       "bonusCantripIds": [
         "thaumaturgy"
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "chronurgy-magic",
@@ -5458,7 +5470,8 @@
             "chronurgy-magic-audit-05"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     },
     {
       "id": "graviturgy-magic",
@@ -5491,7 +5504,8 @@
             "graviturgy-magic-audit-04"
           ]
         }
-      ]
+      ],
+      "resourcePools": []
     }
   ],
   "notes": "44 subclasses cadastradas; marcos de progressão ampliados até o nível 20 conforme a classe.,Características descritas em resumos; escolhas internas complexas ainda serão detalhadas.,Cavaleiro Arcano e Trapaceiro Arcano usam Inteligência para conjuração; Quatro Elementos usa Sabedoria para CD. Cavaleiro Arcano e Trapaceiro Arcano usam progressão de conjuração de um terço e lista-base de mago no primeiro lote; a escolha individual de magias será automatizada depois.",
