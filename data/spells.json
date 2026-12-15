@@ -22324,8 +22324,33 @@
     },
     {
       "name": "Player's Handbook 2014",
+      "count": 50,
+      "license": "Referência de livro oficial; descrição em paráfrase própria"
+    },
+    {
+      "name": "Xanathar's Guide to Everything",
+      "count": 31,
+      "license": "Referência de livro oficial; descrição em paráfrase própria"
+    },
+    {
+      "name": "Player's Handbook / Tasha's Cauldron of Everything",
+      "count": 25,
+      "license": "Referência de livro oficial; descrição em paráfrase própria"
+    },
+    {
+      "name": "Tasha's Cauldron of Everything",
+      "count": 14,
+      "license": "Referência de livro oficial; descrição em paráfrase própria"
+    },
+    {
+      "name": "Sword Coast Adventurer's Guide / Tasha's Cauldron of Everything",
+      "count": 4,
+      "license": "Referência de livro oficial; descrição em paráfrase própria"
+    },
+    {
+      "name": "Player's Handbook 2014 (magia adicional; não integra o SRD 5.1)",
       "count": 1,
-      "license": "Referência suplementar; resumo próprio de Sentido Bestial"
+      "license": "Referência de livro oficial; descrição em paráfrase própria"
     }
   ]
 }
