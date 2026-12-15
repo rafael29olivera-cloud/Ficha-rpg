@@ -333,6 +333,26 @@ test("catálogo reúne 480 magias e identifica corretamente as fontes do PHB e d
 });
 
 
+test("Arcanos Místicos oferecem todas as magias de Bruxo dos círculos 6º a 9º", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../data/spells.json", import.meta.url), "utf8"));
+  const expected = {
+    6: ["arcane-gate","circle-of-death","conjure-fey","create-undead","eyebite","flesh-to-stone","investitureofflame","investitureofice","investitureofstone","investitureofwind","mass-suggestion","mentalprison","scatter","soulcage","summonfiend","tashasotherworldlyguise","true-seeing"],
+    7: ["crownofstars","dreamoftheblueveil","etherealness","finger-of-death","forcecage","plane-shift","powerwordpain"],
+    8: ["demiplane","dominate-monster","feeblemind","glibness","maddeningdarkness","power-word-stun"],
+    9: ["astral-projection","bladeofdisaster","foresight","imprisonment","gate","power-word-kill","psychicscream","true-polymorph","weird"]
+  };
+  for (const [levelText, expectedIds] of Object.entries(expected)) {
+    const level = Number(levelText);
+    const actualIds = catalog.entries
+      .filter((spell) => spell.level === level && (spell.classes || []).includes("warlock"))
+      .map((spell) => spell.id)
+      .sort();
+    assert.deepEqual(actualIds, expectedIds.slice().sort(), "opções de Arcano Místico de " + level + "º círculo");
+  }
+  assert.ok(catalog.entries.find((spell) => spell.id === "gate").classes.includes("warlock"));
+  assert.ok(catalog.entries.find((spell) => spell.id === "weird").classes.includes("warlock"));
+});
+
 test("espaços de magia acompanham conjuradores completos, meio-conjuradores e Bruxo", async () => {
   const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
   const find = (id) => classes.entries.find((entry) => entry.id === id).spellcasting.slotsByCharacterLevel;
