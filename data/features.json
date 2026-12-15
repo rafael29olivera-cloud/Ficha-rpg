@@ -8,7 +8,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 1,
-      "description": "Bárbaro: Fúria e Defesa sem Armadura.",
+      "description": "Você pode entrar em Fúria como ação bônus. Enquanto durar, tem vantagem em testes e salvaguardas de Força, causa dano adicional em ataques corpo a corpo usando Força e recebe resistência a dano contundente, cortante e perfurante. Não pode conjurar nem manter concentração; a Fúria termina se ficar inconsciente, se não atacar nem sofrer dano por uma rodada, ou se escolher encerrá-la. Defesa sem Armadura calcula CA como 10 + Destreza + Constituição enquanto não usa armadura.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -17,7 +17,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 2,
-      "description": "Bárbaro: Ataque Descuidado e Sentido de Perigo.",
+      "description": "Pode escolher Ataque Descuidado ao fazer seu primeiro ataque do turno usando Força: recebe vantagem nos ataques corpo a corpo com Força nesse turno, mas ataques contra você têm vantagem até seu próximo turno. Sentido de Perigo concede vantagem em salvaguardas de Destreza contra efeitos que possa ver, desde que não esteja cego, surdo ou incapacitado.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -26,7 +26,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 3,
-      "description": "Bárbaro: Escolha do Caminho Primitivo.",
+      "description": "Escolhe um Caminho Primitivo. Ele concede características próprias nos níveis indicados; veja a seção da subclasse escolhida para conhecer seus efeitos, recursos e condições de uso.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -35,7 +35,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 4,
-      "description": "Bárbaro: Aumento de Atributo ou Talento.",
+      "description": "Escolhe aumentar um atributo em 2, dois atributos em 1, ou um talento permitido pelo Mestre. O valor de atributo não pode ultrapassar 20 por esse aumento.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -44,7 +44,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 5,
-      "description": "Bárbaro: Ataque Extra e Movimento Rápido.",
+      "description": "Recebe Ataque Extra: ao usar a ação Atacar, realiza dois ataques em vez de um. Movimento Rápido aumenta seu deslocamento em 3 m enquanto não estiver usando armadura pesada.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -53,7 +53,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 6,
-      "description": "Bárbaro: Característica do Caminho Primitivo.",
+      "description": "O Caminho Primitivo escolhido concede uma característica adicional. Consulte a subclasse para o efeito, sua ativação e se exige descanso ou gasto de recurso.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -62,7 +62,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 7,
-      "description": "Bárbaro: Instinto Selvagem.",
+      "description": "Instinto Selvagem concede vantagem nas jogadas de iniciativa. Se estiver surpreso no início do combate, pode agir normalmente caso entre em Fúria antes de realizar qualquer outra coisa no primeiro turno.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -71,7 +71,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 8,
-      "description": "Bárbaro: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento, respeitando o limite normal de 20 para atributos.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -80,7 +80,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 9,
-      "description": "Bárbaro: Crítico Brutal.",
+      "description": "Quando consegue um acerto crítico com ataque corpo a corpo, rola um dado adicional de dano da arma. Esse dado extra cresce nos níveis 13 e 17.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -89,7 +89,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 10,
-      "description": "Bárbaro: Característica do Caminho Primitivo.",
+      "description": "O Caminho Primitivo escolhido concede sua característica de 10º nível. O efeito depende da subclasse e pode incluir recursos, resistências ou formas especiais de combate.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -98,7 +98,7 @@
       "category": "class",
       "classId": "bard",
       "level": 1,
-      "description": "Bardo: Conjuração e Inspiração de Bardo (d6).",
+      "description": "Aprende magias de Bardo usando Carisma e recebe Inspiração de Bardo: como ação bônus, concede a uma criatura a até 18 m um dado d6 para somar a um teste de habilidade, ataque ou resistência nos próximos 10 minutos. Usos por descanso longo iguais ao modificador de Carisma (mínimo 1).",
       "source": "Player's Handbook 2014"
     },
     {
@@ -107,7 +107,7 @@
       "category": "class",
       "classId": "bard",
       "level": 2,
-      "description": "Bardo: Especialização em Tudo e Canção de Descanso (d6).",
+      "description": "Especialização em Tudo permite somar metade do bônus de proficiência a testes de habilidade sem proficiência. Canção de Descanso acrescenta 1d6 aos PV recuperados por aliados que gastem Dados de Vida em descanso curto.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -116,7 +116,7 @@
       "category": "class",
       "classId": "bard",
       "level": 3,
-      "description": "Bardo: Colégio de Bardo e Especialização.",
+      "description": "Escolhe um Colégio de Bardo e recebe suas características. Também escolhe duas perícias nas quais já seja proficiente para receber Especialização, dobrando o bônus de proficiência nelas.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -125,7 +125,7 @@
       "category": "class",
       "classId": "bard",
       "level": 4,
-      "description": "Bardo: Aumento de Atributo ou Talento.",
+      "description": "Escolhe aumento de atributo (+2 em um ou +1 em dois) ou um talento permitido pelo Mestre; nenhum atributo pode ultrapassar 20 por esse aumento.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -134,7 +134,7 @@
       "category": "class",
       "classId": "bard",
       "level": 5,
-      "description": "Bardo: Inspiração de Bardo (d8) e Fonte de Inspiração.",
+      "description": "O dado de Inspiração de Bardo aumenta para d8. Fonte de Inspiração permite recuperar todos os usos de Inspiração em descanso curto ou longo, em vez de somente longo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -143,7 +143,7 @@
       "category": "class",
       "classId": "bard",
       "level": 6,
-      "description": "Bardo: Contracanto e característica do Colégio.",
+      "description": "Aprende Contracanto: como ação, inicia uma atuação até o fim do próximo turno, concedendo vantagem a aliados a até 9 m em testes para resistir a amedrontado ou enfeitiçado. Também recebe a característica de 6º nível do Colégio escolhido.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -152,7 +152,7 @@
       "category": "class",
       "classId": "bard",
       "level": 7,
-      "description": "Bardo: Acesso a magias de 4º círculo.",
+      "description": "Passa a ter acesso a magias de 4º círculo conforme a progressão de conjuração da classe. A quantidade de magias conhecidas e os espaços de magia seguem a tabela do Bardo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -161,7 +161,7 @@
       "category": "class",
       "classId": "bard",
       "level": 8,
-      "description": "Bardo: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -170,7 +170,7 @@
       "category": "class",
       "classId": "bard",
       "level": 9,
-      "description": "Bardo: Canção de Descanso (d8).",
+      "description": "Canção de Descanso melhora: aliados que recuperam PV com Dados de Vida em descanso curto recebem 1d8 adicional.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -179,7 +179,7 @@
       "category": "class",
       "classId": "bard",
       "level": 10,
-      "description": "Bardo: Inspiração de Bardo (d10), Especialização e Segredos Mágicos.",
+      "description": "O dado de Inspiração aumenta para d10. Escolhe outras duas perícias para Especialização. Segredos Mágicos permite aprender duas magias de qualquer lista de classe, dentro dos círculos para os quais possui espaços; elas contam como magias de Bardo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -188,7 +188,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 1,
-      "description": "Clérigo: Conjuração e Domínio Divino.",
+      "description": "Aprende conjuração divina usando Sabedoria e escolhe um Domínio Divino. O domínio concede magias e características próprias; se uma magia de domínio disser que fica sempre preparada, ela não consome seu limite de preparação.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -197,7 +197,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 2,
-      "description": "Clérigo: Canalizar Divindade e característica do Domínio.",
+      "description": "Recebe Canalizar Divindade, que permite ativar efeitos do domínio e Expulsar Mortos-Vivos. No início possui um uso por descanso curto ou longo; também recebe a característica de 2º nível do domínio.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -206,25 +206,25 @@
       "category": "class",
       "classId": "cleric",
       "level": 3,
-      "description": "Clérigo: Acesso a magias de 2º círculo.",
+      "description": "Passa a acessar magias de 2º círculo conforme a tabela de conjuração do Clérigo.",
       "source": "Player's Handbook 2014"
     },
     {
       "id": "cleric-level-4",
-      "name": "Aumento de Atributo ou Talento; Destruir Mortos-Vivos",
+      "name": "Aumento de Atributo ou Talento",
       "category": "class",
       "classId": "cleric",
       "level": 4,
-      "description": "Clérigo: Aumento de Atributo ou Talento; Destruir Mortos-Vivos.",
+      "description": "Escolhe aumento de atributo ou talento permitido pelo Mestre. Ainda não recebe Destruir Mortos-Vivos neste nível; essa característica começa no 5º nível.",
       "source": "Player's Handbook 2014"
     },
     {
       "id": "cleric-level-5",
-      "name": "Acesso a magias de 3º círculo; Destruir Mortos-Vivos aprimorado",
+      "name": "Acesso a magias de 3º círculo; Destruir Mortos-Vivos (ND 1/2)",
       "category": "class",
       "classId": "cleric",
       "level": 5,
-      "description": "Clérigo: Acesso a magias de 3º círculo; Destruir Mortos-Vivos aprimorado.",
+      "description": "Passa a acessar magias de 3º círculo e recebe Destruir Mortos-Vivos: quando expulsa mortos-vivos com Canalizar Divindade, criaturas de ND 1/2 ou inferior que falharem no teste são destruídas.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -233,7 +233,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 6,
-      "description": "Clérigo: Canalizar Divindade (2 usos) e característica do Domínio.",
+      "description": "Recebe um segundo uso de Canalizar Divindade entre descansos e a característica de 6º nível do Domínio Divino escolhido.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -242,16 +242,16 @@
       "category": "class",
       "classId": "cleric",
       "level": 7,
-      "description": "Clérigo: Acesso a magias de 4º círculo.",
+      "description": "Passa a acessar magias de 4º círculo conforme a tabela do Clérigo.",
       "source": "Player's Handbook 2014"
     },
     {
       "id": "cleric-level-8",
-      "name": "Aumento de Atributo ou Talento; característica do Domínio",
+      "name": "Aumento de Atributo ou Talento; Destruir Mortos-Vivos (ND 1); característica do Domínio",
       "category": "class",
       "classId": "cleric",
       "level": 8,
-      "description": "Clérigo: Aumento de Atributo ou Talento; característica do Domínio.",
+      "description": "Escolhe aumento de atributo ou talento e recebe a característica de 8º nível do domínio. Destruir Mortos-Vivos agora também destrói alvos de ND 1 ou inferior que falhem contra Expulsar Mortos-Vivos.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -260,7 +260,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 9,
-      "description": "Clérigo: Acesso a magias de 5º círculo.",
+      "description": "Passa a acessar magias de 5º círculo conforme a tabela do Clérigo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -269,7 +269,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 10,
-      "description": "Clérigo: Intervenção Divina.",
+      "description": "Intervenção Divina: como ação, pede auxílio à sua divindade. A chance de sucesso é igual ao seu nível de Clérigo em porcentagem. Em sucesso, o Mestre escolhe o efeito divino; se falhar, não pode usar novamente por 7 dias.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -278,7 +278,7 @@
       "category": "class",
       "classId": "druid",
       "level": 1,
-      "description": "Druida: Druídico e Conjuração.",
+      "description": "Aprende Druídico, o idioma secreto dos druidas, e conjuração usando Sabedoria. Pode conjurar como ritual uma magia de Druida com a etiqueta Ritual se ela estiver preparada.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -287,7 +287,7 @@
       "category": "class",
       "classId": "druid",
       "level": 2,
-      "description": "Druida: Forma Selvagem e Círculo Druídico.",
+      "description": "Recebe Forma Selvagem, que permite assumir formas de bestas vistas antes. No nível 2, há duas utilizações por descanso curto ou longo e limites de ND, tamanho e deslocamento; também escolhe um Círculo Druídico.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -296,7 +296,7 @@
       "category": "class",
       "classId": "druid",
       "level": 3,
-      "description": "Druida: Acesso a magias de 2º círculo.",
+      "description": "Passa a acessar magias de 2º círculo conforme a tabela de conjuração do Druida.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -305,7 +305,7 @@
       "category": "class",
       "classId": "druid",
       "level": 4,
-      "description": "Druida: Aumento de Atributo ou Talento; Forma Selvagem aprimorada.",
+      "description": "Escolhe aumento de atributo ou talento. Forma Selvagem melhora: pode assumir formas de ND até 1/2 e criaturas com deslocamento de natação, respeitando os demais limites.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -314,7 +314,7 @@
       "category": "class",
       "classId": "druid",
       "level": 5,
-      "description": "Druida: Acesso a magias de 3º círculo.",
+      "description": "Passa a acessar magias de 3º círculo conforme a tabela do Druida.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -323,7 +323,7 @@
       "category": "class",
       "classId": "druid",
       "level": 6,
-      "description": "Druida: Característica do Círculo Druídico.",
+      "description": "O Círculo Druídico escolhido concede uma característica adicional de 6º nível. Consulte a subclasse para o efeito, usos e recuperação.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -332,7 +332,7 @@
       "category": "class",
       "classId": "druid",
       "level": 7,
-      "description": "Druida: Acesso a magias de 4º círculo.",
+      "description": "Passa a acessar magias de 4º círculo conforme a tabela do Druida.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -341,7 +341,7 @@
       "category": "class",
       "classId": "druid",
       "level": 8,
-      "description": "Druida: Aumento de Atributo ou Talento; Forma Selvagem aprimorada.",
+      "description": "Escolhe aumento de atributo ou talento. Forma Selvagem melhora para formas de ND até 1 e criaturas com deslocamento de voo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -350,7 +350,7 @@
       "category": "class",
       "classId": "druid",
       "level": 9,
-      "description": "Druida: Acesso a magias de 5º círculo.",
+      "description": "Passa a acessar magias de 5º círculo conforme a tabela do Druida.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -359,7 +359,7 @@
       "category": "class",
       "classId": "druid",
       "level": 10,
-      "description": "Druida: Característica do Círculo Druídico.",
+      "description": "O Círculo Druídico escolhido concede uma característica adicional de 10º nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -368,7 +368,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 1,
-      "description": "Guerreiro: Estilo de Luta e Segundo Fôlego.",
+      "description": "Escolhe um Estilo de Luta que concede um benefício permanente a um tipo de combate. Segundo Fôlego permite recuperar 1d10 + nível de Guerreiro PV como ação bônus; recupera o uso em descanso curto ou longo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -377,7 +377,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 2,
-      "description": "Guerreiro: Surto de Ação (1 uso).",
+      "description": "Surto de Ação permite realizar uma ação adicional no seu turno, além da ação normal e de possível ação bônus. Recupera o uso em descanso curto ou longo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -386,7 +386,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 3,
-      "description": "Guerreiro: Arquétipo Marcial.",
+      "description": "Escolhe um Arquétipo Marcial. Ele concede características nos níveis indicados; consulte a subclasse para seus efeitos e recursos.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -395,7 +395,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 4,
-      "description": "Guerreiro: Aumento de Atributo ou Talento.",
+      "description": "Escolhe aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -404,7 +404,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 5,
-      "description": "Guerreiro: Ataque Extra.",
+      "description": "Recebe Ataque Extra e pode atacar duas vezes sempre que usa a ação Atacar no seu turno.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -413,7 +413,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 6,
-      "description": "Guerreiro: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -422,7 +422,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 7,
-      "description": "Guerreiro: Característica do Arquétipo Marcial.",
+      "description": "O Arquétipo Marcial escolhido concede uma característica adicional neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -431,7 +431,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 8,
-      "description": "Guerreiro: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -440,7 +440,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 9,
-      "description": "Guerreiro: Indomável (1 uso).",
+      "description": "Indomável permite repetir um teste de resistência que falhou. Deve usar o novo resultado; recupera o uso após descanso longo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -449,7 +449,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 10,
-      "description": "Guerreiro: Característica do Arquétipo Marcial.",
+      "description": "O Arquétipo Marcial escolhido concede uma característica adicional neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -458,7 +458,7 @@
       "category": "class",
       "classId": "monk",
       "level": 1,
-      "description": "Monge: Defesa sem Armadura e Artes Marciais.",
+      "description": "Defesa sem Armadura calcula CA como 10 + modificador de Destreza + modificador de Sabedoria se não usar armadura nem escudo. Artes Marciais permite usar Destreza em ataques e dano de armas de monge e ataques desarmados; o dado de dano começa em d4.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -467,7 +467,7 @@
       "category": "class",
       "classId": "monk",
       "level": 2,
-      "description": "Monge: Ki e Movimento sem Armadura.",
+      "description": "Recebe pontos de Ki iguais ao nível de Monge, recuperados em descanso curto ou longo. Pode gastar Ki em Rajada de Golpes, Defesa Paciente ou Passo do Vento. Movimento sem Armadura aumenta o deslocamento em 3 m enquanto não usa armadura nem escudo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -476,7 +476,7 @@
       "category": "class",
       "classId": "monk",
       "level": 3,
-      "description": "Monge: Tradição Monástica e Aparar Projéteis.",
+      "description": "Escolhe uma Tradição Monástica. Aparar Projéteis permite reduzir dano de um ataque à distância com reação; se reduzir a zero, pode agarrar o projétil e gastar Ki para arremessá-lo de volta.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -485,7 +485,7 @@
       "category": "class",
       "classId": "monk",
       "level": 4,
-      "description": "Monge: Aumento de Atributo ou Talento; Queda Lenta.",
+      "description": "Escolhe aumento de atributo ou talento. Queda Lenta permite usar reação para reduzir dano de queda em cinco vezes o nível de Monge.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -494,7 +494,7 @@
       "category": "class",
       "classId": "monk",
       "level": 5,
-      "description": "Monge: Ataque Extra e Golpe Atordoante.",
+      "description": "Ataque Extra permite dois ataques com a ação Atacar. Golpe Atordoante permite gastar 1 Ki ao acertar ataque corpo a corpo para exigir resistência de Constituição; em falha, o alvo fica atordoado até o fim do seu próximo turno.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -503,7 +503,7 @@
       "category": "class",
       "classId": "monk",
       "level": 6,
-      "description": "Monge: Golpes com Ki e característica da Tradição.",
+      "description": "Seus ataques desarmados contam como mágicos para superar resistência e imunidade a ataques não mágicos. Também recebe a característica de 6º nível da Tradição Monástica.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -512,7 +512,7 @@
       "category": "class",
       "classId": "monk",
       "level": 7,
-      "description": "Monge: Evasão e Quietude da Mente.",
+      "description": "Evasão reduz a zero o dano de efeitos que exigem resistência de Destreza para metade em caso de sucesso e reduz à metade em falha. Quietude da Mente permite usar ação para encerrar em si os estados amedrontado ou enfeitiçado.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -521,7 +521,7 @@
       "category": "class",
       "classId": "monk",
       "level": 8,
-      "description": "Monge: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -530,7 +530,7 @@
       "category": "class",
       "classId": "monk",
       "level": 9,
-      "description": "Monge: Movimento sem Armadura aprimorado.",
+      "description": "Seu Movimento sem Armadura melhora; durante seu turno pode correr por superfícies verticais e sobre líquidos sem cair durante o movimento.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -539,7 +539,7 @@
       "category": "class",
       "classId": "monk",
       "level": 10,
-      "description": "Monge: Pureza Corporal.",
+      "description": "Pureza Corporal torna você imune a doenças e venenos.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -548,7 +548,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 1,
-      "description": "Paladino: Sentido Divino e Imposição das Mãos.",
+      "description": "Sentido Divino detecta celestiais, corruptores e mortos-vivos próximos como ação; os usos por descanso longo são 1 + modificador de Carisma. Imposição das Mãos mantém uma reserva de cura de 5 × nível de Paladino por descanso longo, que pode ser dividida entre toques.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -557,7 +557,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 2,
-      "description": "Paladino: Estilo de Luta, Conjuração e Destruição Divina.",
+      "description": "Escolhe Estilo de Luta, aprende magias de Paladino usando Carisma e recebe Destruição Divina: ao acertar com arma corpo a corpo, pode gastar espaço de magia para causar dano radiante adicional, maior em espaços de nível superior e contra mortos-vivos ou corruptores.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -566,7 +566,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 3,
-      "description": "Paladino: Saúde Divina e Juramento Sagrado.",
+      "description": "Saúde Divina torna você imune a doenças. Escolhe um Juramento Sagrado, que concede magias e características próprias nos níveis indicados.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -575,7 +575,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 4,
-      "description": "Paladino: Aumento de Atributo ou Talento.",
+      "description": "Escolhe aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -584,7 +584,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 5,
-      "description": "Paladino: Ataque Extra.",
+      "description": "Ataque Extra permite atacar duas vezes ao usar a ação Atacar.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -593,7 +593,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 6,
-      "description": "Paladino: Aura de Proteção.",
+      "description": "Aura de Proteção soma seu modificador de Carisma aos testes de resistência seus e de aliados a até 3 m enquanto você estiver consciente. O alcance aumenta no 18º nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -602,7 +602,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 7,
-      "description": "Paladino: Característica do Juramento Sagrado.",
+      "description": "O Juramento Sagrado escolhido concede uma característica adicional neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -611,7 +611,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 8,
-      "description": "Paladino: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -620,7 +620,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 9,
-      "description": "Paladino: Acesso a magias de 3º círculo.",
+      "description": "Passa a acessar magias de 3º círculo conforme a tabela de conjuração do Paladino.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -629,7 +629,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 10,
-      "description": "Paladino: Aura de Coragem.",
+      "description": "Aura de Coragem impede que você e aliados próximos fiquem amedrontados enquanto estiver consciente.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -638,7 +638,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 1,
-      "description": "Patrulheiro: Inimigo Favorito e Explorador Natural.",
+      "description": "Inimigo Favorito concede conhecimento e benefícios para rastrear e lembrar informações sobre tipos específicos de criaturas, além de um idioma. Explorador Natural escolhe terreno favorito e oferece vantagens de viagem, exploração e sobrevivência nele.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -647,7 +647,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 2,
-      "description": "Patrulheiro: Estilo de Luta e Conjuração.",
+      "description": "Escolhe Estilo de Luta e aprende conjuração de Patrulheiro usando Sabedoria; conhece uma quantidade limitada de magias e as troca conforme as regras da classe.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -656,7 +656,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 3,
-      "description": "Patrulheiro: Arquétipo de Patrulheiro e Consciência Primitiva.",
+      "description": "Escolhe um Arquétipo de Patrulheiro. Consciência Primitiva permite gastar espaço de magia e concentrar-se por 1 minuto para sentir a presença de determinados tipos de criaturas próximas, sem revelar localização exata.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -665,7 +665,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 4,
-      "description": "Patrulheiro: Aumento de Atributo ou Talento.",
+      "description": "Escolhe aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -674,7 +674,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 5,
-      "description": "Patrulheiro: Ataque Extra.",
+      "description": "Ataque Extra permite atacar duas vezes ao usar a ação Atacar.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -683,7 +683,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 6,
-      "description": "Patrulheiro: Aprimoramento de Inimigo Favorito e Explorador Natural.",
+      "description": "Escolhe outro Inimigo Favorito e outro Terreno Favorito; os benefícios de ambas as características melhoram conforme as regras da classe.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -692,7 +692,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 7,
-      "description": "Patrulheiro: Característica do Arquétipo.",
+      "description": "O Arquétipo de Patrulheiro escolhido concede uma característica adicional neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -701,7 +701,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 8,
-      "description": "Patrulheiro: Aumento de Atributo ou Talento; Passo da Terra.",
+      "description": "Escolhe aumento de atributo ou talento. Passo da Terra permite atravessar terreno difícil não mágico sem custo adicional, atravessar plantas sem dano e ter vantagem contra plantas mágicas que dificultem o movimento.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -710,7 +710,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 9,
-      "description": "Patrulheiro: Acesso a magias de 3º círculo.",
+      "description": "Passa a acessar magias de 3º círculo conforme a tabela de conjuração do Patrulheiro.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -719,7 +719,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 10,
-      "description": "Patrulheiro: Esconder-se à Plena Vista.",
+      "description": "Esconder-se à Plena Vista permite gastar 1 minuto preparando camuflagem natural. Enquanto imóvel, recebe +10 em Furtividade contra criaturas que não o viram se esconder.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -728,7 +728,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 1,
-      "description": "Ladino: Especialização, Ataque Furtivo e Gíria dos Ladrões.",
+      "description": "Recebe Especialização em duas perícias ou ferramentas, dobrando nelas o bônus de proficiência. Ataque Furtivo causa 1d6 adicional uma vez por turno quando ataca com vantagem ou um aliado ameaça o alvo, usando arma adequada. Aprende Gíria dos Ladrões.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -737,7 +737,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 2,
-      "description": "Ladino: Ação Ardilosa.",
+      "description": "Ação Ardilosa permite usar ação bônus em cada turno para Disparada, Desengajar ou Esconder-se.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -746,7 +746,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 3,
-      "description": "Ladino: Arquétipo Ladino.",
+      "description": "Escolhe um Arquétipo Ladino, que concede características próprias nos níveis indicados.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -755,7 +755,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 4,
-      "description": "Ladino: Aumento de Atributo ou Talento.",
+      "description": "Escolhe aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -764,7 +764,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 5,
-      "description": "Ladino: Esquiva Sobrenatural.",
+      "description": "Esquiva Sobrenatural permite usar reação para reduzir à metade o dano de um ataque que você possa ver.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -773,7 +773,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 6,
-      "description": "Ladino: Especialização adicional.",
+      "description": "Escolhe outras duas perícias ou ferramentas com proficiência para receber Especialização.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -782,7 +782,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 7,
-      "description": "Ladino: Evasão.",
+      "description": "Evasão reduz a zero o dano de efeitos que exigem resistência de Destreza para metade em caso de sucesso e reduz à metade em falha.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -791,7 +791,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 8,
-      "description": "Ladino: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -800,7 +800,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 9,
-      "description": "Ladino: Característica do Arquétipo.",
+      "description": "O Arquétipo Ladino escolhido concede uma característica adicional neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -809,7 +809,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 10,
-      "description": "Ladino: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -818,7 +818,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 1,
-      "description": "Feiticeiro: Conjuração e Origem Feiticeira.",
+      "description": "Aprende conjuração inata usando Carisma e escolhe uma Origem Feiticeira. A origem concede características nos níveis indicados e pode adicionar magias ou recursos próprios.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -827,7 +827,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 2,
-      "description": "Feiticeiro: Fonte de Magia.",
+      "description": "Fonte de Magia concede pontos de feitiçaria iguais ao nível de Feiticeiro. Eles retornam em descanso longo e podem ser convertidos em espaços de magia ou obtidos ao sacrificar espaços.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -847,7 +847,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 4,
-      "description": "Feiticeiro: Aumento de Atributo ou Talento.",
+      "description": "Escolhe aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -856,7 +856,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 5,
-      "description": "Feiticeiro: Acesso a magias de 3º círculo.",
+      "description": "Passa a acessar magias de 3º círculo conforme a tabela de conjuração do Feiticeiro.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -865,7 +865,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 6,
-      "description": "Feiticeiro: Característica da Origem Feiticeira.",
+      "description": "A Origem Feiticeira escolhida concede uma característica adicional neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -874,7 +874,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 7,
-      "description": "Feiticeiro: Acesso a magias de 4º círculo.",
+      "description": "Passa a acessar magias de 4º círculo conforme a tabela do Feiticeiro.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -883,7 +883,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 8,
-      "description": "Feiticeiro: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -892,7 +892,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 9,
-      "description": "Feiticeiro: Acesso a magias de 5º círculo.",
+      "description": "Passa a acessar magias de 5º círculo conforme a tabela do Feiticeiro.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -912,7 +912,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 1,
-      "description": "Bruxo: Magia de Pacto e Patrono Sobrenatural.",
+      "description": "Escolhe um Patrono Sobrenatural e aprende Magia de Pacto usando Carisma. O patrono concede características e magias expandidas; espaços de pacto recuperam em descanso curto ou longo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -921,7 +921,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 2,
-      "description": "Bruxo: Invocações Místicas.",
+      "description": "Aprende duas Invocações Místicas, escolhidas entre as que cumprem seus pré-requisitos. Elas concedem capacidades permanentes ou permitem conjurar magias e exigem os requisitos indicados.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -930,7 +930,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 3,
-      "description": "Bruxo: Dádiva do Pacto.",
+      "description": "Escolhe uma Dádiva do Pacto (Corrente, Lâmina ou Tomo), que concede uma característica especial. O patrono também pode fornecer uma característica neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -939,7 +939,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 4,
-      "description": "Bruxo: Aumento de Atributo ou Talento.",
+      "description": "Escolhe aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -948,7 +948,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 5,
-      "description": "Bruxo: Acesso a magias de 3º círculo.",
+      "description": "Passa a conjurar Magias de Pacto de 3º círculo; seus espaços continuam sendo recuperados em descanso curto ou longo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -957,7 +957,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 6,
-      "description": "Bruxo: Característica do Patrono.",
+      "description": "O Patrono Sobrenatural escolhido concede uma característica adicional neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -966,7 +966,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 7,
-      "description": "Bruxo: Acesso a magias de 4º círculo.",
+      "description": "Passa a conjurar Magias de Pacto de 4º círculo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -975,7 +975,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 8,
-      "description": "Bruxo: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -984,7 +984,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 9,
-      "description": "Bruxo: Acesso a magias de 5º círculo.",
+      "description": "Passa a conjurar Magias de Pacto de 5º círculo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -993,7 +993,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 10,
-      "description": "Bruxo: Característica do Patrono.",
+      "description": "O Patrono Sobrenatural escolhido concede uma característica adicional neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1002,7 +1002,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 1,
-      "description": "Mago: Conjuração e Recuperação Arcana.",
+      "description": "Aprende conjuração usando Inteligência e mantém um grimório com seis magias de 1º círculo. Ao subir de nível de Mago, adiciona duas magias ao grimório; prepara a cada dia uma quantidade igual ao nível de Mago + modificador de Inteligência. Recuperação Arcana restaura espaços após descanso curto uma vez por dia.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1011,7 +1011,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 2,
-      "description": "Mago: Tradição Arcana.",
+      "description": "Escolhe uma Tradição Arcana, que concede características nos níveis indicados. Consulte a subclasse para efeitos, usos e requisitos.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1020,7 +1020,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 3,
-      "description": "Mago: Acesso a magias de 2º círculo.",
+      "description": "Passa a acessar magias de 2º círculo conforme a tabela do Mago.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1029,7 +1029,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 4,
-      "description": "Mago: Aumento de Atributo ou Talento.",
+      "description": "Escolhe aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1038,7 +1038,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 5,
-      "description": "Mago: Acesso a magias de 3º círculo.",
+      "description": "Passa a acessar magias de 3º círculo conforme a tabela do Mago.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1047,7 +1047,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 6,
-      "description": "Mago: Característica da Tradição Arcana.",
+      "description": "A Tradição Arcana escolhida concede uma característica adicional neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1056,7 +1056,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 7,
-      "description": "Mago: Acesso a magias de 4º círculo.",
+      "description": "Passa a acessar magias de 4º círculo conforme a tabela do Mago.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1065,7 +1065,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 8,
-      "description": "Mago: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1074,7 +1074,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 9,
-      "description": "Mago: Acesso a magias de 5º círculo.",
+      "description": "Passa a acessar magias de 5º círculo conforme a tabela do Mago.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -1083,7 +1083,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 10,
-      "description": "Mago: Característica da Tradição Arcana.",
+      "description": "A Tradição Arcana escolhida concede uma característica adicional neste nível.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -2630,7 +2630,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 4,
-      "description": "Artífice: Aumento de Atributo ou Talento.",
+      "description": "Escolhe aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -2639,7 +2639,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 5,
-      "description": "Artífice: Característica do Especialista.",
+      "description": "A Especialização de Artífice escolhida concede sua característica de 5º nível.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -2666,7 +2666,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 8,
-      "description": "Artífice: Aumento de Atributo ou Talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -2675,7 +2675,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 9,
-      "description": "Artífice: Acesso a magias de 3º círculo.",
+      "description": "Passa a acessar magias de 3º círculo conforme a progressão de meio conjurador do Artífice.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -2742,7 +2742,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento, respeitando o limite normal de 20 para atributos.",
       "source": "SRD 5.1"
     },
     {
@@ -2751,7 +2751,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 13,
-      "description": "Adiciona dois dados de dano da arma aos acertos críticos.",
+      "description": "Crítico Brutal melhora: seus acertos críticos corpo a corpo rolam dois dados adicionais de dano da arma, em vez de um.",
       "source": "SRD 5.1"
     },
     {
@@ -2769,7 +2769,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 15,
-      "description": "A Fúria pode continuar sem atacar ou sofrer dano, conforme as condições da classe.",
+      "description": "Fúria Persistente: sua Fúria só termina antes do tempo se você ficar inconsciente ou decidir encerrá-la; não precisa atacar nem sofrer dano para mantê-la.",
       "source": "SRD 5.1"
     },
     {
@@ -2778,7 +2778,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento, respeitando o limite normal de 20 para atributos.",
       "source": "SRD 5.1"
     },
     {
@@ -2787,7 +2787,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 17,
-      "description": "Adiciona três dados de dano da arma aos acertos críticos.",
+      "description": "Crítico Brutal melhora novamente: seus acertos críticos corpo a corpo rolam três dados adicionais de dano da arma.",
       "source": "SRD 5.1"
     },
     {
@@ -2796,7 +2796,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 18,
-      "description": "O resultado de um teste de Força não pode ser inferior ao valor de Força.",
+      "description": "Força Indomável: se o total de um teste de Força ficar abaixo do seu valor de Força, pode usar o valor do atributo como resultado total.",
       "source": "SRD 5.1"
     },
     {
@@ -2805,7 +2805,7 @@
       "category": "class",
       "classId": "barbarian",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento, respeitando o limite normal de 20 para atributos.",
       "source": "SRD 5.1"
     },
     {
@@ -2814,16 +2814,16 @@
       "category": "class",
       "classId": "barbarian",
       "level": 20,
-      "description": "Força e Constituição aumentam em 4, até o máximo de 24.",
+      "description": "Campeão Primal aumenta Força e Constituição em 4, até o máximo de 24, elevando ataques, testes, resistência e pontos de vida derivados desses atributos.",
       "source": "SRD 5.1"
     },
     {
       "id": "bard-level-11",
-      "name": "Segredos Mágicos",
+      "name": "Acesso a magias de 6º círculo",
       "category": "class",
       "classId": "bard",
       "level": 11,
-      "description": "Aprende duas magias de qualquer classe, respeitando os limites de nível.",
+      "description": "Passa a acessar magias de 6º círculo. Isso aumenta as opções de magias que pode conhecer e conjurar conforme a tabela de espaços do Bardo; não concede uma característica adicional de Segredos Mágicos neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -2832,7 +2832,7 @@
       "category": "class",
       "classId": "bard",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -2841,7 +2841,7 @@
       "category": "class",
       "classId": "bard",
       "level": 13,
-      "description": "A recuperação adicional no descanso curto passa a 1d10.",
+      "description": "Canção de Descanso melhora: aliados que recuperam PV com Dados de Vida em descanso curto recebem 1d10 adicional.",
       "source": "SRD 5.1"
     },
     {
@@ -2868,7 +2868,7 @@
       "category": "class",
       "classId": "bard",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -2877,7 +2877,7 @@
       "category": "class",
       "classId": "bard",
       "level": 17,
-      "description": "A recuperação adicional no descanso curto passa a 1d12.",
+      "description": "Canção de Descanso melhora: aliados que recuperam PV com Dados de Vida em descanso curto recebem 1d12 adicional.",
       "source": "SRD 5.1"
     },
     {
@@ -2886,7 +2886,7 @@
       "category": "class",
       "classId": "bard",
       "level": 18,
-      "description": "Aprende duas magias de qualquer classe.",
+      "description": "Recebe mais duas magias de qualquer lista de classe por Segredos Mágicos; elas contam como magias conhecidas de Bardo.",
       "source": "SRD 5.1"
     },
     {
@@ -2895,7 +2895,7 @@
       "category": "class",
       "classId": "bard",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -2904,7 +2904,7 @@
       "category": "class",
       "classId": "bard",
       "level": 20,
-      "description": "Recupera uma utilização de Inspiração ao rolar iniciativa sem usos restantes.",
+      "description": "Inspiração Superior: quando rola iniciativa sem usos de Inspiração de Bardo restantes, recupera um uso.",
       "source": "SRD 5.1"
     },
     {
@@ -2913,7 +2913,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 11,
-      "description": "A Canalização de Divindade pode destruir mortos-vivos de ND 2 ou inferior.",
+      "description": "Destruir Mortos-Vivos aprimora-se: Expulsar Mortos-Vivos destrói criaturas de ND 2 ou inferior que falhem no teste.",
       "source": "SRD 5.1"
     },
     {
@@ -2922,7 +2922,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -2931,7 +2931,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 13,
-      "description": "Pode preparar magias de 7º círculo.",
+      "description": "Passa a acessar magias de 7º círculo conforme a tabela do Clérigo.",
       "source": "SRD 5.1"
     },
     {
@@ -2940,7 +2940,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 14,
-      "description": "A Canalização de Divindade pode destruir mortos-vivos de ND 3 ou inferior.",
+      "description": "Destruir Mortos-Vivos aprimora-se: Expulsar Mortos-Vivos destrói criaturas de ND 3 ou inferior que falhem no teste.",
       "source": "SRD 5.1"
     },
     {
@@ -2949,7 +2949,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 15,
-      "description": "Pode preparar magias de 8º círculo.",
+      "description": "Passa a acessar magias de 8º círculo conforme a tabela do Clérigo.",
       "source": "SRD 5.1"
     },
     {
@@ -2958,7 +2958,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -2976,7 +2976,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 18,
-      "description": "Pode usar Canalizar Divindade três vezes entre descansos.",
+      "description": "Recebe três usos de Canalizar Divindade entre descansos curtos ou longos.",
       "source": "SRD 5.1"
     },
     {
@@ -2985,7 +2985,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -2994,7 +2994,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 20,
-      "description": "A Intervenção Divina funciona automaticamente, respeitadas as limitações da habilidade.",
+      "description": "Intervenção Divina Aprimorada: seu pedido de Intervenção Divina tem sucesso automaticamente, sem rolagem. Depois de usá-la, precisa terminar um descanso longo para usá-la novamente.",
       "source": "SRD 5.1"
     },
     {
@@ -3003,7 +3003,7 @@
       "category": "class",
       "classId": "druid",
       "level": 11,
-      "description": "Pode preparar magias de 6º círculo.",
+      "description": "Passa a acessar magias de 6º círculo conforme a tabela do Druida.",
       "source": "SRD 5.1"
     },
     {
@@ -3012,7 +3012,7 @@
       "category": "class",
       "classId": "druid",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3021,16 +3021,16 @@
       "category": "class",
       "classId": "druid",
       "level": 13,
-      "description": "Pode preparar magias de 7º círculo.",
+      "description": "Passa a acessar magias de 7º círculo conforme a tabela do Druida.",
       "source": "SRD 5.1"
     },
     {
       "id": "druid-level-14",
-      "name": "Corpo Atemporal e característica do Círculo",
+      "name": "Característica do Círculo Druídico",
       "category": "class",
       "classId": "druid",
       "level": 14,
-      "description": "Corpo Atemporal: para cada 10 anos que passam, seu corpo envelhece apenas 1 ano. O Círculo Druídico também concede sua característica de 14º nível.",
+      "description": "O Círculo Druídico escolhido concede uma característica adicional de 14º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3039,7 +3039,7 @@
       "category": "class",
       "classId": "druid",
       "level": 15,
-      "description": "Pode preparar magias de 8º círculo.",
+      "description": "Passa a acessar magias de 8º círculo conforme a tabela do Druida.",
       "source": "SRD 5.1"
     },
     {
@@ -3048,7 +3048,7 @@
       "category": "class",
       "classId": "druid",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3057,16 +3057,16 @@
       "category": "class",
       "classId": "druid",
       "level": 17,
-      "description": "Pode preparar magias de 9º círculo.",
+      "description": "Passa a acessar magias de 9º círculo conforme a tabela do Druida.",
       "source": "SRD 5.1"
     },
     {
       "id": "druid-level-18",
-      "name": "Magias da Besta",
+      "name": "Corpo Atemporal e Magias da Besta",
       "category": "class",
       "classId": "druid",
       "level": 18,
-      "description": "Pode conjurar muitas magias druídicas em Forma Selvagem.",
+      "description": "Corpo Atemporal: para cada 10 anos que passam, seu corpo envelhece apenas 1 ano. Magias da Besta permite conjurar muitas magias druídicas enquanto está em Forma Selvagem, respeitando as exceções da característica.",
       "source": "SRD 5.1"
     },
     {
@@ -3075,7 +3075,7 @@
       "category": "class",
       "classId": "druid",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3093,7 +3093,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 11,
-      "description": "Pode realizar três ataques ao usar a ação Atacar.",
+      "description": "Ataque Extra melhora: quando usa a ação Atacar, pode realizar três ataques.",
       "source": "SRD 5.1"
     },
     {
@@ -3102,7 +3102,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3111,7 +3111,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 13,
-      "description": "Pode usar Indomável duas vezes entre descansos longos.",
+      "description": "Indomável passa a ter dois usos por descanso longo.",
       "source": "SRD 5.1"
     },
     {
@@ -3120,7 +3120,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 14,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3129,7 +3129,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 15,
-      "description": "O Arquétipo Marcial escolhido concede sua característica específica de 15º nível.",
+      "description": "O Arquétipo Marcial escolhido concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3138,7 +3138,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3147,7 +3147,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 17,
-      "description": "Pode usar Surto de Ação duas vezes e Indomável três vezes entre descansos.",
+      "description": "Recebe dois usos de Surto de Ação por descanso curto ou longo (não pode usar duas vezes no mesmo turno) e três usos de Indomável por descanso longo.",
       "source": "SRD 5.1"
     },
     {
@@ -3156,7 +3156,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 18,
-      "description": "O Arquétipo Marcial escolhido concede sua característica específica de 18º nível.",
+      "description": "O Arquétipo Marcial escolhido concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3165,7 +3165,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3174,7 +3174,7 @@
       "category": "class",
       "classId": "fighter",
       "level": 20,
-      "description": "Pode realizar quatro ataques ao usar a ação Atacar.",
+      "description": "Ataque Extra melhora: quando usa a ação Atacar, pode realizar quatro ataques.",
       "source": "SRD 5.1"
     },
     {
@@ -3183,7 +3183,7 @@
       "category": "class",
       "classId": "monk",
       "level": 11,
-      "description": "A Tradição Monástica escolhida concede sua característica específica de 11º nível.",
+      "description": "A Tradição Monástica escolhida concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3192,7 +3192,7 @@
       "category": "class",
       "classId": "monk",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3201,7 +3201,7 @@
       "category": "class",
       "classId": "monk",
       "level": 13,
-      "description": "Compreende todos os idiomas falados e pode ser compreendido por quem entende um idioma.",
+      "description": "Língua do Sol e da Lua permite compreender todos os idiomas falados e ser compreendido por qualquer criatura que conheça ao menos um idioma.",
       "source": "SRD 5.1"
     },
     {
@@ -3219,7 +3219,7 @@
       "category": "class",
       "classId": "monk",
       "level": 15,
-      "description": "Não sofre as fragilidades da velhice e não precisa de alimento ou água.",
+      "description": "Corpo Atemporal impede os efeitos da velhice e dispensa alimento e água; ainda pode morrer de velhice e não deixa de precisar respirar.",
       "source": "SRD 5.1"
     },
     {
@@ -3228,7 +3228,7 @@
       "category": "class",
       "classId": "monk",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3237,7 +3237,7 @@
       "category": "class",
       "classId": "monk",
       "level": 17,
-      "description": "A Tradição Monástica escolhida concede sua característica específica de 17º nível.",
+      "description": "A Tradição Monástica escolhida concede sua característica de 17º nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3246,7 +3246,7 @@
       "category": "class",
       "classId": "monk",
       "level": 18,
-      "description": "Pode ficar invisível e resistente a dano, além de projetar-se no Plano Etéreo.",
+      "description": "Corpo Vazio permite gastar 4 Ki para ficar invisível e resistente a todo dano, exceto força, por 1 minuto. Também pode gastar 8 Ki para conjurar Projeção Astral sobre si sem componentes.",
       "source": "SRD 5.1"
     },
     {
@@ -3255,7 +3255,7 @@
       "category": "class",
       "classId": "monk",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3264,7 +3264,7 @@
       "category": "class",
       "classId": "monk",
       "level": 20,
-      "description": "Recupera 4 pontos de ki ao rolar iniciativa sem nenhum ponto restante.",
+      "description": "Eu Perfeito: quando rola iniciativa sem pontos de Ki, recupera 4 pontos.",
       "source": "SRD 5.1"
     },
     {
@@ -3273,7 +3273,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 11,
-      "description": "Ataques corpo a corpo com arma causam 1d8 de dano radiante adicional.",
+      "description": "Destruição Divina Aprimorada acrescenta 1d8 de dano radiante a cada acerto com arma corpo a corpo, sem gastar espaço de magia.",
       "source": "SRD 5.1"
     },
     {
@@ -3282,7 +3282,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3291,7 +3291,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 13,
-      "description": "Pode preparar magias de 4º círculo.",
+      "description": "Passa a acessar magias de 4º círculo conforme a tabela do Paladino.",
       "source": "SRD 5.1"
     },
     {
@@ -3300,7 +3300,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 14,
-      "description": "Pode encerrar uma magia que afete a si ou outra criatura com um toque.",
+      "description": "Toque Purificador permite usar ação para encerrar uma magia que esteja afetando você ou uma criatura voluntária tocada. Usos por descanso longo iguais ao modificador de Carisma (mínimo 1).",
       "source": "SRD 5.1"
     },
     {
@@ -3309,7 +3309,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 15,
-      "description": "O Juramento Sagrado escolhido concede sua característica específica de 15º nível.",
+      "description": "O Juramento Sagrado escolhido concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3318,7 +3318,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3327,7 +3327,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 17,
-      "description": "Pode preparar magias de 5º círculo.",
+      "description": "Passa a acessar magias de 5º círculo conforme a tabela do Paladino.",
       "source": "SRD 5.1"
     },
     {
@@ -3336,7 +3336,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 18,
-      "description": "O alcance das auras do paladino aumenta para 9 metros.",
+      "description": "O alcance das auras de Proteção e Coragem aumenta para 9 m enquanto você estiver consciente.",
       "source": "SRD 5.1"
     },
     {
@@ -3345,7 +3345,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3354,7 +3354,7 @@
       "category": "class",
       "classId": "paladin",
       "level": 20,
-      "description": "O Juramento Sagrado escolhido concede sua característica definitiva de 20º nível.",
+      "description": "O Juramento Sagrado escolhido concede sua característica definitiva de 20º nível, geralmente uma transformação ou bênção poderosa com duração e recuperação próprias.",
       "source": "SRD 5.1"
     },
     {
@@ -3363,7 +3363,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 11,
-      "description": "O Arquétipo de Patrulheiro escolhido concede sua característica específica de 11º nível.",
+      "description": "O Arquétipo de Patrulheiro escolhido concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3372,7 +3372,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3381,7 +3381,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 13,
-      "description": "Pode conhecer magias de 4º círculo.",
+      "description": "Passa a acessar magias de 4º círculo conforme a tabela do Patrulheiro.",
       "source": "SRD 5.1"
     },
     {
@@ -3399,7 +3399,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 15,
-      "description": "O Arquétipo de Patrulheiro escolhido concede sua característica específica de 15º nível.",
+      "description": "O Arquétipo de Patrulheiro escolhido concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3408,7 +3408,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3417,7 +3417,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 17,
-      "description": "Pode conhecer magias de 5º círculo.",
+      "description": "Passa a acessar magias de 5º círculo conforme a tabela do Patrulheiro.",
       "source": "SRD 5.1"
     },
     {
@@ -3435,7 +3435,7 @@
       "category": "class",
       "classId": "ranger",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3453,7 +3453,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 11,
-      "description": "Testes de atributo com proficiência tratam resultados 9 ou menores no d20 como 10.",
+      "description": "Talento Confiável: em testes de habilidade que usem uma proficiência sua, resultados 9 ou menores no d20 contam como 10.",
       "source": "SRD 5.1"
     },
     {
@@ -3462,7 +3462,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3471,7 +3471,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 13,
-      "description": "O Arquétipo Ladino escolhido concede sua característica específica de 13º nível.",
+      "description": "O Arquétipo Ladino escolhido concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3489,7 +3489,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 15,
-      "description": "Recebe proficiência em testes de resistência de Sabedoria.",
+      "description": "Mente Escorregadia concede proficiência em testes de resistência de Sabedoria.",
       "source": "SRD 5.1"
     },
     {
@@ -3498,7 +3498,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3507,7 +3507,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 17,
-      "description": "O Arquétipo Ladino escolhido concede sua característica específica de 17º nível.",
+      "description": "O Arquétipo Ladino escolhido concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3516,7 +3516,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 18,
-      "description": "Ataques não têm vantagem contra você enquanto não estiver incapacitado.",
+      "description": "Evasivo impede que jogadas de ataque tenham vantagem contra você enquanto não estiver incapacitado.",
       "source": "SRD 5.1"
     },
     {
@@ -3525,7 +3525,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3534,7 +3534,7 @@
       "category": "class",
       "classId": "rogue",
       "level": 20,
-      "description": "Transforma um ataque perdido em acerto ou um teste falho em 20, uma vez por descanso.",
+      "description": "Golpe de Sorte permite transformar um ataque que errou em acerto ou um teste de habilidade que falhou em resultado 20. Recupera o uso em descanso curto ou longo.",
       "source": "SRD 5.1"
     },
     {
@@ -3543,7 +3543,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 11,
-      "description": "Pode conhecer magias de 6º círculo.",
+      "description": "Passa a acessar magias de 6º círculo conforme a tabela do Feiticeiro.",
       "source": "SRD 5.1"
     },
     {
@@ -3552,7 +3552,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3561,7 +3561,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 13,
-      "description": "Pode conhecer magias de 7º círculo.",
+      "description": "Passa a acessar magias de 7º círculo conforme a tabela do Feiticeiro.",
       "source": "SRD 5.1"
     },
     {
@@ -3570,7 +3570,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 14,
-      "description": "A Origem Feiticeira escolhida concede sua característica específica de 14º nível.",
+      "description": "A Origem Feiticeira escolhida concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3579,7 +3579,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 15,
-      "description": "Pode conhecer magias de 8º círculo.",
+      "description": "Passa a acessar magias de 8º círculo conforme a tabela do Feiticeiro.",
       "source": "SRD 5.1"
     },
     {
@@ -3588,7 +3588,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3597,7 +3597,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 17,
-      "description": "Escolhe uma quarta opção de Metamagia no 17º nível.",
+      "description": "Aprende sua quarta opção de Metamagia, totalizando quatro opções conhecidas.",
       "source": "Player's Handbook 2014",
       "activationType": "choice",
       "actionType": "Escolha permanente; uso durante a conjuração"
@@ -3608,7 +3608,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 18,
-      "description": "A Origem Feiticeira escolhida concede sua característica específica de 18º nível.",
+      "description": "A Origem Feiticeira escolhida concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3617,7 +3617,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3626,7 +3626,7 @@
       "category": "class",
       "classId": "sorcerer",
       "level": 20,
-      "description": "Recupera 4 pontos de feitiçaria ao terminar um descanso curto.",
+      "description": "Restauração Mística permite recuperar 4 pontos de feitiçaria ao terminar um descanso curto. Só pode usar esse benefício uma vez por dia.",
       "source": "SRD 5.1"
     },
     {
@@ -3644,7 +3644,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3662,7 +3662,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 14,
-      "description": "O Patrono Sobrenatural escolhido concede sua característica específica de 14º nível.",
+      "description": "O Patrono Sobrenatural escolhido concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3680,7 +3680,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3698,7 +3698,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 18,
-      "description": "Aprende uma invocação mística adicional.",
+      "description": "Aprende uma Invocação Mística adicional, respeitando seus requisitos.",
       "source": "SRD 5.1"
     },
     {
@@ -3707,7 +3707,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3716,7 +3716,7 @@
       "category": "class",
       "classId": "warlock",
       "level": 20,
-      "description": "Recupera todos os espaços de Magia de Pacto após um minuto de concentração.",
+      "description": "Mestre Místico: uma vez por descanso longo, pode passar 1 minuto invocando seu patrono para recuperar todos os espaços de Magia de Pacto.",
       "source": "SRD 5.1"
     },
     {
@@ -3725,7 +3725,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 11,
-      "description": "Pode preparar magias de 6º círculo.",
+      "description": "Passa a acessar magias de 6º círculo conforme a tabela do Mago.",
       "source": "SRD 5.1"
     },
     {
@@ -3734,7 +3734,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3743,7 +3743,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 13,
-      "description": "Pode preparar magias de 7º círculo.",
+      "description": "Passa a acessar magias de 7º círculo conforme a tabela do Mago.",
       "source": "SRD 5.1"
     },
     {
@@ -3752,7 +3752,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 14,
-      "description": "A Tradição Arcana escolhida concede sua característica específica de 14º nível.",
+      "description": "A Tradição Arcana escolhida concede uma característica adicional neste nível.",
       "source": "SRD 5.1"
     },
     {
@@ -3761,7 +3761,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 15,
-      "description": "Pode preparar magias de 8º círculo.",
+      "description": "Passa a acessar magias de 8º círculo conforme a tabela do Mago.",
       "source": "SRD 5.1"
     },
     {
@@ -3770,7 +3770,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3779,7 +3779,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 17,
-      "description": "Pode preparar magias de 9º círculo.",
+      "description": "Passa a acessar magias de 9º círculo conforme a tabela do Mago.",
       "source": "SRD 5.1"
     },
     {
@@ -3788,7 +3788,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 18,
-      "description": "Escolhe uma magia de 1º e uma de 2º círculo para conjurar à vontade.",
+      "description": "Maestria em Magia permite escolher uma magia de 1º e uma de 2º círculo do grimório para conjurar à vontade sem gastar espaço, no menor círculo. Pode trocar essas escolhas após estudo durante um descanso longo.",
       "source": "SRD 5.1"
     },
     {
@@ -3797,7 +3797,7 @@
       "category": "class",
       "classId": "wizard",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "SRD 5.1"
     },
     {
@@ -3824,7 +3824,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 12,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -3833,7 +3833,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 13,
-      "description": "Pode preparar magias de 4º círculo.",
+      "description": "Passa a acessar magias de 4º círculo conforme a progressão do Artífice.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -3860,7 +3860,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 16,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -3869,7 +3869,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 17,
-      "description": "Pode preparar magias de 5º círculo.",
+      "description": "Passa a acessar magias de 5º círculo conforme a progressão do Artífice.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
@@ -3887,7 +3887,7 @@
       "category": "class",
       "classId": "artificer",
       "level": 19,
-      "description": "Recebe um novo aumento de atributo ou talento.",
+      "description": "Escolhe outro aumento de atributo ou talento permitido pelo Mestre.",
       "source": "Eberron: Rising from the Last War / Tasha's Cauldron of Everything"
     },
     {
