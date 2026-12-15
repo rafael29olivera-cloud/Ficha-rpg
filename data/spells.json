@@ -15,12 +15,12 @@
     "wizard"
   ],
   "levels": {
-    "0": 38,
-    "1": 69,
-    "2": 67,
-    "3": 62,
-    "4": 48,
-    "5": 54,
+    "0": 44,
+    "1": 75,
+    "2": 74,
+    "3": 67,
+    "4": 53,
+    "5": 61,
     "6": 44,
     "7": 25,
     "8": 19,
@@ -757,13 +757,37 @@
       "concentration": false,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "constitution",
+      "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "veneno",
+          "formula": "1d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {
+            "1": "1d6",
+            "5": "2d6",
+            "11": "3d6",
+            "17": "4d6"
+          },
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "veneno",
+        "formula": "1d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {
+          "1": "1d6",
+          "5": "2d6",
+          "11": "3d6",
+          "17": "4d6"
+        },
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Parasitas mágicos cobrem uma criatura, causando dano de veneno e podendo deslocá-la aleatoriamente.",
+      "description": "A criatura faz resistência de Constituição. Em falha, sofre 1d6 de dano venenoso e move-se 1,5 m em direção aleatória. O dano aumenta para 2d6 no nível 5, 3d6 no 11 e 4d6 no 17.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "fixed",
@@ -799,13 +823,37 @@
       "concentration": false,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "strength",
+      "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "elétrico",
+          "formula": "1d8",
+          "bySlotLevel": {},
+          "byCharacterLevel": {
+            "1": "1d8",
+            "5": "2d8",
+            "11": "3d8",
+            "17": "4d8"
+          },
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "elétrico",
+        "formula": "1d8",
+        "bySlotLevel": {},
+        "byCharacterLevel": {
+          "1": "1d8",
+          "5": "2d8",
+          "11": "3d8",
+          "17": "4d8"
+        },
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Um laço de relâmpago puxa uma criatura na sua direção e causa dano elétrico se ela terminar próxima.",
+      "description": "Uma criatura Grande ou menor a até 4,5 m faz resistência de Força. Em falha, é puxada até 3 m em sua direção. Se terminar a até 1,5 m de você, sofre 1d8 de dano elétrico. O dano aumenta para 2d8 no nível 5, 3d8 no 11 e 4d8 no 17.",
       "source": "Sword Coast Adventurer's Guide / Tasha's Cauldron of Everything",
       "sourceReference": "Tasha's Cauldron of Everything (2020) — listas opcionais expandidas de magias; SCAG para truques de lâmina",
       "durationType": "fixed",
@@ -926,13 +974,37 @@
       "concentration": false,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "intelligence",
+      "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "1d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {
+            "1": "1d6",
+            "5": "2d6",
+            "11": "3d6",
+            "17": "4d6"
+          },
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "1d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {
+          "1": "1d6",
+          "5": "2d6",
+          "11": "3d6",
+          "17": "4d6"
+        },
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Uma criatura sofre dano psíquico e recebe uma penalidade no próximo teste de resistência que fizer antes do fim do seu próximo turno.",
+      "description": "O alvo faz resistência de Inteligência. Em falha, sofre 1d6 de dano psíquico e subtrai 1d4 do próximo teste de resistência que fizer antes do fim do seu próximo turno. O dano aumenta para 2d6 no nível 5, 3d6 no 11 e 4d6 no 17.",
       "source": "Tasha's Cauldron of Everything",
       "sourceReference": "Tasha's Cauldron of Everything (2020) — listas opcionais expandidas de magias; SCAG para truques de lâmina",
       "durationType": "fixed",
@@ -1242,12 +1314,36 @@
       "ritual": false,
       "attackType": null,
       "savingThrow": "constitution",
-      "savingThrowSuccess": null,
+      "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "frio",
+          "formula": "1d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {
+            "1": "1d6",
+            "5": "2d6",
+            "11": "3d6",
+            "17": "4d6"
+          },
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "frio",
+        "formula": "1d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {
+          "1": "1d6",
+          "5": "2d6",
+          "11": "3d6",
+          "17": "4d6"
+        },
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Causa dano de frio e impõe desvantagem no próximo ataque com arma do alvo.",
+      "description": "O alvo faz resistência de Constituição. Em falha, sofre 1d6 de dano de frio e tem desvantagem na próxima jogada de ataque com arma que fizer antes do fim do seu próximo turno. O dano aumenta para 2d6 no nível 5, 3d6 no 11 e 4d6 no 17.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -2196,13 +2292,37 @@
       "concentration": false,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "wisdom",
+      "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "necrótico",
+          "formula": "1d8",
+          "bySlotLevel": {},
+          "byCharacterLevel": {
+            "1": "1d8",
+            "5": "2d8",
+            "11": "3d8",
+            "17": "4d8"
+          },
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "necrótico",
+        "formula": "1d8",
+        "bySlotLevel": {},
+        "byCharacterLevel": {
+          "1": "1d8",
+          "5": "2d8",
+          "11": "3d8",
+          "17": "4d8"
+        },
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Uma criatura visível faz resistência de Sabedoria ou sofre dano necrótico; o dano aumenta se ela já estiver ferida.",
+      "description": "Uma criatura que você possa ver faz resistência de Sabedoria. Em falha, sofre 1d8 de dano necrótico, ou 1d12 se já estiver com PV abaixo do máximo. O dano aumenta para 2 dados no nível 5, 3 no 11 e 4 no 17 (d8 ou d12 conforme os PV do alvo).",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "fixed",
@@ -2491,7 +2611,7 @@
       "damageEffects": [],
       "damage": null,
       "healing": null,
-      "description": "Concede proteção mágica a uma criatura que não esteja usando armadura.",
+      "description": "Toque uma criatura voluntária que não esteja usando armadura. Até a magia terminar (8 horas), a CA base do alvo passa a ser 13 + modificador de Destreza. A magia termina se o alvo vestir uma armadura; um escudo pode ser usado normalmente. Não se soma a outra fórmula de CA sem armadura: escolha a fórmula mais alta que se aplique.",
       "source": "SRD 5.1",
       "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
       "durationType": "fixed",
@@ -2502,7 +2622,13 @@
       "materialComponent": "A piece of cured leather.",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "armorClassEffect": {
+        "base": 13,
+        "ability": "dexterity",
+        "requiresNotWearingArmor": true,
+        "durationHours": 8
+      }
     },
     {
       "id": "armor-of-agathys",
@@ -2786,12 +2912,46 @@
       "ritual": false,
       "attackType": null,
       "savingThrow": "dexterity",
-      "savingThrowSuccess": null,
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "contundente",
+          "formula": "3d8",
+          "bySlotLevel": {
+            "1": "3d8",
+            "2": "4d8",
+            "3": "5d8",
+            "4": "6d8",
+            "5": "7d8",
+            "6": "8d8",
+            "7": "9d8",
+            "8": "10d8",
+            "9": "11d8"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "contundente",
+        "formula": "3d8",
+        "bySlotLevel": {
+          "1": "3d8",
+          "2": "4d8",
+          "3": "5d8",
+          "4": "6d8",
+          "5": "7d8",
+          "6": "8d8",
+          "7": "9d8",
+          "8": "10d8",
+          "9": "11d8"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Arremessa um objeto pequeno em linha reta; o objeto causa dano contundente ao primeiro alvo que falhar no teste de Destreza.",
+      "description": "Escolha um objeto de 0,5 a 2,5 kg a até 18 m. Ele dispara em linha reta; a primeira criatura em seu caminho faz resistência de Destreza. Em falha, sofre 3d8 de dano contundente; em sucesso, metade. Se atingir um objeto sólido antes, o projétil para. O dano aumenta em 1d8 por círculo acima do 1º.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -3811,10 +3971,44 @@
         "type": "sphere",
         "sizeMeters": 1.5
       },
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "perfurante",
+          "formula": "1d10",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false,
+          "trigger": "spell-attack-hit"
+        },
+        {
+          "type": "frio",
+          "formula": "2d6",
+          "bySlotLevel": {
+            "1": "2d6",
+            "2": "3d6",
+            "3": "4d6",
+            "4": "5d6",
+            "5": "6d6",
+            "6": "7d6",
+            "7": "8d6",
+            "8": "9d6",
+            "9": "10d6"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false,
+          "trigger": "area-on-hit-or-miss"
+        }
+      ],
+      "damage": {
+        "type": "perfurante",
+        "formula": "1d10",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false,
+        "trigger": "spell-attack-hit"
+      },
       "healing": null,
-      "description": "Cria e arremessa um fragmento de gelo. Faça um ataque mágico à distância contra uma criatura; o fragmento causa dano perfurante no acerto e explode, fazendo criaturas próximas realizarem resistência de Destreza contra dano de frio. Resolva separadamente o ataque e a explosão.",
+      "description": "Faça um ataque mágico à distância contra uma criatura. Em acerto, o fragmento causa 1d10 de dano perfurante. Acerte ou erre, o fragmento explode; a criatura atingida e todas a até 1,5 m dela fazem resistência de Destreza, sofrendo 2d6 de dano de frio em falha ou metade em sucesso. O dano da explosão aumenta em 1d6 por círculo acima do 1º.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — lista oficial de magias por classe",
       "durationType": "instantaneous",
@@ -3825,7 +4019,8 @@
       "materialComponent": "Uma gota de água ou um pedaço de gelo",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "damageTrigger": "attack-and-area"
     },
     {
       "id": "speak-with-animals",
@@ -4017,10 +4212,44 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "fogo",
+          "formula": "1d6",
+          "bySlotLevel": {
+            "1": "1d6",
+            "2": "2d6",
+            "3": "3d6",
+            "4": "4d6",
+            "5": "5d6",
+            "6": "6d6",
+            "7": "7d6",
+            "8": "8d6",
+            "9": "9d6"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "fogo",
+        "formula": "1d6",
+        "bySlotLevel": {
+          "1": "1d6",
+          "2": "2d6",
+          "3": "3d6",
+          "4": "4d6",
+          "5": "5d6",
+          "6": "6d6",
+          "7": "7d6",
+          "8": "8d6",
+          "9": "9d6"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Seu próximo acerto com arma causa 1d6 de dano de fogo adicional e pode incendiar o alvo, causando dano no início dos turnos seguintes até que apague as chamas.",
+      "description": "Na próxima vez que acertar uma criatura com ataque corpo a corpo com arma durante a duração, o ataque causa 1d6 de dano de fogo adicional. O alvo também fica em chamas: no início de cada turno, sofre 1d6 de dano de fogo até usar uma ação para apagar as chamas ou passar em resistência de Constituição. O dano inicial e contínuo aumenta em 1d6 por círculo acima do 1º.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Mordenkainen's Tome of Foes",
       "durationType": "fixed",
@@ -4031,7 +4260,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "next-weapon-hit-and-ongoing"
     },
     {
       "id": "wrathful-smite",
@@ -4148,10 +4378,44 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "perfurante",
+          "formula": "1d6",
+          "bySlotLevel": {
+            "1": "1d6",
+            "2": "2d6",
+            "3": "3d6",
+            "4": "4d6",
+            "5": "5d6",
+            "6": "6d6",
+            "7": "7d6",
+            "8": "8d6",
+            "9": "9d6"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "perfurante",
+        "formula": "1d6",
+        "bySlotLevel": {
+          "1": "1d6",
+          "2": "2d6",
+          "3": "3d6",
+          "4": "4d6",
+          "5": "5d6",
+          "6": "6d6",
+          "7": "7d6",
+          "8": "8d6",
+          "9": "9d6"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "A próxima vez que acertar uma criatura com um ataque com arma, vinhas espinhosas tentam restringi-la. O alvo faz um teste de Força; em falha fica impedido e sofre dano perfurante no início dos turnos até se libertar.",
+      "description": "Na próxima vez que acertar uma criatura com ataque com arma antes da magia terminar, vinhas espinhosas a prendem. O alvo faz resistência de Força; em falha fica impedido e sofre 1d6 de dano perfurante no início de cada turno até escapar. O alvo ou uma criatura adjacente pode usar uma ação para tentar se libertar com teste de Força contra sua CD de magia. O dano aumenta em 1d6 por círculo acima do 1º.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -4162,7 +4426,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "ongoing-on-weapon-hit"
     },
     {
       "id": "thunderous-smite",
@@ -4515,12 +4780,46 @@
       "ritual": false,
       "attackType": null,
       "savingThrow": "dexterity",
-      "savingThrowSuccess": null,
+      "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "ácido",
+          "formula": "2d4",
+          "bySlotLevel": {
+            "1": "2d4",
+            "2": "4d4",
+            "3": "6d4",
+            "4": "8d4",
+            "5": "10d4",
+            "6": "12d4",
+            "7": "14d4",
+            "8": "16d4",
+            "9": "18d4"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "ácido",
+        "formula": "2d4",
+        "bySlotLevel": {
+          "1": "2d4",
+          "2": "4d4",
+          "3": "6d4",
+          "4": "8d4",
+          "5": "10d4",
+          "6": "12d4",
+          "7": "14d4",
+          "8": "16d4",
+          "9": "18d4"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Jato ácido em linha; alvos atingidos sofrem dano ácido no início dos turnos até remover o ácido.",
+      "description": "Uma linha de ácido atinge criaturas na área; cada alvo faz resistência de Destreza. Em falha, fica coberto de ácido e sofre 2d4 de dano ácido no início de cada turno até usar uma ação para remover o ácido de si ou de outra criatura. O dano por turno aumenta em 2d4 por círculo acima do 1º.",
       "source": "Player's Handbook / Tasha's Cauldron of Everything",
       "sourceReference": "Artificer Spell List (2014 rules)",
       "durationType": "fixed",
@@ -4531,7 +4830,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "ongoing-on-failed-save"
     },
     {
       "id": "color-spray",
@@ -6158,7 +6458,20 @@
       "areaOfEffect": null,
       "damageEffects": [],
       "damage": null,
-      "healing": {
+      "healing": null,
+      "description": "Você recebe 1d4 + 4 pontos de vida temporários por 1 hora. Ao conjurar com espaço de 2º círculo ou superior, recebe 5 PV temporários adicionais por círculo acima do 1º. PV temporários não são cura e não se acumulam: quando recebe novos PV temporários, escolhe se mantém os atuais ou os novos.",
+      "source": "SRD 5.1",
+      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
+      "durationType": "fixed",
+      "concentrationDuration": null,
+      "ritualCastingTime": null,
+      "ritualConsumesSlot": null,
+      "ritualAccessClasses": [],
+      "materialComponent": "A small amount of alcohol or distilled spirits.",
+      "materialCostGp": null,
+      "materialConsumed": false,
+      "materialRequired": true,
+      "temporaryHp": {
         "formula": "1d4 + 4",
         "bySlotLevel": {
           "1": "1d4 + 4",
@@ -6173,19 +6486,7 @@
         },
         "byCharacterLevel": {},
         "addsSpellcastingModifier": false
-      },
-      "description": "Restaura 1d4 + 4 pontos de vida.",
-      "source": "SRD 5.1",
-      "sourceReference": "5e-bits/5e-database (2014 SRD spell index)",
-      "durationType": "fixed",
-      "concentrationDuration": null,
-      "ritualCastingTime": null,
-      "ritualConsumesSlot": null,
-      "ritualAccessClasses": [],
-      "materialComponent": "A small amount of alcohol or distilled spirits.",
-      "materialCostGp": null,
-      "materialConsumed": false,
-      "materialRequired": true
+      }
     },
     {
       "id": "beast-bond",
@@ -7240,13 +7541,45 @@
       "concentration": false,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "intelligence",
+      "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "3d6",
+          "bySlotLevel": {
+            "2": "3d6",
+            "3": "4d6",
+            "4": "5d6",
+            "5": "6d6",
+            "6": "7d6",
+            "7": "8d6",
+            "8": "9d6",
+            "9": "10d6"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "3d6",
+        "bySlotLevel": {
+          "2": "3d6",
+          "3": "4d6",
+          "4": "5d6",
+          "5": "6d6",
+          "6": "7d6",
+          "7": "8d6",
+          "8": "9d6",
+          "9": "10d6"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Ataca a mente de uma criatura, causando dano psíquico e limitando as opções de ação no próximo turno.",
+      "description": "O alvo faz resistência de Inteligência. Em falha, sofre 3d6 de dano psíquico e, no próximo turno, só pode realizar uma ação, uma ação bônus ou se mover (escolhe apenas uma dessas opções). O dano aumenta em 1d6 por círculo acima do 2º.",
       "source": "Tasha's Cauldron of Everything",
       "sourceReference": "Tasha's Cauldron of Everything (2020) — listas opcionais expandidas de magias; SCAG para truques de lâmina",
       "durationType": "fixed",
@@ -8065,13 +8398,45 @@
       "concentration": true,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "wisdom",
+      "savingThrowSuccess": "none",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "3d8",
+          "bySlotLevel": {
+            "2": "3d8",
+            "3": "4d8",
+            "4": "5d8",
+            "5": "6d8",
+            "6": "7d8",
+            "7": "8d8",
+            "8": "9d8",
+            "9": "10d8"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "3d8",
+        "bySlotLevel": {
+          "2": "3d8",
+          "3": "4d8",
+          "4": "5d8",
+          "5": "6d8",
+          "6": "7d8",
+          "7": "8d8",
+          "8": "9d8",
+          "9": "10d8"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Uma criatura sofre dano psíquico e você conhece sua localização enquanto a magia durar, mesmo que fique escondida.",
+      "description": "O alvo faz resistência de Sabedoria. Em falha, sofre 3d8 de dano psíquico e você sabe sua localização enquanto a magia durar, mesmo que fique escondido ou invisível, desde que estejam no mesmo plano. O dano aumenta em 1d8 por círculo acima do 2º.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "concentration",
@@ -11167,10 +11532,40 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "elétrico",
+          "formula": "4d8",
+          "bySlotLevel": {
+            "3": "4d8",
+            "4": "5d8",
+            "5": "6d8",
+            "6": "7d8",
+            "7": "8d8",
+            "8": "9d8",
+            "9": "10d8"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "elétrico",
+        "formula": "4d8",
+        "bySlotLevel": {
+          "3": "4d8",
+          "4": "5d8",
+          "5": "6d8",
+          "6": "7d8",
+          "7": "8d8",
+          "8": "9d8",
+          "9": "10d8"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Transforma a próxima munição disparada em eletricidade. Ao acertar, o alvo sofre 4d8 de dano elétrico adicional; criaturas próximas podem sofrer dano elétrico com um teste de Destreza para reduzir o dano.",
+      "description": "Na próxima vez que fizer um ataque com arma à distância durante a duração, a munição se transforma em relâmpago. Em acerto, o alvo sofre o dano normal da arma mais 4d8 de dano elétrico; em erro, sofre metade do dano elétrico. Depois, criaturas a até 3 m do alvo fazem resistência de Destreza; em falha sofrem 2d8 de dano elétrico, em sucesso metade. O dano elétrico primário aumenta em 1d8 por círculo acima do 3º.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -11181,7 +11576,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "next-ranged-weapon-attack"
     },
     {
       "id": "flame-arrows",
@@ -12111,13 +12507,43 @@
       "concentration": true,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "dexterity",
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "fogo",
+          "formula": "2d6",
+          "bySlotLevel": {
+            "3": "2d6",
+            "4": "3d6",
+            "5": "4d6",
+            "6": "5d6",
+            "7": "6d6",
+            "8": "7d6",
+            "9": "8d6"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "fogo",
+        "formula": "2d6",
+        "bySlotLevel": {
+          "3": "2d6",
+          "4": "3d6",
+          "5": "4d6",
+          "6": "5d6",
+          "7": "6d6",
+          "8": "7d6",
+          "9": "8d6"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Seis pequenos meteoros orbitam você. Como ação bônus, pode lançar até dois deles contra pontos próximos; cada um explode em um raio de 1,5 m e causa 2d6 de dano de fogo, com resistência de Destreza para reduzir o dano à metade.",
+      "description": "Cria seis meteoros que orbitam você. Como ação bônus, pode lançar até dois meteoros contra pontos a até 36 m. Cada meteoro explode em raio de 1,5 m; criaturas na área fazem resistência de Destreza, sofrendo 2d6 de dano de fogo em falha ou metade em sucesso. O dano de cada meteoro aumenta em 1d6 por círculo acima do 3º.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -12128,7 +12554,8 @@
       "materialComponent": "Salitre, enxofre e alcatrão",
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "damageTrigger": "bonus-action-per-meteor"
     },
     {
       "id": "phantom-steed",
@@ -14690,10 +15117,24 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "4d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "4d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "A próxima vez que acertar uma criatura com um ataque corpo a corpo com arma, o golpe causa 4d6 de dano psíquico adicional. O alvo faz um teste de Constituição ou tem desvantagem em ataques e testes de habilidade e não pode usar reações até o fim do próximo turno.",
+      "description": "Na próxima vez que acertar uma criatura com ataque corpo a corpo com arma durante a duração, o ataque causa 4d6 de dano psíquico adicional. O alvo faz resistência de Sabedoria; em falha, tem desvantagem em jogadas de ataque e testes de habilidade e não pode realizar reações até o fim do próximo turno.",
       "source": "Player's Handbook 2014",
       "sourceReference": "Player's Handbook 2014 — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -14704,7 +15145,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "next-melee-weapon-hit"
     },
     {
       "id": "guardian-of-faith",
@@ -15721,13 +16163,27 @@
       "concentration": true,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "constitution",
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "radiante",
+          "formula": "4d10",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "radiante",
+        "formula": "4d10",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Uma luz verde ocupa a área, causando dano radiante e podendo acumular exaustão nas criaturas afetadas.",
+      "description": "A área fica banhada por luz esverdeada. Uma criatura que entrar na área pela primeira vez em um turno ou começar seu turno nela faz resistência de Constituição; sofre 4d10 de dano radiante em falha ou metade em sucesso. Em falha, também recebe um nível de exaustão.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "concentration",
@@ -15738,7 +16194,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "area-start-turn"
     },
     {
       "id": "private-sanctum",
@@ -16355,10 +16812,24 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "radiante",
+          "formula": "2d8",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "radiante",
+        "formula": "2d8",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Imbui uma arma tocada com energia sagrada. Seus ataques causam 2d8 de dano radiante adicional. Você pode encerrar a magia para liberar uma explosão luminosa que causa dano radiante em criaturas próximas, com resistência de Constituição para reduzir o efeito.",
+      "description": "A arma tocada passa a emitir luz. Ataques feitos com ela causam 2d8 de dano radiante adicional. Como ação, pode encerrar a magia e liberar uma explosão: criaturas à sua escolha a até 9 m fazem resistência de Constituição, sofrendo 4d8 de dano radiante em falha ou metade em sucesso.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — lista oficial de magias por classe",
       "durationType": "concentration",
@@ -16369,7 +16840,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "weapon-hit-and-dismiss"
     },
     {
       "id": "antilife-shell",
@@ -17344,13 +17816,39 @@
       "concentration": true,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "dexterity",
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "necrótico",
+          "formula": "4d8",
+          "bySlotLevel": {
+            "5": "4d8",
+            "6": "5d8",
+            "7": "6d8",
+            "8": "7d8",
+            "9": "8d8"
+          },
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "necrótico",
+        "formula": "4d8",
+        "bySlotLevel": {
+          "5": "4d8",
+          "6": "5d8",
+          "7": "6d8",
+          "8": "7d8",
+          "9": "8d8"
+        },
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Um fio de energia negra drena uma criatura, causando dano necrótico e permitindo recuperar parte dos pontos de vida.",
+      "description": "Um fio de energia necrótica liga você ao alvo. Faça ataque mágico à distância; em acerto, o alvo sofre 4d8 de dano necrótico e você recupera PV iguais à metade do dano causado. Em cada turno seguinte, pode usar ação para causar 4d8 novamente automaticamente; o alvo pode fazer resistência de Destreza para sofrer metade, encerrando o efeito em sucesso. O dano aumenta em 1d8 por círculo acima do 5º.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "concentration",
@@ -17361,7 +17859,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "beam-each-turn"
     },
     {
       "id": "negativeenergyflood",
@@ -17385,13 +17884,27 @@
       "concentration": false,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "constitution",
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "necrótico",
+          "formula": "5d12",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "necrótico",
+        "formula": "5d12",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Envolve uma criatura em energia negativa, causando dano necrótico e podendo transformá-la em zumbi se morrer.",
+      "description": "O alvo faz resistência de Constituição; em falha, sofre 5d12 de dano necrótico, ou metade em sucesso. Se um humanoide morrer por esse dano, ele se ergue como zumbi no início do seu próximo turno e segue suas ordens verbais.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "fixed",
@@ -17427,13 +17940,27 @@
       "concentration": false,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "intelligence",
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "8d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "8d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Uma explosão psíquica atinge uma área; criaturas afetadas sofrem dano psíquico e podem ter ataques, testes e concentração prejudicados.",
+      "description": "Criaturas em uma esfera de 6 m fazem resistência de Inteligência, sofrendo 8d6 de dano psíquico em falha ou metade em sucesso. Em falha, também subtraem 1d6 de jogadas de ataque, testes de habilidade e testes de Constituição para manter concentração por até 1 minuto; podem repetir o teste no fim de cada turno.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "fixed",
@@ -20950,13 +21477,27 @@
       "concentration": true,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "intelligence",
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "5d10",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "5d10",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Aprisiona a mente de uma criatura em uma ilusão; ela sofre dano psíquico e pode sofrer dano adicional ao tentar escapar.",
+      "description": "O alvo faz resistência de Inteligência. Em falha, sofre 5d10 de dano psíquico e fica envolto em uma prisão ilusória. Se sair dela, atravessar a ilusão ou uma criatura atravessá-la, sofre mais 10d10 de dano psíquico e a magia termina. Em sucesso, sofre metade do dano inicial e a magia termina.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "concentration",
@@ -21416,10 +21957,24 @@
       "savingThrow": null,
       "savingThrowSuccess": null,
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "radiante",
+          "formula": "4d12",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "radiante",
+        "formula": "4d12",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Cria sete estrelas luminosas que orbitam você; como ação bônus, pode lançar uma para causar dano radiante.",
+      "description": "Sete estrelas luminosas orbitam sua cabeça por 1 hora. Como ação bônus, lance uma estrela contra uma criatura ou objeto a até 36,5 m: faça um ataque mágico à distância; em acerto, causa 4d12 de dano radiante. A estrela é consumida mesmo se errar. Ao conjurar com espaço de 8º ou 9º círculo, cria mais duas estrelas por nível acima do 7º. Com quatro ou mais estrelas restantes, emite luz plena em 9 m e penumbra por mais 9 m; com uma a três, emite penumbra em 9 m.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "fixed",
@@ -21430,7 +21985,20 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": false
+      "materialRequired": false,
+      "damageTrigger": "bonus-action-after-cast",
+      "activeEffect": {
+        "id": "crown-of-stars",
+        "type": "motes",
+        "initialMotes": 7,
+        "additionalMotesPerSlotAbove": 7,
+        "attackType": "ranged-spell",
+        "range": "36,5 m",
+        "damageFormula": "4d12",
+        "damageType": "radiante",
+        "action": "ação bônus",
+        "durationHours": 1
+      }
     },
     {
       "id": "finger-of-death",
@@ -22857,13 +23425,27 @@
       "concentration": true,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "wisdom",
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "8d8",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "8d8",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Cria uma esfera de escuridão sobrenatural que causa dano psíquico e impede a visão.",
+      "description": "Cria uma esfera de escuridão mágica. Uma criatura que começar seu turno nela faz resistência de Sabedoria, sofrendo 8d8 de dano psíquico em falha ou metade em sucesso.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "concentration",
@@ -22874,7 +23456,8 @@
       "materialComponent": null,
       "materialCostGp": null,
       "materialConsumed": false,
-      "materialRequired": true
+      "materialRequired": true,
+      "damageTrigger": "area-start-turn"
     },
     {
       "id": "sunburst",
@@ -23728,13 +24311,27 @@
       "concentration": false,
       "ritual": false,
       "attackType": null,
-      "savingThrow": null,
-      "savingThrowSuccess": null,
+      "savingThrow": "intelligence",
+      "savingThrowSuccess": "half",
       "areaOfEffect": null,
-      "damageEffects": [],
-      "damage": null,
+      "damageEffects": [
+        {
+          "type": "psíquico",
+          "formula": "14d6",
+          "bySlotLevel": {},
+          "byCharacterLevel": {},
+          "addsSpellcastingModifier": false
+        }
+      ],
+      "damage": {
+        "type": "psíquico",
+        "formula": "14d6",
+        "bySlotLevel": {},
+        "byCharacterLevel": {},
+        "addsSpellcastingModifier": false
+      },
       "healing": null,
-      "description": "Uma onda psíquica atinge várias criaturas, causando dano mental e podendo deixá-las atordoadas.",
+      "description": "Até dez criaturas à sua escolha fazem resistência de Inteligência, sofrendo 14d6 de dano psíquico em falha ou metade em sucesso. Em falha, também ficam atordoadas. Se esse dano reduzir um alvo a 0 PV, sua cabeça explode.",
       "source": "Xanathar's Guide to Everything",
       "sourceReference": "Xanathar's Guide to Everything (2017) — listas oficiais de magias por classe",
       "durationType": "fixed",
@@ -24267,13 +24864,13 @@
       "license": "CC-BY-4.0"
     },
     {
-      "name": "Player's Handbook 2014",
-      "count": 50,
+      "name": "Xanathar's Guide to Everything",
+      "count": 67,
       "license": "Referência de livro oficial; descrição em paráfrase própria"
     },
     {
-      "name": "Xanathar's Guide to Everything",
-      "count": 31,
+      "name": "Player's Handbook 2014",
+      "count": 50,
       "license": "Referência de livro oficial; descrição em paráfrase própria"
     },
     {
