@@ -2941,7 +2941,7 @@ test("Explosão Agonizante é aplicada a cada raio acertado de Rajada Mística",
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   assert.match(app, /const isEldritchBlast = spell\.id === "eldritch-blast"/);
   assert.match(app, /const agonizing = invocationIds\.has\("warlock-invocation-agonizing-blast"\)/);
-  assert.match(app, /modifier: agonizing \? modifier : 0/);
+  assert.match(app, /const charismaDamageModifier = getAbilityModifier/);\n  assert.match(app, /modifier: perRayModifier/);
   assert.match(app, /Dano do raio/);
   assert.match(app, /rayCount = characterLevel >= 17 \? 4 : characterLevel >= 11 \? 3 : characterLevel >= 5 \? 2 : 1/);
   assert.match(app, /Ativar Armadura de Sombras/);
@@ -3040,7 +3040,7 @@ test("Explosão Agonizante é aplicada a cada raio acertado de Rajada Mística",
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   assert.match(app, /const isEldritchBlast = spell\.id === "eldritch-blast"/);
   assert.match(app, /const agonizing = invocationIds\.has\("warlock-invocation-agonizing-blast"\)/);
-  assert.match(app, /modifier: agonizing \? modifier : 0/);
+  assert.match(app, /const charismaDamageModifier = getAbilityModifier/);\n  assert.match(app, /modifier: perRayModifier/);
   assert.match(app, /Dano do raio/);
   assert.match(app, /rayCount = characterLevel >= 17 \? 4 : characterLevel >= 11 \? 3 : characterLevel >= 5 \? 2 : 1/);
   assert.match(app, /Ativar Armadura de Sombras/);
