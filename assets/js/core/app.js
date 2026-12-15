@@ -3777,6 +3777,7 @@ export async function startApp() {
       }
 
       const plans = getSpellEffectPlans(spell, useRacialFree || useStoredItem || useMysticArcanum ? spell.level : slotLevel, character.level, modifier);
+      let rolledTemporaryHp = null;
       if (!isEldritchBlast && !spell.damageTrigger && (!spell.attackType || attackHit)) {
         if (plans.length) {
           for (const plan of plans) {
@@ -3800,7 +3801,7 @@ export async function startApp() {
             if (savePassed && spell.savingThrowSuccess === "none") total = 0;
             if (savePassed && spell.savingThrowSuccess === "other") continue;
             if (plan.kind === "healing") game.healingAmount.value = String(total);
-            if (plan.kind === "temporaryHp") game.temporaryHpInput.value = String(total);
+            if (plan.kind === "temporaryHp") rolledTemporaryHp = total;
             lines.push(typeLabel + ": " + plan.formula + (critical ? " (crítico; dados dobrados)" : "") +
               " → " + (rolls.length ? rolls.join(" + ") : "valor fixo") + " = " + total +
               (plan.kind === "temporaryHp" ? ". Revise o valor no campo PV temporários e pressione 'Atualizar PV temporários'; eles não se acumulam." :
@@ -3818,6 +3819,7 @@ export async function startApp() {
       }
       if (spell.areaOfEffect) lines.push("Área: " + spell.areaOfEffect.type + ", " + spell.areaOfEffect.sizeMeters + " m.");
       if (persistCharacter(updated)) {
+        if (rolledTemporaryHp !== null) game.temporaryHpInput.value = String(rolledTemporaryHp);
         game.spellCastResult.textContent = lines.join(" ");
         game.spellCastResult.className = "result-line";
       }
