@@ -2427,8 +2427,20 @@ export async function startApp() {
   function renderEditorSpellSelection() {
     editorSpellSelectionList.replaceChildren();
     const { characterClass, subclass, character } = getEditorSpellCharacter();
+    const bonusCantripAbility = (subclass?.bonusCantripChoices || [])
+      .find((choice) => Number(character.level || 1) >= Number(choice.level || 1) && choice.spellcastingAbility);
     const stats = characterClass
       ? getSpellcastingStats(character, characterClass, subclass) ||
+        (bonusCantripAbility
+          ? getSpellcastingStats(character, {
+              ...characterClass,
+              spellcasting: {
+                ...(characterClass.spellcasting || {}),
+                ability: bonusCantripAbility.spellcastingAbility,
+                abilityLabel: bonusCantripAbility.spellcastingAbilityLabel || bonusCantripAbility.spellcastingAbility
+              }
+            }, subclass)
+          : null) ||
         (characterClass.id === "artificer"
           ? getSpellcastingStats(character, { ...characterClass, spellcasting: { ...(characterClass.spellcasting || {}), ability: "intelligence", abilityLabel: "Inteligência" } }, subclass)
           : null)
@@ -2447,12 +2459,6 @@ export async function startApp() {
     const bonusCantrips = new Set(subclass?.bonusCantripIds || []);
     const bonusCantripChoices = (subclass?.bonusCantripChoices || [])
       .filter((choice) => Number(character.level || 1) >= Number(choice.level || 1));
-    const selectedBonusCantripIds = new Set(
-      bonusCantripChoices.flatMap((choice) => {
-        const selected = subclassFeatureChoices["bonus-cantrip:" + choice.id];
-        return Array.isArray(selected) ? selected : selected ? [selected] : [];
-      })
-    );
     const maximumSpellLevel = Math.max(0, ...Object.entries(character.spellSlots?.max || {})
       .filter(([, count]) => Number(count) > 0).map(([slotLevel]) => Number(slotLevel)));
     let eligibleSpells = getSpellsForCharacter(catalogs.spells, character, subclass);
@@ -3273,7 +3279,19 @@ export async function startApp() {
   function renderSpellCasting(character) {
     const characterClass = catalogs.classes.find((entry) => entry.id === character.classId);
     const subclass = catalogs.subclasses.find((entry) => entry.id === character.subclassId);
-    const classStats = getSpellcastingStats(character, characterClass, subclass);
+    const bonusCantripAbility = (subclass?.bonusCantripChoices || [])
+      .find((choice) => Number(character.level || 1) >= Number(choice.level || 1) && choice.spellcastingAbility);
+    const classStats = getSpellcastingStats(character, characterClass, subclass) ||
+      (bonusCantripAbility && characterClass
+        ? getSpellcastingStats(character, {
+            ...characterClass,
+            spellcasting: {
+              ...(characterClass.spellcasting || {}),
+              ability: bonusCantripAbility.spellcastingAbility,
+              abilityLabel: bonusCantripAbility.spellcastingAbilityLabel || bonusCantripAbility.spellcastingAbility
+            }
+          }, subclass)
+        : null);
     const racialSpellIds = new Set(getCharacterRacialSpellIds(character));
     const stats = classStats || (racialSpellIds.size ? getRacialSpellcastingStats(character) : null);
     spellCatalogForCharacter = stats ? getSpellsForCharacter(catalogs.spells, character, subclass) : [];
