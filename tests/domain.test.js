@@ -3231,3 +3231,22 @@ test("Elemental Bane, Lâmina Flamejante e Espada de Mordenkainen mostram dano n
   assert.match(byId("shape-water").description, /Não causa dano diretamente/);
   assert.match(byId("tashas-hideous-laughter").description, /não causa dano por si só/);
 });
+
+
+test("editor mostra Bebedor de Vida bloqueado antes do nível 12 no Pacto da Lâmina", async () => {
+  const features = JSON.parse(await readFile(new URL("../data/features.json", import.meta.url), "utf8"));
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  const lifedrinker = features.entries.find((entry) => entry.id === "warlock-invocation-lifedrinker");
+
+  assert.ok(lifedrinker);
+  assert.deepEqual(
+    getWarlockInvocationEligibilityReasons(lifedrinker, { warlockLevel: 5, pactBoon: "pact-of-blade" }),
+    ["Requer Bruxo de nível 12 (nível atual: 5)."]
+  );
+  assert.deepEqual(
+    getWarlockInvocationEligibilityReasons(lifedrinker, { warlockLevel: 12, pactBoon: "pact-of-blade" }),
+    []
+  );
+  assert.match(app, /Invocações de níveis futuros permanecem visíveis, mas bloqueadas/);
+  assert.doesNotMatch(app, /if \(minimumLevel > unlockedLevel\) continue;/);
+});
