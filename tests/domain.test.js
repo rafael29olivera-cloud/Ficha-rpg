@@ -2501,7 +2501,8 @@ test("Braceletes de Defesa concedem +2 CA somente sem armadura, escudo e com sin
 
 test("dano total salvo inclui bônus fixos de armas mágicas", async () => {
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
-  assert.match(app, /const totalDamage = result\.total \+ Number\(attack\.flatDamageBonus \|\| 0\)/);
+  assert.match(app, /const equipmentBonus = Number\(attack\.flatDamageBonus \|\| 0\)/);
+  assert.match(app, /const baseTotal = attackDamageResults\.reduce/);
   assert.match(app, /damageTotal: totalDamage/);
 });
 
