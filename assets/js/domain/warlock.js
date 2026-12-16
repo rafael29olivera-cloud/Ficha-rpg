@@ -164,6 +164,36 @@ export function hasWarlockInvocation(character, invocationId) {
   return selected.has(normalizedId);
 }
 
+export function hasWarlockPactBoon(character, boonId = "pact-of-blade") {
+  return character?.classId === "warlock" &&
+    character?.advancementChoices?.[3]?.featureChoices?.["warlock-pact-boon"] === boonId;
+}
+
+export function setWarlockPactWeapon(character, instanceId = null) {
+  if (!hasWarlockPactBoon(character, "pact-of-blade")) {
+    throw new Error("Só é possível definir uma Arma do Pacto depois de escolher a Dádiva do Pacto da Lâmina.");
+  }
+  const inventory = Array.isArray(character?.inventory) ? character.inventory : [];
+  if (instanceId && !inventory.some((entry) => entry.instanceId === instanceId)) {
+    throw new Error("A arma selecionada não está no inventário.");
+  }
+  return {
+    ...character,
+    inventory: inventory.map((entry) => ({
+      ...entry,
+      pactWeapon: Boolean(instanceId) && entry.instanceId === instanceId
+    })),
+    attackProfile: instanceId
+      ? { ...(character.attackProfile || {}), itemInstanceId: instanceId }
+      : character.attackProfile,
+    lastAttack: null
+  };
+}
+
+export function getWarlockPactWeaponAttackCount(character, attack = {}) {
+  return attack?.pactWeapon && hasWarlockInvocation(character, "thirsting-blade") ? 2 : 1;
+}
+
 export function getHexbladeCurseBonuses(character, targetName, now = Date.now()) {
   const curse = character?.activeHexbladeCurse;
   const sameTarget = normalizeTargetName(targetName) !== "" &&
