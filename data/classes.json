@@ -3054,7 +3054,7 @@
                   "name": "Magia Acelerada",
                   "cost": 2,
                   "source": "Player's Handbook 2014",
-                  "description": "Transforma o tempo de conjuração de uma magia de 1 ação em 1 ação bônus para aquela conjuração."
+                  "description": "Transforma o tempo de conjuração de uma magia de 1 ação em 1 ação bônus para aquela conjuração. Regra de magia de ação bônus (D&D 2014): nesse mesmo turno, você não pode conjurar outra magia, exceto um truque com tempo de conjuração de 1 ação."
                 },
                 {
                   "id": "subtle-spell",
@@ -3068,7 +3068,7 @@
                   "name": "Magia Geminada",
                   "cost": "nível da magia (1 para truque)",
                   "source": "Player's Handbook 2014",
-                  "description": "Quando a magia elegível afeta somente uma criatura e não tem alcance Pessoal, permite afetar uma segunda criatura dentro do alcance. A magia não pode atingir mais de um alvo no círculo usado."
+                  "description": "Ao conjurar uma magia que tenha alcance diferente de Pessoal e seja capaz de afetar apenas uma criatura no círculo usado, gaste pontos de feitiçaria iguais ao círculo da magia (1 ponto para truque) para afetar uma segunda criatura dentro do alcance. A magia precisa ser incapaz de atingir mais de uma criatura no círculo em que foi conjurada; não basta escolher mirar em apenas uma criatura."
                 },
                 {
                   "id": "seeking-spell",
@@ -3197,7 +3197,7 @@
                   "name": "Magia Acelerada",
                   "cost": 2,
                   "source": "Player's Handbook 2014",
-                  "description": "Transforma o tempo de conjuração de uma magia de 1 ação em 1 ação bônus para aquela conjuração."
+                  "description": "Transforma o tempo de conjuração de uma magia de 1 ação em 1 ação bônus para aquela conjuração. Regra de magia de ação bônus (D&D 2014): nesse mesmo turno, você não pode conjurar outra magia, exceto um truque com tempo de conjuração de 1 ação."
                 },
                 {
                   "id": "subtle-spell",
@@ -3211,7 +3211,7 @@
                   "name": "Magia Geminada",
                   "cost": "nível da magia (1 para truque)",
                   "source": "Player's Handbook 2014",
-                  "description": "Quando a magia elegível afeta somente uma criatura e não tem alcance Pessoal, permite afetar uma segunda criatura dentro do alcance. A magia não pode atingir mais de um alvo no círculo usado."
+                  "description": "Ao conjurar uma magia que tenha alcance diferente de Pessoal e seja capaz de afetar apenas uma criatura no círculo usado, gaste pontos de feitiçaria iguais ao círculo da magia (1 ponto para truque) para afetar uma segunda criatura dentro do alcance. A magia precisa ser incapaz de atingir mais de uma criatura no círculo em que foi conjurada; não basta escolher mirar em apenas uma criatura."
                 },
                 {
                   "id": "seeking-spell",
@@ -3340,7 +3340,7 @@
                   "name": "Magia Acelerada",
                   "cost": 2,
                   "source": "Player's Handbook 2014",
-                  "description": "Transforma o tempo de conjuração de uma magia de 1 ação em 1 ação bônus para aquela conjuração."
+                  "description": "Transforma o tempo de conjuração de uma magia de 1 ação em 1 ação bônus para aquela conjuração. Regra de magia de ação bônus (D&D 2014): nesse mesmo turno, você não pode conjurar outra magia, exceto um truque com tempo de conjuração de 1 ação."
                 },
                 {
                   "id": "subtle-spell",
@@ -3354,7 +3354,7 @@
                   "name": "Magia Geminada",
                   "cost": "nível da magia (1 para truque)",
                   "source": "Player's Handbook 2014",
-                  "description": "Quando a magia elegível afeta somente uma criatura e não tem alcance Pessoal, permite afetar uma segunda criatura dentro do alcance. A magia não pode atingir mais de um alvo no círculo usado."
+                  "description": "Ao conjurar uma magia que tenha alcance diferente de Pessoal e seja capaz de afetar apenas uma criatura no círculo usado, gaste pontos de feitiçaria iguais ao círculo da magia (1 ponto para truque) para afetar uma segunda criatura dentro do alcance. A magia precisa ser incapaz de atingir mais de uma criatura no círculo em que foi conjurada; não basta escolher mirar em apenas uma criatura."
                 },
                 {
                   "id": "seeking-spell",
