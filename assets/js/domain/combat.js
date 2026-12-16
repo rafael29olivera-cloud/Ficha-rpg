@@ -98,3 +98,86 @@ export function rollDamageFormula(formula, { modifier = 0, critical = false, min
     total: Math.max(minimum, rawTotal)
   };
 }
+
+
+/**
+ * Resolve the damage of every hit in one weapon-attack sequence.
+ * Flat bonuses are applied per hit; Hex and Eldritch Smite dice double on a
+ * critical hit; Necrotic Shroud is applied to only the first hit in the turn.
+ */
+export function rollWeaponDamageSequence({
+  attack,
+  abilityModifier = 0,
+  applyHex = false,
+  shroudDamage = 0,
+  smiteAttackNumber = null,
+  smiteSlotLevel = null,
+  rollDamage = rollDamageFormula
+} = {}) {
+  if (!attack || typeof attack !== "object") throw new TypeError("Não há uma jogada de ataque para calcular o dano.");
+  if (!Number.isInteger(abilityModifier) || abilityModifier < -100 || abilityModifier > 100) {
+    throw new RangeError("Modificador de dano inválido.");
+  }
+  if (!Number.isInteger(shroudDamage) || shroudDamage < 0) {
+    throw new RangeError("O bônus do Manto Necrótico precisa ser um inteiro não negativo.");
+  }
+  const useSmite = smiteAttackNumber !== null && smiteAttackNumber !== undefined && smiteAttackNumber !== "";
+  if (useSmite) {
+    if (!Number.isInteger(Number(smiteAttackNumber)) || Number(smiteAttackNumber) < 1) {
+      throw new RangeError("Escolha um ataque válido para o Golpe Místico.");
+    }
+    if (!Number.isInteger(Number(smiteSlotLevel)) || Number(smiteSlotLevel) < 1 || Number(smiteSlotLevel) > 9) {
+      throw new RangeError("Escolha um círculo válido para o espaço do Golpe Místico.");
+    }
+  }
+
+  const sequence = (Array.isArray(attack.attacks) && attack.attacks.length
+    ? attack.attacks
+    : [attack])
+    .map((entry, index) => ({ entry, attackNumber: index + 1 }))
+    .filter(({ entry }) => entry.hit !== false);
+
+  let shroudApplied = false;
+  const results = sequence.map(({ entry, attackNumber }) => {
+    const critical = Boolean(entry.critical);
+    const formula = entry.damageFormula || attack.damageFormula;
+    const baseRoll = rollDamage(formula, { modifier: abilityModifier, critical });
+    const equipmentBonus = Number(attack.flatDamageBonus || 0);
+    const curseBonus = Number(attack.hexbladeCurseDamageBonus || 0);
+    const lifedrinkerBonus = Number(attack.lifedrinkerDamageBonus || 0);
+    const hexRoll = applyHex ? rollDamage("1d6", { critical }) : null;
+    const smiteRoll = useSmite && attackNumber === Number(smiteAttackNumber)
+      ? rollDamage((1 + Number(smiteSlotLevel)) + "d8", { critical })
+      : null;
+    const necroticShroud = shroudDamage > 0 && !shroudApplied ? shroudDamage : 0;
+    if (necroticShroud > 0) shroudApplied = true;
+    const hexDamage = Number(hexRoll?.total || 0);
+    const smiteDamage = Number(smiteRoll?.total || 0);
+    const total = baseRoll.total + equipmentBonus + curseBonus + lifedrinkerBonus +
+      hexDamage + smiteDamage + necroticShroud;
+    return {
+      attackNumber,
+      critical,
+      formula,
+      baseRoll,
+      baseDamage: baseRoll.total,
+      equipmentBonus,
+      curseBonus,
+      lifedrinkerBonus,
+      hexRoll,
+      hexDamage,
+      smiteRoll,
+      smiteDamage,
+      necroticShroud,
+      total
+    };
+  });
+
+  return {
+    attacks: results,
+    totalDamage: results.reduce((sum, result) => sum + result.total, 0),
+    shroudApplied,
+    smiteApplied: results.some((result) => result.smiteDamage > 0),
+    smiteDamage: results.reduce((sum, result) => sum + result.smiteDamage, 0)
+  };
+}
