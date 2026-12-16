@@ -1889,6 +1889,20 @@ test("Feiticeiro escolhe Metamagia no 3º, 10º e 17º níveis", async () => {
   assert.ok(milestones[0].options.some(x=>x.id==="seeking-spell"&&x.canCombine));
 });
 
+
+test("Metamagias 2014 explicam restrição de Acelerada e elegibilidade de Geminada", async () => {
+  const classes=JSON.parse(await readFile(new URL("../data/classes.json",import.meta.url),"utf8"));
+  const sorcerer=classes.entries.find(x=>x.id==="sorcerer");
+  const options=sorcerer.levels.flatMap(level=>(level.choices||[])
+    .filter(choice=>choice.type==="metamagic-choice")
+    .flatMap(choice=>choice.options||[]));
+  const quickened=options.find(option=>option.id==="quickened-spell");
+  const twinned=options.find(option=>option.id==="twinned-spell");
+  assert.match(quickened.description,/não pode conjurar outra magia/i);
+  assert.match(twinned.description,/incapaz de atingir mais de uma criatura/i);
+  assert.match(twinned.description,/1 ponto para truque/i);
+});
+
 test("valida quantidade e impede escolher Metamagia duplicada entre níveis", async () => {
   const classes = JSON.parse(await readFile(new URL("../data/classes.json", import.meta.url), "utf8"));
   const sorcerer = classes.entries.find((entry) => entry.id === "sorcerer");
@@ -1940,7 +1954,12 @@ test("Feiticeiro da Magia Selvagem tem tabela d100, gatilho d20, Marés do Caos 
   assert.equal(surge.wildMagicRules.spellEffectsRequireConcentration,false);
   assert.match(surge.description,/não pode ser afetada por Metamagia/);
   assert.match(surge.description,/não exige concentração/);
-  assert.doesNotMatch(surge.description,/uma vez por turno, após conjurar/i);
+  assert.match(surge.description,/uma vez por turno/i);
+  assert.match(surge.wildMagicTable.find(row=>row.min===41).description,/vaso se quebra/i);
+  assert.match(surge.wildMagicTable.find(row=>row.min===69).description,/Todas as criaturas/i);
+  assert.doesNotMatch(surge.wildMagicTable.find(row=>row.min===69).description,/escolhidas/i);
+  assert.match(surge.wildMagicTable.find(row=>row.min===95).description,/todas as criaturas/i);
+  assert.match(features.entries.find(x=>x.id==="wild-magic-level-18").description,/dado adicional/i);
   const byLevel=new Map(wild.levels.map(group=>[group.level,group.featureIds]));
   assert.ok(byLevel.get(14).includes("wild-magic-level-14"));
   assert.ok(byLevel.get(18).includes("wild-magic-level-18"));
@@ -1959,6 +1978,10 @@ test("Bárbaro da Magia Selvagem possui tabela d8 e recursos de Consciência e M
   assert.equal(awareness.resource.maximum,"bônus de proficiência");
   assert.equal(bolster.resource.maximum,"bônus de proficiência");
   assert.match(bolster.description,/d3/);
+  assert.match(wild.wildMagicTable.find(row=>row.min===1).description,/1d12 PV temporários/i);
+  assert.doesNotMatch(wild.wildMagicTable.find(row=>row.min===1).description,/nível de bárbaro/i);
+  assert.match(wild.wildMagicTable.find(row=>row.min===3).description,/flumph ou pixie/i);
+  assert.match(wild.wildMagicTable.find(row=>row.min===4).description,/6 m e longo de 18 m/i);
   assert.match(backlash.description,/reação/i);
   assert.match(controlled.description,/duas vezes/);
 });
@@ -1985,6 +2008,10 @@ test("modo de jogo oferece rolagens de Surto da Magia Selvagem para Feiticeiro e
   assert.match(app,/Rolar tabela de Surto \(d100\)/);
   assert.match(app,/Entrou em Fúria · rolar Surto \(d8\)/);
   assert.match(app,/Reação Instável · rolar novo d8/);
+  assert.match(app,/catalogs\\.features\\.find\\(entry => entry\\.id === "wild-magic-barbarian-supp-01"\\)/);
+  assert.match(app,/wild-magic-table-details/);
+  assert.match(app,/Rolar agora a tabela d100/);
+  assert.match(app,/Usar Curvar a Sorte · gastar 2 PF/);
 });
 
 
