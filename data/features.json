@@ -1863,7 +1863,7 @@
       "classId": "sorcerer",
       "subclassId": "wild-magic",
       "level": 1,
-      "description": "Uma vez por turno, imediatamente após conjurar uma magia de Feiticeiro de 1º círculo ou superior, o Mestre pode pedir que você role 1d20. Em um resultado 1, role na tabela d100. Marés do Caos permite obter vantagem em uma jogada de ataque, teste de atributo ou resistência; depois de usada, retorna após um descanso longo ou quando o Mestre solicitar um Surto após uma magia de Feiticeiro de 1º círculo ou superior. Se a tabela fizer você conjurar uma magia, ela não pode receber Metamagia, não exige concentração mesmo que normalmente exigisse e dura pelo tempo normal indicado.",
+      "description": "Uma vez por turno, imediatamente após conjurar uma magia de Feiticeiro de 1º círculo ou superior, o Mestre pode pedir que você role 1d20. Em um resultado 1, role na tabela d100. Marés do Caos permite obter vantagem em uma jogada de ataque, teste de atributo ou resistência; depois de usada, retorna após um descanso longo ou quando o Mestre solicitar um Surto após uma magia de Feiticeiro de 1º círculo ou superior. Se a tabela fizer você conjurar uma magia, ela não pode ser afetada por Metamagia, não exige concentração mesmo que normalmente exigisse e dura pelo tempo normal indicado.",
       "source": "Player's Handbook 2014",
       "activationType": "active",
       "actionType": "Gatilho do Mestre · rolagem d20 e, em 1, tabela d100",
