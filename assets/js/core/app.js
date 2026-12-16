@@ -5053,7 +5053,8 @@ export async function startApp() {
       const damageLines = damage.attacks.map((entry) => {
         const parts = [
           "Ataque " + entry.attackNumber + (entry.critical ? " (crítico)" : "") + ": " +
-          entry.formula + " [" + formatRoll(entry.baseRoll) + "] = " + entry.baseDamage
+          String(entry.formula || "").replace(/\bMOD\b/gi, "MOD (" + formatModifier(modifier) + ")") +
+          " [" + formatRoll(entry.baseRoll) + "] = " + entry.baseDamage
         ];
         if (entry.equipmentBonus) parts.push("arma/equipamento +" + entry.equipmentBonus);
         if (entry.curseBonus) parts.push("Maldição da Lâmina +" + entry.curseBonus);
