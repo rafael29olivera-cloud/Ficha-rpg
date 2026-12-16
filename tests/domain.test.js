@@ -5,7 +5,7 @@ import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarloc
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
-import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula } from "../assets/js/domain/combat.js";
+import { rollD20Test, rollAttack, parseDamageFormula, rollDamageFormula, rollWeaponDamageSequence } from "../assets/js/domain/combat.js";
 import { buildResourceState, resolveResourceMaximum, spendResource, completeShortRest, completeLongRest, restoreSpellSlots, getHitDiceState, rollHitDice, spendSpellSlot, applyDamageToCharacter, applyHealingToCharacter } from "../assets/js/domain/resources.js";
 import { getProficiencyBonus, getUnlockedClassFeatureIds, getAvailableClassChoices } from "../assets/js/domain/progression.js";
 import { getFeatEligibilityReasons } from "../assets/js/domain/feats.js";
@@ -2526,11 +2526,83 @@ test("Braceletes de Defesa concedem +2 CA somente sem armadura, escudo e com sin
   assert.equal(wearingArmor.value, 18);
 });
 
-test("dano total salvo inclui bônus fixos de armas mágicas", async () => {
-  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
-  assert.match(app, /const equipmentBonus = Number\(attack\.flatDamageBonus \|\| 0\)/);
-  assert.match(app, /const baseTotal = attackDamageResults\.reduce/);
-  assert.match(app, /damageTotal: totalDamage/);
+test("rolagem de dano aplica os bônus em cada acerto e limita Manto e Golpe Místico", () => {
+  const calls = [];
+  const deterministicRoll = (formula, options = {}) => {
+    const parsed = parseDamageFormula(formula, options);
+    calls.push({ formula, critical: Boolean(options.critical), counts: parsed.terms.map(term => term.count) });
+    const rolls = parsed.terms.map(term => ({
+      ...term,
+      rolls: Array(term.count).fill(term.sides),
+      subtotal: term.count * term.sides * term.sign
+    }));
+    return {
+      formula,
+      rolls,
+      total: rolls.reduce((sum, term) => sum + term.subtotal, 0) + parsed.flatModifier
+    };
+  };
+  const result = rollWeaponDamageSequence({
+    attack: {
+      hit: true,
+      pactWeapon: true,
+      damageFormula: "1d12 + MOD",
+      flatDamageBonus: 1,
+      hexbladeCurseDamageBonus: 4,
+      lifedrinkerDamageBonus: 5,
+      attacks: [
+        { hit: true, critical: false, damageFormula: "1d12 + MOD" },
+        { hit: true, critical: true, damageFormula: "1d12 + MOD" }
+      ]
+    },
+    abilityModifier: 5,
+    applyHex: true,
+    shroudDamage: 20,
+    smiteAttackNumber: 2,
+    smiteSlotLevel: 5,
+    rollDamage: deterministicRoll
+  });
+  assert.equal(result.attacks[0].total, 53);
+  assert.equal(result.attacks[1].total, 147);
+  assert.equal(result.totalDamage, 200);
+  assert.equal(result.attacks[0].hexDamage, 6);
+  assert.equal(result.attacks[1].hexDamage, 12);
+  assert.equal(result.attacks[0].necroticShroud, 20);
+  assert.equal(result.attacks[1].necroticShroud, 0);
+  assert.equal(result.attacks[0].smiteDamage, 0);
+  assert.equal(result.attacks[1].smiteDamage, 96);
+  assert.equal(result.shroudApplied, true);
+  assert.equal(result.smiteApplied, true);
+  assert.ok(calls.some(call => call.formula === "6d8" && call.critical && call.counts[0] === 12));
+});
+
+test("rolagem de dano mantém o número original do acerto e aplica Manto no primeiro ataque que acertou", () => {
+  const deterministicRoll = (formula, options = {}) => {
+    const parsed = parseDamageFormula(formula, options);
+    const rolls = parsed.terms.map(term => ({
+      ...term,
+      rolls: Array(term.count).fill(1),
+      subtotal: term.count * term.sign
+    }));
+    return { formula, rolls, total: rolls.reduce((sum, term) => sum + term.subtotal, 0) + parsed.flatModifier };
+  };
+  const result = rollWeaponDamageSequence({
+    attack: {
+      hit: true,
+      damageFormula: "1d12 + MOD",
+      attacks: [
+        { hit: false, critical: false, damageFormula: "1d12 + MOD" },
+        { hit: true, critical: false, damageFormula: "1d12 + MOD" }
+      ]
+    },
+    abilityModifier: 5,
+    shroudDamage: 20,
+    rollDamage: deterministicRoll
+  });
+  assert.equal(result.attacks.length, 1);
+  assert.equal(result.attacks[0].attackNumber, 2);
+  assert.equal(result.attacks[0].necroticShroud, 20);
+  assert.equal(result.totalDamage, 26);
 });
 
 
@@ -3020,7 +3092,7 @@ test("Explosão Agonizante é aplicada a cada raio acertado de Rajada Mística",
   assert.match(app, /Dano do raio/);
   assert.match(app, /rayCount = characterLevel >= 17 \? 4 : characterLevel >= 11 \? 3 : characterLevel >= 5 \? 2 : 1/);
   assert.match(app, /Ativar Armadura de Sombras/);
-  assert.match(app, /Aplicar Golpe Místico/);
+  assert.match(app, /damage-smite-attack/);\n  assert.match(app, /Golpe Místico · ataque que recebe o dano adicional/);\n  assert.match(app, /Bônus automáticos na rolagem de dano/);
 });
 
 
@@ -3127,7 +3199,7 @@ test("Explosão Agonizante é aplicada a cada raio acertado de Rajada Mística",
   assert.match(app, /Dano do raio/);
   assert.match(app, /rayCount = characterLevel >= 17 \? 4 : characterLevel >= 11 \? 3 : characterLevel >= 5 \? 2 : 1/);
   assert.match(app, /Ativar Armadura de Sombras/);
-  assert.match(app, /Aplicar Golpe Místico/);
+  assert.match(app, /damage-smite-attack/);\n  assert.match(app, /Golpe Místico · ataque que recebe o dano adicional/);\n  assert.match(app, /Bônus automáticos na rolagem de dano/);
 });
 
 
