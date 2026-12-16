@@ -14,7 +14,7 @@ import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js"
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationIdsBeforeLevel, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections, hasWarlockInvocation, getHexbladeCurseBonuses, getLifedrinkerDamageBonus } from "../domain/warlock.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationIdsBeforeLevel, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections, hasWarlockInvocation, hasWarlockPactBoon, setWarlockPactWeapon, getWarlockPactWeaponAttackCount, getHexbladeCurseBonuses, getLifedrinkerDamageBonus } from "../domain/warlock.js";
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../domain/metamagic.js";
 import { getFeatEligibilityReasons } from "../domain/feats.js";
 import { getArtificerInfusionMilestones, getKnownInfusionIds, validateInfusionSelections, applyInfusionToInventory, removeInfusionFromInventory, getActiveInfusionLimit, toggleItemAttunement, getAttunementLimit, getSpellStoringItemUses, validateSpellStoringChoice } from "../domain/artificer.js";
@@ -4683,8 +4683,8 @@ export async function startApp() {
     const ranged=item.attackType==="ranged";
     const strengthModifier=getAbilityModifier(Number(character.abilityScores?.strength??10));
     const dexterityModifier=getAbilityModifier(Number(character.abilityScores?.dexterity??10));
-    const hexblade=character.subclassId==="hexblade" && entry.pactWeapon;
-    const ability=hexblade?"charisma":ranged?"dexterity":finesse?(dexterityModifier>strengthModifier?"dexterity":"strength"):"strength";
+    const usesCharisma = isHexbladeWeaponUsingCharisma(character, entry);
+    const ability=usesCharisma?"charisma":ranged?"dexterity":finesse?(dexterityModifier>strengthModifier?"dexterity":"strength"):"strength";
     const infusion=entry.infusion?.effects||{};
     const infusionAttack=Number(infusion.attackBonusAt10&&Number(character.level)>=10?infusion.attackBonusAt10:infusion.attackBonus||0);
     const infusionDamage=Number(infusion.damageBonusAt10&&Number(character.level)>=10?infusion.damageBonusAt10:infusion.damageBonus||0);
@@ -4767,10 +4767,14 @@ export async function startApp() {
     game.attackDamage.value=profile.damageFormula||"1 + MOD";
     game.attackDamageType.value=profile.damageType||"contundente";
     game.attackProficient.checked=profile.proficient!==false;
+    const attackCount = selectedEntry ? getWarlockPactWeaponAttackCount(character, profile) : 1;
+    game.attackRoll.textContent = attackCount > 1 ? "Rolar " + attackCount + " ataques" : "Rolar ataque";
     const last=character.lastAttack||null;
     lastWeaponAttack=last;
     game.damageRoll.disabled=!last||last.hit===false;
-    game.damageRoll.textContent=last?.hit===null?"Rolar dano (se acertou)":"Rolar dano";
+    game.damageRoll.textContent = last?.attacks?.length > 1
+      ? "Rolar danos dos " + last.attacks.length + " ataques"
+      : last?.hit===null ? "Rolar dano (se acertou)" : "Rolar dano";
     if(last){game.attackResult.textContent=last.summary||"Último ataque: "+last.total;game.attackResult.className="result-line";}
   }
 
@@ -4823,22 +4827,41 @@ export async function startApp() {
       : 20;
     const criticalThreshold = Math.min(classCriticalThreshold, curseBonuses.criticalThreshold);
     const lifedrinkerBonus = getLifedrinkerDamageBonus(character, profile);
-    const result = rollAttack({ attackBonus, targetAC, mode: getRollMode(), criticalThreshold });
-    const summary = profile.name + ": d20 [" + result.rolls.join(", ") + "] " +
+    const attackCount = getWarlockPactWeaponAttackCount(character, profile);
+    const attackRolls = Array.from({ length: attackCount }, () =>
+      rollAttack({ attackBonus, targetAC, mode: getRollMode(), criticalThreshold })
+    );
+    const attackDetails = attackRolls.map((result, index) =>
+      "Ataque " + (index + 1) + "/" + attackCount + ": d20 [" + result.rolls.join(", ") + "] " +
       (attackBonus >= 0 ? "+" : "−") + " " + Math.abs(attackBonus) + " = " + result.total +
       (targetAC === null ? " · compare com a CA do alvo" : " contra CA " + targetAC + ": " +
-        (result.hit ? (result.critical ? "ACERTO CRÍTICO" : "ACERTO") : "ERRO"));
+        (result.hit ? (result.critical ? "ACERTO CRÍTICO" : "ACERTO") : "ERRO"))
+    );
+    const hitCount = attackRolls.filter((result) => result.hit === true).length;
+    const allMissed = attackRolls.every((result) => result.hit === false);
+    const overallHit = hitCount > 0 ? true : allMissed ? false : null;
+    const overallCritical = attackRolls.some((result) => result.critical);
+    const summary = profile.name + (attackCount > 1 ? " · " + attackCount + " ataques" : "") +
+      ": " + attackDetails.join(" ");
     const attackState = {
       name: profile.name,
       ability: profile.ability,
       proficient: profile.proficient,
       attackBonus,
       targetAC,
-      natural: result.natural,
-      rolls: result.rolls,
-      total: result.total,
-      hit: result.hit,
-      critical: result.critical,
+      natural: attackRolls[0].natural,
+      rolls: attackRolls.flatMap((result) => result.rolls),
+      total: attackRolls.map((result) => result.total).join(", "),
+      hit: overallHit,
+      critical: overallCritical,
+      attacks: attackRolls.map((result) => ({
+        natural: result.natural,
+        rolls: result.rolls,
+        total: result.total,
+        hit: result.hit,
+        critical: result.critical,
+        damageFormula: profile.damageFormula
+      })),
       damageFormula: profile.damageFormula,
       damageType: profile.damageType,
       flatDamageBonus: Number(profile.flatDamageBonus || 0),
@@ -4846,7 +4869,7 @@ export async function startApp() {
       pactWeapon: Boolean(profile.pactWeapon),
       targetName,
       hexbladeCurseDamageBonus: curseBonuses.damageBonus,
-      lifedrinkerDamageBonus: result.hit === false ? 0 : lifedrinkerBonus,
+      lifedrinkerDamageBonus: overallHit === false ? 0 : lifedrinkerBonus,
       eldritchSmiteDamage: 0,
       summary
     };
@@ -4854,7 +4877,9 @@ export async function startApp() {
     game.attackResult.textContent = summary;
     game.attackResult.className = "result-line";
     game.damageRoll.disabled = result.hit === false;
-    game.damageRoll.textContent = result.hit === null ? "Rolar dano (se acertou)" : "Rolar dano";
+    game.damageRoll.textContent = attackCount > 1
+      ? "Rolar danos dos " + attackCount + " ataques"
+      : result.hit === null ? "Rolar dano (se acertou)" : "Rolar dano";
     updateActiveCharacter((active) => ({
       ...active,
       attackProfile: profile,
@@ -4872,27 +4897,55 @@ export async function startApp() {
     }
     try {
       const modifier = getAbilityModifier(Number(character.abilityScores?.[attack.ability] ?? 10));
-      const result = rollDamageFormula(attack.damageFormula, { modifier, critical: Boolean(attack.critical) });
+      const attackSequence = (Array.isArray(attack.attacks) && attack.attacks.length ? attack.attacks : [attack])
+        .filter((entry) => entry.hit !== false);
+      const attackDamageResults = attackSequence.map((entry, index) => {
+        const rolled = rollDamageFormula(entry.damageFormula || attack.damageFormula, {
+          modifier,
+          critical: Boolean(entry.critical)
+        });
+        const equipmentBonus = Number(attack.flatDamageBonus || 0);
+        const curseBonus = Number(attack.hexbladeCurseDamageBonus || 0);
+        const lifedrinkerBonus = Number(attack.lifedrinkerDamageBonus || 0);
+        return {
+          index: index + 1,
+          critical: Boolean(entry.critical),
+          formula: entry.damageFormula || attack.damageFormula,
+          rolls: rolled.rolls.map((term) => term.rolls.join(", ")).join(" | "),
+          base: rolled.total,
+          equipmentBonus,
+          curseBonus,
+          lifedrinkerBonus,
+          total: rolled.total + equipmentBonus + curseBonus + lifedrinkerBonus
+        };
+      });
+      if (!attackDamageResults.length) {
+        game.attackResult.textContent = "Nenhum ataque acertou; não há dano para rolar.";
+        game.attackResult.className = "result-line";
+        return;
+      }
       const smiteDamage = Number(attack.eldritchSmiteDamage || 0);
-      const curseDamage = Number(attack.hexbladeCurseDamageBonus || 0);
-      const lifedrinkerDamage = Number(attack.lifedrinkerDamageBonus || 0);
       const activeShroud = (character.activeRacialEffects || []).find((effect) =>
         effect.featureId === "aasimar-necrotic-shroud" &&
         !effect.usedThisTurn &&
         (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
       );
       const shroudDamage = activeShroud ? Number(character.level || 1) : 0;
-      const totalDamage = result.total + Number(attack.flatDamageBonus || 0) +
-        smiteDamage + curseDamage + lifedrinkerDamage + shroudDamage;
-      const rolls = result.rolls.map((term) => term.rolls.join(", ")).join(" | ");
-      const label = attack.critical ? "DANO CRÍTICO" : "DANO";
-      const bonusNote = Number(attack.flatDamageBonus || 0) ? " + bônus do equipamento " + Number(attack.flatDamageBonus || 0) : "";
+      const baseTotal = attackDamageResults.reduce((sum, entry) => sum + entry.total, 0);
+      const totalDamage = baseTotal + smiteDamage + shroudDamage;
+      const label = attackDamageResults.some((entry) => entry.critical) ? "DANO (inclui crítico)" : "DANO";
+      const attackDamageText = attackDamageResults.map((entry) =>
+        "Ataque " + entry.index + (entry.critical ? " crítico" : "") + ": " + entry.formula +
+        " [" + entry.rolls + "] = " + entry.base +
+        (entry.equipmentBonus ? " + arma/equipamento " + entry.equipmentBonus : "") +
+        (entry.curseBonus ? " + Maldição da Lâmina " + entry.curseBonus : "") +
+        (entry.lifedrinkerBonus ? " + Bebedor de Vida " + entry.lifedrinkerBonus + " necrótico" : "") +
+        " = " + entry.total
+      ).join(" · ");
       const smiteNote = smiteDamage ? " + Golpe Místico " + smiteDamage + " de força" : "";
-      const curseNote = curseDamage ? " + Maldição da Lâmina +" + curseDamage : "";
-      const lifedrinkerNote = lifedrinkerDamage ? " + Bebedor de Vida +" + lifedrinkerDamage + " necrótico" : "";
-      const shroudNote = shroudDamage ? " + Manto Necrótico +" + shroudDamage + " necrótico (1 alvo, 1 vez no turno)" : "";
+      const shroudNote = shroudDamage ? " + Manto Necrótico " + shroudDamage + " necrótico (1 alvo, 1 vez no turno)" : "";
       const text = label + " · " + attack.name + " · " + attack.damageType + ": " +
-        attack.damageFormula + " → " + (rolls || "sem dados") + " + modificadores" + bonusNote + smiteNote + curseNote + lifedrinkerNote + shroudNote + " = " + totalDamage + ".";
+        attackDamageText + smiteNote + shroudNote + " · Total: " + totalDamage + ".";
       game.attackResult.textContent = text;
       game.attackResult.className = "result-line";
       updateActiveCharacter((active) => ({
@@ -6472,7 +6525,8 @@ export async function startApp() {
       if (entry.pactWeapon) {
         const pactLabel=document.createElement("small");
         pactLabel.className="equipment-container-load";
-        pactLabel.textContent="Arma do Pacto · proficiente e considerada mágica para superar resistências";
+        pactLabel.textContent="Arma do Pacto · proficiente automaticamente · considerada mágica para superar resistências" +
+          (isHexbladeWeaponUsingCharisma(character, entry) ? " · usa Carisma nas jogadas de ataque e dano" : "");
         details.append(pactLabel);
       }
       if(character.spellStoringItem?.itemInstanceId===entry.instanceId){
@@ -6497,6 +6551,21 @@ export async function startApp() {
       actions.className = "equipment-row-actions";
       const canEquip = ["armor", "shield", "weapon"].includes(item.category) ||
         (item.category === "magic-item" && Boolean(item.equipmentSlot));
+      if (item.category === "weapon" && hasWarlockPactBoon(character)) {
+        const pactToggle = document.createElement("button");
+        pactToggle.type = "button";
+        pactToggle.className = "delete-button";
+        pactToggle.textContent = entry.pactWeapon ? "Desmarcar Arma do Pacto" : "Definir como Arma do Pacto";
+        pactToggle.title = "Escolhe esta arma como a única Arma do Pacto ativa. Invocações do Pacto da Lâmina passam a reconhecê-la.";
+        pactToggle.addEventListener("click", () => {
+          const nextInstanceId = entry.pactWeapon ? null : entry.instanceId;
+          updateActiveCharacter((active) => setWarlockPactWeapon(active, nextInstanceId),
+            nextInstanceId
+              ? entry.name + " definida como sua Arma do Pacto. Os bônus e invocações aplicáveis serão calculados automaticamente."
+              : "Arma do Pacto desmarcada.");
+        });
+        actions.append(pactToggle);
+      }
       if (canEquip) {
         const toggle = document.createElement("button");
         toggle.type = "button";
