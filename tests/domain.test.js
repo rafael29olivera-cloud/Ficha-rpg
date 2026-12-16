@@ -1,7 +1,7 @@
 
 import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelections } from "../assets/js/domain/metamagic.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../assets/js/domain/wild-magic.js";
-import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationIdsBeforeLevel, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections, hasWarlockInvocation, getHexbladeCurseBonuses, getLifedrinkerDamageBonus } from "../assets/js/domain/warlock.js";
+import { getWarlockInvocationMilestones, getKnownWarlockInvocationIds, getWarlockInvocationIdsBeforeLevel, getWarlockInvocationEligibilityReasons, isWarlockInvocationEligible, validateWarlockInvocationSelections, hasWarlockInvocation, hasWarlockPactBoon, setWarlockPactWeapon, getWarlockPactWeaponAttackCount, getHexbladeCurseBonuses, getLifedrinkerDamageBonus } from "../assets/js/domain/warlock.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getAbilityModifier, isValidAbilityScore } from "../assets/js/domain/abilities.js";
@@ -2281,6 +2281,45 @@ test("pré-requisito de outra invocação bloqueia a escolha e duplicatas no mes
 });
 
 
+test("Pacto da Lâmina permite marcar uma arma única e ativa Lâmina Sedenta nela", () => {
+  const character = {
+    classId: "warlock",
+    level: 12,
+    advancementChoices: {
+      3: { featureChoices: { "warlock-pact-boon": "pact-of-blade" } }
+    },
+    invocationIds: ["warlock-invocation-thirsting-blade"],
+    inventory: [
+      { instanceId: "sword", name: "Espada longa", category: "weapon", equipped: true },
+      { instanceId: "axe", name: "Machado grande", category: "weapon", equipped: true }
+    ],
+    attackProfile: { name: "Espada longa", itemInstanceId: "sword" },
+    lastAttack: { name: "ataque antigo" }
+  };
+  assert.equal(hasWarlockPactBoon(character), true);
+  const swordMarked = setWarlockPactWeapon(character, "sword");
+  assert.equal(swordMarked.inventory.find((entry) => entry.instanceId === "sword").pactWeapon, true);
+  assert.equal(swordMarked.inventory.find((entry) => entry.instanceId === "axe").pactWeapon, false);
+  assert.equal(swordMarked.attackProfile.itemInstanceId, "sword");
+  assert.equal(swordMarked.lastAttack, null);
+  assert.equal(getWarlockPactWeaponAttackCount(swordMarked, { pactWeapon: true }), 2);
+  assert.equal(getWarlockPactWeaponAttackCount(swordMarked, { pactWeapon: false }), 1);
+
+  const axeMarked = setWarlockPactWeapon(swordMarked, "axe");
+  assert.equal(axeMarked.inventory.find((entry) => entry.instanceId === "sword").pactWeapon, false);
+  assert.equal(axeMarked.inventory.find((entry) => entry.instanceId === "axe").pactWeapon, true);
+  assert.equal(axeMarked.attackProfile.itemInstanceId, "axe");
+  assert.equal(getWarlockPactWeaponAttackCount(
+    { ...axeMarked, invocationIds: [] }, { pactWeapon: true }
+  ), 1);
+  assert.throws(() => setWarlockPactWeapon(character, "missing"), /não está no inventário/);
+  assert.throws(() => setWarlockPactWeapon({
+    ...character,
+    advancementChoices: { 3: { featureChoices: { "warlock-pact-boon": "pact-of-tome" } } }
+  }, "sword"), /Pacto da Lâmina/);
+  assert.equal(hasWarlockPactBoon({ ...character, classId: "fighter" }), false);
+});
+
 test("Lâmina Maldita, Guerreiro Hex e Bebedor de Vida aplicam seus bônus ao alvo correto", () => {
   const character = {
     classId:"warlock",
@@ -2931,6 +2970,9 @@ test("Invocações do Bruxo são agrupadas, respeitam o pacto e só aparecem no 
   assert.equal(byId("devils-sight").invocationGroupLabel, "Visão e percepção");
   assert.equal(byId("book-of-ancient-secrets").invocationGroupLabel, "Pacto do Tomo");
   assert.equal(byId("thirsting-blade").invocationGroupLabel, "Pacto da Lâmina");
+  assert.match(app, /Definir como Arma do Pacto/);
+  assert.match(app, /getWarlockPactWeaponAttackCount/);
+  assert.match(app, /Rolar danos dos/);
   assert.match(app, /Dano atual do Manto de Moscas/);
   assert.match(app, /Dano atual da Maldição Enlouquecedora/);
   assert.match(app, /Dano atual da Repreensão do Talismã/);
@@ -3034,6 +3076,9 @@ test("Invocações do Bruxo são agrupadas, respeitam o pacto e só aparecem no 
   assert.equal(byId("devils-sight").invocationGroupLabel, "Visão e percepção");
   assert.equal(byId("book-of-ancient-secrets").invocationGroupLabel, "Pacto do Tomo");
   assert.equal(byId("thirsting-blade").invocationGroupLabel, "Pacto da Lâmina");
+  assert.match(app, /Definir como Arma do Pacto/);
+  assert.match(app, /getWarlockPactWeaponAttackCount/);
+  assert.match(app, /Rolar danos dos/);
   assert.match(app, /Dano atual do Manto de Moscas/);
   assert.match(app, /Dano atual da Maldição Enlouquecedora/);
   assert.match(app, /Dano atual da Repreensão do Talismã/);
