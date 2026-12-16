@@ -3092,7 +3092,9 @@ test("Explosão Agonizante é aplicada a cada raio acertado de Rajada Mística",
   assert.match(app, /Dano do raio/);
   assert.match(app, /rayCount = characterLevel >= 17 \? 4 : characterLevel >= 11 \? 3 : characterLevel >= 5 \? 2 : 1/);
   assert.match(app, /Ativar Armadura de Sombras/);
-  assert.match(app, /damage-smite-attack/);\n  assert.match(app, /Golpe Místico · ataque que recebe o dano adicional/);\n  assert.match(app, /Bônus automáticos na rolagem de dano/);
+  assert.match(app, /damage-smite-attack/);
+  assert.match(app, /Golpe Místico · ataque que recebe o dano adicional/);
+  assert.match(app, /Bônus automáticos na rolagem de dano/);
 });
 
 
@@ -3199,7 +3201,9 @@ test("Explosão Agonizante é aplicada a cada raio acertado de Rajada Mística",
   assert.match(app, /Dano do raio/);
   assert.match(app, /rayCount = characterLevel >= 17 \? 4 : characterLevel >= 11 \? 3 : characterLevel >= 5 \? 2 : 1/);
   assert.match(app, /Ativar Armadura de Sombras/);
-  assert.match(app, /damage-smite-attack/);\n  assert.match(app, /Golpe Místico · ataque que recebe o dano adicional/);\n  assert.match(app, /Bônus automáticos na rolagem de dano/);
+  assert.match(app, /damage-smite-attack/);
+  assert.match(app, /Golpe Místico · ataque que recebe o dano adicional/);
+  assert.match(app, /Bônus automáticos na rolagem de dano/);
 });
 
 
