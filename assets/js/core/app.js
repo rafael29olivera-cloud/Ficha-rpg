@@ -1324,7 +1324,7 @@ export async function startApp() {
         title.textContent = "Nível " + unlockedLevel + " · Invocações Místicas";
         const note = document.createElement("p");
         note.className = "field-hint";
-        note.textContent = "Escolha " + milestone.count + " invocação(ões) nova(s). Os pré-requisitos de nível, magia e Dádiva do Pacto são verificados automaticamente.";
+        note.textContent = "Escolha " + milestone.count + " invocação(ões) nova(s). Invocações de níveis futuros permanecem visíveis, mas bloqueadas até cumprir os pré-requisitos de nível, magia e Dádiva do Pacto.";
         card.append(title, note);
         const selects = [];
         const details = [];
@@ -1360,9 +1360,7 @@ export async function startApp() {
             select.append(placeholder);
             const groupedOptions = new Map();
             for (const invocation of sortedInvocations) {
-              // Opções de nível futuro ainda não aparecem; pactos diferentes do escolhido são ocultados.
-              const minimumLevel = Number(invocation.prerequisites?.minWarlockLevel || invocation.minWarlockLevel || invocation.level || 2);
-              if (minimumLevel > unlockedLevel) continue;
+              // Mantém visíveis as invocações futuras do pacto escolhido; a função de elegibilidade as marca como bloqueadas até o nível exigido.
               const requiredPact = invocation.prerequisites?.pactBoon || invocation.requiresPact || "";
               const selectedPact = unlockedLevel >= 3 ? pactBoon : "";
               if (requiredPact && requiredPact !== selectedPact) continue;
@@ -2014,8 +2012,10 @@ export async function startApp() {
     for (const resource of subclass?.resourcePools || []) {
       add("subclass:" + subclass.id + ":" + resource.id, resource, subclass.name, "subclass");
     }
-    const selectedInvocationIds = (character.invocationIds || getKnownWarlockInvocationIds(character.advancementChoices || {}))
-      .filter((id) => {
+    const selectedInvocationIds = [...new Set([
+      ...(character.invocationIds || []),
+      ...getKnownWarlockInvocationIds(character.advancementChoices || {})
+    ])].filter((id) => {
         const invocation = catalogs.features.find((entry) => entry.id === id && entry.featureType === "warlock-invocation");
         return invocation && Number(invocation.minWarlockLevel || invocation.level || 2) <= Number(character.level || 1);
       });
