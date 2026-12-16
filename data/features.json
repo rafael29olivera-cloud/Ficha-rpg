@@ -1863,7 +1863,7 @@
       "classId": "sorcerer",
       "subclassId": "wild-magic",
       "level": 1,
-      "description": "Imediatamente após conjurar uma magia de Feiticeiro de 1º círculo ou superior, o Mestre pode pedir um teste de gatilho d20. Em 1, role na tabela d100. Marés do Caos concede vantagem em um ataque, teste de atributo ou resistência; depois de usada, pode ser recuperada após descanso longo ou quando o Mestre provocar um surto após uma magia. Se a tabela fizer você conjurar uma magia, ela não pode ser afetada por Metamagia e não exige concentração, mesmo que normalmente exigisse.",
+      "description": "Uma vez por turno, imediatamente após conjurar uma magia de Feiticeiro de 1º círculo ou superior, o Mestre pode pedir que você role 1d20. Em um resultado 1, role na tabela d100. Marés do Caos permite obter vantagem em uma jogada de ataque, teste de atributo ou resistência; depois de usada, retorna após um descanso longo ou quando o Mestre solicitar um Surto após uma magia de Feiticeiro de 1º círculo ou superior. Se a tabela fizer você conjurar uma magia, ela não pode receber Metamagia, não exige concentração mesmo que normalmente exigisse e dura pelo tempo normal indicado.",
       "source": "Player's Handbook 2014",
       "activationType": "active",
       "actionType": "Gatilho do Mestre · rolagem d20 e, em 1, tabela d100",
@@ -1884,7 +1884,7 @@
           "min": 5,
           "max": 6,
           "name": "05–06",
-          "description": "Um modron controlado pelo Mestre aparece perto de você e desaparece após 1 minuto."
+          "description": "Um modron escolhido e controlado pelo Mestre aparece em um espaço desocupado a até 1,5 m de você e desaparece após 1 minuto."
         },
         {
           "min": 7,
@@ -1980,7 +1980,7 @@
           "min": 37,
           "max": 38,
           "name": "37–38",
-          "description": "1d6 flumphs controlados pelo Mestre aparecem ao redor, assustados com você, e desaparecem após 1 minuto."
+          "description": "1d6 flumphs escolhidos e controlados pelo Mestre aparecem em espaços desocupados a até 18 m de você. Eles ficam amedrontados de você e desaparecem após 1 minuto."
         },
         {
           "min": 39,
@@ -1992,7 +1992,7 @@
           "min": 41,
           "max": 42,
           "name": "41–42",
-          "description": "Você se transforma em uma planta em vaso até o início do próximo turno: fica incapacitado e vulnerável a todo dano."
+          "description": "Você se transforma em uma planta em vaso até o início do seu próximo turno. Enquanto for uma planta, fica incapacitado e vulnerável a todo dano. Se seus PV caírem a 0, o vaso se quebra e você retorna à forma normal."
         },
         {
           "min": 43,
@@ -2010,7 +2010,7 @@
           "min": 47,
           "max": 48,
           "name": "47–48",
-          "description": "Um unicórnio controlado pelo Mestre aparece próximo e desaparece após 1 minuto."
+          "description": "Um unicórnio controlado pelo Mestre aparece em um espaço desocupado a até 1,5 m de você e desaparece após 1 minuto."
         },
         {
           "min": 49,
@@ -2076,7 +2076,7 @@
           "min": 69,
           "max": 70,
           "name": "69–70",
-          "description": "Criaturas escolhidas a até 9 metros ficam invisíveis por 1 minuto; o efeito termina para cada uma quando ataca ou conjura magia."
+          "description": "Todas as criaturas a até 9 m de você ficam invisíveis por 1 minuto. Para cada criatura, a invisibilidade termina quando ela ataca ou conjura uma magia."
         },
         {
           "min": 71,
@@ -2154,7 +2154,7 @@
           "min": 95,
           "max": 96,
           "name": "95–96",
-          "description": "Você e as criaturas a até 9 metros ficam vulneráveis a dano perfurante por 1 minuto."
+          "description": "Você e todas as criaturas a até 9 m ficam vulneráveis a dano perfurante por 1 minuto."
         },
         {
           "min": 97,
@@ -4424,7 +4424,7 @@
       "classId": "sorcerer",
       "subclassId": "wild-magic",
       "level": 18,
-      "description": "Uma vez por turno, quando um dado de dano de uma magia mostra seu valor máximo, escolha um desses dados, role-o novamente e some o novo resultado ao dano.",
+      "description": "Uma vez por turno, quando rolar dano de uma magia e pelo menos um dado mostrar seu valor máximo, escolha um desses dados e role um dado adicional do mesmo tipo. Some o novo resultado ao dano; não substitua o resultado máximo original.",
       "source": "PHB 2014",
       "activationType": "passive",
       "actionType": "Uma vez por turno · gatilho ao obter valor máximo em dado de dano",
@@ -10889,7 +10889,7 @@
           "min": 1,
           "max": 1,
           "name": "1",
-          "description": "Criaturas escolhidas a até 9 m fazem resistência de Constituição; quem falha sofre 1d12 necrótico. Você ganha PV temporários iguais a 1d12 + seu nível de bárbaro."
+          "description": "Criaturas à sua escolha que você possa ver a até 9 m devem fazer uma resistência de Constituição; cada criatura que falhar sofre 1d12 de dano necrótico. Você recebe 1d12 PV temporários."
         },
         {
           "min": 2,
@@ -10901,13 +10901,13 @@
           "min": 3,
           "max": 3,
           "name": "3",
-          "description": "Um espírito surge próximo de criatura escolhida a até 9 m e explode no fim do turno; criaturas próximas fazem resistência de Destreza ou sofrem 1d6 de força. Até o fim da Fúria, pode invocá-lo novamente como ação bônus."
+          "description": "Um espírito intangível, com aparência de flumph ou pixie (à sua escolha), aparece a até 1,5 m de uma criatura à sua escolha que você possa ver a até 9 m. No final do turno atual, o espírito explode: cada criatura a até 1,5 m dele deve passar em uma resistência de Destreza ou sofrer 1d6 de dano de força. Até o fim da Fúria, você pode repetir o efeito em cada um de seus turnos como ação bônus, invocando outro espírito."
         },
         {
           "min": 4,
           "max": 4,
           "name": "4",
-          "description": "Uma arma que você segura causa dano de força e recebe propriedades Leve e Arremesso (6/18 m). Se sair da sua mão, reaparece nela no fim do turno."
+          "description": "A magia infunde uma arma à sua escolha que você esteja segurando. Até o fim da Fúria, o tipo de dano da arma muda para força e ela recebe as propriedades Leve e Arremesso, com alcance normal de 6 m e longo de 18 m. Se a arma sair da sua mão, ela reaparece em sua mão ao final do turno atual."
         },
         {
           "min": 5,
