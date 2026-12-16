@@ -10,7 +10,7 @@ import {
   resolveRacialAbilityBonuses, applyRacialAbilityBonuses, validateFinalAbilityScores
 } from "../domain/point-buy.js";
 import { rollDice } from "../domain/dice.js";
-import { rollD20Test, rollAttack, rollDamageFormula } from "../domain/combat.js";
+import { rollD20Test, rollAttack, rollDamageFormula, rollWeaponDamageSequence } from "../domain/combat.js";
 import { completeShortRest, completeLongRest, getHitDiceState, rollHitDice, spendSpellSlot, restoreSpellSlots, resolveResourceMaximum, buildResourceState, spendResource, applyDamageToCharacter, applyHealingToCharacter } from "../domain/resources.js";
 import { getSpellcastingStats, getSpellsForCharacter, getAvailableSpellSlotLevels, getSpellEffectPlans, getSpellSlotsForCharacterLevel, getSpellSelectionLimits, getCharacterSpellRule, getCharacterSpellSelection, getSpellQuickSummary } from "../domain/spells.js";
 import { isArmorProficient, isArmorAllowedForClass, isWeaponProficient, getPermittedArmor, getCarryingCapacity, calculateCarriedWeight, getEncumbrance, calculateArmorClass, getBagOfHoldingUsage, addEquipmentToInventory, equipInventoryItem, removeEquipmentFromInventory, removeInventoryQuantity, sellInventoryItem } from "../domain/equipment.js";
@@ -3776,6 +3776,9 @@ export async function startApp() {
       const modifier = Number(game.spellSelect.dataset.spellcastingModifier || 0);
       const saveDc = Number(game.spellSelect.dataset.saveDc || 0);
       const spellTargetName = game.attackTargetName?.value.trim() || "";
+      if (spell.id === "hex" && !spellTargetName) {
+        throw new Error("Informe o nome da criatura que está sendo amaldiçoada por Bruxaria antes de conjurar a magia.");
+      }
       const spellCurse = getHexbladeCurseBonuses(character, spellTargetName);
       const spellCurseDamage = spellCurse.active ? spellCurse.damageBonus : 0;
       const activeShroud = (character.activeRacialEffects || []).find((effect) =>
@@ -3933,6 +3936,7 @@ export async function startApp() {
             spellId: spell.id,
             spellName: spell.name,
             duration: spell.concentrationDuration || spell.duration || "até terminar",
+            targetName: spell.id === "hex" ? spellTargetName : "",
             startedAt: new Date().toISOString()
           }
         };
@@ -4853,10 +4857,12 @@ export async function startApp() {
     game.attackRoll.textContent = attackCount > 1 ? "Rolar " + attackCount + " ataques" : "Rolar ataque";
     const last=character.lastAttack||null;
     lastWeaponAttack=last;
-    game.damageRoll.disabled=!last||last.hit===false;
-    game.damageRoll.textContent = last?.attacks?.length > 1
-      ? "Rolar danos dos " + last.attacks.length + " ataques"
-      : last?.hit===null ? "Rolar dano (se acertou)" : "Rolar dano";
+    const damageAlreadyRolled = last?.damageTotal !== undefined && last?.damageTotal !== null;
+    game.damageRoll.disabled = !last || last.hit === false || damageAlreadyRolled;
+    game.damageRoll.textContent = damageAlreadyRolled ? "Dano já rolado" :
+      last?.attacks?.length > 1
+        ? "Rolar danos dos " + last.attacks.length + " ataques"
+        : last?.hit === null ? "Rolar dano (se acertou)" : "Rolar dano";
     if(last){game.attackResult.textContent=last.summary||"Último ataque: "+last.total;game.attackResult.className="result-line";}
   }
 
@@ -4958,10 +4964,10 @@ export async function startApp() {
     lastWeaponAttack = attackState;
     game.attackResult.textContent = summary;
     game.attackResult.className = "result-line";
-    game.damageRoll.disabled = result.hit === false;
+    game.damageRoll.disabled = overallHit === false;
     game.damageRoll.textContent = attackCount > 1
       ? "Rolar danos dos " + attackCount + " ataques"
-      : result.hit === null ? "Rolar dano (se acertou)" : "Rolar dano";
+      : overallHit === null ? "Rolar dano (se acertou)" : "Rolar dano";
     updateActiveCharacter((active) => ({
       ...active,
       attackProfile: profile,
@@ -4974,76 +4980,119 @@ export async function startApp() {
     const attack = lastWeaponAttack || character?.lastAttack;
     if (!character || !attack) return;
     if (attack.hit === false) {
-      game.attackResult.textContent = "O ataque errou. Não há dano para rolar.";
+      game.attackResult.textContent = "Todos os ataques erraram. Não há dano para rolar.";
+      game.attackResult.className = "result-line";
+      return;
+    }
+    if (attack.damageTotal !== undefined && attack.damageTotal !== null) {
+      game.attackResult.textContent = "O dano desta sequência já foi rolado. Faça uma nova jogada de ataque para gerar outro resultado.";
+      game.attackResult.className = "result-line";
       return;
     }
     try {
       const modifier = getAbilityModifier(Number(character.abilityScores?.[attack.ability] ?? 10));
-      const attackSequence = (Array.isArray(attack.attacks) && attack.attacks.length ? attack.attacks : [attack])
-        .filter((entry) => entry.hit !== false);
-      const attackDamageResults = attackSequence.map((entry, index) => {
-        const rolled = rollDamageFormula(entry.damageFormula || attack.damageFormula, {
-          modifier,
-          critical: Boolean(entry.critical)
-        });
-        const equipmentBonus = Number(attack.flatDamageBonus || 0);
-        const curseBonus = Number(attack.hexbladeCurseDamageBonus || 0);
-        const lifedrinkerBonus = Number(attack.lifedrinkerDamageBonus || 0);
-        return {
-          index: index + 1,
-          critical: Boolean(entry.critical),
-          formula: entry.damageFormula || attack.damageFormula,
-          rolls: rolled.rolls.map((term) => term.rolls.join(", ")).join(" | "),
-          base: rolled.total,
-          equipmentBonus,
-          curseBonus,
-          lifedrinkerBonus,
-          total: rolled.total + equipmentBonus + curseBonus + lifedrinkerBonus
-        };
-      });
-      if (!attackDamageResults.length) {
-        game.attackResult.textContent = "Nenhum ataque acertou; não há dano para rolar.";
-        game.attackResult.className = "result-line";
-        return;
-      }
-      const smiteDamage = Number(attack.eldritchSmiteDamage || 0);
+      const normalizeName = (value) => String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLocaleLowerCase("pt-BR");
+      const hexActive = character.concentration?.spellId === "hex";
+      const hexTargetName = character.concentration?.targetName || "";
+      const attackTargetName = attack.targetName || "";
+      const hexMatchesTarget = hexActive &&
+        (!hexTargetName || (attackTargetName && normalizeName(hexTargetName) === normalizeName(attackTargetName)));
       const activeShroud = (character.activeRacialEffects || []).find((effect) =>
         effect.featureId === "aasimar-necrotic-shroud" &&
         !effect.usedThisTurn &&
         (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
       );
       const shroudDamage = activeShroud ? Number(character.level || 1) : 0;
-      const baseTotal = attackDamageResults.reduce((sum, entry) => sum + entry.total, 0);
-      const totalDamage = baseTotal + smiteDamage + shroudDamage;
-      const label = attackDamageResults.some((entry) => entry.critical) ? "DANO (inclui crítico)" : "DANO";
-      const attackDamageText = attackDamageResults.map((entry) =>
-        "Ataque " + entry.index + (entry.critical ? " crítico" : "") + ": " + entry.formula +
-        " [" + entry.rolls + "] = " + entry.base +
-        (entry.equipmentBonus ? " + arma/equipamento " + entry.equipmentBonus : "") +
-        (entry.curseBonus ? " + Maldição da Lâmina " + entry.curseBonus : "") +
-        (entry.lifedrinkerBonus ? " + Bebedor de Vida " + entry.lifedrinkerBonus + " necrótico" : "") +
-        " = " + entry.total
-      ).join(" · ");
-      const smiteNote = smiteDamage ? " + Golpe Místico " + smiteDamage + " de força" : "";
-      const shroudNote = shroudDamage ? " + Manto Necrótico " + shroudDamage + " necrótico (1 alvo, 1 vez no turno)" : "";
-      const text = label + " · " + attack.name + " · " + attack.damageType + ": " +
-        attackDamageText + smiteNote + shroudNote + " · Total: " + totalDamage + ".";
-      game.attackResult.textContent = text;
-      game.attackResult.className = "result-line";
-      updateActiveCharacter((active) => ({
-        ...active,
-        activeRacialEffects: shroudDamage
-          ? (active.activeRacialEffects || []).map((effect) =>
+      const smiteAttackSelect = game.attackEffects?.querySelector("#damage-smite-attack");
+      const smiteSlotSelect = game.attackEffects?.querySelector("#damage-smite-slot");
+      const smiteAttackNumber = smiteAttackSelect?.value ? Number(smiteAttackSelect.value) : null;
+      const smiteSlotLevel = smiteSlotSelect?.value ? Number(smiteSlotSelect.value) : null;
+      let updated = character;
+      if (smiteAttackNumber !== null) {
+        if (!attack.pactWeapon || !hasWarlockInvocation(character, "eldritch-smite")) {
+          throw new Error("Golpe Místico exige a invocação e um acerto com a Arma do Pacto.");
+        }
+        if (character.eldritchSmiteUsedThisTurn) {
+          throw new Error("Golpe Místico já foi usado neste turno. Libere o próximo turno antes de usá-lo novamente.");
+        }
+        const attackSequence = (Array.isArray(attack.attacks) && attack.attacks.length ? attack.attacks : [attack]);
+        const chosenHit = attackSequence[smiteAttackNumber - 1];
+        if (!chosenHit || chosenHit.hit === false) {
+          throw new Error("Golpe Místico só pode ser aplicado a um ataque que acertou.");
+        }
+        if (!Number.isInteger(smiteSlotLevel) || !Object.keys(character.spellSlots?.max || {})
+          .map(Number)
+          .some((level) => level === smiteSlotLevel &&
+            Number(character.spellSlots.max[level] || 0) > Number(character.spellSlots.spent?.[level] || 0))) {
+          throw new Error("Escolha um espaço de Magia de Pacto disponível para o Golpe Místico.");
+        }
+        updated = spendSpellSlot(character, smiteSlotLevel);
+      }
+
+      const damage = rollWeaponDamageSequence({
+        attack,
+        abilityModifier: modifier,
+        applyHex: Boolean(hexMatchesTarget),
+        shroudDamage,
+        smiteAttackNumber,
+        smiteSlotLevel
+      });
+      if (!damage.attacks.length) {
+        game.attackResult.textContent = "Nenhum ataque acertou; não há dano para rolar.";
+        game.attackResult.className = "result-line";
+        return;
+      }
+      const formatRoll = (rolled) => (rolled?.rolls || [])
+        .map((term) => term.count + "d" + term.sides + " [" + term.rolls.join(", ") + "]")
+        .join(" + ");
+      const damageLines = damage.attacks.map((entry) => {
+        const parts = [
+          "Ataque " + entry.attackNumber + (entry.critical ? " (crítico)" : "") + ": " +
+          entry.formula + " [" + formatRoll(entry.baseRoll) + "] = " + entry.baseDamage
+        ];
+        if (entry.equipmentBonus) parts.push("arma/equipamento +" + entry.equipmentBonus);
+        if (entry.curseBonus) parts.push("Maldição da Lâmina +" + entry.curseBonus);
+        if (entry.lifedrinkerBonus) parts.push("Bebedor de Vida +" + entry.lifedrinkerBonus + " necrótico");
+        if (entry.hexRoll) parts.push("Bruxaria " + (entry.critical ? "2d6" : "1d6") +
+          " [" + formatRoll(entry.hexRoll) + "] necrótico +" + entry.hexDamage);
+        if (entry.smiteRoll) parts.push("Golpe Místico " + (1 + smiteSlotLevel) + "d8" +
+          (entry.critical ? " (dobrado no crítico)" : "") + " [" + formatRoll(entry.smiteRoll) +
+          "] de força +" + entry.smiteDamage);
+        if (entry.necroticShroud) parts.push("Manto Necrótico +" + entry.necroticShroud + " necrótico");
+        return parts.join(" · ") + " · subtotal: " + entry.total;
+      });
+      const totalText = "DANO · " + attack.name + ": " + damageLines.join(" | ") +
+        " · TOTAL DOS ACERTOS: " + damage.totalDamage + ".";
+      const updatedAttack = {
+        ...attack,
+        damageRolls: damage.attacks,
+        damageTotal: damage.totalDamage,
+        eldritchSmiteDamage: damage.smiteDamage
+      };
+      lastWeaponAttack = updatedAttack;
+      updated = {
+        ...updated,
+        lastAttack: updatedAttack,
+        eldritchSmiteUsedThisTurn: damage.smiteApplied ? true : Boolean(updated.eldritchSmiteUsedThisTurn),
+        activeRacialEffects: damage.shroudApplied
+          ? (updated.activeRacialEffects || []).map((effect) =>
               effect.featureId === "aasimar-necrotic-shroud"
                 ? { ...effect, usedThisTurn: true }
                 : effect
             )
-          : (active.activeRacialEffects || []),
-        lastAttack: { ...(active.lastAttack || attack), damageRolls: result.rolls, damageTotal: totalDamage }
-      }), "Rolagem de dano registrada.");
-      game.attackResult.textContent = text;
+          : (updated.activeRacialEffects || [])
+      };
+      if (persistCharacter(updated)) {
+        game.attackResult.textContent = totalText;
+        game.attackResult.className = "result-line";
+      }
     } catch (error) {
-      game.attackResult.textContent = error.message || "Fórmula de dano inválida.";
+      game.attackResult.textContent = error.message || "Não foi possível rolar o dano.";
       game.attackResult.className = "result-line error";
     }
   }
@@ -6478,82 +6527,154 @@ export async function startApp() {
   function renderGameAttackEffects(character) {
     if (!game.attackEffects) return;
     game.attackEffects.replaceChildren();
+    const attack = lastWeaponAttack || character.lastAttack;
+    if (!attack || attack.hit === false) return;
+    const attackSequence = (Array.isArray(attack.attacks) && attack.attacks.length ? attack.attacks : [attack])
+      .map((entry, index) => ({ entry, attackNumber: index + 1 }))
+      .filter(({ entry }) => entry.hit !== false);
+    if (!attackSequence.length) return;
+
     const selectedIds = [...new Set([
       ...(character.invocationIds || []),
       ...getKnownWarlockInvocationIds(character.advancementChoices || {})
     ])];
-    const smiteId = "warlock-invocation-eldritch-smite";
-    const attack = lastWeaponAttack || character.lastAttack;
-    if (!selectedIds.includes(smiteId) || !attack?.pactWeapon || attack.hit === false) return;
-    const availableSlots = Object.keys(character.spellSlots?.max || {})
-      .map(Number)
-      .filter((level) => Number(character.spellSlots.max[level] || 0) > Number(character.spellSlots.spent?.[level] || 0))
-      .sort((a, b) => a - b);
+    const hasSmite = attack.pactWeapon && selectedIds.includes("warlock-invocation-eldritch-smite");
+    const hasLifedrinker = attack.pactWeapon && getLifedrinkerDamageBonus(character, attack) > 0;
+    const hasHex = character.concentration?.spellId === "hex";
+    const hexTargetName = character.concentration?.targetName || "";
+    const targetName = attack.targetName || "";
+    const normalizeName = (value) => String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim()
+      .replace(/\s+/g, " ")
+      .toLocaleLowerCase("pt-BR");
+    const hexMatchesTarget = hasHex &&
+      (!hexTargetName || (targetName && normalizeName(hexTargetName) === normalizeName(targetName)));
+    const activeShroud = (character.activeRacialEffects || []).find((effect) =>
+      effect.featureId === "aasimar-necrotic-shroud" &&
+      !effect.usedThisTurn &&
+      (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+    );
+    const curseBonus = Number(attack.hexbladeCurseDamageBonus || 0);
+    const alreadyRolled = attack.damageTotal !== undefined && attack.damageTotal !== null;
+    if (!hasSmite && !hasLifedrinker && !hasHex && !activeShroud && !curseBonus) return;
+
     const card = document.createElement("article");
     card.className = "resource-rule-card";
     const title = document.createElement("strong");
-    title.textContent = "Golpe Místico · Pacto da Lâmina";
-    const detail = document.createElement("p");
-    detail.textContent = "Ao acertar com a arma do pacto, uma vez por turno, gaste um espaço de Magia de Pacto para causar 1d8 + 1d8 por círculo do espaço (2d8 a 1º até 6d8 a 5º). Em crítico, dobre os dados. Alvos Enormes ou menores podem ser derrubados.";
-    const field = document.createElement("div");
-    field.className = "field";
-    const label = document.createElement("label");
-    label.textContent = "Espaço de Magia de Pacto a gastar";
-    const select = document.createElement("select");
-    for (const level of availableSlots) {
-      const option = document.createElement("option");
-      option.value = String(level);
-      option.textContent = "Espaço de " + level + "º círculo";
-      select.append(option);
+    title.textContent = "Bônus automáticos na rolagem de dano";
+    const note = document.createElement("p");
+    note.className = "resource-rule-note";
+    const abilityModifier = getAbilityModifier(Number(character.abilityScores?.[attack.ability] ?? 10));
+    note.textContent = "Dano da arma inclui o modificador de " +
+      (attack.ability === "charisma" ? "Carisma" : attack.ability === "strength" ? "Força" :
+        attack.ability === "dexterity" ? "Destreza" : attack.ability) +
+      " (" + formatModifier(abilityModifier) + ") em cada acerto.";
+    card.append(title, note);
+
+    if (hasLifedrinker) {
+      const lifedrinker = document.createElement("p");
+      lifedrinker.className = "resource-rule-note";
+      lifedrinker.textContent = "Bebedor de Vida ativo: +" +
+        getLifedrinkerDamageBonus(character, attack) +
+        " de dano necrótico em CADA acerto com a Arma do Pacto.";
+      card.append(lifedrinker);
     }
-    if (!availableSlots.length) {
-      const option = document.createElement("option");
-      option.value = "";
-      option.textContent = "Sem espaços de Magia de Pacto disponíveis";
-      select.append(option);
-      select.disabled = true;
+    if (curseBonus) {
+      const curse = document.createElement("p");
+      curse.className = "resource-rule-note";
+      curse.textContent = "Maldição da Lâmina ativa no alvo: +" + curseBonus + " de dano em cada acerto.";
+      card.append(curse);
     }
-    field.append(label, select);
-    const proneLabel = document.createElement("label");
-    proneLabel.className = "ritual-toggle";
-    const prone = document.createElement("input");
-    prone.type = "checkbox";
-    proneLabel.append(prone, document.createTextNode("Derrubar o alvo (se for Enorme ou menor)"));
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "button button-secondary";
-    button.textContent = "Aplicar Golpe Místico";
-    button.disabled = !availableSlots.length || Number(attack.eldritchSmiteDamage || 0) > 0;
-    button.addEventListener("click", () => {
-      const level = Number(select.value);
-      if (!Number.isInteger(level) || !availableSlots.includes(level)) return;
-      const fresh = findCharacter(selectedCharacterId);
-      const savedAttack = fresh?.lastAttack || attack;
-      if (!fresh || !savedAttack.pactWeapon || savedAttack.hit === false ||
-          Number(savedAttack.eldritchSmiteDamage || 0) > 0) return;
-      const damage = rollDamageFormula((1 + level) + "d8", { critical: Boolean(savedAttack.critical) });
-      const slotUpdated = spendSpellSlot(fresh, level);
-      const extra = damage.total;
-      const alreadyRolled = Number(savedAttack.damageTotal || 0) > 0;
-      const updatedAttack = {
-        ...savedAttack,
-        eldritchSmiteDamage: extra,
-        damageTotal: alreadyRolled ? Number(savedAttack.damageTotal) + extra : savedAttack.damageTotal,
-        eldritchSmiteProne: Boolean(prone.checked)
-      };
-      const totalText = "Golpe Místico: " + (savedAttack.critical ? (1 + level) * 2 + "d8 (crítico)" : (1 + level) + "d8") +
-        " de força [" + damage.rolls.map((item) => item.rolls.join(", ")).join(" + ") + "] = " + extra +
-        " de dano adicional. " + (prone.checked ? "O alvo também cai no chão se for Enorme ou menor. " : "") +
-        "Espaço de " + level + "º círculo gasto.";
-      lastWeaponAttack = updatedAttack;
-      persistCharacter({
-        ...slotUpdated,
-        lastAttack: updatedAttack
-      });
-      game.attackResult.textContent = totalText;
-      game.attackResult.className = "result-line";
-    });
-    card.append(title, detail, field, proneLabel, button);
+    if (hasHex) {
+      const hex = document.createElement("p");
+      hex.className = hexMatchesTarget ? "resource-rule-note" : "field-hint";
+      hex.textContent = hexMatchesTarget
+        ? "Bruxaria ativa no alvo: +1d6 de dano necrótico em CADA ataque que acertar" +
+          " (2d6 se o ataque for crítico)."
+        : "Bruxaria está ativa em " + (hexTargetName || "um alvo não registrado") +
+          ". Informe o mesmo alvo em 'Nome do alvo' para somar o 1d6 automaticamente.";
+      card.append(hex);
+    }
+    if (activeShroud) {
+      const shroud = document.createElement("p");
+      shroud.className = "resource-rule-note";
+      shroud.textContent = "Manto Necrótico ativo: +" + Number(character.level || 1) +
+        " de dano necrótico no PRIMEIRO ataque que acertar nesta rolagem (uma vez no turno).";
+      card.append(shroud);
+    }
+    if (alreadyRolled) {
+      const done = document.createElement("p");
+      done.className = "resource-rule-note";
+      done.textContent = "O dano desta sequência já foi rolado.";
+      card.append(done);
+    } else if (hasSmite) {
+      const used = Boolean(character.eldritchSmiteUsedThisTurn);
+      if (used) {
+        const usedNote = document.createElement("p");
+        usedNote.className = "resource-rule-note";
+        usedNote.textContent = "Golpe Místico já foi usado neste turno.";
+        card.append(usedNote);
+        const reset = document.createElement("button");
+        reset.type = "button";
+        reset.className = "button button-secondary";
+        reset.textContent = "Novo turno · liberar Golpe Místico";
+        reset.addEventListener("click", () => updateActiveCharacter((current) => ({
+          ...current,
+          eldritchSmiteUsedThisTurn: false
+        }), "Novo turno registrado: Golpe Místico está disponível novamente."));
+        card.append(reset);
+      } else {
+        const availableSlots = Object.keys(character.spellSlots?.max || {})
+          .map(Number)
+          .filter((level) => Number(character.spellSlots.max[level] || 0) >
+            Number(character.spellSlots.spent?.[level] || 0))
+          .sort((a, b) => a - b);
+        const attackField = document.createElement("div");
+        attackField.className = "field";
+        const attackLabel = document.createElement("label");
+        attackLabel.textContent = "Golpe Místico · ataque que recebe o dano adicional";
+        const attackSelect = document.createElement("select");
+        attackSelect.id = "damage-smite-attack";
+        const none = document.createElement("option");
+        none.value = "";
+        none.textContent = "Não usar Golpe Místico nesta rolagem";
+        attackSelect.append(none);
+        for (const { attackNumber } of attackSequence) {
+          const option = document.createElement("option");
+          option.value = String(attackNumber);
+          option.textContent = "Aplicar no ataque " + attackNumber;
+          attackSelect.append(option);
+        }
+        attackField.append(attackLabel, attackSelect);
+        const slotField = document.createElement("div");
+        slotField.className = "field";
+        const slotLabel = document.createElement("label");
+        slotLabel.textContent = "Espaço de Magia de Pacto";
+        const slotSelect = document.createElement("select");
+        slotSelect.id = "damage-smite-slot";
+        for (const level of availableSlots) {
+          const option = document.createElement("option");
+          option.value = String(level);
+          option.textContent = level + "º círculo · " + (1 + level) + "d8 de força";
+          slotSelect.append(option);
+        }
+        if (!availableSlots.length) {
+          const option = document.createElement("option");
+          option.value = "";
+          option.textContent = "Nenhum espaço disponível";
+          slotSelect.append(option);
+          slotSelect.disabled = true;
+          attackSelect.disabled = true;
+        }
+        slotField.append(slotLabel, slotSelect);
+        const help = document.createElement("p");
+        help.className = "resource-rule-note";
+        help.textContent = "Golpe Místico só pode ser usado uma vez por turno. Escolha um ataque que acertou; a rolagem de dano gastará o espaço selecionado. Os dados dobram em acerto crítico.";
+        card.append(attackField, slotField, help);
+      }
+    }
     game.attackEffects.append(card);
   }
 
