@@ -4138,23 +4138,27 @@ export async function startApp() {
       return;
     }
     const appendWildMagicControls = (card, feature) => {
-      if (!Array.isArray(feature.wildMagicTable) || !feature.wildMagicTable.length) return;
+      const sorcererWild = feature.id === "wild-magic-level-1";
+      const barbarianWild = feature.id === "wild-magic-barbarian-supp-01";
+      const unstableBacklash = feature.id === "wild-magic-barbarian-supp-04";
+      const barbarianTableFeature = unstableBacklash
+        ? catalogs.features.find(entry => entry.id === "wild-magic-barbarian-supp-01")
+        : null;
+      const table = feature.wildMagicTable || barbarianTableFeature?.wildMagicTable;
+      if (!Array.isArray(table) || !table.length) return;
       const controls = document.createElement("div");
       controls.className = "wild-magic-controls";
       const resultPanel = document.createElement("div");
       resultPanel.className = "wild-magic-result";
-      const sorcererWild = feature.id === "wild-magic-level-1";
-      const barbarianWild = feature.id === "wild-magic-barbarian-supp-01";
-      const unstableBacklash = feature.id === "wild-magic-barbarian-supp-04";
       const sides = sorcererWild ? 100 : 8;
       const controlled = level >= 14;
-      const appendButton = (label, handler) => {
+      const appendButton = (label, handler, parent = controls) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "button button-secondary wild-magic-button";
         button.textContent = label;
         button.addEventListener("click",handler);
-        controls.append(button);
+        parent.append(button);
       };
       const showEffect = (effect, roll, target) => {
         const title = document.createElement("strong");
@@ -4165,9 +4169,9 @@ export async function startApp() {
       };
       const handleTableRoll = () => {
         try {
-          const rolled = rollWildMagicTable(feature.wildMagicTable,{
+          const rolled = rollWildMagicTable(table,{
             sides,controlled,
-            duplicateAllowsAny:barbarianWild && controlled
+            duplicateAllowsAny:(barbarianWild || unstableBacklash) && controlled
           });
           resultPanel.replaceChildren();
           if (rolled.results.length === 1) {
@@ -4193,10 +4197,10 @@ export async function startApp() {
           if(rolled.mayChooseAny){
             const note=document.createElement("p");
             note.className="field-hint";
-            note.textContent="Como os dois dados foram iguais, Surto Controlado permite escolher qualquer efeito da tabela.";
+            note.textContent="Os dois dados foram iguais; Surto Controlado permite escolher qualquer efeito da tabela.";
             const select=document.createElement("select");
             select.setAttribute("aria-label","Escolher qualquer efeito da tabela");
-            for(const entry of feature.wildMagicTable){
+            for(const entry of table){
               const option=document.createElement("option");
               option.value=entry.min;
               option.textContent=entry.min+" · "+entry.name;
@@ -4207,7 +4211,7 @@ export async function startApp() {
             chooseAny.className="button button-secondary";
             chooseAny.textContent="Escolher outro efeito da tabela";
             chooseAny.addEventListener("click",()=>{
-              const effect=feature.wildMagicTable.find(entry=>Number(entry.min)===Number(select.value));
+              const effect=table.find(entry=>Number(entry.min)===Number(select.value));
               if(effect)showEffect(effect,effect.name,"Escolha livre");
             });
             resultPanel.append(note,select,chooseAny);
@@ -4224,9 +4228,12 @@ export async function startApp() {
           resultPanel.replaceChildren();
           const line=document.createElement("p");
           line.textContent="d20: "+result.roll+" · "+(result.triggersSurge
-            ? "Resultado 1: o gatilho permite rolar na tabela de Surto de Magia Selvagem."
+            ? "Resultado 1: role na tabela de Surto de Magia Selvagem."
             : "Sem surto nesta rolagem. O Mestre decide quando pedir o teste.");
           resultPanel.append(line);
+          if(result.triggersSurge){
+            appendButton("Rolar agora a tabela d100",handleTableRoll,resultPanel);
+          }
         });
         appendButton(controlled?"Rolar tabela d100 (Caos Controlado: 2 dados)":"Rolar tabela de Surto (d100)",handleTableRoll);
       }
@@ -4236,9 +4243,25 @@ export async function startApp() {
       if(unstableBacklash){
         appendButton(controlled?"Reação Instável · rolar 2d8":"Reação Instável · rolar novo d8",handleTableRoll);
       }
-      card.append(controls,resultPanel);
-    };
-    for (const feature of features) {
+      const tableDetails=document.createElement("details");
+      tableDetails.className="wild-magic-table-details";
+      const summary=document.createElement("summary");
+      summary.textContent=sorcererWild?"Consultar tabela completa de Surto (d100)":"Consultar tabela completa de Surto (d8)";
+      const tableList=document.createElement("div");
+      tableList.className="wild-magic-table-list";
+      for(const entry of table){
+        const row=document.createElement("article");
+        row.className="wild-magic-table-entry";
+        const name=document.createElement("strong");
+        name.textContent=entry.name;
+        const description=document.createElement("p");
+        description.textContent=entry.description || "";
+        row.append(name,description);
+        tableList.append(row);
+      }
+      tableDetails.append(summary,tableList);
+      card.append(controls,resultPanel,tableDetails);
+    };    for (const feature of features) {
       const card = document.createElement("article");
       card.className = "resource-rule-card feature-library-card";
       const title = document.createElement("strong");
@@ -4392,6 +4415,57 @@ export async function startApp() {
         source.textContent = feature.source;
         card.append(source);
       }
+      if (feature.id === "wild-magic-level-6") {
+        const controls = document.createElement("div");
+        controls.className = "wild-magic-controls";
+        const targetLabel = document.createElement("label");
+        targetLabel.textContent = "Criatura visível afetada";
+        const targetInput = document.createElement("input");
+        targetInput.type = "text";
+        targetInput.maxLength = 80;
+        targetInput.placeholder = "Nome da criatura";
+        const directionLabel = document.createElement("label");
+        directionLabel.textContent = "Aplicar o d4 como";
+        const direction = document.createElement("select");
+        direction.innerHTML = '<option value="bonus">Bônus (+1d4)</option><option value="penalty">Penalidade (−1d4)</option>';
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button button-secondary";
+        button.textContent = "Usar Curvar a Sorte · gastar 2 PF";
+        button.addEventListener("click", () => {
+          const targetName = targetInput.value.trim();
+          if (!targetName) {
+            game.restResult.textContent = "Informe a criatura visível cujo resultado será alterado.";
+            game.restResult.className = "result-line error";
+            targetInput.focus();
+            return;
+          }
+          let outcome = "";
+          updateActiveCharacter(active => {
+            const definitions = getCharacterResourceDefinitions(active);
+            const definition = definitions.find(entry => entry.resource.id === "sorcery-points");
+            if (!definition) throw new Error("Pontos de Feitiçaria não encontrados.");
+            const state = getResourceStateForCharacter(active, definitions);
+            const spent = spendResource({ ...active, resourceState: state }, definition.key, 2, definitions);
+            const die = rollDice({ count: 1, sides: 4, modifier: 0 });
+            const signed = direction.value === "penalty" ? -die.total : die.total;
+            outcome = "Curvar a Sorte: use sua reação e aplique " + (signed > 0 ? "+" : "−") +
+              Math.abs(signed) + " à jogada de " + targetName +
+              " (ataque, teste de atributo ou resistência). O d4 foi " + die.total +
+              ". O ajuste ocorre depois do d20 e antes dos efeitos.";
+            return spent;
+          }, "Curvar a Sorte usado: 2 Pontos de Feitiçaria gastos.");
+          if (outcome) {
+            game.restResult.textContent = outcome;
+            game.restResult.className = "result-line";
+          }
+        });
+        const hint = document.createElement("p");
+        hint.className = "resource-rule-note";
+        hint.textContent = "Reação quando outra criatura visível fizer um ataque, teste de atributo ou resistência; escolha somar ou subtrair o d4. O ajuste é feito após a rolagem do d20 e antes dos efeitos.";
+        controls.append(targetLabel,targetInput,directionLabel,direction,button,hint);
+        card.append(controls);
+      }
       appendWildMagicControls(card,feature);
       game.featureList.append(card);
     }
@@ -4472,6 +4546,10 @@ export async function startApp() {
         cost.className = "resource-rule-note";
         cost.textContent = "Custo: " + (typeof optionData.cost === "number" ? optionData.cost + " Ponto(s) de Feitiçaria" : optionData.cost);
         card.append(title,description,cost);
+        const usageNote=document.createElement("p");
+        usageNote.className="resource-rule-note";
+        usageNote.textContent="Ative durante a conjuração da magia. Este botão registra o gasto de Pontos de Feitiçaria; aplique o efeito descrito à magia e confira os requisitos/alvos. Normalmente só uma Metamagia afeta cada magia; Potencializada e Buscadora podem ser combinadas com outra opção.";
+        card.append(usageNote);
         const button = document.createElement("button");
         button.type="button";
         button.className="button button-secondary";
@@ -4482,6 +4560,10 @@ export async function startApp() {
           costInput.type="number";costInput.min="1";costInput.max="9";costInput.value="1";
           costInput.setAttribute("aria-label","Custo em Pontos de Feitiçaria, conforme o círculo da magia");
           card.append(costInput);
+          const twinHint=document.createElement("small");
+          twinHint.className="resource-rule-note";
+          twinHint.textContent="Informe o círculo do espaço usado; truques custam 1 PF. A magia deve ter alcance diferente de Pessoal e não pode ser capaz de atingir mais de uma criatura nesse círculo.";
+          card.append(twinHint);
         }
         const updateButton=()=>{
           const amount=isTwinned?Number(costInput.value):Number(optionData.cost);
