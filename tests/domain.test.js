@@ -2986,7 +2986,7 @@ test("habilidades de patrono, raça e subclasses informam valores concretos de d
   assert.match(byId("mercy-supp-03").description, /dado de Artes Marciais \+ seu modificador de Sabedoria/);
 });
 
-test("Invocações do Bruxo são agrupadas, respeitam o pacto e só aparecem no nível liberado", async () => {
+test("Invocações do Bruxo são agrupadas, respeitam o pacto e mantêm opções futuras bloqueadas", async () => {
   const [features, app] = await Promise.all([
     readFile(new URL("../data/features.json", import.meta.url), "utf8").then(JSON.parse),
     readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8")
@@ -3004,7 +3004,8 @@ test("Invocações do Bruxo são agrupadas, respeitam o pacto e só aparecem no 
   assert.match(app, /Dano atual do Manto de Moscas/);
   assert.match(app, /Dano atual da Maldição Enlouquecedora/);
   assert.match(app, /Dano atual da Repreensão do Talismã/);
-  assert.match(app, /if \(minimumLevel > unlockedLevel\) continue/);
+  assert.match(app, /Invocações de níveis futuros permanecem visíveis, mas bloqueadas/);
+  assert.doesNotMatch(app, /if \(minimumLevel > unlockedLevel\) continue/);
   assert.match(app, /if \(requiredPact && requiredPact !== selectedPact\) continue/);
   assert.match(app, /const groupOrder = \[/);
   assert.match(app, /document\.createElement\("optgroup"\)/);
@@ -3092,7 +3093,7 @@ test("habilidades de patrono, raça e subclasses informam valores concretos de d
   assert.match(byId("mercy-supp-03").description, /dado de Artes Marciais \+ seu modificador de Sabedoria/);
 });
 
-test("Invocações do Bruxo são agrupadas, respeitam o pacto e só aparecem no nível liberado", async () => {
+test("Invocações do Bruxo são agrupadas, respeitam o pacto e mantêm opções futuras bloqueadas", async () => {
   const [features, app] = await Promise.all([
     readFile(new URL("../data/features.json", import.meta.url), "utf8").then(JSON.parse),
     readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8")
@@ -3110,7 +3111,8 @@ test("Invocações do Bruxo são agrupadas, respeitam o pacto e só aparecem no 
   assert.match(app, /Dano atual do Manto de Moscas/);
   assert.match(app, /Dano atual da Maldição Enlouquecedora/);
   assert.match(app, /Dano atual da Repreensão do Talismã/);
-  assert.match(app, /if \(minimumLevel > unlockedLevel\) continue/);
+  assert.match(app, /Invocações de níveis futuros permanecem visíveis, mas bloqueadas/);
+  assert.doesNotMatch(app, /if \(minimumLevel > unlockedLevel\) continue/);
   assert.match(app, /if \(requiredPact && requiredPact !== selectedPact\) continue/);
   assert.match(app, /const groupOrder = \[/);
   assert.match(app, /document\.createElement\("optgroup"\)/);
