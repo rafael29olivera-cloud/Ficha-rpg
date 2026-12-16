@@ -2008,7 +2008,7 @@ test("modo de jogo oferece rolagens de Surto da Magia Selvagem para Feiticeiro e
   assert.match(app,/Rolar tabela de Surto \(d100\)/);
   assert.match(app,/Entrou em Fúria · rolar Surto \(d8\)/);
   assert.match(app,/Reação Instável · rolar novo d8/);
-  assert.match(app,/catalogs\\.features\\.find\\(entry => entry\\.id === "wild-magic-barbarian-supp-01"\\)/);
+  assert.ok(app.includes('catalogs.features.find(entry => entry.id === "wild-magic-barbarian-supp-01")'));
   assert.match(app,/wild-magic-table-details/);
   assert.match(app,/Rolar agora a tabela d100/);
   assert.match(app,/Usar Curvar a Sorte · gastar 2 PF/);
