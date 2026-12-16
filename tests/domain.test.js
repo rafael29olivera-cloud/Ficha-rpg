@@ -3328,3 +3328,14 @@ test("editor mostra Bebedor de Vida bloqueado antes do nível 12 no Pacto da Lâ
   assert.match(app, /Invocações de níveis futuros permanecem visíveis, mas bloqueadas/);
   assert.doesNotMatch(app, /if \(minimumLevel > unlockedLevel\) continue;/);
 });
+
+
+test("modo de jogo habilita dano somente após um acerto e salva a soma detalhada da sequência", async () => {
+  const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
+  assert.match(app, /game\.damageRoll\.disabled = overallHit === false/);
+  assert.doesNotMatch(app, /game\.damageRoll\.disabled = result\.hit === false/);
+  assert.match(app, /damageTotal: damage\.totalDamage/);
+  assert.match(app, /MOD \(\" \+ formatModifier\(modifier\) \+ \"\)/);
+  assert.match(app, /targetName: spell\.id === \"hex\" \? spellTargetName : \"\"/);
+  assert.match(app, /eldritchSmiteUsedThisTurn/);
+});
