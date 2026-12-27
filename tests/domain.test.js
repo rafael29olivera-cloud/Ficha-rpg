@@ -3358,9 +3358,11 @@ test("CD e progressões das habilidades divinas de Ecádia usam o nível e a pro
   });
   assert.match(app, /getEcadiaMarkSaveDC\(character\.level\)/);
   assert.match(app, /CD da Marca: 11 \+ proficiência/);
-  assert.match(app, /game\.ecadiaNav\.hidden = !ecadiaMasterUnlocked/);
-  assert.match(app, /if \(tab === "ecadia" && !ecadiaMasterUnlocked\)/);
-  assert.match(app, /return editorSteps\.filter\(\(step\) => step\.id !== "ecadia" \|\| ecadiaMasterUnlocked\)/);
+  assert.match(app, /game\.ecadiaNav\.hidden = !characterAccessGranted/);
+  assert.match(app, /if \(tab === "ecadia" && !isEcadiaAccessGranted\(findCharacter\(selectedCharacterId\)\)\)/);
+  assert.match(app, /return editorSteps\.filter\(\(step\) => step\.id !== "ecadia" \|\| ecadiaDraftAccessGranted\)/);
+  assert.match(app, /ecadia: \{ \.\.\.\(character\.ecadia \|\| \{\}\), accessGranted: true \}/);
+  assert.doesNotMatch(app, /ECADIA_MASTER_STORAGE_KEY|ecadiaMasterUnlocked/);
   assert.equal(catalog.entries.find((patron) => patron.id === "chaunte").domain, "Deusa da Vida");
   assert.equal(catalog.entries.find((patron) => patron.id === "romulos").domain, "Deus das Feras e da Guerra");
   assert.equal(catalog.entries.find((patron) => patron.id === "waukeen").domain, "Deusa da Fortuna");
