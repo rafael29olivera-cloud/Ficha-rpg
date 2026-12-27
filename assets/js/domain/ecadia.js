@@ -56,12 +56,30 @@ export function getEcadiaSelectedTouches(character, patronCatalog = []) {
   return (patron.touches || []).filter((touch) => selected.has(touch.id));
 }
 
-export function getEcadiaTouchUsesMax(touch, characterLevel = 1) {
+export function getEcadiaProficiencyBonus(characterLevel = 1) {
   const level = Math.max(1, Math.min(20, Number(characterLevel) || 1));
-  const proficiencyBonus = Math.floor((level - 1) / 4) + 2;
+  return Math.floor((level - 1) / 4) + 2;
+}
+
+export function getEcadiaMarkSaveDC(characterLevel = 1) {
+  return 8 + getEcadiaProficiencyBonus(characterLevel);
+}
+
+export function getEcadiaTouchUsesMax(touch, characterLevel = 1) {
+  const proficiencyBonus = getEcadiaProficiencyBonus(characterLevel);
   return touch?.usesMode === "half-proficiency-up"
     ? Math.ceil(proficiencyBonus / 2)
     : proficiencyBonus;
+}
+
+export function getEcadiaTouchRoll(touch, characterLevel = 1) {
+  const formula = getEcadiaTouchFormula(touch, characterLevel);
+  if (!formula) return null;
+  const usesProficiency = /\\bPB\\b/i.test(formula);
+  return {
+    formula: formula.replace(/\\bPB\\b/gi, "MOD"),
+    modifier: usesProficiency ? getEcadiaProficiencyBonus(characterLevel) : 0
+  };
 }
 
 export function getEcadiaProgressionValue(progression, characterLevel = 1) {
