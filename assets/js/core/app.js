@@ -6912,7 +6912,7 @@ export async function startApp() {
       game.ecadiaGiftList.append(empty);
     }
 
-    for (const gift of (profile.gifts || [])) {
+    for (const gift of (marked ? (profile.gifts || []) : [])) {
       const card = document.createElement("article");
       card.className = "ecadia-gift-card";
       const title = document.createElement("strong");
@@ -7008,6 +7008,7 @@ export async function startApp() {
         remove.className = "delete-button";
         remove.textContent = "Remover dádiva";
         remove.addEventListener("click", () => {
+          if (!ecadiaMasterUnlocked) return;
           const active = findCharacter(selectedCharacterId);
           if (!active) return;
           const nextProfile = { ...(active.ecadia || {}), gifts: (active.ecadia?.gifts || []).filter((entry) => entry.id !== gift.id) };
@@ -7348,6 +7349,7 @@ export async function startApp() {
 
   game.ecadiaMasterAccess.addEventListener("click", async () => {
     if (ecadiaMasterUnlocked) {
+      setMode("play");
       setGameTab("ecadia");
       game.ecadiaMasterControls.open = true;
       return;
@@ -7361,6 +7363,7 @@ export async function startApp() {
       }
       ecadiaMasterUnlocked = true;
       localStorage.setItem(ECADIA_MASTER_STORAGE_KEY, "1");
+      setMode("play");
       renderGame();
       setGameTab("ecadia");
       game.ecadiaMasterControls.open = true;
@@ -7372,6 +7375,7 @@ export async function startApp() {
   });
 
   game.ecadiaMasterLock.addEventListener("click", () => {
+    if (!ecadiaMasterUnlocked) return;
     ecadiaMasterUnlocked = false;
     localStorage.removeItem(ECADIA_MASTER_STORAGE_KEY);
     game.ecadiaMasterControls.open = false;
@@ -7382,6 +7386,11 @@ export async function startApp() {
   });
 
   game.ecadiaSaveMark.addEventListener("click", () => {
+    if (!ecadiaMasterUnlocked) {
+      game.ecadiaStatus.textContent = "Somente o Mestre pode conceder ou alterar Marcas.";
+      game.ecadiaStatus.className = "result-line error";
+      return;
+    }
     const character = findCharacter(selectedCharacterId);
     if (!character) return;
     const patron = (catalogs.ecadia || []).find((entry) => entry.id === game.ecadiaPatron.value);
@@ -7413,6 +7422,11 @@ export async function startApp() {
   });
 
   game.ecadiaRemoveMark.addEventListener("click", () => {
+    if (!ecadiaMasterUnlocked) {
+      game.ecadiaStatus.textContent = "Somente o Mestre pode revogar Marcas.";
+      game.ecadiaStatus.className = "result-line error";
+      return;
+    }
     const character = findCharacter(selectedCharacterId);
     if (!character?.ecadia?.marked) return;
     updateActiveCharacter((active) => ({
