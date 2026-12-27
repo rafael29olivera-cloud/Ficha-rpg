@@ -19,6 +19,17 @@ import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelectio
 import { getFeatEligibilityReasons } from "../domain/feats.js";
 import { getArtificerInfusionMilestones, getKnownInfusionIds, validateInfusionSelections, applyInfusionToInventory, removeInfusionFromInventory, getActiveInfusionLimit, toggleItemAttunement, getAttunementLimit, getSpellStoringItemUses, validateSpellStoringChoice } from "../domain/artificer.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../domain/wild-magic.js";
+import { getEcadiaPatronsForCharacter, createEcadiaGift, spendEcadiaGift, recoverEcadiaGifts } from "../domain/ecadia.js";
+
+const ECADIA_MASTER_STORAGE_KEY = "ficha-rpg.ecadia.master.v1";
+const ECADIA_MASTER_HASH = "747ebc33d163d06a21e74ba6fb03e9f8ad1404f9093c4d29c1e1cd39514bd59e";
+
+async function isEcadiaMasterCodeValid(code) {
+  if (!globalThis.crypto?.subtle || typeof code !== "string") return false;
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
+  const hash = [...new Uint8Array(digest)].map((value) => value.toString(16).padStart(2, "0")).join("");
+  return hash === ECADIA_MASTER_HASH;
+}
 
 const CLASS_PRESENTATION = {
   barbarian: { emoji: "🪓", description: "Entra em fúria para resistir a golpes e desferir ataques poderosos." },
@@ -281,7 +292,29 @@ export async function startApp() {
     goldReward: document.querySelector("#game-gold-reward"),
     goldAdd: document.querySelector("#game-gold-add"),
     saleRate: document.querySelector("#game-sale-rate"),
-    shopResult: document.querySelector("#game-shop-result")
+    shopResult: document.querySelector("#game-shop-result"),
+    ecadiaNav: document.querySelector("#game-ecadia-nav"),
+    ecadiaCharacterSummary: document.querySelector("#ecadia-character-summary"),
+    ecadiaGiftList: document.querySelector("#ecadia-gift-list"),
+    ecadiaStatus: document.querySelector("#ecadia-status"),
+    ecadiaMasterControls: document.querySelector("#ecadia-master-controls"),
+    ecadiaPatron: document.querySelector("#ecadia-patron"),
+    ecadiaTouch: document.querySelector("#ecadia-touch"),
+    ecadiaSaveMark: document.querySelector("#ecadia-save-mark"),
+    ecadiaRemoveMark: document.querySelector("#ecadia-remove-mark"),
+    ecadiaGiftName: document.querySelector("#ecadia-gift-name"),
+    ecadiaGiftDescription: document.querySelector("#ecadia-gift-description"),
+    ecadiaGiftAction: document.querySelector("#ecadia-gift-action"),
+    ecadiaGiftAbility: document.querySelector("#ecadia-gift-ability"),
+    ecadiaGiftFormula: document.querySelector("#ecadia-gift-formula"),
+    ecadiaGiftDamageType: document.querySelector("#ecadia-gift-damage-type"),
+    ecadiaGiftProficient: document.querySelector("#ecadia-gift-proficient"),
+    ecadiaGiftUses: document.querySelector("#ecadia-gift-uses"),
+    ecadiaGiftRecovery: document.querySelector("#ecadia-gift-recovery"),
+    ecadiaAddGift: document.querySelector("#ecadia-add-gift"),
+    ecadiaManagedGifts: document.querySelector("#ecadia-managed-gifts"),
+    ecadiaMasterAccess: document.querySelector("#ecadia-master-access"),
+    ecadiaMasterLock: document.querySelector("#ecadia-master-lock")
   };
 
   const gameTabButtons = [...document.querySelectorAll("[data-game-tab]")];
@@ -355,6 +388,7 @@ export async function startApp() {
   }
 
   function setGameTab(tab) {
+    if (tab === "ecadia" && game.ecadiaNav.hidden) tab = "home";
     activeGameTab = tab;
     for (const panel of gameTabPanels) panel.hidden = panel.dataset.gamePanel !== tab;
     for (const button of gameTabButtons) {
@@ -396,6 +430,7 @@ export async function startApp() {
   renderClassChoices();
 
   let characters = loadCharacters();
+  let ecadiaMasterUnlocked = localStorage.getItem(ECADIA_MASTER_STORAGE_KEY) === "1";
   let editingCharacterId = null;
   let racialAllocations = {};
   let advancementChoices = {};
@@ -6831,11 +6866,167 @@ export async function startApp() {
     }
   }
 
+  function formatEcadiaDiceResult(result) {
+    const dice = (result.rolls || []).map((term) =>
+      term.count + "d" + term.sides + " [" + term.rolls.join(", ") + "]"
+    ).join(" + ");
+    const modifier = Number(result.modifier || 0);
+    return dice + (modifier ? (modifier > 0 ? " + " : " − ") + Math.abs(modifier) : "") + " = " + result.total;
+  }
+
+  function renderEcadia(character) {
+    const profile = character.ecadia || {};
+    const marked = Boolean(profile.marked);
+    game.ecadiaNav.hidden = !(ecadiaMasterUnlocked || marked);
+    game.ecadiaMasterControls.hidden = !ecadiaMasterUnlocked;
+    game.ecadiaGiftList.replaceChildren();
+    game.ecadiaManagedGifts.replaceChildren();
+    game.ecadiaRemoveMark.disabled = !marked;
+
+    const patrons = getEcadiaPatronsForCharacter(character, catalogs.ecadia || []);
+    game.ecadiaPatron.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Selecione a entidade";
+    game.ecadiaPatron.append(placeholder);
+    for (const patron of patrons) {
+      const option = document.createElement("option");
+      option.value = patron.id;
+      option.textContent = patron.name;
+      game.ecadiaPatron.append(option);
+    }
+    if (patrons.some((patron) => patron.id === profile.patronId)) game.ecadiaPatron.value = profile.patronId;
+    game.ecadiaTouch.value = String(profile.touchLevel || "1");
+
+    game.ecadiaCharacterSummary.textContent = marked
+      ? (profile.patronName || "Entidade não identificada") + " · " + (profile.touchName || (profile.touchLevel + "º Toque")) +
+        " · " + (Array.isArray(profile.gifts) ? profile.gifts.length : 0) + " dádiva(s) registrada(s)."
+      : "Este personagem ainda não recebeu uma Marca de Ecádia. A configuração fica reservada ao Mestre.";
+
+    if (!marked) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent = ecadiaMasterUnlocked
+        ? "Este personagem ainda não está marcado. Use a configuração do Mestre para conceder uma Marca."
+        : "Nenhuma dádiva de Ecádia foi concedida a este personagem.";
+      game.ecadiaGiftList.append(empty);
+    }
+
+    for (const gift of (profile.gifts || [])) {
+      const card = document.createElement("article");
+      card.className = "ecadia-gift-card";
+      const title = document.createElement("strong");
+      title.textContent = gift.name || "Dádiva sem nome";
+      const meta = document.createElement("small");
+      meta.className = "ecadia-gift-meta";
+      const max = Math.max(0, Number(gift.usesMax || 0));
+      const remaining = max === 0 ? null : Math.max(0, Number(gift.usesRemaining ?? max));
+      const recoveryLabels = {
+        short: "descanso curto",
+        long: "descanso longo",
+        "short-or-long": "descanso curto ou longo",
+        never: "sem recuperação automática"
+      };
+      meta.textContent = (max === 0 ? "À vontade" : remaining + " / " + max + " usos") +
+        " · " + (recoveryLabels[gift.recovery] || "recuperação não definida");
+      card.append(title, meta);
+      if (gift.description) {
+        const description = document.createElement("p");
+        description.textContent = gift.description;
+        card.append(description);
+      }
+      const actionRow = document.createElement("div");
+      actionRow.className = "ecadia-gift-actions";
+      let targetACInput = null;
+      if (gift.action === "attack") {
+        const field = document.createElement("div");
+        field.className = "field";
+        const label = document.createElement("label");
+        label.textContent = "CA do alvo";
+        targetACInput = document.createElement("input");
+        targetACInput.type = "number";
+        targetACInput.min = "0";
+        targetACInput.max = "100";
+        targetACInput.placeholder = "Ex.: 15";
+        label.append(targetACInput);
+        field.append(label);
+        actionRow.append(field);
+      }
+      const useButton = document.createElement("button");
+      useButton.type = "button";
+      useButton.className = "button button-primary";
+      useButton.textContent = gift.action === "attack" ? "Rolar ataque e dano" :
+        gift.action === "damage" ? "Rolar dano" :
+          gift.action === "healing" ? "Rolar cura" : "Ativar dádiva";
+      useButton.disabled = max > 0 && remaining < 1;
+      useButton.addEventListener("click", () => {
+        const active = findCharacter(selectedCharacterId);
+        const activeGift = active?.ecadia?.gifts?.find((entry) => entry.id === gift.id);
+        if (!active || !activeGift) return;
+        try {
+          const abilityModifier = getAbilityModifier(Number(active.abilityScores?.[activeGift.ability] ?? 10));
+          let message = activeGift.name + ": ";
+          if (activeGift.action === "attack") {
+            const acText = targetACInput?.value.trim() || "";
+            const ac = acText === "" ? null : Number(acText);
+            if (!Number.isInteger(ac) || ac < 0 || ac > 100) {
+              throw new Error("Informe a CA do alvo, de 0 a 100, para rolar o ataque.");
+            }
+            const attackBonus = abilityModifier +
+              (activeGift.proficient ? Number(active.proficiencyBonus || getProficiencyBonus(active.level)) : 0);
+            const attack = rollAttack({ attackBonus, targetAC: ac, mode: getRollMode() });
+            message += "d20 [" + attack.rolls.join(", ") + "] " +
+              (attackBonus >= 0 ? "+ " : "− ") + Math.abs(attackBonus) + " = " + attack.total +
+              " contra CA " + ac + ": " + (attack.hit ? (attack.critical ? "ACERTO CRÍTICO" : "ACERTO") : "ERRO") + ".";
+            if (attack.hit) {
+              const damage = rollDamageFormula(activeGift.formula, { modifier: abilityModifier, critical: attack.critical });
+              message += " Dano " + activeGift.damageType + ": " + formatEcadiaDiceResult(damage) + ".";
+            }
+          } else if (activeGift.action === "damage" || activeGift.action === "healing") {
+            const roll = rollDamageFormula(activeGift.formula, { modifier: abilityModifier });
+            message += (activeGift.action === "healing" ? "cura" : "dano " + (activeGift.damageType || "não especificado")) +
+              ": " + formatEcadiaDiceResult(roll) + ".";
+            if (activeGift.action === "healing") message += " Aplique o resultado ao alvo da dádiva.";
+          } else {
+            message += activeGift.description || "Efeito ativado.";
+          }
+          const nextProfile = spendEcadiaGift(active.ecadia, activeGift.id);
+          if (!persistCharacter({ ...active, ecadia: nextProfile })) return;
+          game.ecadiaStatus.textContent = message;
+          game.ecadiaStatus.className = "result-line";
+        } catch (error) {
+          game.ecadiaStatus.textContent = error.message || "Não foi possível ativar esta dádiva.";
+          game.ecadiaStatus.className = "result-line error";
+        }
+      });
+      actionRow.append(useButton);
+      card.append(actionRow);
+
+      if (ecadiaMasterUnlocked) {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "delete-button";
+        remove.textContent = "Remover dádiva";
+        remove.addEventListener("click", () => {
+          const active = findCharacter(selectedCharacterId);
+          if (!active) return;
+          const nextProfile = { ...(active.ecadia || {}), gifts: (active.ecadia?.gifts || []).filter((entry) => entry.id !== gift.id) };
+          persistCharacter({ ...active, ecadia: nextProfile });
+          game.ecadiaStatus.textContent = "Dádiva removida deste personagem.";
+          game.ecadiaStatus.className = "result-line";
+        });
+        card.append(remove);
+      }
+      game.ecadiaGiftList.append(card);
+    }
+  }
+
   function renderGame() {
     const character = findCharacter(selectedCharacterId);
     if (!character) {
       game.empty.hidden = false;
       game.dashboard.hidden = true;
+      game.ecadiaNav.hidden = true;
       return;
     }
     game.empty.hidden = true;
@@ -6850,6 +7041,7 @@ export async function startApp() {
     renderGameRacialFeatures(character);
     renderGameFeatureLibrary(character);
     renderResourceTracker(character);
+    renderEcadia(character);
     renderAttackProfile(character);
     renderConcentration(character);
     game.currentHp.textContent = Number.isInteger(character.currentHp) ? String(character.currentHp) : "—";
@@ -7153,6 +7345,129 @@ export async function startApp() {
   game.editButton.addEventListener("click", () => {
     if (selectedCharacterId) beginEdit(selectedCharacterId);
   });
+
+  game.ecadiaMasterAccess.addEventListener("click", async () => {
+    if (ecadiaMasterUnlocked) {
+      setGameTab("ecadia");
+      game.ecadiaMasterControls.open = true;
+      return;
+    }
+    const code = window.prompt("Código de acesso do Mestre de Ecádia:");
+    if (!code) return;
+    try {
+      if (!(await isEcadiaMasterCodeValid(code))) {
+        window.alert("Código incorreto. A área de Ecádia continua bloqueada.");
+        return;
+      }
+      ecadiaMasterUnlocked = true;
+      localStorage.setItem(ECADIA_MASTER_STORAGE_KEY, "1");
+      renderGame();
+      setGameTab("ecadia");
+      game.ecadiaMasterControls.open = true;
+      game.ecadiaStatus.textContent = "Acesso do Mestre liberado neste navegador.";
+      game.ecadiaStatus.className = "result-line";
+    } catch (error) {
+      window.alert("Não foi possível validar o código neste navegador.");
+    }
+  });
+
+  game.ecadiaMasterLock.addEventListener("click", () => {
+    ecadiaMasterUnlocked = false;
+    localStorage.removeItem(ECADIA_MASTER_STORAGE_KEY);
+    game.ecadiaMasterControls.open = false;
+    renderGame();
+    setGameTab(findCharacter(selectedCharacterId)?.ecadia?.marked ? "ecadia" : "home");
+    game.ecadiaStatus.textContent = "Área do Mestre bloqueada neste navegador.";
+    game.ecadiaStatus.className = "result-line";
+  });
+
+  game.ecadiaSaveMark.addEventListener("click", () => {
+    const character = findCharacter(selectedCharacterId);
+    if (!character) return;
+    const patron = (catalogs.ecadia || []).find((entry) => entry.id === game.ecadiaPatron.value);
+    const allowed = getEcadiaPatronsForCharacter(character, catalogs.ecadia || []);
+    if (!patron || !allowed.some((entry) => entry.id === patron.id)) {
+      game.ecadiaStatus.textContent = character.raceId === "tiefling"
+        ? "Tieflings só podem receber uma Marca de um dos quatro Arcanjos Caídos."
+        : "Escolha uma das divindades de Ecádia para conceder a Marca.";
+      game.ecadiaStatus.className = "result-line error";
+      return;
+    }
+    const touchLevel = String(game.ecadiaTouch.value || "1");
+    updateActiveCharacter((active) => ({
+      ...active,
+      ecadia: {
+        ...(active.ecadia || {}),
+        marked: true,
+        patronId: patron.id,
+        patronName: patron.name,
+        patronType: patron.type,
+        touchLevel,
+        touchName: touchLevel + "º Toque",
+        gifts: Array.isArray(active.ecadia?.gifts) ? active.ecadia.gifts : []
+      }
+    }), "Marca de Ecádia concedida / atualizada.");
+    game.ecadiaStatus.textContent = "Marca de " + patron.name + " · " + touchLevel + "º Toque registrada em " + character.name + ".";
+    game.ecadiaStatus.className = "result-line";
+    setGameTab("ecadia");
+  });
+
+  game.ecadiaRemoveMark.addEventListener("click", () => {
+    const character = findCharacter(selectedCharacterId);
+    if (!character?.ecadia?.marked) return;
+    updateActiveCharacter((active) => ({
+      ...active,
+      ecadia: { ...(active.ecadia || {}), marked: false }
+    }), "A Marca de Ecádia foi revogada. As dádivas cadastradas foram preservadas.");
+    game.ecadiaStatus.textContent = "A Marca foi revogada; as dádivas continuam salvas, mas não ficam disponíveis para uso.";
+    game.ecadiaStatus.className = "result-line";
+    setGameTab(ecadiaMasterUnlocked ? "ecadia" : "home");
+  });
+
+  game.ecadiaAddGift.addEventListener("click", () => {
+    const character = findCharacter(selectedCharacterId);
+    if (!ecadiaMasterUnlocked) {
+      game.ecadiaStatus.textContent = "Somente o Mestre pode cadastrar dádivas.";
+      game.ecadiaStatus.className = "result-line error";
+      return;
+    }
+    if (!character?.ecadia?.marked) {
+      game.ecadiaStatus.textContent = "Conceda primeiro uma Marca ao personagem.";
+      game.ecadiaStatus.className = "result-line error";
+      return;
+    }
+    try {
+      const gift = createEcadiaGift({
+        id: createId(),
+        name: game.ecadiaGiftName.value,
+        description: game.ecadiaGiftDescription.value,
+        action: game.ecadiaGiftAction.value,
+        ability: game.ecadiaGiftAbility.value,
+        formula: game.ecadiaGiftFormula.value,
+        damageType: game.ecadiaGiftDamageType.value,
+        proficient: game.ecadiaGiftProficient.checked,
+        usesMax: Number(game.ecadiaGiftUses.value),
+        recovery: game.ecadiaGiftRecovery.value
+      });
+      updateActiveCharacter((active) => ({
+        ...active,
+        ecadia: { ...(active.ecadia || {}), gifts: [...(active.ecadia?.gifts || []), gift] }
+      }), "Dádiva adicionada à ficha.");
+      game.ecadiaGiftName.value = "";
+      game.ecadiaGiftDescription.value = "";
+      game.ecadiaGiftFormula.value = "";
+      game.ecadiaGiftUses.value = "1";
+      game.ecadiaStatus.textContent = "A dádiva " + gift.name + " foi adicionada a " + character.name + ".";
+      game.ecadiaStatus.className = "result-line";
+      setGameTab("ecadia");
+      game.ecadiaMasterControls.open = true;
+    } catch (error) {
+      game.ecadiaStatus.textContent = error.message || "Não foi possível cadastrar a dádiva.";
+      game.ecadiaStatus.className = "result-line error";
+    }
+  });
+
+
 
   document.querySelectorAll(".ability-adjust").forEach((button) => {
     button.addEventListener("click", () => {
@@ -7701,16 +8016,20 @@ export async function startApp() {
   });
 
   game.shortRest.addEventListener("click", () => {
-    updateActiveCharacter((character) => completeShortRest(character), "Descanso curto concluído. Você pode gastar os dados de vida disponíveis para recuperar PV.");
+    updateActiveCharacter((character) => {
+      const rested = completeShortRest(character);
+      return { ...rested, ecadia: recoverEcadiaGifts(rested.ecadia, "short") };
+    }, "Descanso curto concluído. Os recursos e as dádivas com recuperação curta foram restaurados.");
   });
 
   game.longRest.addEventListener("click", () => {
     const character = findCharacter(selectedCharacterId);
     const message = Number.isInteger(character?.maxHp)
-      ? "Descanso longo concluído: PV restaurados, parte dos dados de vida recuperada e espaços de magia renovados."
-      : "Descanso longo concluído: dados de vida e espaços de magia recuperados. Selecione uma classe para calcular os PV automaticamente.";
+      ? "Descanso longo concluído: PV restaurados, parte dos dados de vida recuperada, espaços de magia e dádivas renovados."
+      : "Descanso longo concluído: dados de vida, espaços de magia e dádivas recuperados. Selecione uma classe para calcular os PV automaticamente.";
     updateActiveCharacter((current) => ({
       ...completeLongRest(current),
+      ecadia: recoverEcadiaGifts(current.ecadia, "long"),
       mysticArcanumSpent: {}
     }), message);
   });
