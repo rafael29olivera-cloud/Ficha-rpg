@@ -8,8 +8,10 @@ export const ECADIA_TOUCH_LEVELS = Object.freeze([
 
 export function getEcadiaPatronDisplayName(patron) {
   const name = String(patron?.name || "Entidade não identificada").trim();
-  const domain = typeof patron?.domain === "string" ? patron.domain.trim() : "";
-  return domain ? name + " — " + domain : name;
+  const label = typeof patron?.domain === "string" && patron.domain.trim()
+    ? patron.domain.trim()
+    : (typeof patron?.title === "string" ? patron.title.trim() : "");
+  return label ? name + " — " + label : name;
 }
 
 export function isEcadiaAccessGranted(character) {
