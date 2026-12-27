@@ -62,7 +62,8 @@ export function getEcadiaProficiencyBonus(characterLevel = 1) {
 }
 
 export function getEcadiaMarkSaveDC(characterLevel = 1) {
-  return 8 + getEcadiaProficiencyBonus(characterLevel);
+  // A Marca possui uma força divina fixa equivalente a +3, sem atributo de conjuração.
+  return 11 + getEcadiaProficiencyBonus(characterLevel);
 }
 
 export function getEcadiaTouchUsesMax(touch, characterLevel = 1) {
