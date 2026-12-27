@@ -987,10 +987,134 @@
             </section>
           </section>
           </section>
+          <section class="game-tab-panel ecadia-panel" data-game-panel="ecadia" hidden>
+            <section class="resource-card">
+              <p class="eyebrow">CONTOS DO ÚLTIMO DRAGÃO</p>
+              <h3>As dádivas dos Marcados</h3>
+              <p id="ecadia-character-summary" class="game-muted">Esta área é reservada aos personagens que receberam uma Marca de Ecádia.</p>
+              <div id="ecadia-gift-list" class="ecadia-gift-list"></div>
+              <p id="ecadia-status" class="result-line" role="status"></p>
+            </section>
+
+            <details id="ecadia-master-controls" class="game-disclosure ecadia-master-controls" hidden>
+              <summary>Configuração reservada ao Mestre</summary>
+              <div class="disclosure-content">
+                <section class="ecadia-master-section">
+                  <p class="eyebrow">MARCA E TOQUE</p>
+                  <h4>Conceder uma Marca ao personagem selecionado</h4>
+                  <p class="field-hint">As opções respeitam a regra de Ecádia: personagens Tieflings recebem marcas dos Arcanjos Caídos; as demais raças recebem marcas dos deuses.</p>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="ecadia-patron">Entidade patrona</label>
+                      <select id="ecadia-patron"><option value="">Selecione a entidade</option></select>
+                    </div>
+                    <div class="field">
+                      <label for="ecadia-touch">Toque</label>
+                      <select id="ecadia-touch">
+                        <option value="1">1º Toque</option>
+                        <option value="2">2º Toque</option>
+                        <option value="3">3º Toque</option>
+                        <option value="4">4º Toque</option>
+                        <option value="5">5º Toque</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="rest-actions">
+                    <button class="button button-primary" id="ecadia-save-mark" type="button">Conceder / atualizar Marca</button>
+                    <button class="button button-secondary" id="ecadia-remove-mark" type="button">Revogar Marca</button>
+                  </div>
+                </section>
+
+                <section class="ecadia-master-section">
+                  <p class="eyebrow">DÁDIVAS PERSONALIZADAS</p>
+                  <h4>Adicionar uma dádiva ao personagem</h4>
+                  <p class="field-hint">Cadastre a habilidade depois de definida na campanha. Dano, cura e ataques usam o mesmo motor de rolagem da ficha; 0 usos significa que a dádiva pode ser usada à vontade.</p>
+                  <div class="field">
+                    <label for="ecadia-gift-name">Nome da dádiva</label>
+                    <input id="ecadia-gift-name" type="text" maxlength="80" placeholder="Ex.: Laço da Vida">
+                  </div>
+                  <div class="field">
+                    <label for="ecadia-gift-description">Descrição e regras</label>
+                    <textarea id="ecadia-gift-description" rows="3" maxlength="1600" placeholder="Alcance, duração, efeito e condições especiais..."></textarea>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="ecadia-gift-action">Tipo de ativação</label>
+                      <select id="ecadia-gift-action">
+                        <option value="utility">Efeito sem rolagem</option>
+                        <option value="damage">Rolar dano</option>
+                        <option value="healing">Rolar cura</option>
+                        <option value="attack">Jogada de ataque + dano</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="ecadia-gift-ability">Atributo usado</label>
+                      <select id="ecadia-gift-ability">
+                        <option value="strength">Força</option>
+                        <option value="dexterity">Destreza</option>
+                        <option value="constitution">Constituição</option>
+                        <option value="intelligence">Inteligência</option>
+                        <option value="wisdom" selected>Sabedoria</option>
+                        <option value="charisma">Carisma</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="ecadia-gift-formula">Fórmula de dano / cura</label>
+                      <input id="ecadia-gift-formula" type="text" placeholder="Ex.: 2d8 + MOD">
+                    </div>
+                    <div class="field">
+                      <label for="ecadia-gift-damage-type">Tipo de dano</label>
+                      <select id="ecadia-gift-damage-type">
+                        <option value="força">Força</option>
+                        <option value="radiante">Radiante</option>
+                        <option value="necrótico">Necrótico</option>
+                        <option value="psíquico">Psíquico</option>
+                        <option value="fogo">Fogo</option>
+                        <option value="frio">Frio</option>
+                        <option value="elétrico">Elétrico</option>
+                        <option value="trovejante">Trovejante</option>
+                        <option value="ácido">Ácido</option>
+                        <option value="veneno">Veneno</option>
+                        <option value="contundente">Contundente</option>
+                        <option value="cortante">Cortante</option>
+                        <option value="perfurante">Perfurante</option>
+                      </select>
+                    </div>
+                  </div>
+                  <label class="ritual-toggle ecadia-proficiency-toggle">
+                    <input id="ecadia-gift-proficient" type="checkbox" checked>
+                    <span>Somar proficiência às jogadas de ataque desta dádiva</span>
+                  </label>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="ecadia-gift-uses">Usos máximos</label>
+                      <input id="ecadia-gift-uses" type="number" min="0" max="100" value="1">
+                    </div>
+                    <div class="field">
+                      <label for="ecadia-gift-recovery">Recuperação</label>
+                      <select id="ecadia-gift-recovery">
+                        <option value="long">Descanso longo</option>
+                        <option value="short">Descanso curto</option>
+                        <option value="short-or-long">Descanso curto ou longo</option>
+                        <option value="never">Não recupera automaticamente</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button class="button button-primary" id="ecadia-add-gift" type="button">Adicionar dádiva</button>
+                  <div id="ecadia-managed-gifts" class="ecadia-managed-gifts"></div>
+                </section>
+                <button class="button button-secondary ecadia-lock-button" id="ecadia-master-lock" type="button">Bloquear acesso do Mestre</button>
+              </div>
+            </details>
+          </section>
+
           <nav class="game-bottom-nav" aria-label="Atalhos do modo de jogo">
             <button class="game-nav-button is-active" type="button" data-game-tab="home" aria-selected="true"><span>◉</span><small>Ficha</small></button>
             <button class="game-nav-button" type="button" data-game-tab="spells" aria-selected="false"><span>✧</span><small>Grimório</small></button>
             <button class="game-nav-button" type="button" data-game-tab="abilities" aria-selected="false"><span>✦</span><small>Habilidades</small></button>
+            <button class="game-nav-button ecadia-nav-button" id="game-ecadia-nav" type="button" data-game-tab="ecadia" aria-selected="false" hidden><span>✧</span><small>Ecádia</small></button>
             <button class="game-nav-button" type="button" data-game-tab="combat" aria-selected="false"><span>⚔</span><small>Combate</small></button>
             <button class="game-nav-button" type="button" data-game-tab="equipment" aria-selected="false"><span>🎒</span><small>Itens</small></button>
           </nav>
@@ -1014,6 +1138,6 @@
     </section>
   </main>
 
-  <footer class="site-footer">Ficha RPG · Interface de preparação e modo de jogo · Conteúdo modular.</footer>
+  <footer class="site-footer">Ficha RPG · Interface de preparação e modo de jogo · Conteúdo modular. <button id="ecadia-master-access" class="ecadia-master-access" type="button" title="Acesso reservado ao Mestre" aria-label="Acesso reservado ao Mestre">⌑</button></footer>
 </body>
 </html>
