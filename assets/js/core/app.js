@@ -22,6 +22,7 @@ import { rollWildMagicD20, rollWildMagicTable } from "../domain/wild-magic.js";
 import {
   getEcadiaPatronsForCharacter, validateEcadiaMarkSelection, getEcadiaSelectedTouches,
   getEcadiaTouchUsesMax, getEcadiaProgressionValue, getEcadiaTouchFormula,
+  getEcadiaTouchRoll, getEcadiaMarkSaveDC,
   spendEcadiaTouch, recoverEcadiaTouches, createEcadiaGift, spendEcadiaGift, recoverEcadiaGifts
 } from "../domain/ecadia.js";
 
