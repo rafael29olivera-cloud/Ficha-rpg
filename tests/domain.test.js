@@ -3358,6 +3358,13 @@ test("CD e progressões das habilidades divinas de Ecádia usam o nível e a pro
   });
   assert.match(app, /getEcadiaMarkSaveDC\(character\.level\)/);
   assert.match(app, /CD da Marca: 11 \+ proficiência/);
+  assert.match(app, /game\.ecadiaNav\.hidden = !ecadiaMasterUnlocked/);
+  assert.match(app, /if \(tab === "ecadia" && !ecadiaMasterUnlocked\)/);
+  assert.match(app, /return editorSteps\.filter\(\(step\) => step\.id !== "ecadia" \|\| ecadiaMasterUnlocked\)/);
+  assert.equal(catalog.entries.find((patron) => patron.id === "chaunte").domain, "Deusa da Vida");
+  assert.equal(catalog.entries.find((patron) => patron.id === "romulos").domain, "Deus das Feras e da Guerra");
+  assert.equal(catalog.entries.find((patron) => patron.id === "waukeen").domain, "Deusa da Fortuna");
+  assert.equal(catalog.entries.find((patron) => patron.id === "thir").domain, "Deus da Verdade e da Justiça");
   assert.match(app, /rollD20Test\(\{ modifier: saveModifier, dc \}\)/);
   assert.match(app, /critical: Boolean\(damage\.attacks\[0\]\.critical\)/);
   assert.match(app, /activeEcadiaEffects/);
