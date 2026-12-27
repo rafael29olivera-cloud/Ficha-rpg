@@ -230,6 +230,14 @@ as $$
   );
 $$;
 
+revoke all on function private.is_campaign_member(uuid) from public, anon;
+revoke all on function private.is_campaign_gm(uuid) from public, anon;
+revoke all on function private.owns_character(uuid) from public, anon;
+revoke all on function private.is_encounter_member(uuid) from public, anon;
+revoke all on function private.is_encounter_gm(uuid) from public, anon;
+revoke all on function private.is_combatant_gm(uuid) from public, anon;
+revoke all on function private.is_combat_event_gm(uuid) from public, anon;
+
 grant usage on schema private to authenticated;
 grant execute on function private.is_campaign_member(uuid) to authenticated;
 grant execute on function private.is_campaign_gm(uuid) to authenticated;
@@ -254,6 +262,7 @@ drop trigger if exists on_campaign_created_add_owner on public.campaigns;
 create trigger on_campaign_created_add_owner
 after insert on public.campaigns
 for each row execute function private.add_campaign_creator_as_gm();
+revoke all on function private.add_campaign_creator_as_gm() from public, anon, authenticated;
 
 -- O código do convite é guardado somente como hash SHA-256.
 create or replace function public.redeem_campaign_invite(p_token_hash text)
@@ -333,6 +342,8 @@ for each row execute function private.set_updated_at();
 drop trigger if exists combat_effects_set_updated_at on public.combat_effects;
 create trigger combat_effects_set_updated_at before update on public.combat_effects
 for each row execute function private.set_updated_at();
+
+revoke all on function private.set_updated_at() from public, anon, authenticated;
 
 -- Índices para consultas comuns da mesa.
 create index if not exists campaign_members_user_id_idx on public.campaign_members (user_id);
