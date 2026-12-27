@@ -3357,6 +3357,7 @@ test("CD e progressões das habilidades divinas de Ecádia usam o nível e a pro
     "1-4": "1d8 + PB", "5-10": "2d8 + PB", "11-16": "3d8 + PB", "17-20": "4d8 + PB"
   });
   assert.match(app, /getEcadiaMarkSaveDC\(character\.level\)/);
+  assert.match(app, /CD da Marca: 11 \+ proficiência/);
   assert.match(app, /rollD20Test\(\{ modifier: saveModifier, dc \}\)/);
   assert.match(app, /critical: Boolean\(damage\.attacks\[0\]\.critical\)/);
   assert.match(app, /activeEcadiaEffects/);

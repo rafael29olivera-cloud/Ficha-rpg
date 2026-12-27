@@ -7130,7 +7130,7 @@ export async function startApp() {
         label.append(input);
         const hint = document.createElement("small");
         hint.className = "field-hint";
-        hint.textContent = "CD da Marca: 8 + proficiência = " + getEcadiaMarkSaveDC(character.level) + ". O atributo de conjuração da classe não é usado.";
+        hint.textContent = "CD da Marca: 11 + proficiência = " + getEcadiaMarkSaveDC(character.level) + ". O atributo de conjuração da classe não é usado.";
         field.append(label, hint);
         card.append(field);
         card._ecadiaSaveModifier = input;

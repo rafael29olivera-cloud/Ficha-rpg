@@ -118,13 +118,14 @@ test("Ecádia level progressions resolve exact character level bands", () => {
 });
 
 
-test("Ecádia uses 8 + proficiency bonus as the divine saving throw DC", () => {
+test("Ecádia uses 11 + proficiency bonus as the divine saving throw DC", () => {
   assert.equal(getEcadiaProficiencyBonus(1), 2);
-  assert.equal(getEcadiaMarkSaveDC(1), 10);
-  assert.equal(getEcadiaMarkSaveDC(5), 11);
-  assert.equal(getEcadiaMarkSaveDC(9), 12);
-  assert.equal(getEcadiaMarkSaveDC(13), 13);
-  assert.equal(getEcadiaMarkSaveDC(17), 14);
+  assert.equal(getEcadiaMarkSaveDC(1), 13);
+  assert.equal(getEcadiaMarkSaveDC(5), 14);
+  assert.equal(getEcadiaMarkSaveDC(9), 15);
+  assert.equal(getEcadiaMarkSaveDC(13), 16);
+  assert.equal(getEcadiaMarkSaveDC(17), 17);
+  assert.equal(getEcadiaMarkSaveDC(20), 17);
 });
 
 test("Ecádia formulas replace PB with the current proficiency bonus dynamically", () => {
