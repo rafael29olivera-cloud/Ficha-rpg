@@ -1,0 +1,20 @@
+{
+  "entries": [
+    { "id": "chaunte", "name": "Chauntê", "type": "deity" },
+    { "id": "aethon", "name": "Aethon", "type": "deity" },
+    { "id": "diana", "name": "Diana", "type": "deity" },
+    { "id": "romulos", "name": "Rômulos", "type": "deity" },
+    { "id": "waukeen", "name": "Waukeen", "type": "deity" },
+    { "id": "thir", "name": "Thir", "type": "deity" },
+    { "id": "titania", "name": "Titânia", "type": "deity" },
+    { "id": "sauron", "name": "Sauron", "type": "deity" },
+    { "id": "elior", "name": "Elior", "type": "deity" },
+    { "id": "nerea", "name": "Nerea", "type": "deity" },
+    { "id": "tavren", "name": "Tavren", "type": "deity" },
+    { "id": "vaelith", "name": "Vaelith", "type": "deity" },
+    { "id": "azazel", "name": "Azazel", "type": "fallen-angel" },
+    { "id": "rael", "name": "Rael", "type": "fallen-angel" },
+    { "id": "zaraim", "name": "Zaraim", "type": "fallen-angel" },
+    { "id": "hecate", "name": "Hecate", "type": "fallen-angel" }
+  ]
+}
