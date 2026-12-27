@@ -1328,6 +1328,7 @@ test("editor usa etapas sequenciais e o modo de jogo não duplica a aba de comba
   assert.deepEqual(steps, ["identity", "class", "ecadia", "attributes", "skills", "equipment", "review"]);
   assert.match(html, /id="editor-previous-step"/);
   assert.match(html, /id="editor-next-step"/);
+  assert.match(html, /data-editor-step="ecadia" hidden/);
   assert.match(html, /id="editor-review-identity"/);
   assert.equal((html.match(/data-game-panel="combat"/g) || []).length, 1);
   assert.match(html, /id="game-dice-disclosure"/);
@@ -3367,6 +3368,14 @@ test("CD e progressões das habilidades divinas de Ecádia usam o nível e a pro
   assert.equal(catalog.entries.find((patron) => patron.id === "romulos").domain, "Deus das Feras e da Guerra");
   assert.equal(catalog.entries.find((patron) => patron.id === "waukeen").domain, "Deusa da Fortuna");
   assert.equal(catalog.entries.find((patron) => patron.id === "thir").domain, "Deus da Verdade e da Justiça");
+  assert.equal(catalog.entries.find((patron) => patron.id === "elior").domain, "Deus da Vida");
+  assert.equal(catalog.entries.find((patron) => patron.id === "nerea").domain, "Deusa da Morte");
+  assert.equal(catalog.entries.find((patron) => patron.id === "vaelith").domain, "Deusa dos Sonhos e da Memória");
+  assert.equal(catalog.entries.find((patron) => patron.id === "tavren").domain, "Deus dos Artífices e das Construções");
+  assert.equal(catalog.entries.find((patron) => patron.id === "azazel").title, "A Barreira");
+  assert.equal(catalog.entries.find((patron) => patron.id === "rael").title, "O Arquiteto");
+  assert.equal(catalog.entries.find((patron) => patron.id === "zaraim").title, "O Alquimista");
+  assert.equal(catalog.entries.find((patron) => patron.id === "hecate").title, "O Espelho");
   assert.match(app, /rollD20Test\(\{ modifier: saveModifier, dc \}\)/);
   assert.match(app, /critical: Boolean\(damage\.attacks\[0\]\.critical\)/);
   assert.match(app, /activeEcadiaEffects/);
