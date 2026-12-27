@@ -19,7 +19,11 @@ import { getMetamagicMilestones, getKnownMetamagicIds, validateMetamagicSelectio
 import { getFeatEligibilityReasons } from "../domain/feats.js";
 import { getArtificerInfusionMilestones, getKnownInfusionIds, validateInfusionSelections, applyInfusionToInventory, removeInfusionFromInventory, getActiveInfusionLimit, toggleItemAttunement, getAttunementLimit, getSpellStoringItemUses, validateSpellStoringChoice } from "../domain/artificer.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../domain/wild-magic.js";
-import { getEcadiaPatronsForCharacter, createEcadiaGift, spendEcadiaGift, recoverEcadiaGifts } from "../domain/ecadia.js";
+import {
+  getEcadiaPatronsForCharacter, validateEcadiaMarkSelection, getEcadiaSelectedTouches,
+  getEcadiaTouchUsesMax, getEcadiaProgressionValue, getEcadiaTouchFormula,
+  spendEcadiaTouch, recoverEcadiaTouches, createEcadiaGift, spendEcadiaGift, recoverEcadiaGifts
+} from "../domain/ecadia.js";
 
 const ECADIA_MASTER_STORAGE_KEY = "ficha-rpg.ecadia.master.v1";
 const ECADIA_MASTER_HASH = "747ebc33d163d06a21e74ba6fb03e9f8ad1404f9093c4d29c1e1cd39514bd59e";
@@ -130,6 +134,11 @@ export async function startApp() {
   const editorReviewEquipment = document.querySelector("#editor-review-equipment");
   const editorStepButtons = [...document.querySelectorAll("[data-editor-step]")];
   const editorStepPanels = [...document.querySelectorAll("[data-editor-step-panel]")];
+  const ecadiaEditorPatron = document.querySelector("#character-ecadia-patron");
+  const ecadiaEditorLevel = document.querySelector("#character-ecadia-level");
+  const ecadiaEditorTouchList = document.querySelector("#character-ecadia-touch-list");
+  const ecadiaEditorSummary = document.querySelector("#character-ecadia-selection-summary");
+  const ecadiaEditorPatronHint = document.querySelector("#character-ecadia-patron-hint");
   const equipmentStartMode = document.querySelector("#equipment-start-mode");
   const startingGoldInput = document.querySelector("#character-starting-gold");
   const shopGoldAddAmountInput = document.querySelector("#game-shop-gold-add-amount");
@@ -408,6 +417,7 @@ export async function startApp() {
     savedCount, proficiencyOutput, editModeButton, playModeButton, editorView, playView,
     saveButton, cancelEditButton, editorTitle, editorStepHeading, editorStepDescription, editorStepCount, editorStepProgress,
     editorPreviousStep, editorNextStep, editorReviewIdentity, editorReviewBuild, editorReviewAbilities, editorReviewEquipment,
+    ecadiaEditorPatron, ecadiaEditorLevel, ecadiaEditorTouchList, ecadiaEditorSummary, ecadiaEditorPatronHint,
     ...editorStepButtons, ...editorStepPanels, ...Object.values(abilityInputs),
     ...Object.values(modifierOutputs), ...Object.values(game),
     equipmentStartMode, startingGoldInput, rollStartingGoldButton, startingGoldNote, shopGoldAddAmountInput, shopGoldAddButton, shopGoldBalanceOutput, classArmorProficiency,
@@ -448,9 +458,11 @@ export async function startApp() {
   let backgroundGoldBonus = 0;
   let activeGameTab = "home";
   let activeEditorStep = "identity";
+  let ecadiaDraft = { patronId: "", markLevel: "1", selectedTouchIds: [] };
   const editorSteps = [
     { id: "identity", title: "Identidade", description: "Defina nome, classe, nível, raça e antecedente." },
     { id: "class", title: "Classe e traços", description: "Escolha subclasse e configure as características liberadas." },
+    { id: "ecadia", title: "Marca de Ecádia", description: "Escolha sua divindade ou Arcanjo Caído e os Toques da Marca." },
     { id: "attributes", title: "Atributos", description: "Distribua os 27 pontos e aplique os bônus raciais." },
     { id: "skills", title: "Perícias", description: "Escolha treinamentos, especializações, idiomas e ferramentas." },
     { id: "equipment", title: "Equipamento", description: "Adicione PO à loja, compre itens e confira o inventário." },
@@ -471,6 +483,86 @@ export async function startApp() {
     const race = getSelectedRace();
     if (!race) return null;
     return catalogs.subraces.find((entry) => entry.id === subraceSelect.value && entry.raceId === race.id) || null;
+  }
+
+  function renderEditorEcadia() {
+    const raceId = raceSelect.value || "";
+    const allowedPatrons = getEcadiaPatronsForCharacter({ raceId }, catalogs.ecadia || []);
+    const selectedPatron = allowedPatrons.find((entry) => entry.id === ecadiaDraft.patronId) || null;
+    if (ecadiaDraft.patronId && !selectedPatron) {
+      ecadiaDraft = { ...ecadiaDraft, patronId: "", selectedTouchIds: [] };
+    }
+    ecadiaEditorPatron.replaceChildren();
+    const emptyOption = document.createElement("option");
+    emptyOption.value = "";
+    emptyOption.textContent = "Sem Marca de Ecádia";
+    ecadiaEditorPatron.append(emptyOption);
+    for (const patron of allowedPatrons) {
+      const option = document.createElement("option");
+      option.value = patron.id;
+      option.textContent = patron.name;
+      ecadiaEditorPatron.append(option);
+    }
+    ecadiaEditorPatron.value = ecadiaDraft.patronId;
+    ecadiaEditorLevel.value = String(ecadiaDraft.markLevel || "1");
+    ecadiaEditorLevel.disabled = !ecadiaDraft.patronId;
+
+    if (!raceId) {
+      ecadiaEditorPatronHint.textContent = "Escolha uma raça na etapa Identidade para liberar as entidades permitidas.";
+    } else if (raceId === "tiefling") {
+      ecadiaEditorPatronHint.textContent = "Tiefling: somente Azazel, Rael, Zaraim ou Hécate.";
+    } else {
+      ecadiaEditorPatronHint.textContent = "Sua raça permite escolher uma das doze divindades de Ecádia. Os Arcanjos Caídos são exclusivos dos Tieflings.";
+    }
+
+    ecadiaEditorTouchList.replaceChildren();
+    if (!ecadiaDraft.patronId) {
+      ecadiaEditorSummary.textContent = "Sem Marca selecionada. Você pode deixar esta etapa sem escolher uma entidade.";
+      return;
+    }
+    const patron = allowedPatrons.find((entry) => entry.id === ecadiaDraft.patronId);
+    const touches = Array.isArray(patron?.touches) ? patron.touches : [];
+    const target = Number(ecadiaDraft.markLevel || 1);
+    ecadiaEditorSummary.textContent = "Nível " + target + " da Marca: selecione exatamente " + target + " Toque(s) diferente(s) de " + (patron?.name || "sua entidade") + ".";
+    if (!touches.length) {
+      const pending = document.createElement("p");
+      pending.className = "empty-state";
+      pending.textContent = "Os Toques desta entidade ainda não foram cadastrados no catálogo. Eles aparecerão aqui quando suas descrições forem adicionadas.";
+      ecadiaEditorTouchList.append(pending);
+      return;
+    }
+    for (const touch of touches) {
+      const label = document.createElement("label");
+      label.className = "ecadia-editor-touch";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = touch.id;
+      checkbox.checked = ecadiaDraft.selectedTouchIds.includes(touch.id);
+      checkbox.disabled = !checkbox.checked && ecadiaDraft.selectedTouchIds.length >= target;
+      checkbox.addEventListener("change", () => {
+        const next = new Set(ecadiaDraft.selectedTouchIds);
+        if (checkbox.checked) {
+          if (next.size >= target) { checkbox.checked = false; return; }
+          next.add(touch.id);
+        } else {
+          next.delete(touch.id);
+        }
+        ecadiaDraft = { ...ecadiaDraft, selectedTouchIds: [...next] };
+        renderEditorEcadia();
+      });
+      const copy = document.createElement("span");
+      const title = document.createElement("strong");
+      title.textContent = touch.name;
+      const description = document.createElement("small");
+      description.textContent = touch.description;
+      copy.append(title, description);
+      label.append(checkbox, copy);
+      ecadiaEditorTouchList.append(label);
+    }
+    const count = document.createElement("p");
+    count.className = "field-hint";
+    count.textContent = "Selecionados: " + ecadiaDraft.selectedTouchIds.length + " / " + target + ".";
+    ecadiaEditorTouchList.append(count);
   }
 
   function getBaseAbilityScores() {
@@ -3048,6 +3140,8 @@ export async function startApp() {
     editingCharacterId = null;
     setEditorStep("identity", false);
     form.reset();
+    ecadiaDraft = { patronId: "", markLevel: "1", selectedTouchIds: [] };
+    renderEditorEcadia();
     updateClassChoiceSelection();
     levelInput.value = "1";
     racialModeSelect.value = "tasha";
@@ -3091,6 +3185,12 @@ export async function startApp() {
     nameInput.value = character.name || "";
     levelInput.value = String(character.level || 1);
     raceSelect.value = character.raceId || "";
+    ecadiaDraft = {
+      patronId: character.ecadia?.patronId || "",
+      markLevel: String(character.ecadia?.markLevel || character.ecadia?.touchLevel || "1"),
+      selectedTouchIds: [...(character.ecadia?.selectedTouchIds || [])]
+    };
+    renderEditorEcadia();
     updateSubraceOptions();
     subraceSelect.value = character.subraceId || (character.raceId === "tiefling" ? "tiefling-asmodeus" : "");
     classSelect.value = character.classId || "";
@@ -6898,10 +6998,119 @@ export async function startApp() {
     if (patrons.some((patron) => patron.id === profile.patronId)) game.ecadiaPatron.value = profile.patronId;
     game.ecadiaTouch.value = String(profile.touchLevel || "1");
 
+    const selectedTouches = getEcadiaSelectedTouches(character, catalogs.ecadia || []);
     game.ecadiaCharacterSummary.textContent = marked
-      ? (profile.patronName || "Entidade não identificada") + " · " + (profile.touchName || (profile.touchLevel + "º Toque")) +
-        " · " + (Array.isArray(profile.gifts) ? profile.gifts.length : 0) + " dádiva(s) registrada(s)."
-      : "Este personagem ainda não recebeu uma Marca de Ecádia. A configuração fica reservada ao Mestre.";
+      ? (profile.patronName || "Entidade não identificada") + " · Nível " + (profile.markLevel || profile.touchLevel || "1") +
+        " da Marca · " + selectedTouches.length + " Toque(s) escolhido(s) · cada Toque recupera no descanso longo."
+      : "Este personagem ainda não recebeu uma Marca de Ecádia. Escolha a entidade e os Toques no Modo Edição.";
+
+    for (const touch of selectedTouches) {
+      const card = document.createElement("article");
+      card.className = "ecadia-gift-card ecadia-touch-card";
+      const title = document.createElement("strong");
+      title.textContent = touch.name;
+      const meta = document.createElement("small");
+      meta.className = "ecadia-gift-meta";
+      const maximum = getEcadiaTouchUsesMax(touch, character.level);
+      const remaining = Math.min(maximum, Math.max(0, Number(profile.touchUses?.[touch.id] ?? maximum)));
+      const actionLabel = touch.activation || "Ativação";
+      const concentrationLabel = touch.concentration ? "concentração" : "sem concentração";
+      meta.textContent = actionLabel + " · " + (touch.duration || "duração conforme descrição") + " · " + concentrationLabel +
+        " · " + remaining + " / " + maximum + " usos (descanso longo)";
+      const description = document.createElement("p");
+      description.textContent = touch.description;
+      card.append(title, meta, description);
+
+      if (touch.rollType === "dispel") {
+        const field = document.createElement("div");
+        field.className = "field";
+        const label = document.createElement("label");
+        label.textContent = "Círculo do efeito mágico";
+        const select = document.createElement("select");
+        for (let circle = 1; circle <= 9; circle++) {
+          const option = document.createElement("option");
+          option.value = String(circle);
+          option.textContent = circle + "º círculo";
+          select.append(option);
+        }
+        label.append(select);
+        field.append(label);
+        card.append(field);
+        card.dataset.dispelCircle = "true";
+        card._ecadiaDispelSelect = select;
+      }
+
+      const useButton = document.createElement("button");
+      useButton.type = "button";
+      useButton.className = "button button-primary";
+      useButton.textContent = touch.rollType === "healing" ? "Ativar e rolar cura" :
+        touch.rollType === "damage-buff" ? "Rolar dano adicional" :
+          touch.rollType === "d6-pool" ? "Rolar reserva de d6" :
+            touch.rollType === "d4-outcome" ? "Rolar Cara ou Coroa" :
+              touch.rollType === "arcane-reserve" ? "Consultar pontos arcanos" :
+                touch.rollType === "dispel" ? "Tentar desfazer efeito" : "Ativar Toque";
+      useButton.disabled = remaining < 1;
+      useButton.addEventListener("click", () => {
+        const active = findCharacter(selectedCharacterId);
+        const activeTouch = (catalogs.ecadia || []).find((entry) => entry.id === active?.ecadia?.patronId)
+          ?.touches?.find((entry) => entry.id === touch.id);
+        if (!active || !activeTouch) return;
+        try {
+          const nextProfile = spendEcadiaTouch(active.ecadia, activeTouch, active.level);
+          let nextCharacter = { ...active, ecadia: nextProfile };
+          let message = activeTouch.name + ": ";
+          const formula = getEcadiaTouchFormula(activeTouch, active.level);
+          if (activeTouch.rollType === "damage-buff" || activeTouch.rollType === "healing") {
+            if (!formula) throw new Error("A progressão de dados desta habilidade ainda não está configurada.");
+            const roll = rollDamageFormula(formula);
+            message += (activeTouch.rollType === "healing" ? "cura " : "dano adicional ") +
+              formatEcadiaDiceResult(roll) + ".";
+            if (activeTouch.rollType === "healing") {
+              const before = Math.max(0, Number(active.currentHp || 0));
+              const maximumHp = Number.isInteger(active.maxHp) ? active.maxHp : before + roll.total;
+              const after = Math.min(maximumHp, before + roll.total);
+              nextCharacter = { ...nextCharacter, currentHp: after };
+              message += " PV recuperados: " + (after - before) + " (" + before + " → " + after + ").";
+            }
+          } else if (activeTouch.rollType === "d6-pool") {
+            const pool = rollDice({ count: getProficiencyBonus(active.level), sides: 6 });
+            message += "reserva de " + pool.count + "d6: [" + pool.rolls.join(", ") + "] = " + pool.total +
+              ". Distribua no máximo um dado por criatura escolhida.";
+          } else if (activeTouch.rollType === "d4-outcome") {
+            const die = rollDice({ count: 1, sides: 4 });
+            message += "d4 = " + die.total + " — " + ([2, 4].includes(die.total) ? "sucesso" : "fracasso") + ".";
+          } else if (activeTouch.rollType === "dispel") {
+            const circle = Number(card._ecadiaDispelSelect?.value || 1);
+            const band = (activeTouch.dispelProgression || []).find((entry) => active.level <= entry.maxLevel);
+            if (!band || circle > band.attempt) {
+              throw new Error("Este efeito está acima do círculo que sua Marca consegue tentar encerrar.");
+            }
+            if (circle <= band.automatic) {
+              message += "efeito de " + circle + "º círculo encerrado automaticamente.";
+            } else {
+              const dc = 10 + circle;
+              const test = rollD20Test({ modifier: getProficiencyBonus(active.level), dc });
+              message += "teste 1d20 [" + test.rolls.join(", ") + "] + " + test.modifier + " = " +
+                test.total + " contra CD " + dc + ": " + (test.success ? "efeito encerrado" : "efeito não encerrado") + ".";
+            }
+          } else if (activeTouch.rollType === "arcane-reserve") {
+            const points = getEcadiaProgressionValue(activeTouch.pointsByLevel, active.level);
+            message += "você dispõe de " + points + " pontos arcanos para distribuir após o descanso longo. " +
+              "O custo de cada espaço é igual ao seu círculo, até 8º; não cria espaços de 9º círculo.";
+          } else {
+            message += "Toque ativado. Consulte as condições, alcance, duração e efeitos descritos no cartão.";
+          }
+          if (!persistCharacter(nextCharacter)) return;
+          game.ecadiaStatus.textContent = message;
+          game.ecadiaStatus.className = "result-line";
+        } catch (error) {
+          game.ecadiaStatus.textContent = error.message || "Não foi possível ativar este Toque.";
+          game.ecadiaStatus.className = "result-line error";
+        }
+      });
+      card.append(useButton);
+      game.ecadiaGiftList.append(card);
+    }
 
     if (!marked) {
       const empty = document.createElement("p");
@@ -7106,6 +7315,11 @@ export async function startApp() {
     renderEquipmentEditor();
   });
   raceSelect.addEventListener("change", () => {
+    const permitted = getEcadiaPatronsForCharacter({ raceId: raceSelect.value }, catalogs.ecadia || []);
+    if (ecadiaDraft.patronId && !permitted.some((entry) => entry.id === ecadiaDraft.patronId)) {
+      ecadiaDraft = { ...ecadiaDraft, patronId: "", selectedTouchIds: [] };
+    }
+    renderEditorEcadia();
     updateSubraceOptions();
     skillSelections.raceSkills = [];
     raceFeatureChoices = {};
@@ -7510,6 +7724,19 @@ export async function startApp() {
     renderSkillChoices();
     updateDerivedStats();
   });
+  ecadiaEditorPatron.addEventListener("change", () => {
+    ecadiaDraft = { ...ecadiaDraft, patronId: ecadiaEditorPatron.value, selectedTouchIds: [] };
+    renderEditorEcadia();
+  });
+  ecadiaEditorLevel.addEventListener("change", () => {
+    const markLevel = String(Math.max(1, Math.min(5, Number(ecadiaEditorLevel.value) || 1)));
+    ecadiaDraft = {
+      ...ecadiaDraft,
+      markLevel,
+      selectedTouchIds: ecadiaDraft.selectedTouchIds.slice(0, Number(markLevel))
+    };
+    renderEditorEcadia();
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -7810,6 +8037,39 @@ export async function startApp() {
     }
 
     const previous = editingCharacterId ? findCharacter(editingCharacterId) : null;
+    const ecadiaValidation = validateEcadiaMarkSelection({
+      raceId: race?.id || "",
+      patronId: ecadiaDraft.patronId,
+      markLevel: Number(ecadiaDraft.markLevel),
+      selectedTouchIds: ecadiaDraft.selectedTouchIds,
+      patronCatalog: catalogs.ecadia || []
+    });
+    if (!ecadiaValidation.valid) {
+      setEditorStep("ecadia", false);
+      feedback.textContent = ecadiaValidation.reason;
+      feedback.className = "feedback error";
+      return;
+    }
+    const chosenEcadiaPatron = ecadiaValidation.marked ? ecadiaValidation.patron : null;
+    const ecadiaProfile = chosenEcadiaPatron ? {
+      ...(previous?.ecadia || {}),
+      marked: true,
+      patronId: chosenEcadiaPatron.id,
+      patronName: chosenEcadiaPatron.name,
+      patronType: chosenEcadiaPatron.type,
+      markLevel: String(ecadiaValidation.markLevel),
+      touchLevel: String(ecadiaValidation.markLevel),
+      touchName: "Nível " + ecadiaValidation.markLevel + " da Marca",
+      selectedTouchIds: [...ecadiaValidation.selectedTouchIds],
+      touchUses: previous?.ecadia?.patronId === chosenEcadiaPatron.id ? { ...(previous.ecadia.touchUses || {}) } : {},
+      gifts: Array.isArray(previous?.ecadia?.gifts) ? previous.ecadia.gifts : []
+    } : {
+      ...(previous?.ecadia || {}),
+      marked: false,
+      patronId: "",
+      selectedTouchIds: [],
+      touchUses: {}
+    };
     const classEquipmentEntry = getSelectedClassEquipmentEntry();
     const hasStartedClassEquipmentChoices = Object.values(classEquipmentSelections).some((selection) => Boolean(selection?.optionId));
     const mustCompleteClassEquipment = equipmentStartMode.value === "standard" && classEquipmentEntry &&
@@ -7895,6 +8155,7 @@ export async function startApp() {
       racialAbilityBonuses: racialResult.bonuses,
       raceId: race?.id || "",
       raceName: race?.name || "",
+      ecadia: ecadiaProfile,
       raceFeatureChoices: { ...raceFeatureChoices },
       racialSpellIds: getSelectedRacialSpellIds(),
       racialSpellcastingAbility: getSelectedRacialSpellcastingAbility(),
@@ -8043,7 +8304,7 @@ export async function startApp() {
       : "Descanso longo concluído: dados de vida, espaços de magia e dádivas recuperados. Selecione uma classe para calcular os PV automaticamente.";
     updateActiveCharacter((current) => ({
       ...completeLongRest(current),
-      ecadia: recoverEcadiaGifts(current.ecadia, "long"),
+      ecadia: recoverEcadiaTouches(recoverEcadiaGifts(current.ecadia, "long")),
       mysticArcanumSpent: {}
     }), message);
   });
@@ -8064,6 +8325,7 @@ export async function startApp() {
     }
   });
 
+  renderEditorEcadia();
   setEditorStep("identity", false);
   updateHitDieFromClass();
   renderRacialBonusControls();
