@@ -238,6 +238,7 @@ revoke all on function private.is_encounter_gm(uuid) from public, anon;
 revoke all on function private.is_combatant_gm(uuid) from public, anon;
 revoke all on function private.is_combat_event_gm(uuid) from public, anon;
 
+revoke all on schema private from public, anon;
 grant usage on schema private to authenticated;
 grant execute on function private.is_campaign_member(uuid) to authenticated;
 grant execute on function private.is_campaign_gm(uuid) to authenticated;
