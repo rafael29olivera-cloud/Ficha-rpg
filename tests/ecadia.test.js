@@ -2,6 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   getEcadiaPatronsForCharacter,
+  validateEcadiaMarkSelection,
+  getEcadiaTouchUsesMax,
+  getEcadiaTouchFormula,
+  getEcadiaProgressionValue,
+  spendEcadiaTouch,
+  recoverEcadiaTouches,
   createEcadiaGift,
   spendEcadiaGift,
   recoverEcadiaGifts
@@ -53,4 +59,57 @@ test("Short and long rests restore only matching Ecádia gifts", () => {
   assert.deepEqual(afterShort.gifts.map((gift) => gift.usesRemaining), [2, 0, 0]);
   const afterLong = recoverEcadiaGifts(afterShort, "long");
   assert.deepEqual(afterLong.gifts.map((gift) => gift.usesRemaining), [2, 1, 0]);
+});
+
+
+test("Mark level selects exactly that many distinct touches from one patron", () => {
+  const patronCatalog = [{ id: "chaunte", name: "Chauntê", type: "deity", touches: [
+    { id: "one" }, { id: "two" }, { id: "three" }, { id: "four" }, { id: "five" }
+  ] }];
+  assert.equal(validateEcadiaMarkSelection({
+    raceId: "elf", patronId: "chaunte", markLevel: 2,
+    selectedTouchIds: ["one", "two"], patronCatalog
+  }).valid, true);
+  assert.equal(validateEcadiaMarkSelection({
+    raceId: "elf", patronId: "chaunte", markLevel: 2,
+    selectedTouchIds: ["one"], patronCatalog
+  }).valid, false);
+  assert.equal(validateEcadiaMarkSelection({
+    raceId: "elf", patronId: "chaunte", markLevel: 2,
+    selectedTouchIds: ["one", "one"], patronCatalog
+  }).valid, false);
+});
+
+test("Tiefling and non-Tiefling patron access is mutually exclusive", () => {
+  const patronCatalog = [
+    { id: "chaunte", name: "Chauntê", type: "deity", touches: [{ id: "one" }] },
+    { id: "azazel", name: "Azazel", type: "fallen-angel", touches: [{ id: "one" }] }
+  ];
+  assert.equal(validateEcadiaMarkSelection({
+    raceId: "tiefling", patronId: "chaunte", markLevel: 1,
+    selectedTouchIds: ["one"], patronCatalog
+  }).valid, false);
+  assert.equal(validateEcadiaMarkSelection({
+    raceId: "elf", patronId: "azazel", markLevel: 1,
+    selectedTouchIds: ["one"], patronCatalog
+  }).valid, false);
+});
+
+test("Each Ecádia Touch has an independent proficiency-based use pool", () => {
+  const touch = { id: "one", usesMode: "proficiency" };
+  const initial = { touchUses: { one: 1, two: 2 } };
+  const spent = spendEcadiaTouch(initial, touch, 1);
+  assert.equal(spent.touchUses.one, 0);
+  assert.equal(spent.touchUses.two, 2);
+  assert.equal(getEcadiaTouchUsesMax(touch, 20), 6);
+  assert.equal(getEcadiaTouchUsesMax({ usesMode: "half-proficiency-up" }, 20), 3);
+  assert.deepEqual(recoverEcadiaTouches(spent).touchUses, {});
+});
+
+test("Ecádia level progressions resolve exact character level bands", () => {
+  const progression = { "1-4": "1d8", "5-10": "2d8", "11-16": "3d8", "17-20": "4d8" };
+  const touch = { formulaByLevel: progression };
+  assert.equal(getEcadiaTouchFormula(touch, 4), "1d8");
+  assert.equal(getEcadiaTouchFormula(touch, 5), "2d8");
+  assert.equal(getEcadiaProgressionValue({ "1-4": 2, "5-8": 4, "9-12": 6 }, 12), 6);
 });
