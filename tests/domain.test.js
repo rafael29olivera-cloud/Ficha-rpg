@@ -1325,7 +1325,7 @@ test("editor usa etapas sequenciais e o modo de jogo não duplica a aba de comba
   const app = await readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8");
   const steps = [...html.matchAll(/data-editor-step-panel="([^"]+)"/g)].map((match) => match[1]);
 
-  assert.deepEqual(steps, ["identity", "class", "attributes", "skills", "equipment", "review"]);
+  assert.deepEqual(steps, ["identity", "class", "ecadia", "attributes", "skills", "equipment", "review"]);
   assert.match(html, /id="editor-previous-step"/);
   assert.match(html, /id="editor-next-step"/);
   assert.match(html, /id="editor-review-identity"/);
