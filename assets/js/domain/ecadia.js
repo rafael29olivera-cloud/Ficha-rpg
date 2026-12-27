@@ -6,6 +6,12 @@ export const ECADIA_TOUCH_LEVELS = Object.freeze([
   { value: "5", label: "Nível 5 — 5 Toques" }
 ]);
 
+export function getEcadiaPatronDisplayName(patron) {
+  const name = String(patron?.name || "Entidade não identificada").trim();
+  const domain = typeof patron?.domain === "string" ? patron.domain.trim() : "";
+  return domain ? name + " — " + domain : name;
+}
+
 export function getEcadiaPatronsForCharacter(character, patronCatalog = []) {
   const type = character?.raceId === "tiefling" ? "fallen-angel" : "deity";
   return patronCatalog.filter((patron) => patron.type === type);

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   getEcadiaPatronsForCharacter,
+  getEcadiaPatronDisplayName,
   validateEcadiaMarkSelection,
   getEcadiaTouchUsesMax,
   getEcadiaTouchFormula,
@@ -20,6 +21,11 @@ const patrons = [
   { id: "chaunte", name: "Chauntê", type: "deity" },
   { id: "azazel", name: "Azazel", type: "fallen-angel" }
 ];
+
+test("Patron labels show the divine domain when it is defined", () => {
+  assert.equal(getEcadiaPatronDisplayName({ name: "Chauntê", domain: "Deusa da Vida" }), "Chauntê — Deusa da Vida");
+  assert.equal(getEcadiaPatronDisplayName({ name: "Azazel", type: "fallen-angel" }), "Azazel");
+});
 
 test("Tieflings receive only the four fallen-angel patron category", () => {
   assert.deepEqual(

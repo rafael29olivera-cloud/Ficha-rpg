@@ -104,7 +104,8 @@
             "17-19": "10"
           }
         }
-      ]
+      ],
+      "domain": "Deusa da Vida"
     },
     {
       "id": "aethon",
@@ -168,7 +169,8 @@
           "usesMode": "proficiency",
           "rollType": "utility"
         }
-      ]
+      ],
+      "domain": "Deus da Sabedoria e da Magia"
     },
     {
       "id": "diana",
@@ -231,12 +233,14 @@
             "17-20": "4d8 + PB"
           }
         }
-      ]
+      ],
+      "domain": "Deusa da Caça"
     },
     {
       "id": "romulos",
       "name": "Rômulos",
-      "type": "deity"
+      "type": "deity",
+      "domain": "Deus das Feras e da Guerra"
     },
     {
       "id": "waukeen",
@@ -293,7 +297,8 @@
           "usesMode": "proficiency",
           "rollType": "utility"
         }
-      ]
+      ],
+      "domain": "Deusa da Fortuna"
     },
     {
       "id": "thir",
@@ -351,17 +356,20 @@
           "usesMode": "proficiency",
           "rollType": "utility"
         }
-      ]
+      ],
+      "domain": "Deus da Verdade e da Justiça"
     },
     {
       "id": "titania",
       "name": "Titânia",
-      "type": "deity"
+      "type": "deity",
+      "domain": "Rainha das Fadas · Deusa da Magia Feérica e do Caos"
     },
     {
       "id": "sauron",
       "name": "Sauron",
-      "type": "deity"
+      "type": "deity",
+      "domain": "Deus da Mentira e do Engano"
     },
     {
       "id": "elior",
