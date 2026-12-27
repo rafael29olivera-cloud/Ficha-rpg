@@ -371,25 +371,34 @@ export async function startApp() {
       " · " + equipmentDraft.length + " item(ns)";
   }
 
+  function getVisibleEditorSteps() {
+    return editorSteps.filter((step) => step.id !== "ecadia" || ecadiaMasterUnlocked);
+  }
+
   function setEditorStep(stepId, shouldScroll = true) {
-    const index = editorSteps.findIndex((step) => step.id === stepId);
+    const visibleSteps = getVisibleEditorSteps();
+    const index = visibleSteps.findIndex((step) => step.id === stepId);
     if (index < 0) return;
     activeEditorStep = stepId;
-    const current = editorSteps[index];
+    const current = visibleSteps[index];
+    const visibleStepIds = new Set(visibleSteps.map((step) => step.id));
     for (const panel of editorStepPanels) panel.hidden = panel.dataset.editorStepPanel !== stepId;
     for (const button of editorStepButtons) {
-      const selected = button.dataset.editorStep === stepId;
+      const buttonStepId = button.dataset.editorStep;
+      const visible = visibleStepIds.has(buttonStepId);
+      button.hidden = !visible;
+      const selected = buttonStepId === stepId;
       button.classList.toggle("is-active", selected);
-      button.classList.toggle("is-complete", editorSteps.findIndex((step) => step.id === button.dataset.editorStep) < index);
+      button.classList.toggle("is-complete", visible && visibleSteps.findIndex((step) => step.id === buttonStepId) < index);
       if (selected) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
     }
     editorStepHeading.textContent = current.title;
     editorStepDescription.textContent = current.description;
-    editorStepCount.textContent = "ETAPA " + String(index + 1).padStart(2, "0") + " DE " + String(editorSteps.length).padStart(2, "0");
-    editorStepProgress.style.width = ((index + 1) / editorSteps.length * 100) + "%";
+    editorStepCount.textContent = "ETAPA " + String(index + 1).padStart(2, "0") + " DE " + String(visibleSteps.length).padStart(2, "0");
+    editorStepProgress.style.width = ((index + 1) / visibleSteps.length * 100) + "%";
     editorPreviousStep.disabled = index === 0;
-    editorNextStep.hidden = index === editorSteps.length - 1;
+    editorNextStep.hidden = index === visibleSteps.length - 1;
     if (stepId === "review") {
       renderEquipmentEditor();
       renderEditorReview();
@@ -398,7 +407,7 @@ export async function startApp() {
   }
 
   function setGameTab(tab) {
-    if (tab === "ecadia" && game.ecadiaNav.hidden) tab = "home";
+    if (tab === "ecadia" && !ecadiaMasterUnlocked) tab = "home";
     activeGameTab = tab;
     for (const panel of gameTabPanels) panel.hidden = panel.dataset.gamePanel !== tab;
     for (const button of gameTabButtons) {
@@ -487,6 +496,14 @@ export async function startApp() {
   }
 
   function renderEditorEcadia() {
+    if (!ecadiaMasterUnlocked) {
+      ecadiaEditorPatron.replaceChildren();
+      ecadiaEditorLevel.disabled = true;
+      ecadiaEditorTouchList.replaceChildren();
+      ecadiaEditorSummary.textContent = "Marca de Ecádia bloqueada. Insira o código do Mestre para visualizar as entidades e seus Toques.";
+      ecadiaEditorPatronHint.textContent = "Conteúdo reservado. O acesso será liberado após validar o código do Mestre.";
+      return;
+    }
     const raceId = raceSelect.value || "";
     const allowedPatrons = getEcadiaPatronsForCharacter({ raceId }, catalogs.ecadia || []);
     const selectedPatron = allowedPatrons.find((entry) => entry.id === ecadiaDraft.patronId) || null;
@@ -501,7 +518,7 @@ export async function startApp() {
     for (const patron of allowedPatrons) {
       const option = document.createElement("option");
       option.value = patron.id;
-      option.textContent = patron.name;
+      option.textContent = getEcadiaPatronDisplayName(patron);
       ecadiaEditorPatron.append(option);
     }
     ecadiaEditorPatron.value = ecadiaDraft.patronId;
@@ -7042,11 +7059,16 @@ export async function startApp() {
   function renderEcadia(character) {
     const profile = character.ecadia || {};
     const marked = Boolean(profile.marked);
-    game.ecadiaNav.hidden = !(ecadiaMasterUnlocked || marked);
+    game.ecadiaNav.hidden = !ecadiaMasterUnlocked;
     game.ecadiaMasterControls.hidden = !ecadiaMasterUnlocked;
     game.ecadiaGiftList.replaceChildren();
     game.ecadiaManagedGifts.replaceChildren();
     game.ecadiaRemoveMark.disabled = !marked;
+    if (!ecadiaMasterUnlocked) {
+      game.ecadiaCharacterSummary.textContent = "";
+      game.ecadiaStatus.textContent = "";
+      return;
+    }
 
     const patrons = getEcadiaPatronsForCharacter(character, catalogs.ecadia || []);
     game.ecadiaPatron.replaceChildren();
@@ -7057,17 +7079,21 @@ export async function startApp() {
     for (const patron of patrons) {
       const option = document.createElement("option");
       option.value = patron.id;
-      option.textContent = patron.name;
+      option.textContent = getEcadiaPatronDisplayName(patron);
       game.ecadiaPatron.append(option);
     }
     if (patrons.some((patron) => patron.id === profile.patronId)) game.ecadiaPatron.value = profile.patronId;
     game.ecadiaTouch.value = String(profile.touchLevel || "1");
 
     const selectedTouches = getEcadiaSelectedTouches(character, catalogs.ecadia || []);
+    const markedPatron = (catalogs.ecadia || []).find((entry) => entry.id === profile.patronId);
+    const markedPatronLabel = markedPatron
+      ? getEcadiaPatronDisplayName(markedPatron)
+      : (profile.patronName || "Entidade não identificada");
     game.ecadiaCharacterSummary.textContent = marked
-      ? (profile.patronName || "Entidade não identificada") + " · Nível " + (profile.markLevel || profile.touchLevel || "1") +
+      ? markedPatronLabel + " · Nível " + (profile.markLevel || profile.touchLevel || "1") +
         " da Marca · " + selectedTouches.length + " Toque(s) escolhido(s) · CD divina " + getEcadiaMarkSaveDC(character.level) +
-        " (8 + bônus de proficiência) · cada Toque recupera no descanso longo."
+        " (11 + bônus de proficiência) · cada Toque recupera no descanso longo."
       : "Este personagem ainda não recebeu uma Marca de Ecádia. Escolha a entidade e os Toques no Modo Edição.";
 
     for (const touch of selectedTouches) {
@@ -7413,6 +7439,7 @@ export async function startApp() {
   }
 
   function renderGame() {
+    if (!ecadiaMasterUnlocked && activeGameTab === "ecadia") setGameTab("home");
     const character = findCharacter(selectedCharacterId);
     if (!character) {
       game.empty.hidden = false;
@@ -7670,12 +7697,14 @@ export async function startApp() {
     button.addEventListener("click", () => setEditorStep(button.dataset.editorStep));
   }
   editorPreviousStep.addEventListener("click", () => {
-    const index = editorSteps.findIndex((step) => step.id === activeEditorStep);
-    if (index > 0) setEditorStep(editorSteps[index - 1].id);
+    const visibleSteps = getVisibleEditorSteps();
+    const index = visibleSteps.findIndex((step) => step.id === activeEditorStep);
+    if (index > 0) setEditorStep(visibleSteps[index - 1].id);
   });
   editorNextStep.addEventListener("click", () => {
-    const index = editorSteps.findIndex((step) => step.id === activeEditorStep);
-    if (index >= 0 && index < editorSteps.length - 1) setEditorStep(editorSteps[index + 1].id);
+    const visibleSteps = getVisibleEditorSteps();
+    const index = visibleSteps.findIndex((step) => step.id === activeEditorStep);
+    if (index >= 0 && index < visibleSteps.length - 1) setEditorStep(visibleSteps[index + 1].id);
   });
   for (const button of gameTabButtons) {
     button.addEventListener("click", () => setGameTab(button.dataset.gameTab));
@@ -7758,6 +7787,8 @@ export async function startApp() {
       }
       ecadiaMasterUnlocked = true;
       localStorage.setItem(ECADIA_MASTER_STORAGE_KEY, "1");
+      renderEditorEcadia();
+      setEditorStep(activeEditorStep, false);
       setMode("play");
       renderGame();
       setGameTab("ecadia");
@@ -7774,8 +7805,10 @@ export async function startApp() {
     ecadiaMasterUnlocked = false;
     localStorage.removeItem(ECADIA_MASTER_STORAGE_KEY);
     game.ecadiaMasterControls.open = false;
+    renderEditorEcadia();
+    setEditorStep(activeEditorStep === "ecadia" ? "identity" : activeEditorStep, false);
     renderGame();
-    setGameTab(findCharacter(selectedCharacterId)?.ecadia?.marked ? "ecadia" : "home");
+    setGameTab("home");
     game.ecadiaStatus.textContent = "Área do Mestre bloqueada neste navegador.";
     game.ecadiaStatus.className = "result-line";
   });
@@ -7811,7 +7844,7 @@ export async function startApp() {
         gifts: Array.isArray(active.ecadia?.gifts) ? active.ecadia.gifts : []
       }
     }), "Marca de Ecádia concedida / atualizada.");
-    game.ecadiaStatus.textContent = "Marca de " + patron.name + " · " + touchLevel + "º Toque registrada em " + character.name + ".";
+    game.ecadiaStatus.textContent = "Marca de " + getEcadiaPatronDisplayName(patron) + " · " + touchLevel + "º Toque registrada em " + character.name + ".";
     game.ecadiaStatus.className = "result-line";
     setGameTab("ecadia");
   });
@@ -8506,7 +8539,7 @@ export async function startApp() {
     }
   });
 
-  renderEditorEcadia();
+  if (ecadiaMasterUnlocked) renderEditorEcadia();
   setEditorStep("identity", false);
   updateHitDieFromClass();
   renderRacialBonusControls();
