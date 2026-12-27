@@ -5178,10 +5178,40 @@ export async function startApp() {
         smiteAttackNumber,
         smiteSlotLevel
       });
+      const activeEcadiaWeaponEffect = (updated.activeEcadiaEffects || []).find((effect) =>
+        effect.touchId === "essencia-da-criacao" &&
+        !effect.usedThisTurn &&
+        (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+      );
       if (!damage.attacks.length) {
         game.attackResult.textContent = "Nenhum ataque acertou; não há dano para rolar.";
         game.attackResult.className = "result-line";
         return;
+      }
+      if (activeEcadiaWeaponEffect) {
+        const essenceTouch = (catalogs.ecadia || []).flatMap((entry) => entry.touches || [])
+          .find((touch) => touch.id === activeEcadiaWeaponEffect.touchId);
+        const rollSpec = getEcadiaTouchRoll(essenceTouch, character.level);
+        if (!rollSpec) throw new Error("A progressão de Essência da Criação não está configurada para este nível.");
+        const essenceRoll = rollDamageFormula(rollSpec.formula, {
+          modifier: rollSpec.modifier,
+          critical: Boolean(damage.attacks[0].critical)
+        });
+        const firstHit = damage.attacks[0];
+        firstHit.ecadiaDamageRoll = essenceRoll;
+        firstHit.ecadiaDamage = essenceRoll.total;
+        firstHit.ecadiaDamageType = activeEcadiaWeaponEffect.damageType;
+        firstHit.ecadiaIgnoresResistance = Boolean(activeEcadiaWeaponEffect.ignoreResistance);
+        firstHit.total += essenceRoll.total;
+        damage.totalDamage += essenceRoll.total;
+        updated = {
+          ...updated,
+          activeEcadiaEffects: (updated.activeEcadiaEffects || []).map((effect) =>
+            effect.touchId === activeEcadiaWeaponEffect.touchId
+              ? { ...effect, usedThisTurn: true }
+              : effect
+          )
+        };
       }
       const formatRoll = (rolled) => (rolled?.rolls || [])
         .map((term) => term.count + "d" + term.sides + " [" + term.rolls.join(", ") + "]")
@@ -5201,6 +5231,11 @@ export async function startApp() {
           (entry.critical ? " (dobrado no crítico)" : "") + " [" + formatRoll(entry.smiteRoll) +
           "] de força +" + entry.smiteDamage);
         if (entry.necroticShroud) parts.push("Manto Necrótico +" + entry.necroticShroud + " necrótico");
+        if (entry.ecadiaDamageRoll) {
+          parts.push("Essência da Criação [" + formatRoll(entry.ecadiaDamageRoll) + "] +" +
+            entry.ecadiaDamage + " de dano " + entry.ecadiaDamageType +
+            (entry.ecadiaIgnoresResistance ? " (ignora resistência)" : ""));
+        }
         return parts.join(" · ") + " · subtotal: " + entry.total;
       });
       const totalText = "DANO · " + attack.name + ": " + damageLines.join(" | ") +
@@ -6693,9 +6728,13 @@ export async function startApp() {
       !effect.usedThisTurn &&
       (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
     );
+    const activeEcadiaWeaponEffect = (character.activeEcadiaEffects || []).find((effect) =>
+      effect.touchId === "essencia-da-criacao" &&
+      (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+    );
     const curseBonus = Number(attack.hexbladeCurseDamageBonus || 0);
     const alreadyRolled = attack.damageTotal !== undefined && attack.damageTotal !== null;
-    if (!hasSmite && !hasLifedrinker && !hasHex && !activeShroud && !curseBonus) return;
+    if (!hasSmite && !hasLifedrinker && !hasHex && !activeShroud && !activeEcadiaWeaponEffect && !curseBonus) return;
 
     const card = document.createElement("article");
     card.className = "resource-rule-card";
@@ -6740,6 +6779,31 @@ export async function startApp() {
       shroud.textContent = "Manto Necrótico ativo: +" + Number(character.level || 1) +
         " de dano necrótico no PRIMEIRO ataque que acertar nesta rolagem (uma vez no turno).";
       card.append(shroud);
+    }
+    if (activeEcadiaWeaponEffect) {
+      const essence = document.createElement("p");
+      essence.className = "resource-rule-note";
+      const essenceTouch = (catalogs.ecadia || []).flatMap((entry) => entry.touches || [])
+        .find((touch) => touch.id === activeEcadiaWeaponEffect.touchId);
+      const essenceFormula = getEcadiaTouchFormula(essenceTouch, character.level);
+      essence.textContent = "Essência da Criação ativa: " + essenceFormula + " de dano " +
+        activeEcadiaWeaponEffect.damageType + " no primeiro acerto do turno" +
+        (activeEcadiaWeaponEffect.usedThisTurn ? " (já aplicado neste turno)." : ".") +
+        (activeEcadiaWeaponEffect.ignoreResistance ? " Ignora resistência, não imunidade." : "");
+      card.append(essence);
+      if (activeEcadiaWeaponEffect.usedThisTurn) {
+        const reset = document.createElement("button");
+        reset.type = "button";
+        reset.className = "button button-secondary";
+        reset.textContent = "Novo turno · liberar Essência da Criação";
+        reset.addEventListener("click", () => updateActiveCharacter((current) => ({
+          ...current,
+          activeEcadiaEffects: (current.activeEcadiaEffects || []).map((effect) =>
+            effect.touchId === activeEcadiaWeaponEffect.touchId ? { ...effect, usedThisTurn: false } : effect
+          )
+        }), "Novo turno registrado: Essência da Criação pode causar dano novamente."));
+        card.append(reset);
+      }
     }
     if (alreadyRolled) {
       const done = document.createElement("p");
@@ -7023,6 +7087,32 @@ export async function startApp() {
       const description = document.createElement("p");
       description.textContent = touch.description;
       card.append(title, meta, description);
+      const activeWeaponEffect = touch.id === "essencia-da-criacao"
+        ? (character.activeEcadiaEffects || []).find((effect) =>
+            effect.touchId === touch.id && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+          )
+        : null;
+      if (activeWeaponEffect) {
+        const state = document.createElement("p");
+        state.className = "resource-rule-note";
+        state.textContent = "Arma encantada com dano " + activeWeaponEffect.damageType + " até " +
+          new Date(activeWeaponEffect.expiresAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) +
+          " · bônus " + (activeWeaponEffect.usedThisTurn ? "já aplicado neste turno" : "aguardando o primeiro acerto do turno") + ".";
+        card.append(state);
+        if (activeWeaponEffect.usedThisTurn) {
+          const reset = document.createElement("button");
+          reset.type = "button";
+          reset.className = "button button-secondary";
+          reset.textContent = "Novo turno · liberar Essência da Criação";
+          reset.addEventListener("click", () => updateActiveCharacter((current) => ({
+            ...current,
+            activeEcadiaEffects: (current.activeEcadiaEffects || []).map((effect) =>
+              effect.touchId === touch.id ? { ...effect, usedThisTurn: false } : effect
+            )
+          }), "Novo turno registrado: Essência da Criação pode causar dano novamente."));
+          card.append(reset);
+        }
+      }
 
       if (touch.saveAbility) {
         const field = document.createElement("div");
@@ -7093,7 +7183,7 @@ export async function startApp() {
               touch.rollType === "arcane-reserve" ? "Consultar pontos arcanos" :
                 touch.rollType === "dispel" ? "Tentar desfazer efeito" :
                   touch.saveAbility ? "Rolar resistência do alvo" : "Ativar Toque";
-      useButton.disabled = remaining < 1;
+      useButton.disabled = remaining < 1 || Boolean(activeWeaponEffect);
       useButton.addEventListener("click", () => {
         const active = findCharacter(selectedCharacterId);
         const activeTouch = (catalogs.ecadia || []).find((entry) => entry.id === active?.ecadia?.patronId)
