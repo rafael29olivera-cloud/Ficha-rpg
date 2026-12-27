@@ -385,11 +385,16 @@ export async function startApp() {
     for (const panel of editorStepPanels) panel.hidden = panel.dataset.editorStepPanel !== stepId;
     for (const button of editorStepButtons) {
       const buttonStepId = button.dataset.editorStep;
-      const visible = visibleStepIds.has(buttonStepId);
+      const buttonIndex = visibleSteps.findIndex((step) => step.id === buttonStepId);
+      const visible = buttonIndex >= 0;
       button.hidden = !visible;
+      if (visible) {
+        const number = button.querySelector("span");
+        if (number) number.textContent = String(buttonIndex + 1).padStart(2, "0");
+      }
       const selected = buttonStepId === stepId;
       button.classList.toggle("is-active", selected);
-      button.classList.toggle("is-complete", visible && visibleSteps.findIndex((step) => step.id === buttonStepId) < index);
+      button.classList.toggle("is-complete", visible && buttonIndex < index);
       if (selected) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
     }
