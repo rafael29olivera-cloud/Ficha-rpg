@@ -20,7 +20,7 @@ import { getFeatEligibilityReasons } from "../domain/feats.js";
 import { getArtificerInfusionMilestones, getKnownInfusionIds, validateInfusionSelections, applyInfusionToInventory, removeInfusionFromInventory, getActiveInfusionLimit, toggleItemAttunement, getAttunementLimit, getSpellStoringItemUses, validateSpellStoringChoice } from "../domain/artificer.js";
 import { rollWildMagicD20, rollWildMagicTable } from "../domain/wild-magic.js";
 import {
-  getEcadiaPatronsForCharacter, validateEcadiaMarkSelection, getEcadiaSelectedTouches,
+  getEcadiaPatronsForCharacter, getEcadiaPatronDisplayName, validateEcadiaMarkSelection, getEcadiaSelectedTouches,
   getEcadiaTouchUsesMax, getEcadiaProgressionValue, getEcadiaTouchFormula,
   getEcadiaTouchRoll, getEcadiaMarkSaveDC,
   spendEcadiaTouch, recoverEcadiaTouches, createEcadiaGift, spendEcadiaGift, recoverEcadiaGifts
