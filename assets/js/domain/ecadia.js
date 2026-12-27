@@ -1,14 +1,98 @@
 export const ECADIA_TOUCH_LEVELS = Object.freeze([
-  { value: "1", label: "1º Toque" },
-  { value: "2", label: "2º Toque" },
-  { value: "3", label: "3º Toque" },
-  { value: "4", label: "4º Toque" },
-  { value: "5", label: "5º Toque" }
+  { value: "1", label: "Nível 1 — 1 Toque" },
+  { value: "2", label: "Nível 2 — 2 Toques" },
+  { value: "3", label: "Nível 3 — 3 Toques" },
+  { value: "4", label: "Nível 4 — 4 Toques" },
+  { value: "5", label: "Nível 5 — 5 Toques" }
 ]);
 
 export function getEcadiaPatronsForCharacter(character, patronCatalog = []) {
   const type = character?.raceId === "tiefling" ? "fallen-angel" : "deity";
   return patronCatalog.filter((patron) => patron.type === type);
+}
+
+export function validateEcadiaMarkSelection({ raceId, patronId, markLevel = 1, selectedTouchIds = [], patronCatalog = [] } = {}) {
+  if (!patronId) {
+    return selectedTouchIds.length
+      ? { valid: false, reason: "Escolha uma entidade antes de selecionar Toques." }
+      : { valid: true, marked: false, selectedTouchIds: [] };
+  }
+  const patron = getEcadiaPatronsForCharacter({ raceId }, patronCatalog).find((entry) => entry.id === patronId);
+  if (!patron) {
+    return {
+      valid: false,
+      reason: raceId === "tiefling"
+        ? "Tieflings só podem escolher um dos quatro Arcanjos Caídos."
+        : "Personagens que não são Tieflings só podem escolher uma das doze divindades."
+    };
+  }
+  const level = Number(markLevel);
+  if (!Number.isInteger(level) || level < 1 || level > 5) {
+    return { valid: false, reason: "O nível da Marca precisa ficar entre 1 e 5." };
+  }
+  const touches = Array.isArray(patron.touches) ? patron.touches : [];
+  if (touches.length === 0) {
+    return { valid: false, reason: "O catálogo de Toques desta entidade ainda não foi definido." };
+  }
+  const uniqueIds = [...new Set(selectedTouchIds.map(String))];
+  if (uniqueIds.length !== selectedTouchIds.length) {
+    return { valid: false, reason: "Cada Toque só pode ser escolhido uma vez." };
+  }
+  if (uniqueIds.some((id) => !touches.some((touch) => touch.id === id))) {
+    return { valid: false, reason: "Há um Toque que não pertence à entidade selecionada." };
+  }
+  if (uniqueIds.length !== level) {
+    return { valid: false, reason: "No nível " + level + " da Marca, escolha exatamente " + level + " Toque(s) diferentes dessa entidade." };
+  }
+  return { valid: true, marked: true, patron, markLevel: level, selectedTouchIds: uniqueIds };
+}
+
+export function getEcadiaSelectedTouches(character, patronCatalog = []) {
+  const profile = character?.ecadia || {};
+  if (!profile.marked || !profile.patronId) return [];
+  const patron = getEcadiaPatronsForCharacter(character, patronCatalog).find((entry) => entry.id === profile.patronId);
+  if (!patron) return [];
+  const selected = new Set(Array.isArray(profile.selectedTouchIds) ? profile.selectedTouchIds : []);
+  return (patron.touches || []).filter((touch) => selected.has(touch.id));
+}
+
+export function getEcadiaTouchUsesMax(touch, characterLevel = 1) {
+  const level = Math.max(1, Math.min(20, Number(characterLevel) || 1));
+  const proficiencyBonus = Math.floor((level - 1) / 4) + 2;
+  return touch?.usesMode === "half-proficiency-up"
+    ? Math.ceil(proficiencyBonus / 2)
+    : proficiencyBonus;
+}
+
+export function getEcadiaProgressionValue(progression, characterLevel = 1) {
+  if (!progression || typeof progression !== "object") return null;
+  const level = Math.max(1, Math.min(20, Number(characterLevel) || 1));
+  for (const [range, value] of Object.entries(progression)) {
+    const [minimum, maximum] = range.split("-").map(Number);
+    if (range === String(level) || (Number.isInteger(minimum) && Number.isInteger(maximum) && level >= minimum && level <= maximum)) {
+      return value;
+    }
+  }
+  return null;
+}
+
+export function getEcadiaTouchFormula(touch, characterLevel = 1) {
+  return getEcadiaProgressionValue(touch?.formulaByLevel, characterLevel);
+}
+
+export function spendEcadiaTouch(ecadia, touch, characterLevel = 1) {
+  if (!touch?.id) throw new Error("Toque de Ecádia inválido.");
+  const profile = ecadia && typeof ecadia === "object" ? ecadia : {};
+  const maximum = getEcadiaTouchUsesMax(touch, characterLevel);
+  const uses = profile.touchUses && typeof profile.touchUses === "object" ? profile.touchUses : {};
+  const remaining = Math.min(maximum, Math.max(0, Number(uses[touch.id] ?? maximum)));
+  if (remaining < 1) throw new Error("Este Toque não possui usos disponíveis até o próximo descanso longo.");
+  return { ...profile, touchUses: { ...uses, [touch.id]: remaining - 1 } };
+}
+
+export function recoverEcadiaTouches(ecadia) {
+  const profile = ecadia && typeof ecadia === "object" ? ecadia : {};
+  return { ...profile, touchUses: {} };
 }
 
 export function createEcadiaGift(input = {}) {

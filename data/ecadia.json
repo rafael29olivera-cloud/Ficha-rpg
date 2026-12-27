@@ -1,20 +1,403 @@
 {
   "entries": [
-    { "id": "chaunte", "name": "Chauntê", "type": "deity" },
-    { "id": "aethon", "name": "Aethon", "type": "deity" },
-    { "id": "diana", "name": "Diana", "type": "deity" },
-    { "id": "romulos", "name": "Rômulos", "type": "deity" },
-    { "id": "waukeen", "name": "Waukeen", "type": "deity" },
-    { "id": "thir", "name": "Thir", "type": "deity" },
-    { "id": "titania", "name": "Titânia", "type": "deity" },
-    { "id": "sauron", "name": "Sauron", "type": "deity" },
-    { "id": "elior", "name": "Elior", "type": "deity" },
-    { "id": "nerea", "name": "Nerea", "type": "deity" },
-    { "id": "tavren", "name": "Tavren", "type": "deity" },
-    { "id": "vaelith", "name": "Vaelith", "type": "deity" },
-    { "id": "azazel", "name": "Azazel", "type": "fallen-angel" },
-    { "id": "rael", "name": "Rael", "type": "fallen-angel" },
-    { "id": "zaraim", "name": "Zaraim", "type": "fallen-angel" },
-    { "id": "hecate", "name": "Hecate", "type": "fallen-angel" }
+    {
+      "id": "chaunte",
+      "name": "Chauntê",
+      "type": "deity",
+      "touches": [
+        {
+          "id": "abrigo-materno",
+          "name": "Abrigo Materno",
+          "description": "Ação bônus. Você cria ao seu redor um círculo de 9 m de raio por 1 minuto, sem concentração. Você e os aliados na área recebem +2 na CA e vantagem em todos os testes de resistência. A área acompanha você; aliados que entram recebem o benefício e perdem-no ao sair. Não se acumula com outra utilização de Abrigo Materno.",
+          "activation": "Ação bônus",
+          "duration": "1 minuto",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "essencia-da-criacao",
+          "name": "Essência da Criação",
+          "description": "Ação bônus. Encante uma arma que esteja segurando por 1 minuto, sem concentração, escolhendo um tipo de dano. No primeiro ataque bem-sucedido de cada turno, a arma causa dano adicional do tipo escolhido: 1d8 nos níveis 1–4, 2d8 nos níveis 5–10, 3d8 nos níveis 11–16 e 4d8 nos níveis 17–20. Inclui ataques de reação em turnos de outras criaturas. No nível 20, o dano adicional ignora resistência, mas não imunidade.",
+          "activation": "Ação bônus",
+          "duration": "1 minuto",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "damage-buff",
+          "formulaByLevel": {
+            "1-4": "1d8",
+            "5-10": "2d8",
+            "11-16": "3d8",
+            "17-20": "4d8"
+          }
+        },
+        {
+          "id": "refugio-da-grande-mae",
+          "name": "Refúgio da Grande Mãe",
+          "description": "Ação. Consagre um objeto como chave e use-o para abrir uma porta ou passagem para um semiplano permanente. O acesso dura até 8 horas por uso; você pode fechar e reabrir a passagem durante esse período sem gastar outro uso. Pode levar criaturas e objetos. O tempo passa normalmente. Ao fim das 8 horas, todos são expulsos para o espaço desocupado mais próximo do ponto externo de entrada. O semiplano é protegido contra localização, observação e rastreamento mágicos originados do lado de fora.",
+          "activation": "Ação",
+          "duration": "Até 8 horas por uso",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "desfazer-a-criacao",
+          "name": "Desfazer a Criação",
+          "description": "Ação; alcance 9 m; alvo visível: criatura, objeto ou efeito mágico. Escolha um efeito mágico ativo no alvo para tentar encerrá-lo. Não é magia convencional: não é interrompido por Contramágica, não pode ser encerrado por Dissipar Magia e funciona dentro de Campo Antimagia; no nível 20, também encerra Campo Antimagia automaticamente. Cada uso encerra apenas um efeito e não desfaz consequências já ocorridas nem propriedades mágicas naturais permanentes de itens ou artefatos. Efeitos sem círculo recebem equivalência definida pelo Mestre.",
+          "activation": "Ação",
+          "duration": "Instantânea",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "dispel",
+          "dispelProgression": [
+            {
+              "maxLevel": 4,
+              "automatic": 1,
+              "attempt": 2
+            },
+            {
+              "maxLevel": 8,
+              "automatic": 2,
+              "attempt": 3
+            },
+            {
+              "maxLevel": 12,
+              "automatic": 3,
+              "attempt": 5
+            },
+            {
+              "maxLevel": 16,
+              "automatic": 4,
+              "attempt": 6
+            },
+            {
+              "maxLevel": 19,
+              "automatic": 5,
+              "attempt": 8
+            },
+            {
+              "maxLevel": 20,
+              "automatic": 8,
+              "attempt": 9
+            }
+          ]
+        },
+        {
+          "id": "criar-vida",
+          "name": "Criar Vida",
+          "description": "Ação; alcance 9 m; duração de 10 minutos, sem concentração. Crie uma criatura Elemental, Feérica ou Celestial em um espaço desocupado que perceba. Ela é aliada sua e de seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem gastar ação; sem instruções, usa Esquivar e evita perigos. Desaparece ao chegar a 0 PV ou ao fim da duração. Apenas uma criatura pode permanecer ativa; uma nova utilização encerra a anterior. ND máximo: 1/4 nos níveis 1–4; 1 nos níveis 5–8; 4 nos níveis 9–12; 7 nos níveis 13–16; 10 nos níveis 17–19; 13 no nível 20. A ficha da criatura deve ser aprovada pelo Mestre.",
+          "activation": "Ação",
+          "duration": "10 minutos",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "utility",
+          "challengeRatingByLevel": {
+            "20": "13",
+            "1-4": "1/4",
+            "5-8": "1",
+            "9-12": "4",
+            "13-16": "7",
+            "17-19": "10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aethon",
+      "name": "Áétom",
+      "type": "deity",
+      "touches": [
+        {
+          "id": "reserva-arcana",
+          "name": "Reserva Arcana",
+          "description": "Ao concluir um descanso longo, recebe pontos para criar espaços de magia adicionais: 2 pontos nos níveis 1–4; 4 nos níveis 5–8; 6 nos níveis 9–12; 8 nos níveis 13–16; 10 nos níveis 17–20. O custo é igual ao círculo do espaço (1 ponto para 1º, até 8 pontos para 8º). Não pode criar espaços de 9º círculo nem ultrapassar o maior círculo que consegue conjurar normalmente pela classe. É necessário conhecer ou preparar uma magia compatível. Os pontos não viram pontos de feitiçaria nem recursos de classe. Bruxos podem criar espaços de Pacto, que só se recuperam no descanso longo.",
+          "activation": "Distribuição ao concluir descanso longo",
+          "duration": "Até serem gastos",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "arcane-reserve",
+          "pointsByLevel": {
+            "1-4": 2,
+            "5-8": 4,
+            "9-12": 6,
+            "13-16": 8,
+            "17-20": 10
+          }
+        },
+        {
+          "id": "devorador-de-magia",
+          "name": "Devorador de Magia",
+          "description": "Ação. Por 1 minuto, sem concentração, qualquer criatura que conjure magia dentro de uma área de 9 m de raio centrada em você precisa gastar um espaço um círculo acima do necessário, embora a magia mantenha seu círculo original. Truques exigem espaço de 1º; magia de 8º exige 9º; magia de 9º não pode ser conjurada. Itens com cargas pagam o dobro; pergaminhos exigem dois exemplares idênticos. Não afeta Arcano Místico, custo de Metamagia em pontos de feitiçaria, habilidades sobrenaturais que não conjuram magias nem propriedades mágicas permanentes. Afeta aliados e você, não encerra efeitos já ativos e exige que o recurso adicional esteja disponível.",
+          "activation": "Ação",
+          "duration": "1 minuto",
+          "concentration": false,
+          "usesMode": "half-proficiency-up",
+          "rollType": "utility"
+        },
+        {
+          "id": "olhar-runico",
+          "name": "Olhar Rúnico",
+          "description": "Ação; alcance 18 m; duração de 10 minutos, sem concentração. Percebe manifestações mágicas, identifica escola e círculo de magias ativas ou em conjuração, reconhece runas, inscrições e círculos e distingue a intensidade de efeitos. Não revela automaticamente propriedades de itens mágicos. Enquanto percebe a manifestação, conjuradores têm vantagem nos testes necessários para Contramágica e Dissipar Magia.",
+          "activation": "Ação",
+          "duration": "10 minutos",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "sabedoria-de-combate",
+          "name": "Sabedoria de Combate",
+          "description": "Ação bônus; pessoal; duração de 1 minuto, sem concentração. Você tem vantagem em todas as jogadas de ataque com armas e em ataques mágicos que usam jogada de ataque. Não concede vantagem em testes de resistência, testes de perícia nem aumenta a CD das magias. A regra normal de vantagem e desvantagem se aplica.",
+          "activation": "Ação bônus",
+          "duration": "1 minuto",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "clareza-do-sabio",
+          "name": "Clareza do Sábio",
+          "description": "Requer 1 minuto de reflexão e concentração para ativar. Você entra em comunhão com Áétom por até 1 hora e pode fazer uma pergunta aberta por uso. O Mestre fornece uma resposta verdadeira e relevante por explicação, visão, lembrança, mensagem simbólica, enigma ou metáfora. Não exige teste; a resposta deve ser útil, embora não precise revelar todos os detalhes.",
+          "activation": "1 minuto de reflexão",
+          "duration": "Até 1 hora de comunhão",
+          "concentration": true,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        }
+      ]
+    },
+    {
+      "id": "diana",
+      "name": "Diana",
+      "type": "deity",
+      "touches": [
+        {
+          "id": "territorio-da-caca",
+          "name": "Território da Caça",
+          "description": "Ação; alcance 18 m; área circular de 9 m de raio em um ponto escolhido; duração de 10 minutos; concentração. Dentro da área, percebe a presença e a localização de criaturas mesmo invisíveis ou escondidas por meios não mágicos, sabe quando entram ou saem e tem vantagem em testes de Percepção e Sobrevivência. Não revela espécie, intenção, pensamentos ou outras características.",
+          "activation": "Ação",
+          "duration": "10 minutos",
+          "concentration": true,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "impeto-do-cacador",
+          "name": "Ímpeto do Caçador",
+          "description": "Ação bônus; duração de 1 minuto, sem concentração. Seu deslocamento aumenta em 3 m. Uma vez em cada um de seus turnos, quando realiza a ação Atacar, pode fazer um ataque adicional com arma ou arma natural. Uma vez em cada turno, ao acertar um ataque, causa dano adicional igual ao seu bônus de proficiência; esse dano adicional só se aplica a um ataque por turno.",
+          "activation": "Ação bônus",
+          "duration": "1 minuto",
+          "concentration": false,
+          "usesMode": "half-proficiency-up",
+          "rollType": "utility"
+        },
+        {
+          "id": "golpe-da-cacada",
+          "name": "Golpe da Caçada",
+          "description": "Ação bônus. Até acertar um ataque ou até o fim do seu próximo turno, o próximo ataque que acertar causa três vezes o dano total normalmente causado, incluindo dados da arma, atributos, bônus mágicos, Ataque Furtivo, Golpe Divino e outros danos adicionais diretamente associados. Pode ser ataque mágico com jogada de ataque. Em crítico, aplique primeiro as regras críticas e depois multiplique o total por três. A multiplicação ocorre uma única vez e não afeta dano contínuo posterior.",
+          "activation": "Ação bônus",
+          "duration": "Até acertar ou fim do próximo turno",
+          "concentration": false,
+          "usesMode": "half-proficiency-up",
+          "rollType": "utility"
+        },
+        {
+          "id": "pavor-da-presa",
+          "name": "Pavor da Presa",
+          "description": "É ativado quando você acerta uma criatura com um ataque; alcance igual ao do ataque; dura até o fim do próximo turno da criatura. A criatura atingida fica amedrontada por você sem teste de resistência. Enquanto puder vê-lo, não se aproxima voluntariamente e usa seu deslocamento para se afastar, se possível; tem desvantagem em jogadas de ataque e testes de habilidade enquanto vê você. Imunidade à condição amedrontado impede o efeito.",
+          "activation": "Ao acertar um ataque",
+          "duration": "Até o fim do próximo turno da criatura",
+          "concentration": false,
+          "usesMode": "half-proficiency-up",
+          "rollType": "utility"
+        },
+        {
+          "id": "predacao",
+          "name": "Predação",
+          "description": "Efeito passivo, pessoal, uma vez por turno. Quando reduz uma criatura hostil a 0 PV, recupera PV iguais a 1d8 + bônus de proficiência nos níveis 1–4; 2d8 + bônus de proficiência nos níveis 5–10; 3d8 + bônus de proficiência nos níveis 11–16; 4d8 + bônus de proficiência nos níveis 17–20. A cura não ultrapassa seus PV máximos e não concede PV temporários.",
+          "activation": "Ao reduzir criatura hostil a 0 PV",
+          "duration": "Instantânea",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "healing",
+          "formulaByLevel": {
+            "1-4": "1d8 + 2",
+            "5-10": "2d8 + 3",
+            "11-16": "3d8 + 4",
+            "17-20": "4d8 + 5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "romulos",
+      "name": "Rômulos",
+      "type": "deity"
+    },
+    {
+      "id": "waukeen",
+      "name": "Waukeen",
+      "type": "deity",
+      "touches": [
+        {
+          "id": "sorte-favoravel",
+          "name": "Sorte Favorável",
+          "description": "Ação bônus; alcance 18 m; duração de 1 minuto. Escolha criaturas que possa ver, aliadas ou inimigas, e distribua entre elas uma reserva de dados d6 igual ao seu bônus de proficiência, no máximo um dado por criatura. Quando uma criatura portadora fizer ataque, teste de habilidade ou resistência, você pode usar sua reação para adicionar ou subtrair o d6 depois da rolagem do d20 e antes de o Mestre declarar sucesso ou falha. O dado é consumido; dados não usados desaparecem ao fim da duração. Apenas uma reação por rodada.",
+          "activation": "Ação bônus",
+          "duration": "1 minuto",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "d6-pool"
+        },
+        {
+          "id": "toque-de-midas",
+          "name": "Toque de Midas",
+          "description": "Ação; toque; alvo: arma, armadura ou escudo; duração de 1 hora, sem concentração. Eleva a raridade do item em um estágio (comum, incomum, raro, muito raro ou lendário), concedendo melhoria temporária a equipamento não mágico e preservando a identidade e propriedades originais. Não ultrapassa lendário, não afeta artefatos e apenas um item pode ficar sob o efeito; usar em outro encerra o efeito anterior.",
+          "activation": "Ação",
+          "duration": "1 hora",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "cara-ou-coroa",
+          "name": "Cara ou Coroa",
+          "description": "Reação; alcance 18 m; você ou uma criatura que possa ver. Quando ocorrer um ataque, teste de habilidade ou resistência, depois do d20 e antes do resultado, substitua o d20 por 1d4: 1 = fracasso; 2 = sucesso; 3 = fracasso; 4 = sucesso. O resultado determina diretamente sucesso ou falha, independentemente da CD, CA ou modificadores. Ataques acertam ou erram normalmente e causam dano normal quando acertam; não há crítico nem falha crítica.",
+          "activation": "Reação",
+          "duration": "Instantânea",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "d4-outcome"
+        },
+        {
+          "id": "abertura-da-fortuna",
+          "name": "Abertura da Fortuna",
+          "description": "Reação; alcance 18 m. Quando um hostil visível erra um ataque contra você ou um aliado dentro do alcance, escolha um aliado visível a até 18 m para realizar imediatamente um ataque contra o hostil. Esse ataque não consome a reação do aliado e não concede Ataque Extra.",
+          "activation": "Reação",
+          "duration": "Instantânea",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "caminho-favoravel",
+          "name": "Caminho Favorável",
+          "description": "Ação bônus; alcance 18 m. Você e até um número de aliados que possa ver igual ao seu bônus de proficiência podem mover-se imediatamente até metade de seus deslocamentos. Esse movimento não provoca ataques de oportunidade, ignora terreno difícil durante o deslocamento e não consome ações, ações bônus ou reações.",
+          "activation": "Ação bônus",
+          "duration": "Movimento imediato",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        }
+      ]
+    },
+    {
+      "id": "thir",
+      "name": "Thir",
+      "type": "deity",
+      "touches": [
+        {
+          "id": "elo-da-justica",
+          "name": "Elo da Justiça",
+          "description": "Ação; alcance 18 m; criatura hostil visível; duração de 1 minuto; concentração. O alvo faz um teste de resistência de Carisma contra a CD da Marca. Em uma falha, fica conectado a você. Sempre que você sofrer dano, a criatura conectada sofre dano radiante igual à metade do dano recebido, arredondada para baixo, após resistências e reduções aplicadas a você. O dano refletido respeita resistência e imunidade do alvo. O elo é unidirecional e não reflete o dano do próprio elo.",
+          "activation": "Ação",
+          "duration": "1 minuto",
+          "concentration": true,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "campo-da-verdade",
+          "name": "Campo da Verdade",
+          "description": "Ação; alcance 18 m; esfera de 6 m de raio em um ponto escolhido; duração de 1 minuto; concentração. Suprime, dentro da área, ilusões e habilidades mágicas ou sobrenaturais que alterem aparência ou forma verdadeira, incluindo invisibilidade, disfarces mágicos, transformações e ocultação por enganação. Também afeta poderes divinos de enganação que ocultem aparência ou forma. Os efeitos não são dissipados: retornam ao sair da área se a duração original ainda estiver ativa. Não revela pensamentos ou intenções e não remove disfarces físicos não mágicos.",
+          "activation": "Ação",
+          "duration": "1 minuto",
+          "concentration": true,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "heroi-da-justica",
+          "name": "Herói da Justiça",
+          "description": "Ação bônus; alcance 18 m; aliado visível; duração de 1 minuto, sem concentração. O aliado recebe resistência a dano necrótico, vantagem em testes de resistência contra amedrontado e enfeitiçado e, uma vez por turno ao acertar um ataque, causa dano radiante adicional igual ao seu bônus de proficiência. Vale para arma, arma natural ou ataque mágico com jogada de ataque.",
+          "activation": "Ação bônus",
+          "duration": "1 minuto",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "justica-cega",
+          "name": "Justiça Cega",
+          "description": "Ação; alcance 18 m; esfera de 6 m de raio em um ponto escolhido; duração de 1 minuto; concentração. Cria escuridão sobrenatural: ninguém vê dentro, através ou para fora da área, independentemente de visão normal, no escuro ou verdadeira. Afeta todos igualmente. Sentidos não visuais, como percepção às cegas e vibrações, continuam funcionando. Luz comum não altera a escuridão.",
+          "activation": "Ação",
+          "duration": "1 minuto",
+          "concentration": true,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        },
+        {
+          "id": "equilibrio-da-balanca",
+          "name": "Equilíbrio da Balança",
+          "description": "Reação; alcance 18 m; criatura visível. Quando uma jogada de ataque, teste de habilidade ou teste de resistência for feita com vantagem ou desvantagem, anule a vantagem ou desvantagem naquela jogada: role apenas um d20. Todos os demais modificadores permanecem.",
+          "activation": "Reação",
+          "duration": "Uma jogada",
+          "concentration": false,
+          "usesMode": "proficiency",
+          "rollType": "utility"
+        }
+      ]
+    },
+    {
+      "id": "titania",
+      "name": "Titânia",
+      "type": "deity"
+    },
+    {
+      "id": "sauron",
+      "name": "Sauron",
+      "type": "deity"
+    },
+    {
+      "id": "elior",
+      "name": "Elior",
+      "type": "deity"
+    },
+    {
+      "id": "nerea",
+      "name": "Nerea",
+      "type": "deity"
+    },
+    {
+      "id": "tavren",
+      "name": "Tavren",
+      "type": "deity"
+    },
+    {
+      "id": "vaelith",
+      "name": "Vaelith",
+      "type": "deity"
+    },
+    {
+      "id": "azazel",
+      "name": "Azazel",
+      "type": "fallen-angel"
+    },
+    {
+      "id": "rael",
+      "name": "Rael",
+      "type": "fallen-angel"
+    },
+    {
+      "id": "zaraim",
+      "name": "Zaraim",
+      "type": "fallen-angel"
+    },
+    {
+      "id": "hecate",
+      "name": "Hécate",
+      "type": "fallen-angel"
+    }
   ]
 }
