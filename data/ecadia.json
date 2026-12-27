@@ -29,7 +29,10 @@
             "5-10": "2d8",
             "11-16": "3d8",
             "17-20": "4d8"
-          }
+          },
+          "ignoreResistanceAtLevel": 20,
+          "trigger": "first-successful-weapon-hit-each-turn",
+          "criticalDoubles": true
         },
         {
           "id": "refugio-da-grande-mae",
@@ -222,10 +225,10 @@
           "usesMode": "proficiency",
           "rollType": "healing",
           "formulaByLevel": {
-            "1-4": "1d8 + 2",
-            "5-10": "2d8 + 3",
-            "11-16": "3d8 + 4",
-            "17-20": "4d8 + 5"
+            "1-4": "1d8 + PB",
+            "5-10": "2d8 + PB",
+            "11-16": "3d8 + PB",
+            "17-20": "4d8 + PB"
           }
         }
       ]
@@ -305,7 +308,8 @@
           "duration": "1 minuto",
           "concentration": true,
           "usesMode": "proficiency",
-          "rollType": "utility"
+          "rollType": "utility",
+          "saveAbility": "charisma"
         },
         {
           "id": "campo-da-verdade",
