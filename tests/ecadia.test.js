@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   getEcadiaPatronsForCharacter,
   getEcadiaPatronDisplayName,
+  isEcadiaAccessGranted,
   validateEcadiaMarkSelection,
   getEcadiaTouchUsesMax,
   getEcadiaTouchFormula,
@@ -21,6 +22,16 @@ const patrons = [
   { id: "chaunte", name: "Chauntê", type: "deity" },
   { id: "azazel", name: "Azazel", type: "fallen-angel" }
 ];
+
+test("Ecádia authorization is saved independently on each character", () => {
+  const ecadiaCharacter = { id: "ecadia", ecadia: { accessGranted: true } };
+  const regularCharacter = { id: "regular", ecadia: { accessGranted: false } };
+  const legacyCharacter = { id: "legacy", ecadia: { marked: true } };
+  assert.equal(isEcadiaAccessGranted(ecadiaCharacter), true);
+  assert.equal(isEcadiaAccessGranted(regularCharacter), false);
+  assert.equal(isEcadiaAccessGranted(legacyCharacter), false);
+  assert.equal(isEcadiaAccessGranted(null), false);
+});
 
 test("Patron labels show the divine domain when it is defined", () => {
   assert.equal(getEcadiaPatronDisplayName({ name: "Chauntê", domain: "Deusa da Vida" }), "Chauntê — Deusa da Vida");
