@@ -399,25 +399,25 @@
       "id": "azazel",
       "name": "Azazel",
       "type": "fallen-angel",
-      "title": "A Barreira"
+      "title": "O Alquimista"
     },
     {
       "id": "rael",
       "name": "Rael",
       "type": "fallen-angel",
-      "title": "O Arquiteto"
+      "title": "O Espelho"
     },
     {
       "id": "zaraim",
       "name": "Zaraim",
       "type": "fallen-angel",
-      "title": "O Alquimista"
+      "title": "O Arquiteto"
     },
     {
       "id": "hecate",
       "name": "Hécate",
       "type": "fallen-angel",
-      "title": "O Espelho"
+      "title": "A Barreira"
     }
   ]
 }

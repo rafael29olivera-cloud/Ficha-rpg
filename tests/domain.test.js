@@ -3372,10 +3372,10 @@ test("CD e progressões das habilidades divinas de Ecádia usam o nível e a pro
   assert.equal(catalog.entries.find((patron) => patron.id === "nerea").domain, "Deusa da Morte");
   assert.equal(catalog.entries.find((patron) => patron.id === "vaelith").domain, "Deusa dos Sonhos e da Memória");
   assert.equal(catalog.entries.find((patron) => patron.id === "tavren").domain, "Deus dos Artífices e das Construções");
-  assert.equal(catalog.entries.find((patron) => patron.id === "azazel").title, "A Barreira");
-  assert.equal(catalog.entries.find((patron) => patron.id === "rael").title, "O Arquiteto");
-  assert.equal(catalog.entries.find((patron) => patron.id === "zaraim").title, "O Alquimista");
-  assert.equal(catalog.entries.find((patron) => patron.id === "hecate").title, "O Espelho");
+  assert.equal(catalog.entries.find((patron) => patron.id === "azazel").title, "O Alquimista");
+  assert.equal(catalog.entries.find((patron) => patron.id === "rael").title, "O Espelho");
+  assert.equal(catalog.entries.find((patron) => patron.id === "zaraim").title, "O Arquiteto");
+  assert.equal(catalog.entries.find((patron) => patron.id === "hecate").title, "A Barreira");
   assert.match(app, /rollD20Test\(\{ modifier: saveModifier, dc \}\)/);
   assert.match(app, /critical: Boolean\(damage\.attacks\[0\]\.critical\)/);
   assert.match(app, /activeEcadiaEffects/);
