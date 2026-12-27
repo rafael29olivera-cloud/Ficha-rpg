@@ -1518,3 +1518,91 @@ input::placeholder { color: #9aa6ad; }
   .wild-magic-table-details > summary { min-height:42px; }
   .wild-magic-table-entry { padding:10px; }
 }
+
+
+/* Área reservada da campanha Ecádia */
+.ecadia-master-access {
+  margin-left: 8px;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .72rem;
+  cursor: pointer;
+  opacity: .58;
+}
+.ecadia-master-access:hover,
+.ecadia-master-access:focus-visible {
+  opacity: 1;
+  color: var(--text);
+}
+.ecadia-panel .resource-card {
+  display: grid;
+  gap: 12px;
+}
+.ecadia-panel h3,
+.ecadia-master-section h4 {
+  margin: 0;
+}
+.ecadia-gift-list,
+.ecadia-managed-gifts {
+  display: grid;
+  gap: 10px;
+}
+.ecadia-gift-card {
+  display: grid;
+  gap: 9px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+}
+.ecadia-gift-card > strong {
+  color: var(--accent-light);
+  font-size: .94rem;
+}
+.ecadia-gift-card p {
+  margin: 0;
+  line-height: 1.5;
+}
+.ecadia-gift-meta {
+  color: var(--muted);
+  font-size: .76rem;
+}
+.ecadia-gift-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ecadia-gift-actions .field {
+  flex: 1 1 110px;
+  min-width: 0;
+}
+.ecadia-gift-result {
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: rgba(89,127,142,.09);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.ecadia-master-controls {
+  margin-top: 12px;
+}
+.ecadia-master-section {
+  display: grid;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.ecadia-master-section:first-child { padding-top: 0; }
+.ecadia-master-section:last-of-type { border-bottom: 0; }
+.ecadia-master-section .field-row { align-items: start; }
+.ecadia-proficiency-toggle { margin: 4px 0 10px; }
+.ecadia-lock-button { margin-top: 14px; }
+.ecadia-nav-button { border-color: rgba(155,119,208,.34); }
+@media(max-width:520px) {
+  .ecadia-gift-card { padding: 11px; }
+  .ecadia-gift-actions { display: grid; grid-template-columns: 1fr; }
+}
