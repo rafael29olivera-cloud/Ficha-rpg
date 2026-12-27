@@ -6,6 +6,9 @@ import {
   getEcadiaTouchUsesMax,
   getEcadiaTouchFormula,
   getEcadiaProgressionValue,
+  getEcadiaProficiencyBonus,
+  getEcadiaMarkSaveDC,
+  getEcadiaTouchRoll,
   spendEcadiaTouch,
   recoverEcadiaTouches,
   createEcadiaGift,
@@ -112,4 +115,28 @@ test("Ecádia level progressions resolve exact character level bands", () => {
   assert.equal(getEcadiaTouchFormula(touch, 4), "1d8");
   assert.equal(getEcadiaTouchFormula(touch, 5), "2d8");
   assert.equal(getEcadiaProgressionValue({ "1-4": 2, "5-8": 4, "9-12": 6 }, 12), 6);
+});
+
+
+test("Ecádia uses 8 + proficiency bonus as the divine saving throw DC", () => {
+  assert.equal(getEcadiaProficiencyBonus(1), 2);
+  assert.equal(getEcadiaMarkSaveDC(1), 10);
+  assert.equal(getEcadiaMarkSaveDC(5), 11);
+  assert.equal(getEcadiaMarkSaveDC(9), 12);
+  assert.equal(getEcadiaMarkSaveDC(13), 13);
+  assert.equal(getEcadiaMarkSaveDC(17), 14);
+});
+
+test("Ecádia formulas replace PB with the current proficiency bonus dynamically", () => {
+  const touch = {
+    formulaByLevel: {
+      "1-4": "1d8 + PB",
+      "5-10": "2d8 + PB",
+      "11-16": "3d8 + PB",
+      "17-20": "4d8 + PB"
+    }
+  };
+  assert.deepEqual(getEcadiaTouchRoll(touch, 1), { formula: "1d8 + MOD", modifier: 2 });
+  assert.deepEqual(getEcadiaTouchRoll(touch, 5), { formula: "2d8 + MOD", modifier: 3 });
+  assert.deepEqual(getEcadiaTouchRoll(touch, 20), { formula: "4d8 + MOD", modifier: 6 });
 });

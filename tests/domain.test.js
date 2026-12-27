@@ -3339,3 +3339,25 @@ test("modo de jogo habilita dano somente após um acerto e salva a soma detalhad
   assert.match(app, /targetName: spell\.id === \"hex\" \? spellTargetName : \"\"/);
   assert.match(app, /eldritchSmiteUsedThisTurn/);
 });
+
+
+test("CD e progressões das habilidades divinas de Ecádia usam o nível e a proficiência", async () => {
+  const [catalog, app] = await Promise.all([
+    readFile(new URL("../data/ecadia.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../assets/js/core/app.js", import.meta.url), "utf8")
+  ]);
+  const allTouches = catalog.entries.flatMap((patron) => patron.touches || []);
+  const touch = (id) => allTouches.find((entry) => entry.id === id);
+  assert.equal(touch("elo-da-justica").saveAbility, "charisma");
+  assert.equal(touch("essencia-da-criacao").ignoreResistanceAtLevel, 20);
+  assert.deepEqual(touch("essencia-da-criacao").formulaByLevel, {
+    "1-4": "1d8", "5-10": "2d8", "11-16": "3d8", "17-20": "4d8"
+  });
+  assert.deepEqual(touch("predacao").formulaByLevel, {
+    "1-4": "1d8 + PB", "5-10": "2d8 + PB", "11-16": "3d8 + PB", "17-20": "4d8 + PB"
+  });
+  assert.match(app, /getEcadiaMarkSaveDC\(character\.level\)/);
+  assert.match(app, /rollD20Test\(\{ modifier: saveModifier, dc \}\)/);
+  assert.match(app, /critical: Boolean\(damage\.attacks\[0\]\.critical\)/);
+  assert.match(app, /activeEcadiaEffects/);
+});
