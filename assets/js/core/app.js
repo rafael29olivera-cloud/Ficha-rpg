@@ -3186,9 +3186,9 @@ export async function startApp() {
     levelInput.value = String(character.level || 1);
     raceSelect.value = character.raceId || "";
     ecadiaDraft = {
-      patronId: character.ecadia?.patronId || "",
+      patronId: character.ecadia?.marked ? (character.ecadia?.patronId || "") : "",
       markLevel: String(character.ecadia?.markLevel || character.ecadia?.touchLevel || "1"),
-      selectedTouchIds: [...(character.ecadia?.selectedTouchIds || [])]
+      selectedTouchIds: character.ecadia?.marked ? [...(character.ecadia?.selectedTouchIds || [])] : []
     };
     renderEditorEcadia();
     updateSubraceOptions();
