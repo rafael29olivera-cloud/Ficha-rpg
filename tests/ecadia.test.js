@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   getEcadiaPatronsForCharacter,
   getEcadiaPatronDisplayName,
@@ -35,14 +36,30 @@ test("Ecádia authorization is saved independently on each character", () => {
 
 test("Patron labels show the divine domain when it is defined", () => {
   assert.equal(getEcadiaPatronDisplayName({ name: "Chauntê", domain: "Deusa da Vida" }), "Chauntê — Deusa da Vida");
-  assert.equal(getEcadiaPatronDisplayName({ name: "Azazel", type: "fallen-angel", title: "A Barreira" }), "Azazel — A Barreira");
+  assert.equal(getEcadiaPatronDisplayName({ name: "Azazel", type: "fallen-angel", title: "O Alquimista" }), "Azazel — O Alquimista");
 });
 
-test("The four fallen angels display their individual titles", () => {
-  assert.equal(getEcadiaPatronDisplayName({ name: "Azazel", title: "A Barreira" }), "Azazel — A Barreira");
-  assert.equal(getEcadiaPatronDisplayName({ name: "Rael", title: "O Arquiteto" }), "Rael — O Arquiteto");
-  assert.equal(getEcadiaPatronDisplayName({ name: "Zaraim", title: "O Alquimista" }), "Zaraim — O Alquimista");
-  assert.equal(getEcadiaPatronDisplayName({ name: "Hécate", title: "O Espelho" }), "Hécate — O Espelho");
+test("The four fallen angels display the titles assigned by the Ecádia catalog", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../data/ecadia.json", import.meta.url), "utf8"));
+  const titles = catalog.entries
+    .filter((entry) => entry.type === "fallen-angel")
+    .map((entry) => getEcadiaPatronDisplayName(entry));
+  assert.deepEqual(titles, [
+    "Azazel — O Alquimista",
+    "Rael — O Espelho",
+    "Zaraim — O Arquiteto",
+    "Hécate — A Barreira"
+  ]);
+});
+
+test("Ecádia editor and game navigation stay hidden until authorized UI reveals them", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../assets/css/styles.css", import.meta.url), "utf8");
+  assert.match(html, /data-editor-step="ecadia" hidden/);
+  assert.match(html, /id="game-ecadia-nav"[^>]*hidden/);
+  assert.match(html, /data-editor-step-panel="ecadia" hidden/);
+  assert.match(html, /data-game-panel="ecadia" hidden/);
+  assert.match(css, /\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/);
 });
 
 test("The four additional deities display their domains", () => {
