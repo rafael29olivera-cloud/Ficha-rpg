@@ -55,10 +55,11 @@
           <nav class="editor-step-nav" aria-label="Etapas da criação do personagem">
             <button type="button" class="editor-step-button is-active" data-editor-step="identity" aria-current="step"><span>01</span><small>Identidade</small></button>
             <button type="button" class="editor-step-button" data-editor-step="class"><span>02</span><small>Classe e traços</small></button>
-            <button type="button" class="editor-step-button" data-editor-step="attributes"><span>03</span><small>Atributos</small></button>
-            <button type="button" class="editor-step-button" data-editor-step="skills"><span>04</span><small>Perícias</small></button>
-            <button type="button" class="editor-step-button" data-editor-step="equipment"><span>05</span><small>Equipamento</small></button>
-            <button type="button" class="editor-step-button" data-editor-step="review"><span>06</span><small>Revisão</small></button>
+            <button type="button" class="editor-step-button" data-editor-step="ecadia"><span>03</span><small>Marca</small></button>
+            <button type="button" class="editor-step-button" data-editor-step="attributes"><span>04</span><small>Atributos</small></button>
+            <button type="button" class="editor-step-button" data-editor-step="skills"><span>05</span><small>Perícias</small></button>
+            <button type="button" class="editor-step-button" data-editor-step="equipment"><span>06</span><small>Equipamento</small></button>
+            <button type="button" class="editor-step-button" data-editor-step="review"><span>07</span><small>Revisão</small></button>
           </nav>
           <p id="form-feedback" class="feedback editor-feedback" role="status" aria-live="polite"></p>
           <form id="character-form" novalidate>
@@ -148,6 +149,35 @@
                 <div id="editor-spell-selection-list" class="spell-library-list"></div>
               </section>
 
+            </section>
+
+            <section class="editor-step-panel" data-editor-step-panel="ecadia" hidden aria-label="Marca de Ecádia">
+              <div class="editor-review-intro">
+                <p class="eyebrow">CONTOS DO ÚLTIMO DRAGÃO</p>
+                <h3>Marca de Ecádia</h3>
+                <p>Escolha a entidade que marcou seu personagem e selecione os Toques que ele recebeu. O nível da Marca é independente do nível do personagem: cada nível acrescenta um Toque diferente da mesma entidade.</p>
+              </div>
+              <section class="panel subpanel ecadia-editor-panel">
+                <div class="field">
+                  <label for="character-ecadia-patron">Divindade ou Arcanjo Caído</label>
+                  <select id="character-ecadia-patron">
+                    <option value="">Sem Marca de Ecádia</option>
+                  </select>
+                  <p class="field-hint" id="character-ecadia-patron-hint">Escolha primeiro a raça do personagem. Tieflings acessam apenas os quatro Arcanjos Caídos; as demais raças acessam apenas as doze divindades.</p>
+                </div>
+                <div class="field">
+                  <label for="character-ecadia-level">Nível da Marca</label>
+                  <select id="character-ecadia-level">
+                    <option value="1">Nível 1 — 1 Toque</option>
+                    <option value="2">Nível 2 — 2 Toques</option>
+                    <option value="3">Nível 3 — 3 Toques</option>
+                    <option value="4">Nível 4 — 4 Toques</option>
+                    <option value="5">Nível 5 — 5 Toques</option>
+                  </select>
+                  <p class="field-hint" id="character-ecadia-selection-summary">Escolha uma entidade para visualizar seus Toques.</p>
+                </div>
+                <div id="character-ecadia-touch-list" class="ecadia-editor-touch-list"></div>
+              </section>
             </section>
 
 
