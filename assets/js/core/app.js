@@ -23,10 +23,10 @@ import {
   getEcadiaPatronsForCharacter, getEcadiaPatronDisplayName, validateEcadiaMarkSelection, getEcadiaSelectedTouches,
   getEcadiaTouchUsesMax, getEcadiaProgressionValue, getEcadiaTouchFormula,
   getEcadiaTouchRoll, getEcadiaMarkSaveDC,
-  spendEcadiaTouch, recoverEcadiaTouches, createEcadiaGift, spendEcadiaGift, recoverEcadiaGifts
+  spendEcadiaTouch, recoverEcadiaTouches, createEcadiaGift, spendEcadiaGift, recoverEcadiaGifts,
+  isEcadiaAccessGranted
 } from "../domain/ecadia.js";
 
-const ECADIA_MASTER_STORAGE_KEY = "ficha-rpg.ecadia.master.v1";
 const ECADIA_MASTER_HASH = "747ebc33d163d06a21e74ba6fb03e9f8ad1404f9093c4d29c1e1cd39514bd59e";
 
 async function isEcadiaMasterCodeValid(code) {
@@ -372,7 +372,7 @@ export async function startApp() {
   }
 
   function getVisibleEditorSteps() {
-    return editorSteps.filter((step) => step.id !== "ecadia" || ecadiaMasterUnlocked);
+    return editorSteps.filter((step) => step.id !== "ecadia" || ecadiaDraftAccessGranted);
   }
 
   function setEditorStep(stepId, shouldScroll = true) {
@@ -412,7 +412,7 @@ export async function startApp() {
   }
 
   function setGameTab(tab) {
-    if (tab === "ecadia" && !ecadiaMasterUnlocked) tab = "home";
+    if (tab === "ecadia" && !isEcadiaAccessGranted(findCharacter(selectedCharacterId))) tab = "home";
     activeGameTab = tab;
     for (const panel of gameTabPanels) panel.hidden = panel.dataset.gamePanel !== tab;
     for (const button of gameTabButtons) {
@@ -455,7 +455,6 @@ export async function startApp() {
   renderClassChoices();
 
   let characters = loadCharacters();
-  let ecadiaMasterUnlocked = localStorage.getItem(ECADIA_MASTER_STORAGE_KEY) === "1";
   let editingCharacterId = null;
   let racialAllocations = {};
   let advancementChoices = {};
@@ -474,6 +473,7 @@ export async function startApp() {
   let activeGameTab = "home";
   let activeEditorStep = "identity";
   let ecadiaDraft = { patronId: "", markLevel: "1", selectedTouchIds: [] };
+  let ecadiaDraftAccessGranted = false;
   const editorSteps = [
     { id: "identity", title: "Identidade", description: "Defina nome, classe, nível, raça e antecedente." },
     { id: "class", title: "Classe e traços", description: "Escolha subclasse e configure as características liberadas." },
@@ -501,7 +501,7 @@ export async function startApp() {
   }
 
   function renderEditorEcadia() {
-    if (!ecadiaMasterUnlocked) {
+    if (!ecadiaDraftAccessGranted) {
       ecadiaEditorPatron.replaceChildren();
       ecadiaEditorLevel.disabled = true;
       ecadiaEditorTouchList.replaceChildren();
@@ -3161,6 +3161,7 @@ export async function startApp() {
 
   function resetEditor() {
     editingCharacterId = null;
+    ecadiaDraftAccessGranted = false;
     setEditorStep("identity", false);
     form.reset();
     ecadiaDraft = { patronId: "", markLevel: "1", selectedTouchIds: [] };
@@ -3203,6 +3204,7 @@ export async function startApp() {
   function beginEdit(id) {
     const character = findCharacter(id);
     if (!character) return;
+    ecadiaDraftAccessGranted = isEcadiaAccessGranted(character);
     setEditorStep("identity", false);
     editingCharacterId = id;
     nameInput.value = character.name || "";
@@ -7064,12 +7066,13 @@ export async function startApp() {
   function renderEcadia(character) {
     const profile = character.ecadia || {};
     const marked = Boolean(profile.marked);
-    game.ecadiaNav.hidden = !ecadiaMasterUnlocked;
-    game.ecadiaMasterControls.hidden = !ecadiaMasterUnlocked;
+    const characterAccessGranted = isEcadiaAccessGranted(character);
+    game.ecadiaNav.hidden = !characterAccessGranted;
+    game.ecadiaMasterControls.hidden = !characterAccessGranted;
     game.ecadiaGiftList.replaceChildren();
     game.ecadiaManagedGifts.replaceChildren();
     game.ecadiaRemoveMark.disabled = !marked;
-    if (!ecadiaMasterUnlocked) {
+    if (!characterAccessGranted) {
       game.ecadiaCharacterSummary.textContent = "";
       game.ecadiaStatus.textContent = "";
       return;
@@ -7327,7 +7330,7 @@ export async function startApp() {
     if (!marked) {
       const empty = document.createElement("p");
       empty.className = "empty-state";
-      empty.textContent = ecadiaMasterUnlocked
+      empty.textContent = characterAccessGranted
         ? "Este personagem ainda não está marcado. Use a configuração do Mestre para conceder uma Marca."
         : "Nenhuma dádiva de Ecádia foi concedida a este personagem.";
       game.ecadiaGiftList.append(empty);
@@ -7423,13 +7426,13 @@ export async function startApp() {
       actionRow.append(useButton);
       card.append(actionRow);
 
-      if (ecadiaMasterUnlocked) {
+      if (characterAccessGranted) {
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "delete-button";
         remove.textContent = "Remover dádiva";
         remove.addEventListener("click", () => {
-          if (!ecadiaMasterUnlocked) return;
+          if (!isEcadiaAccessGranted(findCharacter(selectedCharacterId))) return;
           const active = findCharacter(selectedCharacterId);
           if (!active) return;
           const nextProfile = { ...(active.ecadia || {}), gifts: (active.ecadia?.gifts || []).filter((entry) => entry.id !== gift.id) };
@@ -7444,8 +7447,8 @@ export async function startApp() {
   }
 
   function renderGame() {
-    if (!ecadiaMasterUnlocked && activeGameTab === "ecadia") setGameTab("home");
     const character = findCharacter(selectedCharacterId);
+    if (!isEcadiaAccessGranted(character) && activeGameTab === "ecadia") setGameTab("home");
     if (!character) {
       game.empty.hidden = false;
       game.dashboard.hidden = true;
@@ -7777,28 +7780,54 @@ export async function startApp() {
   });
 
   game.ecadiaMasterAccess.addEventListener("click", async () => {
-    if (ecadiaMasterUnlocked) {
-      setMode("play");
+    if (playView.hidden) {
+      if (ecadiaDraftAccessGranted) {
+        setEditorStep("ecadia");
+        return;
+      }
+      const code = window.prompt("Código de acesso do Mestre para este personagem:");
+      if (!code) return;
+      try {
+        if (!(await isEcadiaMasterCodeValid(code))) {
+          window.alert("Código incorreto. A Marca de Ecádia continua bloqueada para este personagem.");
+          return;
+        }
+        ecadiaDraftAccessGranted = true;
+        renderEditorEcadia();
+        setEditorStep("ecadia");
+        feedback.textContent = "Ecádia liberada somente para esta ficha. Salve o personagem para registrar a autorização.";
+        feedback.className = "feedback";
+      } catch (error) {
+        window.alert("Não foi possível validar o código neste navegador.");
+      }
+      return;
+    }
+
+    const character = findCharacter(selectedCharacterId);
+    if (!character) {
+      window.alert("Selecione um personagem salvo antes de liberar o acesso a Ecádia.");
+      return;
+    }
+    if (isEcadiaAccessGranted(character)) {
       setGameTab("ecadia");
       game.ecadiaMasterControls.open = true;
       return;
     }
-    const code = window.prompt("Código de acesso do Mestre de Ecádia:");
+    const code = window.prompt("Código de acesso do Mestre para " + character.name + ":");
     if (!code) return;
     try {
       if (!(await isEcadiaMasterCodeValid(code))) {
-        window.alert("Código incorreto. A área de Ecádia continua bloqueada.");
+        window.alert("Código incorreto. Ecádia continua bloqueada para " + character.name + ".");
         return;
       }
-      ecadiaMasterUnlocked = true;
-      localStorage.setItem(ECADIA_MASTER_STORAGE_KEY, "1");
-      renderEditorEcadia();
-      setEditorStep(activeEditorStep, false);
-      setMode("play");
-      renderGame();
+      const updated = {
+        ...character,
+        ecadia: { ...(character.ecadia || {}), accessGranted: true }
+      };
+      if (!persistCharacter(updated)) return;
       setGameTab("ecadia");
       game.ecadiaMasterControls.open = true;
-      game.ecadiaStatus.textContent = "Acesso do Mestre liberado neste navegador.";
+      game.ecadiaStatus.textContent = "Acesso a Ecádia liberado somente para " + character.name + ". Cada personagem precisa de sua própria autorização.";
       game.ecadiaStatus.className = "result-line";
     } catch (error) {
       window.alert("Não foi possível validar o código neste navegador.");
@@ -7806,21 +7835,26 @@ export async function startApp() {
   });
 
   game.ecadiaMasterLock.addEventListener("click", () => {
-    if (!ecadiaMasterUnlocked) return;
-    ecadiaMasterUnlocked = false;
-    localStorage.removeItem(ECADIA_MASTER_STORAGE_KEY);
+    const character = findCharacter(selectedCharacterId);
+    if (!isEcadiaAccessGranted(character)) return;
     game.ecadiaMasterControls.open = false;
-    renderEditorEcadia();
-    setEditorStep(activeEditorStep === "ecadia" ? "identity" : activeEditorStep, false);
-    renderGame();
+    if (!persistCharacter({
+      ...character,
+      ecadia: { ...(character.ecadia || {}), accessGranted: false }
+    })) return;
+    if (editingCharacterId === character.id) {
+      ecadiaDraftAccessGranted = false;
+      renderEditorEcadia();
+      setEditorStep(activeEditorStep === "ecadia" ? "identity" : activeEditorStep, false);
+    }
     setGameTab("home");
-    game.ecadiaStatus.textContent = "Área do Mestre bloqueada neste navegador.";
-    game.ecadiaStatus.className = "result-line";
+    game.restResult.textContent = "Ecádia foi bloqueada somente para " + character.name + ". Os demais personagens mantêm suas próprias autorizações.";
+    game.restResult.className = "result-line";
   });
 
   game.ecadiaSaveMark.addEventListener("click", () => {
-    if (!ecadiaMasterUnlocked) {
-      game.ecadiaStatus.textContent = "Somente o Mestre pode conceder ou alterar Marcas.";
+    if (!isEcadiaAccessGranted(findCharacter(selectedCharacterId))) {
+      game.ecadiaStatus.textContent = "Valide o código do Mestre para este personagem antes de conceder ou alterar Marcas.";
       game.ecadiaStatus.className = "result-line error";
       return;
     }
@@ -7855,8 +7889,8 @@ export async function startApp() {
   });
 
   game.ecadiaRemoveMark.addEventListener("click", () => {
-    if (!ecadiaMasterUnlocked) {
-      game.ecadiaStatus.textContent = "Somente o Mestre pode revogar Marcas.";
+    if (!isEcadiaAccessGranted(findCharacter(selectedCharacterId))) {
+      game.ecadiaStatus.textContent = "Valide o código do Mestre para este personagem antes de revogar a Marca.";
       game.ecadiaStatus.className = "result-line error";
       return;
     }
@@ -7868,13 +7902,13 @@ export async function startApp() {
     }), "A Marca de Ecádia foi revogada. As dádivas cadastradas foram preservadas.");
     game.ecadiaStatus.textContent = "A Marca foi revogada; as dádivas continuam salvas, mas não ficam disponíveis para uso.";
     game.ecadiaStatus.className = "result-line";
-    setGameTab(ecadiaMasterUnlocked ? "ecadia" : "home");
+    setGameTab(isEcadiaAccessGranted(findCharacter(selectedCharacterId)) ? "ecadia" : "home");
   });
 
   game.ecadiaAddGift.addEventListener("click", () => {
     const character = findCharacter(selectedCharacterId);
-    if (!ecadiaMasterUnlocked) {
-      game.ecadiaStatus.textContent = "Somente o Mestre pode cadastrar dádivas.";
+    if (!isEcadiaAccessGranted(character)) {
+      game.ecadiaStatus.textContent = "Valide o código do Mestre para este personagem antes de cadastrar dádivas.";
       game.ecadiaStatus.className = "result-line error";
       return;
     }
@@ -8256,13 +8290,15 @@ export async function startApp() {
     }
 
     const previous = editingCharacterId ? findCharacter(editingCharacterId) : null;
-    const ecadiaValidation = validateEcadiaMarkSelection({
-      raceId: race?.id || "",
-      patronId: ecadiaDraft.patronId,
-      markLevel: Number(ecadiaDraft.markLevel),
-      selectedTouchIds: ecadiaDraft.selectedTouchIds,
-      patronCatalog: catalogs.ecadia || []
-    });
+    const ecadiaValidation = ecadiaDraftAccessGranted
+      ? validateEcadiaMarkSelection({
+          raceId: race?.id || "",
+          patronId: ecadiaDraft.patronId,
+          markLevel: Number(ecadiaDraft.markLevel),
+          selectedTouchIds: ecadiaDraft.selectedTouchIds,
+          patronCatalog: catalogs.ecadia || []
+        })
+      : { valid: true, marked: false, selectedTouchIds: [] };
     if (!ecadiaValidation.valid) {
       setEditorStep("ecadia", false);
       feedback.textContent = ecadiaValidation.reason;
@@ -8270,8 +8306,11 @@ export async function startApp() {
       return;
     }
     const chosenEcadiaPatron = ecadiaValidation.marked ? ecadiaValidation.patron : null;
-    const ecadiaProfile = chosenEcadiaPatron ? {
+    const ecadiaProfile = !ecadiaDraftAccessGranted
+      ? { ...(previous?.ecadia || {}), accessGranted: false }
+      : chosenEcadiaPatron ? {
       ...(previous?.ecadia || {}),
+      accessGranted: true,
       marked: true,
       patronId: chosenEcadiaPatron.id,
       patronName: chosenEcadiaPatron.name,
@@ -8284,6 +8323,7 @@ export async function startApp() {
       gifts: Array.isArray(previous?.ecadia?.gifts) ? previous.ecadia.gifts : []
     } : {
       ...(previous?.ecadia || {}),
+      accessGranted: true,
       marked: false,
       patronId: "",
       selectedTouchIds: [],
@@ -8544,7 +8584,7 @@ export async function startApp() {
     }
   });
 
-  if (ecadiaMasterUnlocked) renderEditorEcadia();
+  renderEditorEcadia();
   setEditorStep("identity", false);
   updateHitDieFromClass();
   renderRacialBonusControls();

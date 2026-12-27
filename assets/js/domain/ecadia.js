@@ -12,6 +12,10 @@ export function getEcadiaPatronDisplayName(patron) {
   return domain ? name + " — " + domain : name;
 }
 
+export function isEcadiaAccessGranted(character) {
+  return character?.ecadia?.accessGranted === true;
+}
+
 export function getEcadiaPatronsForCharacter(character, patronCatalog = []) {
   const type = character?.raceId === "tiefling" ? "fallen-angel" : "deity";
   return patronCatalog.filter((patron) => patron.type === type);
