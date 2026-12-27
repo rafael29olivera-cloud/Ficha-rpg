@@ -75,9 +75,9 @@ export function getEcadiaTouchUsesMax(touch, characterLevel = 1) {
 export function getEcadiaTouchRoll(touch, characterLevel = 1) {
   const formula = getEcadiaTouchFormula(touch, characterLevel);
   if (!formula) return null;
-  const usesProficiency = /\\bPB\\b/i.test(formula);
+  const usesProficiency = /\bPB\b/i.test(formula);
   return {
-    formula: formula.replace(/\\bPB\\b/gi, "MOD"),
+    formula: formula.replace(/\bPB\b/gi, "MOD"),
     modifier: usesProficiency ? getEcadiaProficiencyBonus(characterLevel) : 0
   };
 }
