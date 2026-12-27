@@ -35,7 +35,21 @@ test("Ecádia authorization is saved independently on each character", () => {
 
 test("Patron labels show the divine domain when it is defined", () => {
   assert.equal(getEcadiaPatronDisplayName({ name: "Chauntê", domain: "Deusa da Vida" }), "Chauntê — Deusa da Vida");
-  assert.equal(getEcadiaPatronDisplayName({ name: "Azazel", type: "fallen-angel" }), "Azazel");
+  assert.equal(getEcadiaPatronDisplayName({ name: "Azazel", type: "fallen-angel", title: "A Barreira" }), "Azazel — A Barreira");
+});
+
+test("The four fallen angels display their individual titles", () => {
+  assert.equal(getEcadiaPatronDisplayName({ name: "Azazel", title: "A Barreira" }), "Azazel — A Barreira");
+  assert.equal(getEcadiaPatronDisplayName({ name: "Rael", title: "O Arquiteto" }), "Rael — O Arquiteto");
+  assert.equal(getEcadiaPatronDisplayName({ name: "Zaraim", title: "O Alquimista" }), "Zaraim — O Alquimista");
+  assert.equal(getEcadiaPatronDisplayName({ name: "Hécate", title: "O Espelho" }), "Hécate — O Espelho");
+});
+
+test("The four additional deities display their domains", () => {
+  assert.equal(getEcadiaPatronDisplayName({ name: "Elior", domain: "Deus da Vida" }), "Elior — Deus da Vida");
+  assert.equal(getEcadiaPatronDisplayName({ name: "Nerea", domain: "Deusa da Morte" }), "Nerea — Deusa da Morte");
+  assert.equal(getEcadiaPatronDisplayName({ name: "Vaelith", domain: "Deusa dos Sonhos e da Memória" }), "Vaelith — Deusa dos Sonhos e da Memória");
+  assert.equal(getEcadiaPatronDisplayName({ name: "Tavren", domain: "Deus dos Artífices e das Construções" }), "Tavren — Deus dos Artífices e das Construções");
 });
 
 test("Tieflings receive only the four fallen-angel patron category", () => {

@@ -374,42 +374,50 @@
     {
       "id": "elior",
       "name": "Elior",
-      "type": "deity"
+      "type": "deity",
+      "domain": "Deus da Vida"
     },
     {
       "id": "nerea",
       "name": "Nerea",
-      "type": "deity"
+      "type": "deity",
+      "domain": "Deusa da Morte"
     },
     {
       "id": "tavren",
       "name": "Tavren",
-      "type": "deity"
+      "type": "deity",
+      "domain": "Deus dos Artífices e das Construções"
     },
     {
       "id": "vaelith",
       "name": "Vaelith",
-      "type": "deity"
+      "type": "deity",
+      "domain": "Deusa dos Sonhos e da Memória"
     },
     {
       "id": "azazel",
       "name": "Azazel",
-      "type": "fallen-angel"
+      "type": "fallen-angel",
+      "title": "A Barreira"
     },
     {
       "id": "rael",
       "name": "Rael",
-      "type": "fallen-angel"
+      "type": "fallen-angel",
+      "title": "O Arquiteto"
     },
     {
       "id": "zaraim",
       "name": "Zaraim",
-      "type": "fallen-angel"
+      "type": "fallen-angel",
+      "title": "O Alquimista"
     },
     {
       "id": "hecate",
       "name": "Hécate",
-      "type": "fallen-angel"
+      "type": "fallen-angel",
+      "title": "O Espelho"
     }
   ]
 }
