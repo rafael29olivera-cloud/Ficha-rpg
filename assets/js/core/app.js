@@ -5610,7 +5610,8 @@ export async function startApp() {
       addNote("Levantar-se quando Caído custa apenas 1,5 m de deslocamento. Redirecionar Ataque: quando uma criatura errar você com um ataque corpo a corpo, use sua reação e 1 Ki para fazer o mesmo ataque atingir outra criatura visível a até 1,5 m de você (que não seja o atacante).");
       const attackTotal = addInput("Total da jogada de ataque corpo a corpo que errou você", "number", 10);
       const targetAC = addInput("CA da criatura que deseja atingir", "number", 10);
-      const targetName = addInput("Nome da criatura que receberá o ataque", "text", "");
+      const attackerName = addInput("Nome do atacante que errou", "text", "");
+      const targetName = addInput("Nome da outra criatura a até 1,5 m", "text", "");
       addButton("Redirecionar Ataque · reação · 1 Ki", () => {
         const total = Number(attackTotal.value), ac = Number(targetAC.value);
         if (!Number.isInteger(total) || !Number.isInteger(ac) || ac < 0 || ac > 100) {
@@ -5621,6 +5622,13 @@ export async function startApp() {
         const monkAC = calculateArmorClass(character, catalogs.equipment, getSelectedCharacterClass(character)).value;
         if (total >= monkAC) {
           game.restResult.textContent = "A jogada informada não errou sua CA (" + monkAC + ").";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        const attacker = attackerName.value.trim().toLocaleLowerCase("pt-BR");
+        const redirected = targetName.value.trim().toLocaleLowerCase("pt-BR");
+        if (!attacker || !redirected || attacker === redirected) {
+          game.restResult.textContent = "Informe o atacante e outra criatura diferente, visível e a até 1,5 m.";
           game.restResult.className = "result-line error";
           return;
         }
@@ -6161,6 +6169,12 @@ export async function startApp() {
     if (feature.id === "mercy-supp-06" && subclassId === "mercy") {
       const target = addInput("Nome da criatura morta (morte há no máximo 24 horas)", "text", "");
       addButton("Mão da Misericórdia Suprema · 5 Ki · ação", () => {
+        if (!target.value.trim()) {
+          game.restResult.textContent = "Informe a criatura morta que receberá a ressurreição.";
+          game.restResult.className = "result-line error";
+          target.focus();
+          return;
+        }
         updateActiveCharacter((active) => {
           if (active.monkFeatureUses?.includes("hand-of-ultimate-mercy")) {
             throw new Error("Mão da Misericórdia Suprema já foi usada desde o último descanso longo.");
