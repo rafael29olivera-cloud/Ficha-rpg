@@ -6205,43 +6205,57 @@ export async function startApp() {
         damageType.append(option);
       }
       const saveMod = addInput("Modificador de resistência de Destreza do alvo", "number", 0);
-      card.append(shape, damageType);
+      const augment = document.createElement("input");
+      augment.type = "checkbox";
+      augment.disabled = level < 17;
+      const augmentLabel = document.createElement("label");
+      augmentLabel.append(augment, document.createTextNode(" Ampliar sopro: gastar +1 Ki para área maior e 4 dados (nível 17)"));
+      card.append(shape, damageType, augmentLabel);
       const used = Number(character.monkDragonBreathUsesSpent || 0);
       const maximum = proficiency;
       const available = Math.max(0, maximum - used);
-      addNote("Sopro do Dragão: " + available + " / " + maximum + " usos de descanso longo disponíveis. Dano " +
-        (level >= 11 ? "3" : "2") + " × " + martialDie + "; nível 17 pode gastar 1 Ki para ampliar a área e causar 4 dados.");
+      addNote("Sopro do Dragão: " + available + " / " + maximum + " usos por descanso longo. Base: " +
+        (level >= 11 ? "3" : "2") + " × " + martialDie +
+        (level >= 17 ? "; nível 17 pode ampliar opcionalmente para 4 dados por +1 Ki." : "."));
       addButton("Sopro do Dragão · substituir um ataque", () => {
+        const needsExtraUse = available <= 0;
+        const augmentCost = level >= 17 && augment.checked ? 1 : 0;
+        const totalKiCost = (needsExtraUse ? 1 : 0) + augmentCost;
         updateActiveCharacter((active) => {
           if (active.monkTurnState?.attackActionUsed) throw new Error("Sua ação Atacar já foi usada neste turno.");
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
           let spent = active;
-          let nextUsed = Number(active.monkDragonBreathUsesSpent || 0);
-          if (nextUsed < proficiency) {
-            nextUsed += 1;
-          } else {
-            spent = spendKi(active, 1);
+          const nextUsed = Number(active.monkDragonBreathUsesSpent || 0);
+          if (nextUsed >= proficiency) {
+            spent = spendKi(spent, 1);
           }
-          const augmentCost = level >= 17 ? 1 : 0;
           if (augmentCost) spent = spendKi(spent, augmentCost);
+          const modifier = Number(saveMod.value);
+          if (!Number.isInteger(modifier) || modifier < -20 || modifier > 30) {
+            throw new Error("Informe um modificador de resistência de Destreza válido.");
+          }
           const save = rollD20Test({
-            modifier: Number(saveMod.value) || 0,
+            modifier,
             dc: getKiSaveDC(active),
             mode: "normal"
           });
-          const count = level >= 17 ? 4 : level >= 11 ? 3 : 2;
+          const count = augmentCost ? 4 : level >= 11 ? 3 : 2;
           const damage = rollDice({ count, sides: diceSides });
           const finalDamage = save.success ? Math.floor(damage.total / 2) : damage.total;
           return {
             ...spent,
-            monkDragonBreathUsesSpent: nextUsed,
+            monkDragonBreathUsesSpent: nextUsed < proficiency ? nextUsed + 1 : nextUsed,
             monkTurnState: { ...(active.monkTurnState || {}), attackActionUsed: true, actionUsed: true },
-            monkLastFeatureResult: "Sopro do Dragão (" + (shape.value === "cone" ? "cone 6 m" : "linha 9 m × 1,5 m") +
+            monkLastFeatureResult: "Sopro do Dragão (" +
+              (shape.value === "cone" ? (augmentCost ? "cone 18 m" : "cone 6 m") :
+                (augmentCost ? "linha 27 m × 1,5 m" : "linha 9 m × 1,5 m")) +
               ", " + damageType.value + "): resistência de Destreza " + save.total + " contra CD " + getKiSaveDC(active) +
               " (" + (save.success ? "sucesso: metade" : "falha") + "). Dano: " + finalDamage + " (" + count +
-              " × " + martialDie + "). Ki adicional: " + (augmentCost + (nextUsed > used ? 0 : 1)) + "."
+              " × " + martialDie + "). Ki gasto: " + totalKiCost + "."
           };
         }, "Sopro do Dragão usado. Confira forma, tipo de dano e resultado.");
-      }, Boolean(turn.attackActionUsed) || (available === 0 && kiRemaining < (level >= 17 ? 2 : 1)));
+      }, Boolean(turn.attackActionUsed) || Boolean(turn.actionUsed) ||
+        (available === 0 && kiRemaining < (level >= 17 && augment.checked ? 2 : 1)));
       if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
       return;
     }
