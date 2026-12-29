@@ -5521,19 +5521,44 @@ export async function startApp() {
         }, kiRemaining < discipline.cost || Boolean(turn.actionUsed));
         if (discipline.id === "fangs-fire-snake" &&
             (character.monkActiveEffects || []).some((effect) => effect.id === "fangs-fire-snake")) {
+          const fangsHits = (character.lastAttack?.attacks || []).map((attack, index) => ({ attack, index }))
+            .filter(({ attack }) => attack.hit === true);
+          const fangsSelect = document.createElement("select");
+          fangsSelect.setAttribute("aria-label", "Acerto que receberá dano extra das Presas da Serpente de Fogo");
+          for (const entry of fangsHits) {
+            const option = document.createElement("option");
+            option.value = String(entry.index);
+            option.textContent = "Acerto " + (entry.index + 1);
+            fangsSelect.append(option);
+          }
+          card.append(fangsSelect);
           addButton("Presas da Serpente · +1d10 fogo no acerto · 1 Ki", () => {
             updateActiveCharacter((active) => {
               if (!active.lastAttack || active.lastAttack.hit === false || !active.lastAttack.unarmedStrike) {
-                throw new Error("Faça primeiro um ataque desarmado que acerte.");
+                throw new Error("Faça primeiro um ataque desarmado que acerte enquanto as Presas da Serpente estiverem ativas.");
               }
+              const attackIndex = Number(fangsSelect.value);
+              const hit = active.lastAttack.attacks?.[attackIndex];
+              if (!hit || hit.hit !== true) throw new Error("Escolha um golpe desarmado que tenha acertado.");
+              if (active.lastAttack.damageTotal !== undefined && active.lastAttack.damageTotal !== null) {
+                throw new Error("Aplique o dano adicional antes de rolar o dano.");
+              }
+              const stillActive = (active.monkActiveEffects || []).some((effect) => effect.id === "fangs-fire-snake");
+              if (!stillActive) throw new Error("As Presas da Serpente de Fogo não estão ativas.");
               const spent = spendKi(active, 1);
               const extraDamage = rollDice({ count: 1, sides: 10 });
               return {
                 ...spent,
-                monkLastFeatureResult: "Presas da Serpente de Fogo: +" + extraDamage.total + " de dano de fogo adicional (1d10)."
+                lastAttack: {
+                  ...active.lastAttack,
+                  monkFangsFireSnake: { attackIndex, roll: extraDamage, bonus: extraDamage.total }
+                },
+                monkLastFeatureResult: "Presas da Serpente de Fogo: +" + extraDamage.total +
+                  " de dano de fogo adicional no acerto " + (attackIndex + 1) + " (1d10)."
               };
-            }, "Dano adicional das Presas da Serpente de Fogo rolado; 1 Ki gasto.");
-          }, kiRemaining < 1 || !character.lastAttack || character.lastAttack.hit === false);
+            }, "Dano adicional das Presas da Serpente de Fogo aplicado; 1 Ki gasto.");
+          }, kiRemaining < 1 || !fangsHits.length ||
+            (character.lastAttack?.damageTotal !== undefined && character.lastAttack?.damageTotal !== null));
         }
       }
       if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
@@ -6300,16 +6325,45 @@ export async function startApp() {
       return;
     }
     if (feature.id === "long-death-audit-02" && subclassId === "long-death") {
+      const targets = addInput("Criaturas a até 9 m (Nome:modificador de Sabedoria; separe por vírgulas)", "text", "");
+      addNote("Cada criatura escolhida que possa ver você faz resistência de Sabedoria contra sua CD de Ki; em falha, fica Amedrontada até o fim do seu próximo turno.");
       addButton("Hora da Ceifa · ação · CD de Ki " + getKiSaveDC(character), () => {
+        const entries = String(targets.value || "").split(",").map((value) => value.trim()).filter(Boolean);
+        if (!entries.length) {
+          game.restResult.textContent = "Informe ao menos uma criatura e seu modificador de Sabedoria.";
+          game.restResult.className = "result-line error";
+          targets.focus();
+          return;
+        }
+        const parsed = [];
+        for (const entry of entries) {
+          const separator = entry.lastIndexOf(":");
+          const name = separator > 0 ? entry.slice(0, separator).trim() : "";
+          const modifier = separator > 0 ? Number(entry.slice(separator + 1).trim()) : NaN;
+          if (!name || !Number.isInteger(modifier) || modifier < -20 || modifier > 30) {
+            game.restResult.textContent = "Use o formato Nome:+modificador de Sabedoria para cada criatura.";
+            game.restResult.className = "result-line error";
+            return;
+          }
+          parsed.push({ name, modifier });
+        }
         updateActiveCharacter((active) => {
           if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+          const results = parsed.map((target) => {
+            const save = rollD20Test({ modifier: target.modifier, dc: getKiSaveDC(active), mode: "normal" });
+            return target.name + ": resistência de Sabedoria " + save.total + " contra CD " +
+              getKiSaveDC(active) + " — " + (save.success
+                ? "resistiu; não fica Amedrontado"
+                : "falhou; fica Amedrontado até o fim do seu próximo turno") + ".";
+          });
           return {
             ...active,
             monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
-            monkLastFeatureResult: "Hora da Ceifa: cada criatura que você escolher, a até 9 m e que possa ver você, faz resistência de Sabedoria contra CD " + getKiSaveDC(active) + " ou fica Amedrontada até o fim do seu próximo turno."
+            monkLastFeatureResult: "Hora da Ceifa (raio de 9 m): " + results.join(" ")
           };
         }, "Hora da Ceifa usada; sua ação foi gasta.");
       }, Boolean(turn.actionUsed));
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
       return;
     }
     if (feature.id === "long-death-audit-03" && subclassId === "long-death") {
@@ -6380,7 +6434,46 @@ export async function startApp() {
         updateActiveCharacter((active) => ({ ...active, monkDragonDamageType: select.value }),
           "Discípulo Dracônico: golpes desarmados agora podem causar dano " + select.value + ".");
       });
-      addNote("Você também aprende Dracônico. Em testes de Carisma, resultados naturais de 7 ou menos no d20 são tratados como 8.");
+      addNote("Você aprende a falar, ler e escrever Dracônico (ou outro idioma escolhido). Quando falhar em um teste de Carisma (Intimidação ou Persuasão), pode usar sua reação para repetir o teste. Depois que essa característica transformar uma falha em sucesso, não pode ser usada novamente até um descanso longo.");
+      const originalTotal = addInput("Total do teste de Intimidação/Persuasão que falhou", "number", 5);
+      const difficulty = addInput("CD do teste original", "number", 12);
+      const checkModifier = addInput("Modificador total da perícia", "number", 0);
+      const rollMode = document.createElement("select");
+      for (const [value,label] of [["normal","Normal"],["advantage","Vantagem"],["disadvantage","Desvantagem"]]) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        rollMode.append(option);
+      }
+      card.append(rollMode);
+      addButton("Presença Dracônica · repetir teste · reação", () => {
+        const oldTotal = Number(originalTotal.value);
+        const dc = Number(difficulty.value);
+        const modifier = Number(checkModifier.value);
+        if (!Number.isInteger(oldTotal) || !Number.isInteger(dc) || dc < 0 || dc > 100 ||
+            !Number.isInteger(modifier) || modifier < -100 || modifier > 100 || oldTotal >= dc) {
+          game.restResult.textContent = "Informe uma falha válida: total original abaixo da CD e modificador inteiro.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        updateActiveCharacter((active) => {
+          if (active.monkDragonPresenceSucceeded) {
+            throw new Error("Presença Dracônica já transformou uma falha em sucesso desde o último descanso longo.");
+          }
+          if (active.monkTurnState?.reactionUsed) throw new Error("Sua reação já foi usada neste turno.");
+          const result = rollD20Test({ modifier, dc, mode: rollMode.value });
+          const converted = result.success === true;
+          return {
+            ...active,
+            monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true },
+            monkDragonPresenceSucceeded: converted ? true : Boolean(active.monkDragonPresenceSucceeded),
+            monkLastFeatureResult: "Presença Dracônica: novo teste " + result.rolls.join(" / ") +
+              " + " + modifier + " = " + result.total + " contra CD " + dc + ". " +
+              (converted ? "A falha foi transformada em sucesso; a característica fica indisponível até descanso longo." :
+                "O teste ainda falhou; você poderá tentar novamente em outro turno, desde que tenha reação.")
+          };
+        }, "Presença Dracônica usada; reação gasta.");
+      }, Boolean(turn.reactionUsed) || Boolean(character.monkDragonPresenceSucceeded));
       return;
     }
     if (feature.id === "ascendant-dragon-audit-02" && subclassId === "ascendant-dragon") {
@@ -7667,6 +7760,15 @@ export async function startApp() {
         targetAttack.total += targetAttack.monkMercyHarmBonus;
         damage.totalDamage += targetAttack.monkMercyHarmBonus;
       }
+      const fangsFireSnake = attack.monkFangsFireSnake;
+      if (fangsFireSnake) {
+        const targetAttack = damage.attacks.find((entry) => entry.attackNumber === fangsFireSnake.attackIndex + 1);
+        if (!targetAttack) throw new Error("O acerto escolhido para as Presas da Serpente não está mais disponível.");
+        targetAttack.monkFangsFireSnakeRoll = fangsFireSnake.roll;
+        targetAttack.monkFangsFireSnakeBonus = Number(fangsFireSnake.bonus || 0);
+        targetAttack.total += targetAttack.monkFangsFireSnakeBonus;
+        damage.totalDamage += targetAttack.monkFangsFireSnakeBonus;
+      }
       const activeEcadiaWeaponEffect = (updated.activeEcadiaEffects || []).find((effect) =>
         effect.touchId === "essencia-da-criacao" &&
         !effect.usedThisTurn &&
@@ -7714,6 +7816,7 @@ export async function startApp() {
         if (entry.equipmentBonus) parts.push("arma/equipamento +" + entry.equipmentBonus);
         if (entry.kenseiShotRoll) parts.push("Disparo Kensei +1d4 [" + entry.kenseiShotRoll.rolls.join(", ") + "] +" + entry.kenseiShotBonus);
         if (entry.kenseiDeftStrikeRoll) parts.push("Deft Strike +" + entry.kenseiDeftStrikeBonus + " [" + entry.kenseiDeftStrikeRoll.rolls.join(", ") + "]");
+        if (entry.monkFangsFireSnakeRoll) parts.push("Presas da Serpente +" + entry.monkFangsFireSnakeBonus + " fogo [" + entry.monkFangsFireSnakeRoll.rolls.join(", ") + "]");
         if (entry.astralEmpoweredRoll) parts.push("Braços Empoderados +" + entry.astralEmpoweredBonus + " de força [" + entry.astralEmpoweredRoll.rolls.join(", ") + "]");
         if (entry.monkMercyHarmRoll) parts.push("Mão do Dano +" + entry.monkMercyHarmBonus + " necrótico [" + entry.monkMercyHarmRoll.rolls.join(", ") + "]");
 
@@ -11063,6 +11166,7 @@ export async function startApp() {
       monkFeatureUses: [],
       monkDragonBreathUsesSpent: 0,
       monkDragonWingsSpent: 0,
+      monkDragonPresenceSucceeded: false,
       monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false },
       monkActiveEffects: [
         ...(current.monkActiveEffects || []).filter((effect) =>
