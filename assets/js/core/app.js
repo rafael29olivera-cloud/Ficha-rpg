@@ -4380,6 +4380,7 @@ export async function startApp() {
       ability: astralArmsActive ? "wisdom" : martialArtsActive ? "dexterity" : "strength",
       proficient: true,
       damageFormula: martialArtsActive ? getMartialArtsDie(level) + " + MOD" : "1 + MOD",
+      attackType: "melee",
       damageType: astralArmsActive ? "força" :
         (character?.monkActiveEffects || []).some((effect) => effect.id === "fangs-fire-snake" && effectIsActive(effect))
           ? "fogo" :
@@ -4425,7 +4426,7 @@ export async function startApp() {
     }
     const shadowStepReady = (character.monkActiveEffects || []).some((effect) => effect.id === "shadow-step-advantage");
     const healingStrikes = character.subclassId === "mercy"
-      ? Math.max(0, Math.min(level, count, Number(options.healingStrikes || 0)))
+      ? Math.max(0, Math.min(Number(character.level || 1), count, Number(options.healingStrikes || 0)))
       : 0;
     const healingRolls = Array.from({ length: healingStrikes }, () =>
       rollDice({ count: 1, sides: Number(getMartialArtsDie(Number(character.level || 1)).slice(2)), modifier: getAbilityModifier(Number(character.abilityScores?.wisdom ?? 10)) })
@@ -4499,6 +4500,7 @@ export async function startApp() {
       itemInstanceId: profile.itemInstanceId || "",
       pactWeapon: Boolean(profile.pactWeapon),
       unarmedStrike: !options.useCurrentWeapon,
+      attackType: profile.attackType || "melee",
       astralArmsAttack: Boolean(profile.astralArmsActive),
       targetName,
       targetNames,
@@ -4824,6 +4826,7 @@ export async function startApp() {
                 damageType: "perfurante",
                 flatDamageBonus: 0,
                 itemInstanceId: "",
+                attackType: "ranged",
                 unarmedStrike: false,
                 targetName: game.attackTargetName?.value.trim() || "",
                 summary: resultText
@@ -4872,35 +4875,68 @@ export async function startApp() {
     if (feature.id === "monk-level-5") {
       const ki = getMonkKiStatus(character);
       const remaining = Number(ki.state?.remaining || 0);
-      const target = document.createElement("input");
-      target.type = "text";
-      target.maxLength = 80;
-      target.placeholder = "Nome do alvo atingido";
-      target.setAttribute("aria-label", "Alvo do Golpe Atordoante");
-      const label = document.createElement("label");
-      label.textContent = "Alvo atingido · ";
-      label.append(target);
+      const target = addInput("Nome do alvo atingido", "text", character.lastAttack?.targetName || "");
+      const constitutionMod = addInput("Modificador de resistência de Constituição do alvo", "number", 0);
+      const hitAttacks = (character.lastAttack?.attacks || []).filter((attack) => attack.hit === true);
+      addNote("Quando acertar uma criatura com um ataque corpo a corpo, gaste 1 Ki. O alvo faz resistência de Constituição contra sua CD de Ki; em falha, fica Atordoado até o fim do seu próximo turno.");
       addButton("Golpe Atordoante · 1 Ki", () => {
         const targetName = target.value.trim() || character.lastAttack?.targetName || "";
+        const saveModifier = Number(constitutionMod.value);
         if (!targetName) {
           target.focus();
           game.restResult.textContent = "Informe o alvo atingido para o Golpe Atordoante.";
           game.restResult.className = "result-line error";
           return;
         }
+        if (!Number.isInteger(saveModifier) || saveModifier < -20 || saveModifier > 30) {
+          game.restResult.textContent = "Informe um modificador de resistência de Constituição válido.";
+          game.restResult.className = "result-line error";
+          return;
+        }
         updateActiveCharacter((active) => {
-          if (!active.lastAttack || active.lastAttack.hit === false) throw new Error("Faça primeiro um ataque corpo a corpo que acerte.");
+          const current = active.lastAttack;
+          const meleeAttack = current?.attackType === "melee" ||
+            (!current?.attackType && (current?.unarmedStrike || current?.itemInstanceId));
+          const hasHit = current?.attacks?.some((attack) => attack.hit === true) ?? current?.hit === true;
+          if (!current || !hasHit || !meleeAttack) {
+            throw new Error("Golpe Atordoante exige um acerto com ataque corpo a corpo.");
+          }
           const fresh = getMonkKiStatus(active);
-          if (!fresh.definition || Number(fresh.state?.remaining || 0) < 1) throw new Error("Você não tem Ki suficiente.");
-          const updated = spendResource({ ...active, resourceState: getResourceStateForCharacter(active, fresh.definitions) },
-            fresh.definition.key, 1, fresh.definitions);
-          return { ...updated, monkPendingStun: { targetName, saveDC: getKiSaveDC(active), createdAt: new Date().toISOString() } };
-        }, "Golpe Atordoante aplicado a " + targetName + ". O alvo faz resistência de Constituição CD " + getKiSaveDC(character) + ".");
-      }, remaining < 1);
-      card.append(label);
+          if (!fresh.definition || Number(fresh.state?.remaining || 0) < 1) {
+            throw new Error("Você não tem Ki suficiente.");
+          }
+          const spent = spendResource({
+            ...active,
+            resourceState: getResourceStateForCharacter(active, fresh.definitions)
+          }, fresh.definition.key, 1, fresh.definitions);
+          const save = rollD20Test({
+            modifier: saveModifier,
+            dc: getKiSaveDC(active),
+            mode: "normal"
+          });
+          const resultText = "Golpe Atordoante em " + targetName + ": resistência de Constituição " +
+            save.total + " contra CD " + getKiSaveDC(active) + " — " +
+            (save.success ? "sucesso; o alvo não fica Atordoado." :
+              "falha; o alvo fica Atordoado até o fim do seu próximo turno.") + " 1 Ki gasto.";
+          return {
+            ...spent,
+            monkPendingStun: {
+              targetName,
+              saveDC: getKiSaveDC(active),
+              saveTotal: save.total,
+              failed: !save.success,
+              createdAt: new Date().toISOString()
+            },
+            monkLastFeatureResult: resultText
+          };
+        }, "Golpe Atordoante resolvido; 1 Ki gasto.");
+      }, remaining < 1 || !hitAttacks.length ||
+        (character.lastAttack?.attackType === "ranged") ||
+        (character.lastAttack && character.lastAttack.attackType !== "melee" &&
+          !(character.lastAttack.unarmedStrike || character.lastAttack.itemInstanceId)));
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
       return;
     }
-
     if (feature.id === "open-hand-level-6" && character.subclassId === "open-hand") {
       const used = (character.monkFeatureUses || []).includes("open-hand-wholeness-of-body");
       addNote("Integridade Corporal restaura pontos de vida iguais a 3 × seu nível de Monge, uma vez por descanso longo. Não gasta Ki.");
@@ -5710,7 +5746,7 @@ export async function startApp() {
           const holding = (active.inventory || []).some((entry) => entry.equipped &&
             (active.monkKenseiWeaponIds || []).includes(entry.itemId) &&
             getEquipmentItem(entry.itemId)?.attackType === "melee");
-          if (!holding || !active.lastAttack?.unarmedStrike) {
+          if (!holding || !active.lastAttack?.unarmedStrike || active.lastAttack?.monkBonusAction || active.lastAttack?.reaction) {
             throw new Error("É preciso estar segurando uma arma Kensei corpo a corpo e ter feito um golpe desarmado na ação Atacar.");
           }
           return setEffect(active, {
@@ -5719,6 +5755,7 @@ export async function startApp() {
           });
         }, "Aparar Ágil ativado: +2 CA até o início do próximo turno.");
       }, !kenseiMelee || !hasWeaponInHand || !character.lastAttack?.unarmedStrike ||
+        Boolean(character.lastAttack?.monkBonusAction) || Boolean(character.lastAttack?.reaction) ||
         Boolean((character.monkActiveEffects || []).some((effect) => effect.id === "agile-parry")));
       return;
     }
@@ -6009,6 +6046,12 @@ export async function startApp() {
     if (feature.id === "mercy-supp-02" && subclassId === "mercy") {
       const target = addInput("Nome do alvo tocado", "text", "Aliado");
       addButton("Mão da Cura · ação · 1 Ki", () => {
+        if (!target.value.trim()) {
+          game.restResult.textContent = "Informe a criatura que receberá a cura.";
+          game.restResult.className = "result-line error";
+          target.focus();
+          return;
+        }
         updateActiveCharacter((active) => {
           if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
           const spent = spendKi(active, 1);
@@ -7620,6 +7663,7 @@ export async function startApp() {
       flatDamageBonus: Number(profile.flatDamageBonus || 0),
       itemInstanceId: profile.itemInstanceId || "",
       pactWeapon: Boolean(profile.pactWeapon),
+      attackType: profile.attackType || "melee",
       unarmedStrike: character.classId === "monk" && !profile.itemInstanceId,
       astralArmsAttack: Boolean(profile.astralArmsActive),
       monkMartialArtsEligible: character.classId === "monk" &&
