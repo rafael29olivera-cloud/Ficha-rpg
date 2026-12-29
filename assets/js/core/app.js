@@ -4332,7 +4332,19 @@ export async function startApp() {
   function getMonkUnarmedAttackProfile(character) {
     const level = Number(character?.level || 1);
     const restrictions = getMonkEquipmentRestrictions(character);
-    const martialArtsActive = !restrictions.wearingArmor && !restrictions.wieldingShield;
+    const kenseiIds = new Set(character?.monkKenseiWeaponIds || []);
+    const equippedWeapons = (character?.inventory || []).filter((entry) => entry.equipped &&
+      (getEquipmentItem(entry.itemId) || entry.snapshot || entry).category === "weapon");
+    const onlyMonkWeapons = equippedWeapons.every((entry) => {
+      const item = getEquipmentItem(entry.itemId) || entry.snapshot || entry;
+      const properties = (item.properties || []).map((value) =>
+        String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      );
+      return kenseiIds.has(item.id) || item.id === "shortsword" ||
+        (item.attackType === "melee" && item.weaponGroup === "simple" &&
+          !properties.includes("duas maos") && !properties.includes("pesada"));
+    });
+    const martialArtsActive = !restrictions.wearingArmor && !restrictions.wieldingShield && onlyMonkWeapons;
     const astralArmsActive = (character?.monkActiveEffects || []).some((effect) =>
       effect.id === "astral-arms" || effect.id === "astral-awakened"
     );
@@ -5370,7 +5382,7 @@ export async function startApp() {
           }
           if (discipline.id === "fangs-fire-snake") {
             updateActiveCharacter((active) => {
-              if (!active.monkTurnState?.attackActionUsed) throw new Error("Use primeiro a ação Atacar para ativar as Presas da Serpente de Fogo.");
+              if (active.monkTurnState?.attackActionUsed) throw new Error("Ative as Presas antes de realizar a ação Atacar.");
               return setEffect(spendKi(active, discipline.cost), {
                 id: "fangs-fire-snake", name: discipline.name,
                 description: "Até o fim do turno: golpes desarmados têm +3 m de alcance e causam fogo.",
@@ -6883,8 +6895,8 @@ export async function startApp() {
       !properties.includes("duas maos") && !properties.includes("pesada");
     const kenseiWeaponIds = new Set(character?.monkKenseiWeaponIds || []);
     const isKenseiWeapon = kenseiWeaponIds.has(item.id);
-    const isMonkWeapon = item.attackType === "melee" &&
-      (isKenseiWeapon || item.id === "shortsword" || isSimpleMeleeMonkWeapon);
+    const isMonkWeapon = isKenseiWeapon || (item.attackType === "melee" &&
+      (item.id === "shortsword" || isSimpleMeleeMonkWeapon));
     const onlyMonkWeapons = equippedWeapons.every((owned) => {
       const ownedItem = getEquipmentItem(owned.itemId) || owned.snapshot || owned;
       const ownedProperties = (ownedItem.properties || []).map((value) =>
@@ -6997,7 +7009,10 @@ export async function startApp() {
     game.attackDamage.value=profile.damageFormula||"1 + MOD";
     game.attackDamageType.value=profile.damageType||"contundente";
     game.attackProficient.checked=profile.proficient!==false;
-    const attackCount = Math.max(getClassAttackCount(character.classId, Number(character.level || 1)), getWarlockPactWeaponAttackCount(character, profile));
+    const astralAwakenedAttack = character.classId === "monk" && character.subclassId === "astral-self" &&
+      profile.astralArmsActive && (character.monkActiveEffects || []).some((effect) => effect.id === "astral-awakened");
+    const attackCount = astralAwakenedAttack ? 3 :
+      Math.max(getClassAttackCount(character.classId, Number(character.level || 1)), getWarlockPactWeaponAttackCount(character, profile));
     game.attackRoll.textContent = attackCount > 1 ? "Rolar " + attackCount + " ataques" : "Rolar ataque";
     const last=character.lastAttack||null;
     lastWeaponAttack=last;
@@ -7207,6 +7222,21 @@ export async function startApp() {
         smiteAttackNumber,
         smiteSlotLevel
       });
+      const kenseiShotActive = character.classId === "monk" && character.subclassId === "kensei" &&
+        (character.monkActiveEffects || []).some((effect) => effect.id === "kensei-shot") &&
+        (character.monkKenseiWeaponIds || []).includes(
+          character.inventory?.find((entry) => entry.instanceId === attack.itemInstanceId)?.itemId
+        ) &&
+        getEquipmentItem(character.inventory?.find((entry) => entry.instanceId === attack.itemInstanceId)?.itemId)?.attackType === "ranged";
+      if (kenseiShotActive) {
+        for (const entry of damage.attacks) {
+          const shot = rollDice({ count: 1, sides: 4 });
+          entry.kenseiShotRoll = shot;
+          entry.kenseiShotBonus = shot.total;
+          entry.total += shot.total;
+          damage.totalDamage += shot.total;
+        }
+      }
       const activeEcadiaWeaponEffect = (updated.activeEcadiaEffects || []).find((effect) =>
         effect.touchId === "essencia-da-criacao" &&
         !effect.usedThisTurn &&
@@ -7252,6 +7282,7 @@ export async function startApp() {
           " [" + formatRoll(entry.baseRoll) + "] = " + entry.baseDamage
         ];
         if (entry.equipmentBonus) parts.push("arma/equipamento +" + entry.equipmentBonus);
+        if (entry.kenseiShotRoll) parts.push("Disparo Kensei +1d4 [" + entry.kenseiShotRoll.rolls.join(", ") + "] +" + entry.kenseiShotBonus);
         if (entry.curseBonus) parts.push("Maldição da Lâmina +" + entry.curseBonus);
         if (entry.lifedrinkerBonus) parts.push("Bebedor de Vida +" + entry.lifedrinkerBonus + " necrótico");
         if (entry.hexRoll) parts.push("Bruxaria " + (entry.critical ? "2d6" : "1d6") +
@@ -7279,6 +7310,9 @@ export async function startApp() {
       updated = {
         ...updated,
         lastAttack: updatedAttack,
+        monkActiveEffects: kenseiShotActive
+          ? (updated.monkActiveEffects || []).filter((effect) => effect.id !== "kensei-shot")
+          : (updated.monkActiveEffects || []),
         eldritchSmiteUsedThisTurn: damage.smiteApplied ? true : Boolean(updated.eldritchSmiteUsedThisTurn),
         activeRacialEffects: damage.shroudApplied
           ? (updated.activeRacialEffects || []).map((effect) =>
