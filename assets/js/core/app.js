@@ -5028,6 +5028,1068 @@ export async function startApp() {
     }
   }
 
+
+  function performMonkSunBolt(count, label, kiCost = 0, bonusAction = false) {
+    const character = findCharacter(selectedCharacterId);
+    if (!character || character.classId !== "monk" || character.subclassId !== "sun-soul") return;
+    const targetACValue = game.attackAC.value.trim();
+    const targetAC = targetACValue ? Number(targetACValue) : null;
+    if (targetAC !== null && (!Number.isInteger(targetAC) || targetAC < 0 || targetAC > 100)) {
+      game.attackResult.textContent = "Informe uma CA válida entre 0 e 100.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
+    const turn = character.monkTurnState || {};
+    if (bonusAction && !turn.attackActionUsed) {
+      game.restResult.textContent = "Use primeiro a ação Atacar com o Raio Solar Radiante.";
+      game.restResult.className = "result-line error";
+      return;
+    }
+    const dexterity = getAbilityModifier(Number(character.abilityScores?.dexterity ?? 10));
+    const proficiency = Number(character.proficiencyBonus || getProficiencyBonus(character.level));
+    const attackBonus = dexterity + proficiency;
+    const attacks = Array.from({ length: count }, () => rollAttack({
+      attackBonus, targetAC, mode: getRollMode()
+    }));
+    const hitCount = attacks.filter((attack) => attack.hit === true).length;
+    const allMissed = attacks.every((attack) => attack.hit === false);
+    const hit = hitCount > 0 ? true : allMissed ? false : null;
+    const damageDie = getMartialArtsDie(Number(character.level || 1));
+    const damage = damageDie + " + MOD";
+    const targetName = game.attackTargetName?.value.trim() || "";
+    const summary = label + " · " + count + " disparo(s): " + attacks.map((attack, index) =>
+      "d20 [" + attack.rolls.join(", ") + "] + " + attackBonus + " = " + attack.total +
+      (targetAC === null ? " (compare com a CA)" :
+        " contra CA " + targetAC + ": " + (attack.critical ? "crítico" : attack.hit ? "acerto" : "erro"))
+    ).join(" | ") + ". Alcance 9 m; dano " + damageDie + " radiante.";
+    const attackState = {
+      name: "Raio Solar Radiante",
+      ability: "dexterity",
+      proficient: true,
+      attackBonus,
+      targetAC,
+      natural: attacks[0].natural,
+      rolls: attacks.flatMap((attack) => attack.rolls),
+      total: attacks.map((attack) => attack.total).join(", "),
+      hit,
+      critical: attacks.some((attack) => attack.critical),
+      attacks: attacks.map((attack) => ({
+        natural: attack.natural,
+        rolls: attack.rolls,
+        total: attack.total,
+        hit: attack.hit,
+        critical: attack.critical,
+        damageFormula: damage,
+        targetName
+      })),
+      damageFormula: damage,
+      damageType: "radiante",
+      flatDamageBonus: 0,
+      itemInstanceId: "",
+      attackType: "ranged",
+      unarmedStrike: false,
+      sunBolt: true,
+      targetName,
+      summary
+    };
+    lastWeaponAttack = attackState;
+    updateActiveCharacter((active) => {
+      const fresh = getMonkKiStatus(active);
+      let updated = active;
+      if (kiCost > 0) {
+        if (!fresh.definition || Number(fresh.state?.remaining || 0) < kiCost) {
+          throw new Error("Você não tem Ki suficiente para os Raios Solares.");
+        }
+        updated = spendResource({
+          ...active,
+          resourceState: getResourceStateForCharacter(active, fresh.definitions)
+        }, fresh.definition.key, kiCost, fresh.definitions);
+      }
+      const currentTurn = active.monkTurnState || {};
+      if (bonusAction && currentTurn.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+      if (!bonusAction && currentTurn.attackActionUsed) throw new Error("Sua ação Atacar já foi usada neste turno.");
+      return {
+        ...updated,
+        lastAttack: attackState,
+        monkLastAttackActionType: bonusAction ? active.monkLastAttackActionType : "sun-bolt",
+        monkTurnState: {
+          ...currentTurn,
+          attackActionUsed: bonusAction ? Boolean(currentTurn.attackActionUsed) : true,
+          actionUsed: bonusAction ? Boolean(currentTurn.actionUsed) : true,
+          bonusActionUsed: bonusAction ? true : Boolean(currentTurn.bonusActionUsed)
+        }
+      };
+    }, label + (kiCost ? ": " + kiCost + " Ki gasto(s)." : " realizado."));
+  }
+
+  function appendMonkSubclassFeatureControls(card, feature, character) {
+    if (character?.classId !== "monk") return;
+    const level = Number(character.level || 1);
+    const subclassId = character.subclassId;
+    const turn = character.monkTurnState || {};
+    const ki = getMonkKiStatus(character);
+    const kiRemaining = Number(ki.state?.remaining || 0);
+    const wisdom = getAbilityModifier(Number(character.abilityScores?.wisdom ?? 10));
+    const proficiency = Number(character.proficiencyBonus || getProficiencyBonus(level));
+    const martialDie = getMartialArtsDie(level);
+    const diceSides = Number(martialDie.slice(2));
+    const addNote = (value) => {
+      const p = document.createElement("p");
+      p.className = "resource-rule-note";
+      p.textContent = value;
+      card.append(p);
+      return p;
+    };
+    const addButton = (label, handler, disabled = false) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "button button-secondary";
+      button.textContent = label;
+      button.disabled = disabled;
+      button.addEventListener("click", handler);
+      card.append(button);
+      return button;
+    };
+    const addInput = (labelText, type = "text", value = "") => {
+      const label = document.createElement("label");
+      label.textContent = labelText;
+      const input = document.createElement("input");
+      input.type = type;
+      if (value !== "") input.value = String(value);
+      label.append(input);
+      card.append(label);
+      return input;
+    };
+    const spendKi = (active, amount) => {
+      if (!Number.isInteger(amount) || amount < 1) throw new Error("O gasto de Ki precisa ser um inteiro positivo.");
+      const fresh = getMonkKiStatus(active);
+      if (!fresh.definition || Number(fresh.state?.remaining || 0) < amount) {
+        throw new Error("Ki insuficiente. Disponível: " + Number(fresh.state?.remaining || 0) + ".");
+      }
+      return spendResource({
+        ...active,
+        resourceState: getResourceStateForCharacter(active, fresh.definitions)
+      }, fresh.definition.key, amount, fresh.definitions);
+    };
+    const setEffect = (active, effect) => ({
+      ...active,
+      monkActiveEffects: [
+        ...(active.monkActiveEffects || []).filter((entry) => entry.id !== effect.id),
+        effect
+      ]
+    });
+    const hasUse = (id) => (character.monkFeatureUses || []).includes(id);
+
+    // Way of the Four Elements: choose disciplines at 3rd level and each subclass milestone.
+    if (subclassId === "four-elements" && ["four-elements-level-3","four-elements-level-6","four-elements-level-11","four-elements-level-17"].includes(feature.id)) {
+      const disciplines = [
+        { id:"elemental-attunement",name:"Sintonia Elemental",level:3,cost:0,kind:"utility",text:"Ação: efeito sensorial, acender/apagar chama, aquecer/esfriar até 0,45 kg ou moldar até 30 cm cúbicos de elemento." },
+        { id:"fangs-fire-snake",name:"Presas da Serpente de Fogo",level:3,cost:1,kind:"attack",text:"Ao usar Atacar, gasta 1 Ki: alcance dos golpes desarmados +3 m, dano de fogo. Pode gastar 1 Ki adicional no acerto para +1d10 fogo." },
+        { id:"fist-four-thunders",name:"Punho dos Quatro Trovões",level:3,cost:2,spell:"Onda Trovejante",text:"Conjura Onda Trovejante." },
+        { id:"rush-gale-spirits",name:"Investida dos Espíritos do Vendaval",level:3,cost:2,spell:"Rajada de Vento",text:"Conjura Rajada de Vento." },
+        { id:"sweeping-cinder-strike",name:"Golpe Abrasador",level:3,cost:2,spell:"Mãos Flamejantes",text:"Conjura Mãos Flamejantes." },
+        { id:"shape-flowing-river",name:"Moldar o Rio Fluente",level:3,cost:1,kind:"utility",text:"Ação: altera água/gelo numa área de até 9 m de lado, a até 36 m; não pode prender ou ferir criaturas." },
+        { id:"fist-unbroken-air",name:"Punho do Ar Inquebrável",level:3,cost:2,kind:"attack",text:"Ação: alvo a 9 m faz resistência de Força; 3d10 contundente, +1d10 por Ki adicional; falha empurra até 6 m e derruba." },
+        { id:"water-whip",name:"Chicote d'Água",level:3,cost:2,kind:"attack",text:"Ação: alvo a 9 m faz resistência de Destreza; 3d10 contundente, +1d10 por Ki adicional; falha puxa até 7,5 m ou derruba." },
+        { id:"clench-north-wind",name:"Aperto do Vento do Norte",level:6,cost:3,spell:"Imobilizar Pessoa",text:"Conjura Imobilizar Pessoa." },
+        { id:"gong-summit",name:"Gongo do Cume",level:6,cost:3,spell:"Despedaçar",text:"Conjura Despedaçar." },
+        { id:"flames-phoenix",name:"Chamas da Fênix",level:11,cost:4,spell:"Bola de Fogo",text:"Conjura Bola de Fogo." },
+        { id:"mist-stance",name:"Postura da Névoa",level:11,cost:4,spell:"Forma Gasosa",text:"Conjura Forma Gasosa em si mesmo." },
+        { id:"ride-wind",name:"Cavalgar o Vento",level:11,cost:4,spell:"Voar",text:"Conjura Voar em si mesmo." },
+        { id:"eternal-mountain-defense",name:"Defesa da Montanha Eterna",level:17,cost:5,spell:"Pele de Pedra",text:"Conjura Pele de Pedra em si mesmo." },
+        { id:"river-hungry-flame",name:"Rio da Chama Faminta",level:17,cost:5,spell:"Muralha de Fogo",text:"Conjura Muralha de Fogo." },
+        { id:"breath-winter",name:"Sopro do Inverno",level:17,cost:6,spell:"Cone de Frio",text:"Conjura Cone de Frio." },
+        { id:"wave-rolling-earth",name:"Onda da Terra Rolante",level:17,cost:6,spell:"Muralha de Pedra",text:"Conjura Muralha de Pedra." }
+      ];
+      const known = Array.isArray(character.monkElementalDisciplines) ? character.monkElementalDisciplines : [];
+      const maxKnown = 1 + (level >= 6 ? 1 : 0) + (level >= 11 ? 1 : 0) + (level >= 17 ? 1 : 0);
+      const eligible = disciplines.filter((item) => item.id !== "elemental-attunement" && item.level <= level);
+      const learnSelect = document.createElement("select");
+      learnSelect.setAttribute("aria-label", "Nova disciplina elemental");
+      for (const item of eligible) {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.name + " · " + item.cost + " Ki";
+        learnSelect.append(option);
+      }
+      const replaceSelect = document.createElement("select");
+      replaceSelect.setAttribute("aria-label", "Disciplina a substituir");
+      const none = document.createElement("option");
+      none.value = "";
+      none.textContent = "Não substituir (se houver espaço)";
+      replaceSelect.append(none);
+      for (const id of known) {
+        const item = disciplines.find((entry) => entry.id === id);
+        if (!item) continue;
+        const option = document.createElement("option");
+        option.value = id;
+        option.textContent = "Substituir · " + item.name;
+        replaceSelect.append(option);
+      }
+      const learnButton = document.createElement("button");
+      learnButton.type = "button";
+      learnButton.className = "button button-secondary";
+      learnButton.textContent = "Aprender / substituir disciplina";
+      learnButton.addEventListener("click", () => {
+        const selectedId = learnSelect.value;
+        if (!selectedId || known.includes(selectedId)) {
+          game.restResult.textContent = "Escolha uma disciplina que ainda não conhece.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        updateActiveCharacter((active) => {
+          const current = [...(active.monkElementalDisciplines || [])];
+          const replace = replaceSelect.value;
+          if (replace) {
+            const index = current.indexOf(replace);
+            if (index < 0) throw new Error("A disciplina escolhida para substituir não está aprendida.");
+            current[index] = selectedId;
+          } else {
+            if (current.length >= maxKnown) throw new Error("Você já conhece o máximo de " + maxKnown + " disciplinas adicionais. Selecione uma para substituir.");
+            current.push(selectedId);
+          }
+          return { ...active, monkElementalDisciplines: [...new Set(current)] };
+        }, "Disciplina elemental aprendida: " + (disciplines.find((entry) => entry.id === selectedId)?.name || selectedId) + ".");
+      });
+      card.append(learnSelect, replaceSelect, learnButton);
+      addNote("Disciplinas adicionais conhecidas: " + known.length + " / " + maxKnown +
+        ". Sintonia Elemental é sempre conhecida e não ocupa uma escolha.");
+      const attunement = disciplines[0];
+      addButton("Usar Sintonia Elemental · sem Ki", () => {
+        const choices = ["efeito sensorial", "acender/apagar chama pequena", "aquecer/esfriar até 0,45 kg", "moldar água, terra, fogo ou névoa"];
+        const choice = window.prompt("Escolha: 1 efeito sensorial; 2 acender/apagar chama; 3 aquecer/esfriar; 4 moldar elemento.");
+        const n = Number(choice);
+        if (!Number.isInteger(n) || n < 1 || n > 4) return;
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+          return { ...active, monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+            monkLastFeatureResult: "Sintonia Elemental: " + choices[n-1] + " (alcance de 9 m)." };
+        }, "Sintonia Elemental usada; sua ação foi gasta.");
+      }, Boolean(turn.actionUsed));
+      for (const id of known) {
+        const discipline = disciplines.find((entry) => entry.id === id);
+        if (!discipline) continue;
+        const extraInput = document.createElement("input");
+        extraInput.type = "number";
+        extraInput.min = "0";
+        extraInput.max = String(Math.max(0, kiRemaining - discipline.cost));
+        extraInput.value = "0";
+        extraInput.setAttribute("aria-label", "Ki adicional para " + discipline.name);
+        const extraLabel = document.createElement("label");
+        extraLabel.textContent = discipline.name + " · Ki adicional (quando permitido) ";
+        extraLabel.append(extraInput);
+        card.append(extraLabel);
+        addButton("Ativar " + discipline.name + (discipline.cost ? " · " + discipline.cost + " Ki" : ""), () => {
+          const extra = Number(extraInput.value || 0);
+          if (!Number.isInteger(extra) || extra < 0 || discipline.cost + extra > kiRemaining) {
+            game.restResult.textContent = "Quantidade de Ki adicional inválida ou insuficiente.";
+            game.restResult.className = "result-line error";
+            return;
+          }
+          if (discipline.kind === "attack" && discipline.id === "fist-unbroken-air") {
+            const saveModInput = addInput("Modificador de resistência de Força do alvo", "number", 0);
+            const targetInput = addInput("Nome do alvo", "text", "");
+            addNote("Informe os dados acima e pressione novamente Ativar para resolver.");
+            return;
+          }
+          if (discipline.kind === "attack" && discipline.id === "water-whip") {
+            addNote("Chicote d'Água: informe o alvo, faça resistência de Destreza e aplique metade do dano no sucesso; na falha, escolha puxar ou derrubar.");
+            const targetInput = addInput("Nome do alvo", "text", "");
+            return;
+          }
+          if (discipline.id === "fangs-fire-snake") {
+            updateActiveCharacter((active) => {
+              if (active.monkTurnState?.attackActionUsed === false) throw new Error("Use a ação Atacar para ativar as Presas da Serpente de Fogo.");
+              return setEffect(spendKi(active, discipline.cost), {
+                id: "fangs-fire-snake", name: discipline.name,
+                description: "Até o fim do turno: golpes desarmados têm +3 m de alcance e causam fogo.",
+                duration: "turn"
+              });
+            }, "Presas da Serpente de Fogo ativadas; 1 Ki gasto. No acerto, você pode gastar mais 1 Ki para +1d10 fogo.");
+            return;
+          }
+          updateActiveCharacter((active) => {
+            if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+            const cost = discipline.cost + extra;
+            const spent = cost ? spendKi(active, cost) : active;
+            return {
+              ...spent,
+              monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+              monkLastFeatureResult: discipline.name + ": " + discipline.text +
+                (discipline.spell ? " Magia conjurada como disciplina elemental; sem espaços de magia." : "") +
+                (extra ? " Ki gasto: " + cost + "." : " Ki gasto: " + discipline.cost + ".")
+            };
+          }, discipline.name + " ativada; confira a resolução e os alvos na descrição.");
+        }, kiRemaining < discipline.cost || (discipline.kind !== "attack" && Boolean(turn.actionUsed)));
+      }
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
+      return;
+    }
+
+    // Drunken Master: redirects a missed melee attack and cancels disadvantage on demand.
+    if (feature.id === "drunken-master-supp-01" && subclassId === "drunken-master") {
+      addNote("Proficiências adicionais: Atuação e suprimentos de cervejeiro (se ainda não possuir).");
+      return;
+    }
+    if (feature.id === "drunken-master-supp-02" && subclassId === "drunken-master") {
+      addNote("Levantar-se quando Caído custa apenas 1,5 m de deslocamento.");
+      const attackTotal = addInput("Total da jogada de ataque corpo a corpo que errou você", "number", 10);
+      const targetAC = addInput("CA da criatura que deseja atingir", "number", 10);
+      const targetName = addInput("Nome da criatura que receberá o ataque", "text", "");
+      addButton("Redirecionar Ataque · reação · 1 Ki", () => {
+        const total = Number(attackTotal.value), ac = Number(targetAC.value);
+        if (!Number.isInteger(total) || !Number.isInteger(ac) || ac < 0 || ac > 100) {
+          game.restResult.textContent = "Informe o total do ataque e uma CA válida.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        if (total >= ac) {
+          game.restResult.textContent = "Esse ataque também acertaria o novo alvo; escolha uma criatura com CA maior que o total da jogada.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.reactionUsed) throw new Error("Sua reação já foi usada neste turno.");
+          const spent = spendKi(active, 1);
+          return {
+            ...spent,
+            monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true },
+            monkLastFeatureResult: "Sorte do Bêbado: o ataque " + total + " foi redirecionado para " +
+              (targetName.value.trim() || "o novo alvo") + " e errou contra CA " + ac + "."
+          };
+        }, "Ataque redirecionado; 1 Ki gasto e reação usada.");
+      }, kiRemaining < 1 || Boolean(turn.reactionUsed));
+      return;
+    }
+    if (feature.id === "drunken-master-supp-03" && subclassId === "drunken-master") {
+      addButton("Sorte do Bêbado · cancelar desvantagem · 2 Ki", () => {
+        updateActiveCharacter((active) => {
+          if (active.monkCancelDisadvantageNextRoll) throw new Error("Você já preparou o cancelamento da próxima desvantagem.");
+          const spent = spendKi(active, 2);
+          return { ...spent, monkCancelDisadvantageNextRoll: true };
+        }, "Sorte do Bêbado preparada. A próxima jogada com desvantagem será feita normalmente; 2 Ki gastos.");
+      }, kiRemaining < 2 || Boolean(character.monkCancelDisadvantageNextRoll));
+      addNote("A próxima jogada de ataque, teste de atributo ou resistência que esteja com desvantagem ignora essa desvantagem.");
+      return;
+    }
+    if (feature.id === "drunken-master-supp-04" && subclassId === "drunken-master") {
+      addNote("Frenesi Embriagado: no nível 17, sua Rajada de Golpes pode fazer até 5 ataques, cada um contra uma criatura diferente; não custa Ki adicional além da Rajada normal.");
+      return;
+    }
+
+    // Kensei: selected weapons, Agile Parry, Kensei's Shot, Deft Strike and Sharpen the Blade.
+    if (feature.id === "kensei-supp-01" && subclassId === "kensei") {
+      const weaponOptions = catalogs.equipment.filter((item) => item.category === "weapon" &&
+        (item.weaponGroup === "simple" || item.weaponGroup === "martial") &&
+        !(item.properties || []).some((property) => /pesada|especial/i.test(String(property)) ||
+          ["pesada","especial"].includes(String(property).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase())) &&
+        (item.id === "longbow" || !["two-handed"].includes(item.handedness)));
+      const current = [...(character.monkKenseiWeaponIds || [])];
+      const melee = document.createElement("select");
+      melee.setAttribute("aria-label", "Arma Kensei corpo a corpo");
+      const ranged = document.createElement("select");
+      ranged.setAttribute("aria-label", "Arma Kensei à distância");
+      for (const item of weaponOptions.filter((entry) => entry.attackType === "melee")) {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.name;
+        melee.append(option);
+      }
+      for (const item of weaponOptions.filter((entry) => entry.attackType === "ranged" &&
+        (entry.id === "longbow" || entry.handedness !== "two-handed"))) {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.name;
+        ranged.append(option);
+      }
+      if (current[0]) melee.value = current[0];
+      if (current[1]) ranged.value = current[1];
+      card.append(melee, ranged);
+      addButton("Confirmar armas Kensei", () => {
+        updateActiveCharacter((active) => {
+          const ids = [...new Set([melee.value, ranged.value].filter(Boolean))];
+          if (ids.length < 2) throw new Error("Escolha uma arma corpo a corpo e uma à distância.");
+          return { ...active, monkKenseiWeaponIds: ids };
+        }, "Armas Kensei registradas. Você recebe proficiência com as armas escolhidas.");
+      });
+      addNote("Nos níveis 6, 11 e 17 você pode adicionar outra arma elegível; confirme novamente a lista completa de escolhas.");
+      return;
+    }
+    if (feature.id === "kensei-supp-02" && subclassId === "kensei") {
+      const kenseiMelee = (character.monkKenseiWeaponIds || []).some((id) => {
+        const item = getEquipmentItem(id);
+        return item?.attackType === "melee";
+      });
+      const hasWeaponInHand = (character.inventory || []).some((entry) =>
+        entry.equipped && (character.monkKenseiWeaponIds || []).includes(entry.itemId) &&
+        (getEquipmentItem(entry.itemId)?.attackType === "melee")
+      );
+      addNote("Aparar Ágil: após fazer um golpe desarmado como parte da ação Atacar enquanto segura uma arma Kensei corpo a corpo, recebe +2 CA até o início do próximo turno.");
+      addButton("Aparar Ágil · ativar +2 CA", () => {
+        updateActiveCharacter((active) => {
+          const holding = (active.inventory || []).some((entry) => entry.equipped &&
+            (active.monkKenseiWeaponIds || []).includes(entry.itemId) &&
+            getEquipmentItem(entry.itemId)?.attackType === "melee");
+          if (!holding || !active.lastAttack?.unarmedStrike) {
+            throw new Error("É preciso estar segurando uma arma Kensei corpo a corpo e ter feito um golpe desarmado na ação Atacar.");
+          }
+          return setEffect(active, {
+            id: "agile-parry", name: "Aparar Ágil", description: "+2 CA até o início do próximo turno.",
+            duration: "turn"
+          });
+        }, "Aparar Ágil ativado: +2 CA até o início do próximo turno.");
+      }, !kenseiMelee || !hasWeaponInHand || !character.lastAttack?.unarmedStrike ||
+        Boolean((character.monkActiveEffects || []).some((effect) => effect.id === "agile-parry")));
+      return;
+    }
+    if (feature.id === "kensei-supp-03" && subclassId === "kensei") {
+      addButton("Disparo Kensei · ação bônus · +1d4", () => {
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+          return {
+            ...setEffect(active, {
+              id: "kensei-shot", name: "Disparo Kensei",
+              description: "Até o fim do turno, ataques à distância com uma arma Kensei causam +1d4 do tipo da arma.",
+              duration: "turn"
+            }),
+            monkTurnState: { ...(active.monkTurnState || {}), bonusActionUsed: true }
+          };
+        }, "Disparo Kensei ativado; sua ação bônus foi gasta.");
+      }, Boolean(turn.bonusActionUsed));
+      return;
+    }
+    if (feature.id === "kensei-supp-04" && subclassId === "kensei") {
+      addNote("Uma Arma com a Lâmina: seus ataques com armas Kensei contam como mágicos para superar resistência e imunidade a ataques não mágicos.");
+      return;
+    }
+    if (feature.id === "kensei-supp-05" && subclassId === "kensei") {
+      const amount = addInput("Ki para Afiar a Lâmina (1 a 3)", "number", 1);
+      const weaponSelect = document.createElement("select");
+      weaponSelect.setAttribute("aria-label", "Arma Kensei a afiar");
+      for (const entry of (character.inventory || []).filter((entry) => entry.equipped &&
+        (character.monkKenseiWeaponIds || []).includes(entry.itemId))) {
+        const item = getEquipmentItem(entry.itemId);
+        const option = document.createElement("option");
+        option.value = entry.instanceId;
+        option.textContent = entry.name || item?.name || entry.itemId;
+        weaponSelect.append(option);
+      }
+      card.append(weaponSelect);
+      addButton("Afiar a Lâmina · ação bônus", () => {
+        const cost = Number(amount.value);
+        const entry = character.inventory?.find((item) => item.instanceId === weaponSelect.value);
+        const weapon = entry ? getEquipmentItem(entry.itemId) : null;
+        if (!entry || !weapon) {
+          game.restResult.textContent = "Equipe uma arma Kensei antes de afiá-la.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        if (!Number.isInteger(cost) || cost < 1 || cost > 3) {
+          game.restResult.textContent = "Afiar a Lâmina permite gastar de 1 a 3 pontos de Ki.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        if (Number(weapon.attackBonus || 0) > 0 || Number(weapon.damageBonus || 0) > 0 ||
+            entry.infusion?.effects?.attackBonus || entry.infusion?.effects?.damageBonus) {
+          game.restResult.textContent = "Afiar a Lâmina não funciona em uma arma que já tenha bônus mágico de ataque e dano.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+          const spent = spendKi(active, cost);
+          return {
+            ...setEffect(spent, {
+              id: "sharpen-the-blade", name: "Afiar a Lâmina",
+              weaponInstanceId: entry.instanceId, bonus: cost,
+              description: "+" + cost + " em ataque e dano por 1 minuto.",
+              expiresAt: new Date(Date.now() + 60000).toISOString(),
+              duration: "minute"
+            }),
+            monkTurnState: { ...(active.monkTurnState || {}), bonusActionUsed: true }
+          };
+        }, "Afiar a Lâmina: +" + cost + " em ataque e dano por 1 minuto; " + cost + " Ki gastos.");
+      }, Boolean(turn.bonusActionUsed) || kiRemaining < 1);
+      return;
+    }
+    if (feature.id === "kensei-supp-06" && subclassId === "kensei") {
+      const attacks = character.lastAttack?.attacks || [];
+      const missed = attacks.map((attack, index) => ({ attack, index }))
+        .filter(({ attack }) => attack.hit === false);
+      const indexInput = document.createElement("select");
+      indexInput.setAttribute("aria-label", "Ataque perdido a repetir");
+      for (const item of missed) {
+        const option = document.createElement("option");
+        option.value = String(item.index);
+        option.textContent = "Ataque " + (item.index + 1);
+        indexInput.append(option);
+      }
+      card.append(indexInput);
+      addButton("Precisão Infalível · repetir ataque perdido", () => {
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.unerringAccuracyUsed) throw new Error("Precisão Infalível já foi usada neste turno.");
+          const state = active.lastAttack;
+          if (!state || state.targetAC === null) throw new Error("Informe a CA do alvo na jogada original.");
+          const idx = Number(indexInput.value);
+          const original = state.attacks?.[idx];
+          if (!original || original.hit !== false) throw new Error("Escolha um ataque que tenha errado.");
+          const reroll = rollAttack({
+            attackBonus: state.attackBonus, targetAC: state.targetAC,
+            mode: "normal", criticalThreshold: 20
+          });
+          const nextAttacks = state.attacks.map((attack, i) => i === idx ? {
+            ...reroll, damageFormula: attack.damageFormula
+          } : attack);
+          const hits = nextAttacks.filter((attack) => attack.hit === true).length;
+          return {
+            ...active,
+            lastAttack: {
+              ...state, attacks: nextAttacks,
+              hit: hits > 0 ? true : nextAttacks.every((attack) => attack.hit === false) ? false : null,
+              total: nextAttacks.map((attack) => attack.total).join(", "),
+              summary: state.summary + " · Precisão Infalível: ataque " + (idx + 1) +
+                " repetido: " + reroll.total + (reroll.hit ? " acertou." : " errou.")
+            },
+            monkTurnState: { ...(active.monkTurnState || {}), unerringAccuracyUsed: true }
+          };
+        }, "Precisão Infalível usada.");
+      }, !missed.length || Boolean(turn.unerringAccuracyUsed));
+      return;
+    }
+
+    // Sun Soul: radiant ranged spell attacks and ki-powered area attacks.
+    if (feature.id === "sun-soul-supp-01" && subclassId === "sun-soul") {
+      addNote("Raio Solar Radiante: ataque mágico à distância, alcance 9 m, proficiente, usa Destreza e causa " + martialDie + " de dano radiante.");
+      addButton("Raio Solar · ação Atacar (" + getClassAttackCount("monk", level) + " disparo(s))", () =>
+        performMonkSunBolt(getClassAttackCount("monk", level), "Raio Solar Radiante"),
+        Boolean(turn.attackActionUsed));
+      addButton("Raio Solar · 2 disparos como ação bônus · 1 Ki", () =>
+        performMonkSunBolt(2, "Rajada de Raios Solares", 1, true),
+        !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || kiRemaining < 1 ||
+          character.monkLastAttackActionType !== "sun-bolt");
+      return;
+    }
+    if (feature.id === "sun-soul-supp-02" && subclassId === "sun-soul") {
+      const extra = addInput("Ki adicional para elevar Mãos Flamejantes", "number", 0);
+      const target = addInput("Modificador de resistência de Destreza do alvo", "number", 0);
+      addButton("Golpe Solar Abrasador · Mãos Flamejantes", () => {
+        const additional = Number(extra.value);
+        const cost = 2 + additional;
+        if (!Number.isInteger(additional) || additional < 0 || cost > Math.floor(level / 2)) {
+          game.restResult.textContent = "O custo total deve ser de 2 Ki até metade do seu nível de Monge.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        updateActiveCharacter((active) => {
+          if (!active.monkTurnState?.attackActionUsed) throw new Error("Use primeiro a ação Atacar.");
+          if (active.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+          const spent = spendKi(active, cost);
+          const save = rollD20Test({ modifier: Number(target.value) || 0, dc: getKiSaveDC(active), mode: "normal" });
+          const damage = rollDice({ count: 3 + additional, sides: 6 });
+          return {
+            ...spent,
+            monkTurnState: { ...(active.monkTurnState || {}), bonusActionUsed: true },
+            monkLastFeatureResult: "Golpe Solar Abrasador: Mãos Flamejantes nível " + (1 + additional) +
+              ". Destreza do alvo: " + save.total + " contra CD " + getKiSaveDC(active) +
+              " (" + (save.success ? "sucesso, metade" : "falha, dano completo") + "). Dano: " +
+              damage.total + " de fogo. Ki gasto: " + cost + "."
+          };
+        }, "Golpe Solar Abrasador conjurado como ação bônus; " + (2 + Number(extra.value || 0)) + " Ki gastos.");
+      }, kiRemaining < 2 || Boolean(turn.bonusActionUsed) || !turn.attackActionUsed);
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
+      return;
+    }
+    if (feature.id === "sun-soul-supp-03" && subclassId === "sun-soul") {
+      const extra = addInput("Ki adicional (0 a 3)", "number", 0);
+      const saveMod = addInput("Modificador de resistência de Constituição do alvo", "number", 0);
+      addButton("Explosão Solar Abrasadora · ação", () => {
+        const additional = Number(extra.value);
+        if (!Number.isInteger(additional) || additional < 0 || additional > 3) {
+          game.restResult.textContent = "Escolha de 0 a 3 Ki adicionais.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+          const cost = 3 + additional;
+          const spent = spendKi(active, cost);
+          const damage = rollDice({ count: 2 + 2 * additional, sides: 6 });
+          const save = rollD20Test({ modifier: Number(saveMod.value) || 0, dc: getKiSaveDC(active), mode: "normal" });
+          return {
+            ...spent,
+            monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+            monkLastFeatureResult: "Explosão Solar Abrasadora: esfera de raio 6 m a até 45 m. Constituição " +
+              save.total + " contra CD " + getKiSaveDC(active) + " (" + (save.success ? "sucesso: sem dano" : "falha") +
+              "). Dano: " + damage.total + " radiante (" + (2 + 2 * additional) + "d6). Ki gasto: " + cost + "."
+          };
+        }, "Explosão Solar Abrasadora usada; " + (3 + Number(extra.value || 0)) + " Ki gastos.");
+      }, kiRemaining < 3 || Boolean(turn.actionUsed));
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
+      return;
+    }
+    if (feature.id === "sun-soul-supp-04" && subclassId === "sun-soul") {
+      const lightActive = (character.monkActiveEffects || []).some((effect) => effect.id === "sun-shield-light");
+      addButton(lightActive ? "Apagar aura luminosa" : "Acender aura · luz plena 9 m + penumbra 9 m", () => {
+        updateActiveCharacter((active) => ({
+          ...active,
+          monkActiveEffects: lightActive
+            ? (active.monkActiveEffects || []).filter((effect) => effect.id !== "sun-shield-light")
+            : [...(active.monkActiveEffects || []), {
+              id: "sun-shield-light", name: "Escudo Solar",
+              description: "Luz plena em 9 m e penumbra por mais 9 m.",
+              duration: "until-ended"
+            }]
+        }), lightActive ? "Aura do Escudo Solar apagada." : "Aura do Escudo Solar acesa.");
+      });
+      const target = addInput("Modificador de resistência do alvo (se aplicável)", "number", 0);
+      addButton("Escudo Solar · reação após ataque corpo a corpo", () => {
+        const damage = Math.max(0, 5 + wisdom);
+        updateActiveCharacter((active) => {
+          if (!(active.monkActiveEffects || []).some((effect) => effect.id === "sun-shield-light")) {
+            throw new Error("Acenda a aura do Escudo Solar primeiro.");
+          }
+          if (active.monkTurnState?.reactionUsed) throw new Error("Sua reação já foi usada neste turno.");
+          return {
+            ...active,
+            monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true },
+            monkLastFeatureResult: "Escudo Solar: causa " + damage + " de dano radiante ao atacante como reação."
+          };
+        }, "Escudo Solar usado; reação gasta.");
+      }, !lightActive || Boolean(turn.reactionUsed));
+      return;
+    }
+
+    // Way of Mercy: healing, harm and ultimate restoration.
+    if (feature.id === "mercy-supp-01" && subclassId === "mercy") {
+      addNote("Instrumentos da Misericórdia: proficiência em Medicina e ferramentas de herbalismo; máscara cerimonial escolhida pelo jogador.");
+      return;
+    }
+    if (feature.id === "mercy-supp-02" && subclassId === "mercy") {
+      const target = addInput("Nome do alvo tocado", "text", "Aliado");
+      addButton("Mão da Cura · ação · 1 Ki", () => {
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+          const spent = spendKi(active, 1);
+          const healing = rollDice({ count: 1, sides: diceSides, modifier: wisdom });
+          return {
+            ...spent,
+            monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+            monkLastFeatureResult: "Mão da Cura em " + target.value.trim() + ": " + martialDie +
+              " (" + healing.rolls[0] + ") + Sabedoria (" + wisdom + ") = " +
+              Math.max(1, healing.total) + " PV restaurados. Ki gasto: 1."
+          };
+        }, "Mão da Cura usada; 1 Ki gasto. Aplique a cura ao alvo indicado.");
+      }, kiRemaining < 1 || Boolean(turn.actionUsed));
+      return;
+    }
+    if (feature.id === "mercy-supp-03" && subclassId === "mercy") {
+      const target = addInput("Nome do alvo atingido", "text", character.lastAttack?.targetName || "");
+      const canFree = level >= 11 && character.lastAttack?.monkBonusAction;
+      addButton("Mão do Dano · " + (canFree ? "sem Ki pela Rajada" : "1 Ki"), () => {
+        updateActiveCharacter((active) => {
+          if (!active.lastAttack || active.lastAttack.hit === false || !active.lastAttack.unarmedStrike) {
+            throw new Error("Mão do Dano exige um acerto com golpe desarmado.");
+          }
+          if (active.monkTurnState?.mercyHarmUsed) throw new Error("Mão do Dano só pode ser usada uma vez por turno.");
+          const spent = canFree ? active : spendKi(active, 1);
+          const extraDamage = rollDice({ count: 1, sides: diceSides, modifier: wisdom });
+          return {
+            ...spent,
+            monkTurnState: { ...(active.monkTurnState || {}), mercyHarmUsed: true },
+            monkLastFeatureResult: "Mão do Dano contra " + target.value.trim() + ": +" +
+              extraDamage.total + " necrótico (" + martialDie + " + Sabedoria)."
+          };
+        }, "Mão do Dano aplicada. Confira o dano necrótico adicional.");
+      }, !character.lastAttack || character.lastAttack.hit === false || !character.lastAttack.unarmedStrike ||
+        (!canFree && kiRemaining < 1) || Boolean(turn.mercyHarmUsed));
+      return;
+    }
+    if (feature.id === "mercy-supp-04" && subclassId === "mercy") {
+      addNote("Toque do Médico: Mão da Cura também pode encerrar uma doença ou as condições Cego, Surdo, Paralisado, Envenenado ou Atordoado. Mão do Dano também deixa o alvo Envenenado até o fim do seu próximo turno.");
+      return;
+    }
+    if (feature.id === "mercy-supp-05" && subclassId === "mercy") {
+      const healingCount = addInput("Ataques da Rajada substituídos por Mão da Cura (0 a 2)", "number", 0);
+      addButton("Rajada de Cura e Dano · 1 Ki", () => {
+        const number = Number(healingCount.value);
+        if (!Number.isInteger(number) || number < 0 || number > 2) {
+          game.restResult.textContent = "Escolha de 0 a 2 golpes para substituir por cura.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        const heal = rollDice({ count: number, sides: diceSides, modifier: wisdom * number });
+        const attacks = 2 - number;
+        updateActiveCharacter((active) => {
+          if (!active.monkTurnState?.attackActionUsed) throw new Error("Use primeiro a ação Atacar.");
+          if (active.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+          const spent = spendKi(active, 1);
+          const healed = number ? applyHealingToCharacter(spent, Math.max(0, heal.total)) : spent;
+          return {
+            ...healed,
+            monkTurnState: { ...(active.monkTurnState || {}), bonusActionUsed: true },
+            monkLastFeatureResult: "Rajada da Misericórdia: " + number + " Mão(s) da Cura sem custo de Ki, restaurando " +
+              Math.max(0, heal.total) + " PV; " + attacks + " ataque(s) desarmado(s) restante(s)."
+          };
+        }, "Rajada da Misericórdia usada; 1 Ki gasto. " + number + " golpe(s) convertido(s) em cura.");
+        if (attacks > 0) performMonkBonusAttackSequence(attacks, "Rajada da Misericórdia", 0, { requireAttackAction: false, skipBonusActionValidation: true });
+      }, kiRemaining < 1 || !turn.attackActionUsed || Boolean(turn.bonusActionUsed));
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
+      return;
+    }
+    if (feature.id === "mercy-supp-06" && subclassId === "mercy") {
+      const target = addInput("Nome da criatura morta (morte há no máximo 24 horas)", "text", "");
+      addButton("Mão da Misericórdia Suprema · 5 Ki · ação", () => {
+        updateActiveCharacter((active) => {
+          if (active.monkFeatureUses?.includes("hand-of-ultimate-mercy")) {
+            throw new Error("Mão da Misericórdia Suprema já foi usada desde o último descanso longo.");
+          }
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+          const spent = spendKi(active, 5);
+          const roll = rollDice({ count: 4, sides: 10, modifier: wisdom });
+          return {
+            ...spent,
+            monkFeatureUses: [...(active.monkFeatureUses || []), "hand-of-ultimate-mercy"],
+            monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+            monkLastFeatureResult: "Mão da Misericórdia Suprema: " + target.value.trim() +
+              " retorna à vida com " + Math.max(1, roll.total) + " PV (4d10 + Sabedoria)."
+          };
+        }, "Mão da Misericórdia Suprema usada; 5 Ki gastos. Aplique a ressurreição ao alvo.");
+      }, kiRemaining < 5 || hasUse("hand-of-ultimate-mercy") || Boolean(turn.actionUsed));
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
+      return;
+    }
+
+    // Astral Self: arms, visage, body, awakening and deflect energy.
+    if (feature.id === "astral-self-supp-01" && subclassId === "astral-self") {
+      const active = (character.monkActiveEffects || []).some((effect) => effect.id === "astral-arms" || effect.id === "astral-awakened");
+      addNote("Braços Astrais: ataques desarmados usam Sabedoria, causam dano de força e têm +1,5 m de alcance por 10 minutos. A manifestação causa 2 dados de Artes Marciais de dano de força (resistência de Destreza) a criaturas escolhidas a até 3 m.");
+      addButton("Manifestar Braços Astrais · ação bônus · 1 Ki", () => {
+        updateActiveCharacter((current) => {
+          if (current.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+          const spent = spendKi(current, 1);
+          return {
+            ...setEffect(spent, {
+              id: "astral-arms", name: "Braços Astrais",
+              description: "Duração 10 minutos; ataques desarmados usam Sabedoria, dano de força e alcance +1,5 m.",
+              duration: "ten-minutes"
+            }),
+            monkTurnState: { ...(current.monkTurnState || {}), bonusActionUsed: true }
+          };
+        }, "Braços Astrais manifestados por 10 minutos; 1 Ki gasto.");
+      }, active || kiRemaining < 1 || Boolean(turn.bonusActionUsed));
+      return;
+    }
+    if (feature.id === "astral-self-supp-02" && subclassId === "astral-self") {
+      const arms = (character.monkActiveEffects || []).some((effect) => effect.id === "astral-arms" || effect.id === "astral-awakened");
+      addButton("Manifestar Visagem Astral · ação bônus · 1 Ki", () => {
+        updateActiveCharacter((current) => {
+          const existingArms = (current.monkActiveEffects || []).some((effect) => effect.id === "astral-arms" || effect.id === "astral-awakened");
+          if (current.monkTurnState?.bonusActionUsed && !existingArms) throw new Error("Sua ação bônus já foi usada neste turno.");
+          const spent = spendKi(current, 1);
+          return {
+            ...setEffect(spent, {
+              id: "astral-visage", name: "Visagem Astral",
+              description: "Visão na escuridão mágica e comum até 36 m; vantagem em Intuição e Intimidação; fala telepática seletiva até 18 m.",
+              duration: "ten-minutes"
+            }),
+            monkTurnState: {
+              ...(current.monkTurnState || {}),
+              bonusActionUsed: true
+            }
+          };
+        }, "Visagem Astral manifestada por 10 minutos; 1 Ki gasto.");
+      }, Boolean((character.monkActiveEffects || []).some((effect) => effect.id === "astral-visage" || effect.id === "astral-awakened")) ||
+        kiRemaining < 1 || (Boolean(turn.bonusActionUsed) && !arms));
+      return;
+    }
+    if (feature.id === "astral-self-supp-03" && subclassId === "astral-self") {
+      const arms = (character.monkActiveEffects || []).some((effect) => effect.id === "astral-arms" || effect.id === "astral-awakened");
+      const visage = (character.monkActiveEffects || []).some((effect) => effect.id === "astral-visage" || effect.id === "astral-awakened");
+      addNote("Corpo Astral: exige Braços e Visagem manifestados; não custa Ki nem ação. Deflete ácido, frio, fogo, força, elétrico e trovão usando reação, reduzindo 1d10 + Sabedoria.");
+      addButton("Manifestar Corpo Astral · gratuito", () => {
+        updateActiveCharacter((active) => {
+          const currentArms = (active.monkActiveEffects || []).some((effect) => effect.id === "astral-arms" || effect.id === "astral-awakened");
+          const currentVisage = (active.monkActiveEffects || []).some((effect) => effect.id === "astral-visage" || effect.id === "astral-awakened");
+          if (!currentArms || !currentVisage) throw new Error("Manifeste primeiro Braços e Visagem Astrais.");
+          return setEffect(active, {
+            id: "astral-body", name: "Corpo Astral",
+            description: "Defletir ácido, frio, fogo, força, elétrico ou trovão com reação; uma vez por turno, +1 dado de Artes Marciais nos Braços Astrais.",
+            duration: "ten-minutes"
+          });
+        }, "Corpo Astral manifestado sem custo adicional.");
+      }, !arms || !visage || Boolean((character.monkActiveEffects || []).some((effect) => effect.id === "astral-body" || effect.id === "astral-awakened")));
+      const damageType = document.createElement("select");
+      for (const type of ["ácido","frio","fogo","força","elétrico","trovão"]) {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = type;
+        damageType.append(option);
+      }
+      const incoming = addInput("Dano recebido do tipo escolhido", "number", 10);
+      const result = document.createElement("p");
+      result.className = "resource-rule-note";
+      card.append(damageType);
+      addButton("Defletir Energia · reação", () => {
+        const amount = Number(incoming.value);
+        if (!Number.isInteger(amount) || amount < 0) {
+          result.textContent = "Informe um dano válido.";
+          return;
+        }
+        updateActiveCharacter((active) => {
+          if (!(active.monkActiveEffects || []).some((effect) => effect.id === "astral-body" || effect.id === "astral-awakened")) {
+            throw new Error("O Corpo Astral precisa estar manifestado.");
+          }
+          if (active.monkTurnState?.reactionUsed) throw new Error("Sua reação já foi usada neste turno.");
+          const roll = rollDice({ count: 1, sides: 10, modifier: wisdom });
+          const reduction = Math.max(1, roll.total);
+          return {
+            ...active,
+            monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true },
+            monkLastFeatureResult: "Defletir Energia (" + damageType.value + "): d10 [" + roll.rolls[0] +
+              "] + Sabedoria (" + wisdom + ") = " + reduction + " reduzidos. Dano restante: " + Math.max(0, amount - reduction) + "."
+          };
+        }, "Defletir Energia usado; sua reação foi gasta.");
+      }, !arms || !visage || Boolean(turn.reactionUsed));
+      card.append(result);
+      return;
+    }
+    if (feature.id === "astral-self-supp-04" && subclassId === "astral-self") {
+      addButton("Eu Astral Desperto · ação bônus · 5 Ki · 10 minutos", () => {
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+          const spent = spendKi(active, 5);
+          return {
+            ...setEffect(spent, {
+              id: "astral-awakened", name: "Eu Astral Desperto",
+              description: "+2 CA, três ataques com os Braços Astrais na ação Atacar, Braços/Visagem/Corpo ativos por 10 minutos.",
+              duration: "ten-minutes"
+            }),
+            monkTurnState: { ...(active.monkTurnState || {}), bonusActionUsed: true }
+          };
+        }, "Eu Astral Desperto ativado por 10 minutos; 5 Ki gastos e +2 CA.");
+      }, kiRemaining < 5 || Boolean(turn.bonusActionUsed));
+      return;
+    }
+
+    // Way of the Long Death.
+    if (feature.id === "long-death-audit-01" && subclassId === "long-death") {
+      const tempHp = Math.max(1, wisdom + level);
+      addButton("Toque da Morte · aplicar " + tempHp + " PV temporários", () => {
+        updateActiveCharacter((active) => ({
+          ...active,
+          temporaryHp: Math.max(Number(active.temporaryHp || 0), tempHp),
+          monkLastFeatureResult: "Toque da Morte: recebeu " + tempHp + " PV temporários ao reduzir um inimigo a 0 PV a até 1,5 m."
+        }), "Toque da Morte aplicado: " + tempHp + " PV temporários.");
+      });
+      return;
+    }
+    if (feature.id === "long-death-audit-02" && subclassId === "long-death") {
+      addButton("Hora da Ceifa · ação · CD de Ki " + getKiSaveDC(character), () => {
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+          return {
+            ...active,
+            monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+            monkLastFeatureResult: "Hora da Ceifa: cada criatura que você escolher, a até 9 m e que possa ver você, faz resistência de Sabedoria contra CD " + getKiSaveDC(active) + " ou fica Amedrontada até o fim do seu próximo turno."
+          };
+        }, "Hora da Ceifa usada; sua ação foi gasta.");
+      }, Boolean(turn.actionUsed));
+      return;
+    }
+    if (feature.id === "long-death-audit-03" && subclassId === "long-death") {
+      addButton("Maestria da Morte · gastar 1 Ki para ficar com 1 PV", () => {
+        updateActiveCharacter((active) => {
+          if (Number(active.currentHp || 0) > 0) throw new Error("Maestria da Morte só pode ser usada quando você seria reduzido a 0 PV.");
+          const spent = spendKi(active, 1);
+          return { ...spent, currentHp: 1, deathSaves: { successes: 0, failures: 0, stable: false, dead: false } };
+        }, "Maestria da Morte: você permanece com 1 PV; 1 Ki gasto.");
+      }, kiRemaining < 1 || Number(character.currentHp || 0) > 0);
+      return;
+    }
+    if (feature.id === "long-death-audit-04" && subclassId === "long-death") {
+      const cost = addInput("Pontos de Ki para gastar (1 a 10)", "number", 1);
+      const saveMod = addInput("Modificador de resistência de Constituição do alvo", "number", 0);
+      addButton("Toque da Longa Morte · ação", () => {
+        const amount = Number(cost.value);
+        if (!Number.isInteger(amount) || amount < 1 || amount > 10 || amount > kiRemaining) {
+          game.restResult.textContent = "Escolha de 1 a 10 pontos de Ki, sem ultrapassar seu saldo.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+          const spent = spendKi(active, amount);
+          const save = rollD20Test({ modifier: Number(saveMod.value) || 0, dc: getKiSaveDC(active), mode: "normal" });
+          const damage = rollDice({ count: amount * 2, sides: 10 });
+          const finalDamage = save.success ? Math.floor(damage.total / 2) : damage.total;
+          return {
+            ...spent,
+            monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+            monkLastFeatureResult: "Toque da Longa Morte: resistência de Constituição " + save.total +
+              " contra CD " + getKiSaveDC(active) + " (" + (save.success ? "sucesso: metade" : "falha: dano completo") +
+              "). Dano necrótico: " + finalDamage + " (" + amount * 2 + "d10). Ki gasto: " + amount + "."
+          };
+        }, "Toque da Longa Morte usado; " + amount + " Ki gastos.");
+      }, kiRemaining < 1 || Boolean(turn.actionUsed));
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
+      return;
+    }
+
+    // Way of the Ascendant Dragon.
+    if (feature.id === "ascendant-dragon-audit-01" && subclassId === "ascendant-dragon") {
+      const select = document.createElement("select");
+      for (const type of ["ácido","frio","fogo","elétrico","veneno"]) {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = type;
+        select.append(option);
+      }
+      if (character.monkDragonDamageType) select.value = character.monkDragonDamageType;
+      card.append(select);
+      addButton("Confirmar tipo de dano dracônico", () => {
+        updateActiveCharacter((active) => ({ ...active, monkDragonDamageType: select.value }),
+          "Discípulo Dracônico: golpes desarmados agora podem causar dano " + select.value + ".");
+      });
+      addNote("Você também aprende Dracônico. Em testes de Carisma, resultados naturais de 7 ou menos no d20 são tratados como 8.");
+      return;
+    }
+    if (feature.id === "ascendant-dragon-audit-02" && subclassId === "ascendant-dragon") {
+      const shape = document.createElement("select");
+      for (const [value,label] of [["cone","Cone de 6 m"],["line","Linha de 9 m por 1,5 m"]]) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        shape.append(option);
+      }
+      const damageType = document.createElement("select");
+      for (const type of ["ácido","frio","fogo","elétrico","veneno"]) {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = type;
+        damageType.append(option);
+      }
+      const saveMod = addInput("Modificador de resistência de Destreza do alvo", "number", 0);
+      card.append(shape, damageType);
+      const used = Number(character.monkDragonBreathUsesSpent || 0);
+      const maximum = proficiency;
+      const available = Math.max(0, maximum - used);
+      addNote("Sopro do Dragão: " + available + " / " + maximum + " usos de descanso longo disponíveis. Dano " +
+        (level >= 11 ? "3" : "2") + " × " + martialDie + "; nível 17 pode gastar 1 Ki para ampliar a área e causar 4 dados.");
+      addButton("Sopro do Dragão · substituir um ataque", () => {
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.attackActionUsed) throw new Error("Sua ação Atacar já foi usada neste turno.");
+          let spent = active;
+          let nextUsed = Number(active.monkDragonBreathUsesSpent || 0);
+          if (nextUsed < proficiency) {
+            nextUsed += 1;
+          } else {
+            spent = spendKi(active, 1);
+          }
+          const augmentCost = level >= 17 ? 1 : 0;
+          if (augmentCost) spent = spendKi(spent, augmentCost);
+          const save = rollD20Test({
+            modifier: Number(saveMod.value) || 0,
+            dc: getKiSaveDC(active),
+            mode: "normal"
+          });
+          const count = level >= 17 ? 4 : level >= 11 ? 3 : 2;
+          const damage = rollDice({ count, sides: diceSides });
+          const finalDamage = save.success ? Math.floor(damage.total / 2) : damage.total;
+          return {
+            ...spent,
+            monkDragonBreathUsesSpent: nextUsed,
+            monkTurnState: { ...(active.monkTurnState || {}), attackActionUsed: true, actionUsed: true },
+            monkLastFeatureResult: "Sopro do Dragão (" + (shape.value === "cone" ? "cone 6 m" : "linha 9 m × 1,5 m") +
+              ", " + damageType.value + "): resistência de Destreza " + save.total + " contra CD " + getKiSaveDC(active) +
+              " (" + (save.success ? "sucesso: metade" : "falha") + "). Dano: " + finalDamage + " (" + count +
+              " × " + martialDie + "). Ki adicional: " + (augmentCost + (nextUsed > used ? 0 : 1)) + "."
+          };
+        }, "Sopro do Dragão usado. Confira forma, tipo de dano e resultado.");
+      }, Boolean(turn.attackActionUsed) || (available === 0 && kiRemaining < (level >= 17 ? 2 : 1)));
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
+      return;
+    }
+    if (feature.id === "ascendant-dragon-audit-03" && subclassId === "ascendant-dragon") {
+      const uses = Number(character.monkDragonWingsSpent || 0);
+      addNote("Asas Desdobradas: ao usar Passo do Vento, você pode voar com deslocamento igual ao seu deslocamento de caminhada até o fim do turno. Usos: " +
+        Math.max(0, proficiency - uses) + " / " + proficiency + " por descanso longo.");
+      addButton("Manifestar Asas Desdobradas · aplicar voo neste turno", () => {
+        updateActiveCharacter((active) => {
+          const current = Number(active.monkDragonWingsSpent || 0);
+          if (current >= proficiency) throw new Error("Você já usou todas as ativações das asas até o próximo descanso longo.");
+          if (!active.monkTurnState?.stepOfWindUsed) throw new Error("Use Passo do Vento antes de manifestar as asas.");
+          return {
+            ...active,
+            monkDragonWingsSpent: current + 1,
+            monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "dragon-wings"),
+              { id: "dragon-wings", name: "Asas Desdobradas", description: "Voo com deslocamento igual à caminhada até o fim do turno.", duration: "turn" }]
+          };
+        }, "Asas Desdobradas: voo ativado até o fim do turno.");
+      }, uses >= proficiency || !turn.stepOfWindUsed);
+      return;
+    }
+    if (feature.id === "ascendant-dragon-audit-04" && subclassId === "ascendant-dragon") {
+      const mode = document.createElement("select");
+      for (const [value,label] of [["fear","Presença Aterradora"],["resistance","Resistência elemental"]]) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        mode.append(option);
+      }
+      const damageType = document.createElement("select");
+      for (const type of ["ácido","frio","fogo","elétrico","veneno"]) {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = type;
+        damageType.append(option);
+      }
+      card.append(mode,damageType);
+      const used = hasUse("dragon-aspect");
+      addButton("Aspecto do Dragão · ação bônus · 1 minuto", () => {
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+          const featureUsed = (active.monkFeatureUses || []).includes("dragon-aspect");
+          const cost = featureUsed ? 3 : 0;
+          const spent = cost ? spendKi(active,cost) : active;
+          return {
+            ...spent,
+            monkFeatureUses: featureUsed ? (active.monkFeatureUses || []) : [...(active.monkFeatureUses || []),"dragon-aspect"],
+            monkTurnState: { ...(active.monkTurnState || {}), bonusActionUsed: true },
+            monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "dragon-aspect"),
+              { id: "dragon-aspect", name: "Aspecto do Dragão",
+                mode: mode.value, damageType: damageType.value,
+                description: mode.value === "fear"
+                  ? "Aura de 9 m: criaturas escolhidas fazem resistência de Sabedoria ou ficam Amedrontadas."
+                  : "Você e aliados na aura têm resistência a " + damageType.value + ".",
+                duration: "minute" }]
+          };
+        }, "Aspecto do Dragão ativado por 1 minuto.");
+      }, Boolean(turn.bonusActionUsed) || (used && kiRemaining < 3));
+      return;
+    }
+    if (feature.id === "ascendant-dragon-audit-05" && subclassId === "ascendant-dragon") {
+      addNote("Aspecto Ascendente: visão às cegas 3 m. Enquanto Aspecto do Dragão estiver ativo, inimigos que iniciarem o turno na aura sofrem dano igual ao bônus de proficiência do tipo escolhido.");
+      return;
+    }
+
+    if (feature.id === "open-hand-level-11" && subclassId === "open-hand") {
+      const sanctuary = (character.monkActiveEffects || []).some((effect) => effect.id === "open-hand-tranquility");
+      addNote("Tranquilidade: após cada descanso longo, você recebe Santuário até o próximo descanso longo ou até o efeito terminar normalmente.");
+      if (sanctuary) {
+        addButton("Encerrar Tranquilidade / Santuário", () => updateActiveCharacter((active) => ({
+          ...active,
+          monkActiveEffects: (active.monkActiveEffects || []).filter((effect) => effect.id !== "open-hand-tranquility")
+        }), "Tranquilidade encerrada."));
+      }
+      return;
+    }
+
+    if (character.monkLastFeatureResult &&
+        ["four-elements","drunken-master","kensei","sun-soul","mercy","astral-self","long-death","ascendant-dragon"].includes(subclassId)) {
+      addNote(character.monkLastFeatureResult);
+    }
+  }
+
   function renderGameFeatureLibrary(character) {
     game.featureList.replaceChildren();
     const characterClass = getSelectedCharacterClass(character);
@@ -5385,6 +6447,7 @@ export async function startApp() {
       }
       appendWildMagicControls(card,feature);
       appendMonkFeatureControls(card,feature,character);
+      appendMonkSubclassFeatureControls(card,feature,character);
       game.featureList.append(card);
     }
     const classChoices = getAvailableClassChoices(characterClass, level)
