@@ -5412,7 +5412,33 @@ export async function startApp() {
     const strengthModifier=getAbilityModifier(Number(character.abilityScores?.strength??10));
     const dexterityModifier=getAbilityModifier(Number(character.abilityScores?.dexterity??10));
     const usesCharisma = isHexbladeWeaponUsingCharisma(character, entry);
-    const ability=usesCharisma?"charisma":ranged?"dexterity":finesse?(dexterityModifier>strengthModifier?"dexterity":"strength"):"strength";
+    const restrictions = character?.classId === "monk" ? getMonkEquipmentRestrictions(character) : { wearingArmor: false, wieldingShield: false };
+    const equippedWeapons = (character?.inventory || []).filter((owned) => owned.equipped &&
+      (getEquipmentItem(owned.itemId) || owned.snapshot || owned).category === "weapon");
+    const isSimpleMeleeMonkWeapon = item.attackType === "melee" &&
+      item.weaponGroup === "simple" &&
+      !properties.includes("duas maos") && !properties.includes("pesada");
+    const isMonkWeapon = item.attackType === "melee" &&
+      (item.id === "shortsword" || isSimpleMeleeMonkWeapon);
+    const onlyMonkWeapons = equippedWeapons.every((owned) => {
+      const ownedItem = getEquipmentItem(owned.itemId) || owned.snapshot || owned;
+      const ownedProperties = (ownedItem.properties || []).map((value) =>
+        String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      );
+      return ownedItem.attackType === "melee" &&
+        (ownedItem.id === "shortsword" || (ownedItem.weaponGroup === "simple" &&
+          !ownedProperties.includes("duas maos") && !ownedProperties.includes("pesada")));
+    });
+    const martialArtsApplied = character?.classId === "monk" &&
+      !restrictions.wearingArmor && !restrictions.wieldingShield && isMonkWeapon && onlyMonkWeapons;
+    const martialArtsDie = martialArtsApplied ? getMartialArtsDie(Number(character.level || 1)) : "";
+    const damageDie = /^(\d*)d(\d+)/i.exec(damage);
+    const dieSides = damageDie ? Number(damageDie[2]) : 0;
+    const martialArtsSides = martialArtsDie ? Number(martialArtsDie.slice(2)) : 0;
+    const adjustedDamage = martialArtsApplied && dieSides < martialArtsSides
+      ? damage.replace(/^(\d*)d\d+/i, martialArtsDie)
+      : damage;
+    const ability=usesCharisma?"charisma":martialArtsApplied?"dexterity":ranged?"dexterity":finesse?(dexterityModifier>strengthModifier?"dexterity":"strength"):"strength";
     const infusion=entry.infusion?.effects||{};
     const infusionAttack=Number(infusion.attackBonusAt10&&Number(character.level)>=10?infusion.attackBonusAt10:infusion.attackBonus||0);
     const infusionDamage=Number(infusion.damageBonusAt10&&Number(character.level)>=10?infusion.damageBonusAt10:infusion.damageBonus||0);
@@ -5425,7 +5451,7 @@ export async function startApp() {
     const conditionalExtraDamage=entry.attuned
       ? String(entry.conditionalExtraDamageFormula||item.conditionalExtraDamageFormula||"").trim()
       : "";
-    const modifierFormula=damage+(conditionalExtraDamage? " + "+conditionalExtraDamage:"")+" + MOD";
+    const modifierFormula=adjustedDamage+(conditionalExtraDamage? " + "+conditionalExtraDamage:"")+" + MOD";
     return {
       name:entry.name||item.name,
       itemInstanceId:entry.instanceId,
@@ -5437,7 +5463,8 @@ export async function startApp() {
       flatDamageBonus:itemDamageBonus+infusionDamage+pactBonus,
       handedness:handMode,
       pactWeapon:Boolean(entry.pactWeapon),
-      range:item.range||""
+      range:item.range||"",
+      martialArtsApplied
     };
   }
 
@@ -5517,9 +5544,12 @@ export async function startApp() {
       return {
         ...base,
         name:game.attackName.value.trim()||selectedEntry.name,
-        ability:isHexbladeWeaponUsingCharisma(character, selectedEntry) ? "charisma" : game.attackAbility.value,
+        ability:isHexbladeWeaponUsingCharisma(character, selectedEntry) ? "charisma" :
+          (character?.classId === "monk" && base.martialArtsApplied ? "dexterity" : game.attackAbility.value),
         proficient:game.attackProficient.checked,
-        damageFormula:game.attackDamage.value.trim(),
+        damageFormula:character?.classId === "monk" && base.martialArtsApplied
+          ? base.damageFormula
+          : game.attackDamage.value.trim(),
         damageType:game.attackDamageType.value
       };
     }
