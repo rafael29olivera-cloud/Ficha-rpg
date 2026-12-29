@@ -154,6 +154,7 @@ function normalizeTargetName(value) {
 }
 
 export function hasWarlockInvocation(character, invocationId) {
+  if (character?.classId !== "warlock") return false;
   const normalizedId = String(invocationId || "").startsWith("warlock-invocation-")
     ? String(invocationId)
     : "warlock-invocation-" + String(invocationId || "");
