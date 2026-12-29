@@ -4540,7 +4540,7 @@ export async function startApp() {
         }), "Turno do Monge reiniciado. Ações, ação bônus e reação estão disponíveis.");
       });
       for (const effect of character.monkActiveEffects || []) {
-        if (!["patient-defense", "step-of-wind", "drunken-technique", "shadow-step-advantage", "shadow-invisibility"].includes(effect.id)) continue;
+        if (!["patient-defense", "step-of-wind", "drunken-technique", "shadow-step-advantage", "shadow-invisibility", "empty-body"].includes(effect.id)) continue;
         addNote("Efeito ativo · " + effect.name + ": " + effect.description);
       }
       return;
@@ -4556,44 +4556,96 @@ export async function startApp() {
       const label = document.createElement("label");
       label.textContent = "Dano do projétil recebido · ";
       label.append(input);
-      const result = document.createElement("p");
-      result.className = "resource-rule-note";
       addButton("Calcular Aparar Projéteis · reação", () => {
         const incoming = Number(input.value);
         if (!Number.isInteger(incoming) || incoming < 0) {
-          result.textContent = "Informe um dano válido.";
+          game.restResult.textContent = "Informe um dano válido.";
+          game.restResult.className = "result-line error";
           return;
         }
         if (character.monkTurnState?.reactionUsed) {
-          result.textContent = "Sua reação já foi usada neste turno.";
+          game.restResult.textContent = "Sua reação já foi usada neste turno.";
+          game.restResult.className = "result-line error";
           return;
         }
         const dex = getAbilityModifier(Number(character.abilityScores?.dexterity ?? 10));
         const roll = rollDice({ count: 1, sides: 10 });
+        const reduction = Math.max(0, roll.total + dex + level);
+        const remainingDamage = Math.max(0, incoming - reduction);
+        const outcome = "Aparar Projéteis: d10 (" + roll.total + ") + Destreza (" +
+          formatModifier(dex) + ") + nível (" + level + ") = redução de " + reduction +
+          ". Dano restante: " + remainingDamage + "." +
+          (remainingDamage === 0 ? " Você pode gastar 1 Ki e arremessar o projétil." : "");
         updateActiveCharacter((active) => ({
           ...active,
-          monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true }
-        }), "Aparar Projéteis usado: sua reação está gasta até o próximo turno.");
-        const reduction = Math.max(0, roll.total + dex + level);
-        result.textContent = "Redução: d10 (" + roll.total + ") + Destreza (" + formatModifier(dex) +
-          ") + nível (" + level + ") = " + reduction + ". Dano restante: " + Math.max(0, incoming - reduction) +
-          ". " + (incoming <= reduction ? "Você pode gastar 1 Ki para agarrar e arremessar o projétil." : "");
-        if (incoming <= reduction) {
-          const throwButton = document.createElement("button");
-          throwButton.type = "button";
-          throwButton.className = "button button-secondary";
-          throwButton.textContent = "Gastar 1 Ki e arremessar o projétil";
-          throwButton.addEventListener("click", () => updateActiveCharacter((active) => {
-            const ki = getMonkKiStatus(active);
-            if (!ki.definition || Number(ki.state?.remaining || 0) < 1) throw new Error("Você não tem Ki suficiente.");
-            const updated = spendResource({ ...active, resourceState: getResourceStateForCharacter(active, ki.definitions) },
-              ki.definition.key, 1, ki.definitions);
-            return { ...updated, monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true } };
-          }, "Projétil agarrado e arremessado como reação; faça um ataque à distância com alcance 6/18 m e dano 1d6 + Destreza."));
-          result.append(throwButton);
-        }
+          monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true },
+          monkLastDeflectResult: outcome,
+          monkLastDeflectCatchable: remainingDamage === 0
+        }), outcome + " Reação gasta.");
       });
-      card.append(label, result);
+      card.append(label);
+      if (character.monkLastDeflectResult) addNote(character.monkLastDeflectResult);
+      if (character.monkLastDeflectCatchable) {
+        const ki = getMonkKiStatus(character);
+        addButton("Agarrar e arremessar o projétil · 1 Ki", () => {
+          updateActiveCharacter((active) => {
+            if (!active.monkLastDeflectCatchable) throw new Error("O projétil não está mais disponível para ser arremessado.");
+            const fresh = getMonkKiStatus(active);
+            if (!fresh.definition || Number(fresh.state?.remaining || 0) < 1) throw new Error("Você não tem Ki suficiente.");
+            const updated = spendResource({
+              ...active,
+              resourceState: getResourceStateForCharacter(active, fresh.definitions)
+            }, fresh.definition.key, 1, fresh.definitions);
+            const dexterity = getAbilityModifier(Number(active.abilityScores?.dexterity ?? 10));
+            const proficiency = Number(active.proficiencyBonus || getProficiencyBonus(active.level));
+            const attackBonus = dexterity + proficiency;
+            const targetACValue = game.attackAC.value.trim();
+            const targetAC = targetACValue ? Number(targetACValue) : null;
+            const attack = rollAttack({ attackBonus, targetAC, mode: getRollMode() });
+            const damage = attack.hit === false ? null : rollDice({
+              count: 1,
+              sides: 6,
+              modifier: dexterity
+            });
+            const resultText = "Projétil arremessado: d20 [" + attack.rolls.join(", ") + "] + " +
+              attackBonus + " = " + attack.total +
+              (targetAC === null ? " (compare com a CA do alvo)" :
+                " contra CA " + targetAC + ": " + (attack.hit ? "acerto" : "erro")) +
+              (damage ? ". Dano: 1d6 + Destreza = " + damage.total + " perfurante." : ".");
+            return {
+              ...updated,
+              monkLastDeflectCatchable: false,
+              monkLastDeflectResult: resultText,
+              lastAttack: damage ? {
+                name: "Projétil arremessado",
+                ability: "dexterity",
+                proficient: true,
+                attackBonus,
+                targetAC,
+                natural: attack.natural,
+                rolls: attack.rolls,
+                total: attack.total,
+                hit: attack.hit,
+                critical: attack.critical,
+                attacks: [{
+                  natural: attack.natural,
+                  rolls: attack.rolls,
+                  total: attack.total,
+                  hit: attack.hit,
+                  critical: attack.critical,
+                  damageFormula: "1d6 + MOD"
+                }],
+                damageFormula: "1d6 + MOD",
+                damageType: "perfurante",
+                flatDamageBonus: 0,
+                itemInstanceId: "",
+                targetName: game.attackTargetName?.value.trim() || "",
+                summary: resultText
+              } : null
+            };
+          }, "Projétil arremessado com sucesso como parte da mesma reação; 1 Ki gasto.");
+        }, Number(ki.state?.remaining || 0) < 1);
+      }
       return;
     }
 
@@ -4608,6 +4660,7 @@ export async function startApp() {
       label.append(input);
       const output = document.createElement("p");
       output.className = "resource-rule-note";
+      if (character.monkLastSlowFallResult) addNote(character.monkLastSlowFallResult);
       addButton("Calcular Queda Lenta · reação", () => {
         const incoming = Number(input.value);
         if (!Number.isInteger(incoming) || incoming < 0) {
@@ -4619,11 +4672,12 @@ export async function startApp() {
           return;
         }
         const reduction = 5 * level;
-        output.textContent = "Reduz " + reduction + " de dano de queda. Dano recebido: " + Math.max(0, incoming - reduction) + ".";
+        const outcome = "Queda Lenta: reduz " + reduction + " de dano de queda. Dano recebido: " + Math.max(0, incoming - reduction) + ".";
         updateActiveCharacter((active) => ({
           ...active,
-          monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true }
-        }), "Queda Lenta usada: sua reação está gasta até o próximo turno.");
+          monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true },
+          monkLastSlowFallResult: outcome
+        }), outcome + " Reação gasta.");
       });
       card.append(label, output);
       return;
@@ -4848,6 +4902,9 @@ export async function startApp() {
       }, Number(ki.state?.remaining || 0) < 2);
       card.append(select);
       addNote("Você também aprende o truque Ilusão Menor. As quatro magias desta lista custam 2 Ki e são conjuradas como ação.");
+      for (const effect of character.monkActiveEffects || []) {
+        if (effect.id === "shadow-arts") addNote("Magia ativa · " + effect.name + ": " + effect.description);
+      }
       return;
     }
 
