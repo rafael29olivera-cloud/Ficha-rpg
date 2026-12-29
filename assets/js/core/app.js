@@ -6206,13 +6206,27 @@ export async function startApp() {
       return;
     }
     if (feature.id === "long-death-audit-03" && subclassId === "long-death") {
+      const autoLabel = document.createElement("label");
+      const autoToggle = document.createElement("input");
+      autoToggle.type = "checkbox";
+      autoToggle.checked = Boolean(character.monkAutoMasteryOfDeath);
+      autoToggle.addEventListener("change", () => updateActiveCharacter((active) => ({
+        ...active,
+        monkAutoMasteryOfDeath: autoToggle.checked
+      }), autoToggle.checked
+        ? "Maestria da Morte automática ativada: 1 Ki será gasto ao ser reduzido a 0 PV, se houver Ki."
+        : "Maestria da Morte automática desativada."));
+      autoLabel.append(autoToggle, document.createTextNode(" Ativar automaticamente quando eu for reduzido a 0 PV (1 Ki)"));
+      card.append(autoLabel);
+      addNote("Quando você seria reduzido a 0 PV, pode gastar 1 Ki (sem ação) para ficar com 1 PV. O modo automático não evita morte instantânea por dano massivo.");
       addButton("Maestria da Morte · gastar 1 Ki para ficar com 1 PV", () => {
         updateActiveCharacter((active) => {
           if (Number(active.currentHp || 0) > 0) throw new Error("Maestria da Morte só pode ser usada quando você seria reduzido a 0 PV.");
+          if (active.deathSaves?.dead) throw new Error("Maestria da Morte não reverte morte instantânea por dano massivo.");
           const spent = spendKi(active, 1);
           return { ...spent, currentHp: 1, deathSaves: { successes: 0, failures: 0, stable: false, dead: false } };
         }, "Maestria da Morte: você permanece com 1 PV; 1 Ki gasto.");
-      }, kiRemaining < 1 || Number(character.currentHp || 0) > 0);
+      }, kiRemaining < 1 || Number(character.currentHp || 0) > 0 || Boolean(character.deathSaves?.dead));
       return;
     }
     if (feature.id === "long-death-audit-04" && subclassId === "long-death") {
@@ -6367,13 +6381,63 @@ export async function startApp() {
         damageType.append(option);
       }
       card.append(mode,damageType);
+      const fearTarget = addInput("Alvo inicial da Presença Aterradora (nome:modificador de Sabedoria)", "text", "");
+      const explosiveTargets = level >= 17
+        ? addInput("Explosão Furiosa · alvos visíveis na aura (nome:modificador de Destreza, separados por vírgula)", "text", "")
+        : null;
+      const activeAspect = (character.monkActiveEffects || []).find((effect) =>
+        effect.id === "dragon-aspect" && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+      );
       const used = hasUse("dragon-aspect");
       addButton("Aspecto do Dragão · ação bônus · 1 minuto", () => {
+        const parseTargets = (raw, abilityLabel) => {
+          const entries = String(raw || "").split(",").map((value) => value.trim()).filter(Boolean);
+          return entries.map((entry) => {
+            const separator = entry.lastIndexOf(":");
+            if (separator <= 0) throw new Error("Informe cada alvo como Nome:+modificador de " + abilityLabel + ".");
+            const name = entry.slice(0, separator).trim();
+            const modifier = Number(entry.slice(separator + 1).trim());
+            if (!name || !Number.isInteger(modifier) || modifier < -20 || modifier > 30) {
+              throw new Error("Alvo ou modificador de " + abilityLabel + " inválido: " + entry + ".");
+            }
+            return { name, modifier };
+          });
+        };
+        let fearResult = "";
+        let furyResult = "";
+        try {
+          if (mode.value === "fear" && fearTarget.value.trim()) {
+            const parsed = parseTargets(fearTarget.value, "Sabedoria");
+            if (parsed.length > 1) throw new Error("A Presença Aterradora inicial escolhe uma criatura.");
+            const target = parsed[0];
+            const save = rollD20Test({ modifier: target.modifier, dc: getKiSaveDC(character), mode: "normal" });
+            fearResult = target.name + ": resistência de Sabedoria " + save.total + " contra CD " +
+              getKiSaveDC(character) + " — " + (save.success ? "resistiu ao medo" :
+                "fica Amedrontado por até 1 minuto, repetindo a resistência no fim de cada turno") + ".";
+          }
+          if (level >= 17 && explosiveTargets?.value.trim()) {
+            const targets = parseTargets(explosiveTargets.value, "Destreza");
+            furyResult = targets.map((target) => {
+              const save = rollD20Test({ modifier: target.modifier, dc: getKiSaveDC(character), mode: "normal" });
+              const damage = save.success ? 0 : rollDice({ count: 3, sides: 10 }).total;
+              return target.name + ": resistência de Destreza " + save.total + " contra CD " +
+                getKiSaveDC(character) + " — " + (save.success ? "sucesso, sem dano" :
+                  "falha, sofre " + damage + " de dano " + damageType.value) + ".";
+            }).join(" ");
+          }
+        } catch (error) {
+          game.restResult.textContent = error.message || "Confira os alvos e modificadores.";
+          game.restResult.className = "result-line error";
+          return;
+        }
         updateActiveCharacter((active) => {
           if (active.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
           const featureUsed = (active.monkFeatureUses || []).includes("dragon-aspect");
           const cost = featureUsed ? 3 : 0;
           const spent = cost ? spendKi(active,cost) : active;
+          const description = mode.value === "fear"
+            ? "Aura com raio de 3 m. Ao ativar e como ação bônus em turnos seguintes, escolha uma criatura para resistência de Sabedoria ou ficar Amedrontada por até 1 minuto."
+            : "Aura com raio de 3 m: você e aliados na aura têm resistência a " + damageType.value + ".";
           return {
             ...spent,
             monkFeatureUses: featureUsed ? (active.monkFeatureUses || []) : [...(active.monkFeatureUses || []),"dragon-aspect"],
@@ -6381,15 +6445,48 @@ export async function startApp() {
             monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "dragon-aspect"),
               { id: "dragon-aspect", name: "Aspecto do Dragão",
                 mode: mode.value, damageType: damageType.value,
-                description: mode.value === "fear"
-                  ? "Aura com raio de 3 m: criaturas escolhidas fazem resistência de Sabedoria ou ficam Amedrontadas."
-                  : "Você e aliados na aura têm resistência a " + damageType.value + ".",
-                duration: "minute" }]
+                description,
+                duration: "minute" }],
+            monkLastFeatureResult: [
+              "Aspecto do Dragão ativado por 1 minuto (aura de 3 m).",
+              fearResult,
+              level >= 17 ? "Explosão Furiosa: " + (furyResult || "nenhum alvo informado; não houve rolagem de dano.") : ""
+            ].filter(Boolean).join(" ")
           };
-        }, "Aspecto do Dragão ativado por 1 minuto.");
+        }, "Aspecto do Dragão ativado por 1 minuto." + (used ? " 3 Ki gastos." : " Uso gratuito do descanso longo."));
       }, Boolean(turn.bonusActionUsed) || (used && kiRemaining < 3));
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
+      if (activeAspect?.mode === "fear") {
+        const nextTarget = addInput("Presença Aterradora · alvo adicional (nome:modificador de Sabedoria)", "text", "");
+        addButton("Presença Aterradora · ação bônus", () => {
+          const parsed = String(nextTarget.value || "").trim();
+          const separator = parsed.lastIndexOf(":");
+          const name = separator > 0 ? parsed.slice(0,separator).trim() : "";
+          const modifier = separator > 0 ? Number(parsed.slice(separator + 1).trim()) : NaN;
+          if (!name || !Number.isInteger(modifier) || modifier < -20 || modifier > 30) {
+            game.restResult.textContent = "Informe o alvo como Nome:+modificador de Sabedoria.";
+            game.restResult.className = "result-line error";
+            return;
+          }
+          updateActiveCharacter((active) => {
+            if (!(active.monkActiveEffects || []).some((effect) => effect.id === "dragon-aspect" && effect.mode === "fear")) {
+              throw new Error("Aspecto do Dragão com Presença Aterradora não está ativo.");
+            }
+            if (active.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+            const save = rollD20Test({ modifier, dc: getKiSaveDC(active), mode: "normal" });
+            return {
+              ...active,
+              monkTurnState: { ...(active.monkTurnState || {}), bonusActionUsed: true },
+              monkLastFeatureResult: name + ": resistência de Sabedoria " + save.total + " contra CD " +
+                getKiSaveDC(active) + " — " + (save.success ? "resistiu ao medo" :
+                  "fica Amedrontado por até 1 minuto, repetindo a resistência no fim de cada turno") + "."
+            };
+          }, "Presença Aterradora aplicada; sua ação bônus foi gasta.");
+        }, Boolean(turn.bonusActionUsed));
+      }
       return;
     }
+
     if (feature.id === "ascendant-dragon-audit-05" && subclassId === "ascendant-dragon") {
       addNote("Aspecto Ascendente: visão às cegas 3 m. Enquanto Aspecto do Dragão estiver ativo, inimigos que iniciarem o turno na aura sofrem dano igual ao bônus de proficiência do tipo escolhido.");
       return;
@@ -7546,13 +7643,35 @@ export async function startApp() {
       : adjustment === "vulnerability"
         ? amount * 2
         : adjustment === "immunity" ? 0 : amount;
-    const updated = applyDamageToCharacter(character, effectiveDamage, damageType);
+    let updated = applyDamageToCharacter(character, effectiveDamage, damageType);
     const adjustmentLabel = adjustment === "resistance" ? " (resistência)" :
       adjustment === "vulnerability" ? " (vulnerabilidade)" :
         adjustment === "immunity" ? " (imunidade)" : "";
     const lines = ["Recebeu " + amount + " de dano " + damageType + adjustmentLabel +
       (effectiveDamage !== amount ? "; dano aplicado: " + effectiveDamage : "") +
       ". PV: " + updated.currentHp + "/" + updated.maxHp + "."];
+    const massiveDamage = Number.isInteger(character.maxHp) && character.maxHp > 0 &&
+      effectiveDamage >= character.maxHp + beforeHp && effectiveDamage > 0;
+    if (character.classId === "monk" && character.subclassId === "long-death" &&
+        character.monkAutoMasteryOfDeath && beforeHp > 0 && updated.currentHp === 0 &&
+        effectiveDamage > 0 && !massiveDamage && !character.deathSaves?.dead) {
+      const ki = getMonkKiStatus(character);
+      if (ki.definition && Number(ki.state?.remaining || 0) >= 1) {
+        const spent = spendResource({
+          ...character,
+          resourceState: getResourceStateForCharacter(character, ki.definitions)
+        }, ki.definition.key, 1, ki.definitions);
+        updated = {
+          ...updated,
+          resourceState: spent.resourceState,
+          currentHp: 1,
+          deathSaves: { successes: 0, failures: 0, stable: false, dead: false }
+        };
+        lines.push("Maestria da Morte automática: gastou 1 Ki e permaneceu com 1 PV.");
+      } else {
+        lines.push("Maestria da Morte automática não ativou: você não tinha Ki disponível.");
+      }
+    }
     if (updated.damageAbsorbedByTemporaryHp > 0) {
       lines.push(updated.damageAbsorbedByTemporaryHp + " de dano foram absorvidos pelos PV temporários; restam " + updated.temporaryHp + ".");
     }
@@ -7581,7 +7700,7 @@ export async function startApp() {
       };
       lines.push("Dano recebido a 0 PV: " + (game.damageCritical.checked ? "duas" : "uma") + " falha(s) adicional(is) no salvamento contra morte.");
     }
-    if (Number.isInteger(character.maxHp) && character.maxHp > 0 && updated.currentHp === 0 && effectiveDamage >= character.maxHp + beforeHp && effectiveDamage > 0) {
+    if (massiveDamage && updated.currentHp === 0) {
       updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: true };
       lines.push("Dano massivo: o personagem morreu instantaneamente.");
     }
