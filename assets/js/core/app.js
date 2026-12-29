@@ -4502,6 +4502,7 @@ export async function startApp() {
       targetName,
       targetNames,
       monkBonusAction: !options.reaction,
+      reaction: Boolean(options.reaction),
       monkFlurryTechnique: options.flurryTechnique || null,
       monkFlurryTechniqueResults: flurryTechniqueResults,
       summary: summary + (flurryTechniqueResults.length ? " · " + flurryTechniqueResults.join(" | ") : "") +
@@ -5544,7 +5545,7 @@ export async function startApp() {
       return;
     }
     if (feature.id === "drunken-master-supp-02" && subclassId === "drunken-master") {
-      addNote("Levantar-se quando Caído custa apenas 1,5 m de deslocamento.");
+      addNote("Levantar-se quando Caído custa apenas 1,5 m de deslocamento. Redirecionar Ataque: quando uma criatura errar você com um ataque corpo a corpo, use sua reação e 1 Ki para fazer o mesmo ataque atingir outra criatura visível a até 1,5 m de você (que não seja o atacante).");
       const attackTotal = addInput("Total da jogada de ataque corpo a corpo que errou você", "number", 10);
       const targetAC = addInput("CA da criatura que deseja atingir", "number", 10);
       const targetName = addInput("Nome da criatura que receberá o ataque", "text", "");
@@ -5802,7 +5803,7 @@ export async function startApp() {
         entry.instanceId === state?.itemInstanceId && entry.equipped &&
         (character.monkKenseiWeaponIds || []).includes(entry.itemId));
       const attacks = state?.attacks || [];
-      const missed = equippedKenseiWeapon && !state?.monkBonusAction && !state?.reaction
+      const missed = equippedKenseiWeapon && !state?.reaction
         ? attacks.map((attack, index) => ({ attack, index })).filter(({ attack }) => attack.hit === false)
         : [];
       const indexInput = document.createElement("select");
@@ -5839,6 +5840,9 @@ export async function startApp() {
             lastAttack: {
               ...state, attacks: nextAttacks,
               hit: hits > 0 ? true : nextAttacks.every((attack) => attack.hit === false) ? false : null,
+              rolls: nextAttacks.flatMap((attack) => attack.rolls),
+              natural: nextAttacks[0]?.natural ?? state.natural,
+              critical: nextAttacks.some((attack) => attack.critical),
               total: nextAttacks.map((attack) => attack.total).join(", "),
               summary: state.summary + " · Precisão Infalível: ataque " + (idx + 1) +
                 " repetido: " + reroll.total + (reroll.hit ? " acertou." : " errou.")
@@ -5846,7 +5850,8 @@ export async function startApp() {
             monkTurnState: { ...(active.monkTurnState || {}), unerringAccuracyUsed: true }
           };
         }, "Precisão Infalível usada.");
-      }, !missed.length || Boolean(turn.unerringAccuracyUsed));
+      }, !missed.length || Boolean(turn.unerringAccuracyUsed) ||
+        (state?.damageTotal !== undefined && state?.damageTotal !== null));
       return;
     }
 
@@ -5978,7 +5983,8 @@ export async function startApp() {
     }
     if (feature.id === "mercy-supp-03" && subclassId === "mercy") {
       const target = addInput("Nome do alvo atingido", "text", character.lastAttack?.targetName || "");
-      const canFree = level >= 11 && character.lastAttack?.monkBonusAction;
+      const canFree = level >= 11 && character.lastAttack?.monkBonusAction &&
+        ["Rajada de Golpes", "Rajada da Misericórdia"].includes(character.lastAttack?.name);
       addButton("Mão do Dano · " + (canFree ? "sem Ki pela Rajada" : "1 Ki"), () => {
         updateActiveCharacter((active) => {
           if (!active.lastAttack || active.lastAttack.hit === false || !active.lastAttack.unarmedStrike) {
