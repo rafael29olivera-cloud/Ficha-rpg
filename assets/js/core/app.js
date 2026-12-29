@@ -4,6 +4,7 @@ import { fillSelect, renderSavedCharacters, updateSavedCount } from "../ui/rende
 import { getSubracesForRace, isSubraceRequired } from "../domain/races.js";
 import { ABILITIES, getAbilityModifier, formatModifier, isValidAbilityScore } from "../domain/abilities.js";
 import { getProficiencyBonus, calculateMaximumHitPoints, getUnlockedFeatures, getUnlockedSubclassFeatures, getAvailableClassChoices } from "../domain/progression.js";
+import { getMartialArtsDie, getMonkMovementSpeedFeet, getKiSaveDC, getClassAttackCount, feetToMeters } from "../domain/monk.js";
 import {
   getPointBuyCost, getPointBuyRemaining, validatePointBuyScores,
   getRacialIncreaseTokens, makeDefaultRacialAllocations,
@@ -2162,13 +2163,13 @@ export async function startApp() {
     for (const resource of subclass?.resourcePools || []) {
       add("subclass:" + subclass.id + ":" + resource.id, resource, subclass.name, "subclass");
     }
-    const selectedInvocationIds = [...new Set([
+    const selectedInvocationIds = characterClass?.id === "warlock" ? [...new Set([
       ...(character.invocationIds || []),
       ...getKnownWarlockInvocationIds(character.advancementChoices || {})
     ])].filter((id) => {
         const invocation = catalogs.features.find((entry) => entry.id === id && entry.featureType === "warlock-invocation");
         return invocation && Number(invocation.minWarlockLevel || invocation.level || 2) <= Number(character.level || 1);
-      });
+      }) : [];
     const classFeatureIds = new Set([
       ...getUnlockedFeatures(characterClass, Number(character.level), catalogs.features).map((entry) => entry.id),
       ...selectedInvocationIds
@@ -2598,7 +2599,9 @@ export async function startApp() {
       const heading = document.createElement("strong");
       heading.textContent = ability.label + " " + score + " (" + formatModifier(modifier) + ")";
       const saveLabel = document.createElement("small");
-      saveLabel.textContent = trainedSave ? "Proficiência em resistência" : "Sem proficiência em resistência";
+      const diamondSoul = character.classId === "monk" && Number(character.level || 1) >= 14;
+      saveLabel.textContent = diamondSoul ? "Proficiência em todas as resistências (Alma de Diamante)" :
+        trainedSave ? "Proficiência em resistência" : "Sem proficiência em resistência";
       const actions = document.createElement("div");
       actions.className = "ability-test-actions";
       const testButton = document.createElement("button");
@@ -2630,7 +2633,8 @@ export async function startApp() {
     if (!ability) return null;
     const characterClass = getSelectedCharacterClass(character);
     const trainedSave = (characterClass?.savingThrowProficiencies || []).includes(abilityId);
-    const proficient = kind === "save" && trainedSave;
+    const proficient = kind === "save" &&
+      (trainedSave || (character.classId === "monk" && Number(character.level || 1) >= 14));
     const featInitiativeBonus = kind === "initiative"
       ? getFeatAutomaticBonus("initiativeBonus", Number(character.level || 1), character.advancementChoices || {})
       : 0;
@@ -2644,11 +2648,64 @@ export async function startApp() {
       return null;
     }
     const result = rollD20Test({ modifier, mode: getRollMode(), dc });
+    if (kind === "initiative" && character.classId === "monk" && Number(character.level || 1) >= 20) {
+      const ki = getMonkKiStatus(character);
+      if (ki.state && Number(ki.state.remaining || 0) === 0) {
+        updateActiveCharacter((active) => {
+          const fresh = getMonkKiStatus(active);
+          if (!fresh.definition || Number(fresh.state?.remaining || 0) > 0) return active;
+          const recovered = Math.min(4, Number(fresh.state.maximum || 0));
+          const restored = {
+            ...fresh.state,
+            spent: Math.max(0, fresh.state.maximum - recovered),
+            remaining: recovered
+          };
+          return {
+            ...active,
+            resourceState: {
+              ...getResourceStateForCharacter(active, fresh.definitions),
+              [fresh.definition.key]: restored
+            }
+          };
+        }, "Eu Perfeito: como você estava sem Ki ao rolar iniciativa, recuperou até 4 pontos de Ki.");
+      }
+    }
     const label = kind === "save" ? "Resistência de " + ability.label :
       kind === "initiative" ? "Iniciativa" : "Teste de " + ability.label;
     game.checkResult.textContent = formatTestResult(label, result) + (proficient ? " (inclui proficiência)" : "");
     game.checkResult.className = "result-line";
     game.diceResult.textContent = game.checkResult.textContent;
+    if (kind === "save" && result.success === false &&
+        character.classId === "monk" && Number(character.level || 1) >= 14) {
+      const reroll = document.createElement("button");
+      reroll.type = "button";
+      reroll.className = "button button-secondary";
+      reroll.textContent = "Alma de Diamante · gastar 1 Ki e repetir";
+      reroll.addEventListener("click", () => {
+        updateActiveCharacter((active) => {
+          const ki = getMonkKiStatus(active);
+          if (!ki.definition || Number(ki.state?.remaining || 0) < 1) {
+            throw new Error("Você precisa de 1 ponto de Ki para repetir a resistência.");
+          }
+          const spent = spendResource({
+            ...active,
+            resourceState: getResourceStateForCharacter(active, ki.definitions)
+          }, ki.definition.key, 1, ki.definitions);
+          const rerolled = rollD20Test({ modifier, mode: "normal", dc });
+          return {
+            ...spent,
+            monkLastDiamondSoulResult: formatTestResult("Alma de Diamante · " + label, rerolled)
+          };
+        }, "Alma de Diamante: 1 Ki gasto e resistência repetida.");
+        const active = findCharacter(selectedCharacterId);
+        if (active?.monkLastDiamondSoulResult) {
+          game.checkResult.textContent = active.monkLastDiamondSoulResult;
+          game.checkResult.className = "result-line";
+          game.diceResult.textContent = active.monkLastDiamondSoulResult;
+        }
+      });
+      game.checkResult.append(document.createTextNode(" "), reroll);
+    }
     return result;
   }
 
@@ -4275,15 +4332,542 @@ export async function startApp() {
     }
   }
 
+
+  function getMonkEquipmentRestrictions(character) {
+    const equipped = (character?.inventory || []).filter((entry) => entry.equipped);
+    const items = equipped.map((entry) => getEquipmentItem(entry.itemId) || entry.snapshot || entry);
+    return {
+      wearingArmor: items.some((item) => item?.category === "armor"),
+      wieldingShield: items.some((item) => item?.category === "shield")
+    };
+  }
+
+  function getMonkUnarmedAttackProfile(character) {
+    const level = Number(character?.level || 1);
+    const restrictions = getMonkEquipmentRestrictions(character);
+    const martialArtsActive = !restrictions.wearingArmor && !restrictions.wieldingShield;
+    return {
+      name: "Golpe desarmado",
+      ability: martialArtsActive ? "dexterity" : "strength",
+      proficient: true,
+      damageFormula: martialArtsActive ? getMartialArtsDie(level) + " + MOD" : "1 + MOD",
+      attackType: "melee",
+      damageType: "contundente",
+      itemInstanceId: "",
+      flatAttackBonus: 0,
+      flatDamageBonus: 0,
+      martialArtsActive
+    };
+  }
+
+  function getMonkKiStatus(character) {
+    const definitions = getCharacterResourceDefinitions(character);
+    const definition = definitions.find((entry) => entry.kind === "class" && entry.resource.id === "ki");
+    if (!definition) return { definition: null, state: null, definitions };
+    const state = getResourceStateForCharacter(character, definitions);
+    return { definition, state: state[definition.key] || null, definitions };
+  }
+
+  function performMonkBonusAttackSequence(count, label, kiCost = 0, options = {}) {
+    const character = findCharacter(selectedCharacterId);
+    if (!character || character.classId !== "monk") return;
+    if (!Number.isInteger(count) || count < 1) {
+      game.attackResult.textContent = "Quantidade de ataques inválida.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
+    const turn = character.monkTurnState || {};
+    if (options.requireAttackAction && !turn.attackActionUsed) {
+      game.attackResult.textContent = "Use primeiro a ação Atacar neste turno.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
+    if (turn.bonusActionUsed) {
+      game.attackResult.textContent = "Sua ação bônus já foi usada neste turno.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
+    if (options.requireMartialArtsAttack && !character.lastAttack?.monkMartialArtsEligible) {
+      game.attackResult.textContent = "Para o ataque bônus de Artes Marciais, a ação Atacar precisa incluir um golpe desarmado ou uma arma de monge.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
+    const profile = getMonkUnarmedAttackProfile(character);
+    const targetACValue = game.attackAC.value.trim();
+    const targetAC = targetACValue ? Number(targetACValue) : null;
+    if (targetAC !== null && (!Number.isInteger(targetAC) || targetAC < 0 || targetAC > 100)) {
+      game.attackResult.textContent = "Informe uma CA válida entre 0 e 100.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
+    const ki = kiCost > 0 ? getMonkKiStatus(character) : null;
+    if (kiCost > 0 && (!ki?.definition || Number(ki.state?.remaining || 0) < kiCost)) {
+      game.attackResult.textContent = "Você não tem pontos de Ki suficientes.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
+    const abilityModifier = getAbilityModifier(Number(character.abilityScores?.[profile.ability] ?? 10));
+    const proficiency = Number(character.proficiencyBonus || getProficiencyBonus(character.level));
+    const attackBonus = abilityModifier + proficiency;
+    const targetName = game.attackTargetName?.value.trim() || "";
+    const attacks = Array.from({ length: count }, () => ({
+      ...rollAttack({ attackBonus, targetAC, mode: getRollMode() }),
+      targetName
+    }));
+    const hitCount = attacks.filter((attack) => attack.hit === true).length;
+    const allMissed = attacks.every((attack) => attack.hit === false);
+    const hit = hitCount > 0 ? true : allMissed ? false : null;
+    const summary = label + " · " + count + " ataque(s) desarmado(s): " +
+      attacks.map((attack, index) =>
+        "Ataque " + (index + 1) + ": d20 [" + attack.rolls.join(", ") + "] + " + attackBonus +
+        " = " + attack.total + (targetAC === null ? " (compare com a CA)" :
+          " contra CA " + targetAC + ": " + (attack.critical ? "crítico" : attack.hit ? "acerto" : "erro"))
+      ).join(" | ");
+    const attackState = {
+      name: label,
+      ability: profile.ability,
+      proficient: true,
+      attackBonus,
+      targetAC,
+      natural: attacks[0].natural,
+      rolls: attacks.flatMap((attack) => attack.rolls),
+      total: attacks.map((attack) => attack.total).join(", "),
+      hit,
+      critical: attacks.some((attack) => attack.critical),
+      attacks: attacks.map((attack) => ({
+        natural: attack.natural,
+        rolls: attack.rolls,
+        total: attack.total,
+        hit: attack.hit,
+        critical: attack.critical,
+        damageFormula: profile.damageFormula,
+        targetName: attack.targetName
+      })),
+      damageFormula: profile.damageFormula,
+      damageType: profile.damageType,
+      flatDamageBonus: 0,
+      itemInstanceId: "",
+      unarmedStrike: true,
+      attackType: "melee",
+      monkBonusAction: true,
+      targetName,
+      summary
+    };
+    lastWeaponAttack = attackState;
+    updateActiveCharacter((active) => {
+      if (active.classId !== "monk") throw new Error("Esta técnica só pode ser usada por um Monge.");
+      const freshTurn = active.monkTurnState || {};
+      if (options.requireAttackAction && !freshTurn.attackActionUsed) {
+        throw new Error("Use primeiro a ação Atacar neste turno.");
+      }
+      if (freshTurn.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+      if (options.requireMartialArtsAttack && !active.lastAttack?.monkMartialArtsEligible) {
+        throw new Error("A ação Atacar precisa incluir um golpe desarmado ou uma arma de monge.");
+      }
+      let updated = active;
+      if (kiCost > 0) {
+        const definitions = getCharacterResourceDefinitions(active);
+        const kiDefinition = definitions.find((entry) => entry.kind === "class" && entry.resource.id === "ki");
+        if (!kiDefinition) throw new Error("Pontos de Ki não estão disponíveis para este personagem.");
+        updated = spendResource({
+          ...active,
+          resourceState: getResourceStateForCharacter(active, definitions)
+        }, kiDefinition.key, kiCost, definitions);
+      }
+      return {
+        ...updated,
+        lastAttack: attackState,
+        monkTurnState: { ...freshTurn, bonusActionUsed: true }
+      };
+    }, label + (kiCost ? ": " + kiCost + " ponto(s) de Ki gasto(s)." : " usado."));
+  }
+
+  function appendMonkFeatureControls(card, feature, character) {
+    if (character?.classId !== "monk") return;
+    const level = Number(character.level || 1);
+    const turn = character.monkTurnState || {};
+    const addNote = (text) => {
+      const note = document.createElement("p");
+      note.className = "resource-rule-note";
+      note.textContent = text;
+      card.append(note);
+    };
+    const addButton = (text, handler, disabled = false) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "button button-secondary";
+      button.textContent = text;
+      button.disabled = disabled;
+      button.addEventListener("click", handler);
+      card.append(button);
+      return button;
+    };
+    const addNumberInput = (labelText, value, min = 0, max = 9999) => {
+      const input = document.createElement("input");
+      input.type = "number";
+      input.min = String(min);
+      input.max = String(max);
+      input.value = String(value);
+      input.setAttribute("aria-label", labelText);
+      const label = document.createElement("label");
+      label.textContent = labelText + " · ";
+      label.append(input);
+      card.append(label);
+      return input;
+    };
+
+    if (feature.id === "monk-level-1") {
+      const profile = getMonkUnarmedAttackProfile(character);
+      addNote("Dado de Artes Marciais: " + getMartialArtsDie(level) + ". " +
+        (profile.martialArtsActive
+          ? "Você pode usar Destreza nos ataques e danos de golpes desarmados e armas de monge."
+          : "Artes Marciais fica suspensa enquanto você usa armadura ou escudo."));
+      addButton("Ataque bônus de Artes Marciais · 1 golpe desarmado", () =>
+        performMonkBonusAttackSequence(1, "Ataque bônus de Artes Marciais", 0, {
+          requireAttackAction: true,
+          requireMartialArtsAttack: true
+        }),
+        !turn.attackActionUsed || Boolean(turn.bonusActionUsed));
+      return;
+    }
+
+    if (feature.id === "monk-level-2") {
+      const restrictions = getMonkEquipmentRestrictions(character);
+      const race = catalogs.races.find((entry) => entry.id === character.raceId);
+      const baseSpeed = Number(race?.speed || 30);
+      const movement = getMonkMovementSpeedFeet(baseSpeed, level, restrictions);
+      const ki = getMonkKiStatus(character);
+      const remaining = Number(ki.state?.remaining || 0);
+      addNote("Movimento sem Armadura: +" + feetToMeters(movement.bonusFeet) + " m; deslocamento total " +
+        feetToMeters(movement.totalFeet) + " m" +
+        (restrictions.wearingArmor || restrictions.wieldingShield ? " (bônus suspenso por armadura ou escudo)." : "."));
+      addNote("Ki: " + (ki.state ? ki.state.remaining + " / " + ki.state.maximum + " disponíveis" : "indisponível") +
+        " · CD de resistência " + getKiSaveDC(character) + " · recupera em descanso curto ou longo.");
+      addButton("Rajada de Golpes · 1 Ki · 2 golpes desarmados", () =>
+        performMonkBonusAttackSequence(2, "Rajada de Golpes", 1, { requireAttackAction: true }),
+        !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || remaining < 1);
+      addButton("Defesa Paciente · 1 Ki · ação bônus: Esquiva", () => {
+        updateActiveCharacter((active) => {
+          const state = active.monkTurnState || {};
+          if (state.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+          const fresh = getMonkKiStatus(active);
+          if (!fresh.definition || Number(fresh.state?.remaining || 0) < 1) throw new Error("Você não tem Ki suficiente.");
+          const updated = spendResource({
+            ...active,
+            resourceState: getResourceStateForCharacter(active, fresh.definitions)
+          }, fresh.definition.key, 1, fresh.definitions);
+          return {
+            ...updated,
+            monkTurnState: { ...state, bonusActionUsed: true },
+            monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "patient-defense"),
+              { id: "patient-defense", name: "Defesa Paciente", description: "Você está sob o efeito da ação Esquiva até o início do seu próximo turno.", duration: "turn" }]
+          };
+        }, "Defesa Paciente ativada. 1 Ki gasto; aplique os benefícios da ação Esquiva.");
+      }, Boolean(turn.bonusActionUsed) || remaining < 1);
+
+      const stepChoice = document.createElement("select");
+      stepChoice.setAttribute("aria-label", "Efeito do Passo do Vento");
+      for (const [value, labelText] of [["dash", "Disparada"], ["disengage", "Desengajar"]]) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = labelText;
+        stepChoice.append(option);
+      }
+      const stepLabel = document.createElement("label");
+      stepLabel.textContent = "Passo do Vento · efeito: ";
+      stepLabel.append(stepChoice);
+      card.append(stepLabel);
+      addButton("Ativar Passo do Vento · 1 Ki", () => {
+        updateActiveCharacter((active) => {
+          const state = active.monkTurnState || {};
+          if (state.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+          const fresh = getMonkKiStatus(active);
+          if (!fresh.definition || Number(fresh.state?.remaining || 0) < 1) throw new Error("Você não tem Ki suficiente.");
+          const updated = spendResource({
+            ...active,
+            resourceState: getResourceStateForCharacter(active, fresh.definitions)
+          }, fresh.definition.key, 1, fresh.definitions);
+          const effectText = stepChoice.value === "dash"
+            ? "Disparada como ação bônus; distância de salto dobrada até o fim do turno."
+            : "Desengajar como ação bônus; distância de salto dobrada até o fim do turno.";
+          return {
+            ...updated,
+            monkTurnState: { ...state, bonusActionUsed: true },
+            monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "step-of-wind"),
+              { id: "step-of-wind", name: "Passo do Vento", description: effectText, duration: "turn" }]
+          };
+        }, "Passo do Vento ativado. 1 Ki gasto; distância de salto dobrada até o fim do turno.");
+      }, Boolean(turn.bonusActionUsed) || remaining < 1);
+
+      addButton("Novo turno · restaurar ações e reação", () => {
+        updateActiveCharacter((active) => ({
+          ...active,
+          monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false },
+          monkActiveEffects: (active.monkActiveEffects || []).filter((effect) => effect.duration !== "turn")
+        }), "Novo turno do Monge: ações, ação bônus e reação restauradas.");
+      });
+      for (const effect of character.monkActiveEffects || []) {
+        if (!["patient-defense", "step-of-wind", "empty-body"].includes(effect.id)) continue;
+        addNote("Efeito ativo · " + effect.name + ": " + effect.description);
+      }
+      return;
+    }
+
+    if (feature.id === "monk-level-3") {
+      const incoming = addNumberInput("Dano do ataque à distância recebido", 10);
+      addButton("Aparar Projéteis · usar reação", () => {
+        const amount = Number(incoming.value);
+        if (!Number.isInteger(amount) || amount < 0) throw new Error("Informe um dano inteiro válido.");
+        const active = findCharacter(selectedCharacterId);
+        if (active?.monkTurnState?.reactionUsed) throw new Error("Sua reação já foi usada neste turno.");
+        const dex = getAbilityModifier(Number(character.abilityScores?.dexterity ?? 10));
+        const roll = rollDice({ count: 1, sides: 10 });
+        const reduction = Math.max(0, roll.total + dex + level);
+        const remainingDamage = Math.max(0, amount - reduction);
+        const outcome = "Aparar Projéteis: 1d10 (" + roll.total + ") + Destreza (" +
+          formatModifier(dex) + ") + nível (" + level + ") = redução de " + reduction +
+          ". Dano restante: " + remainingDamage + "." +
+          (remainingDamage === 0 ? " Você pode gastar 1 Ki para agarrar e arremessar o projétil." : "");
+        updateActiveCharacter((current) => {
+          if (current.monkTurnState?.reactionUsed) throw new Error("Sua reação já foi usada neste turno.");
+          return {
+            ...current,
+            monkTurnState: { ...(current.monkTurnState || {}), reactionUsed: true },
+            monkLastDeflectResult: outcome,
+            monkLastDeflectCatchable: remainingDamage === 0
+          };
+        }, outcome + " Reação gasta.");
+      }, Boolean(turn.reactionUsed));
+      if (character.monkLastDeflectResult) addNote(character.monkLastDeflectResult);
+      if (character.monkLastDeflectCatchable) {
+        const ki = getMonkKiStatus(character);
+        addButton("Agarrar e arremessar o projétil · 1 Ki", () => {
+          updateActiveCharacter((active) => {
+            if (!active.monkLastDeflectCatchable) throw new Error("O projétil não está mais disponível.");
+            const fresh = getMonkKiStatus(active);
+            if (!fresh.definition || Number(fresh.state?.remaining || 0) < 1) throw new Error("Você não tem Ki suficiente.");
+            const updated = spendResource({
+              ...active,
+              resourceState: getResourceStateForCharacter(active, fresh.definitions)
+            }, fresh.definition.key, 1, fresh.definitions);
+            const dexterity = getAbilityModifier(Number(active.abilityScores?.dexterity ?? 10));
+            const proficiency = Number(active.proficiencyBonus || getProficiencyBonus(active.level));
+            const attackBonus = dexterity + proficiency;
+            const targetACValue = game.attackAC.value.trim();
+            const targetAC = targetACValue ? Number(targetACValue) : null;
+            if (targetAC !== null && (!Number.isInteger(targetAC) || targetAC < 0 || targetAC > 100)) {
+              throw new Error("Informe uma CA válida entre 0 e 100.");
+            }
+            const attack = rollAttack({ attackBonus, targetAC, mode: getRollMode() });
+            const targetName = game.attackTargetName?.value.trim() || "";
+            const resultText = "Projétil arremessado: d20 [" + attack.rolls.join(", ") + "] + " +
+              attackBonus + " = " + attack.total +
+              (targetAC === null ? " (compare com a CA do alvo)" :
+                " contra CA " + targetAC + ": " + (attack.hit ? "acerto; role o dano" : "erro")) +
+              ". Alcance 6/18 m.";
+            const attackState = {
+              name: "Projétil arremessado",
+              ability: "dexterity",
+              proficient: true,
+              attackBonus,
+              targetAC,
+              natural: attack.natural,
+              rolls: attack.rolls,
+              total: attack.total,
+              hit: attack.hit,
+              critical: attack.critical,
+              attacks: [{
+                natural: attack.natural,
+                rolls: attack.rolls,
+                total: attack.total,
+                hit: attack.hit,
+                critical: attack.critical,
+                damageFormula: "1d6 + MOD",
+                targetName
+              }],
+              damageFormula: "1d6 + MOD",
+              damageType: "perfurante",
+              flatDamageBonus: 0,
+              itemInstanceId: "",
+              unarmedStrike: false,
+              attackType: "ranged",
+              targetName,
+              summary: resultText
+            };
+            lastWeaponAttack = attackState;
+            return {
+              ...updated,
+              lastAttack: attackState,
+              monkLastDeflectCatchable: false,
+              monkLastDeflectResult: resultText
+            };
+          }, "Projétil arremessado como parte da mesma reação. 1 Ki gasto.");
+        }, Number(ki.state?.remaining || 0) < 1);
+      }
+      return;
+    }
+
+    if (feature.id === "monk-level-4") {
+      const fallDamage = addNumberInput("Dano da queda", 20);
+      addButton("Queda Lenta · usar reação", () => {
+        const amount = Number(fallDamage.value);
+        if (!Number.isInteger(amount) || amount < 0) throw new Error("Informe um dano inteiro válido.");
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.reactionUsed) throw new Error("Sua reação já foi usada neste turno.");
+          const reduction = 5 * Number(active.level || 1);
+          const remaining = Math.max(0, amount - reduction);
+          const result = "Queda Lenta: reduziu " + reduction + " de dano; você recebe " + remaining + ".";
+          return {
+            ...active,
+            monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true },
+            monkLastSlowFallResult: result
+          };
+        }, "Queda Lenta resolvida. Reação gasta.");
+      }, Boolean(turn.reactionUsed));
+      if (character.monkLastSlowFallResult) addNote(character.monkLastSlowFallResult);
+      return;
+    }
+
+    if (feature.id === "monk-level-5") {
+      const target = document.createElement("input");
+      target.type = "text";
+      target.maxLength = 80;
+      target.placeholder = "Nome do alvo atingido";
+      target.setAttribute("aria-label", "Alvo do Golpe Atordoante");
+      const label = document.createElement("label");
+      label.textContent = "Alvo atingido · ";
+      label.append(target);
+      card.append(label);
+      const ki = getMonkKiStatus(character);
+      addButton("Golpe Atordoante · gastar 1 Ki", () => {
+        const targetName = target.value.trim() || character.lastAttack?.targetName || "";
+        if (!targetName) throw new Error("Informe o alvo atingido.");
+        updateActiveCharacter((active) => {
+          const attack = active.lastAttack;
+          if (!attack || attack.hit !== true || attack.attackType !== "melee") {
+            throw new Error("Golpe Atordoante exige um acerto confirmado com ataque corpo a corpo.");
+          }
+          const fresh = getMonkKiStatus(active);
+          if (!fresh.definition || Number(fresh.state?.remaining || 0) < 1) throw new Error("Você não tem Ki suficiente.");
+          const spent = spendResource({
+            ...active,
+            resourceState: getResourceStateForCharacter(active, fresh.definitions)
+          }, fresh.definition.key, 1, fresh.definitions);
+          return {
+            ...spent,
+            monkPendingStun: { targetName, saveDC: getKiSaveDC(active), createdAt: new Date().toISOString() }
+          };
+        }, "Golpe Atordoante aplicado a " + targetName + ". O alvo deve fazer resistência de Constituição contra CD " + getKiSaveDC(character) + ".");
+      }, Number(ki.state?.remaining || 0) < 1);
+      if (character.monkPendingStun) {
+        addNote("Golpe Atordoante pendente em " + character.monkPendingStun.targetName +
+          ": resistência de Constituição contra CD " + character.monkPendingStun.saveDC +
+          ". Em falha, fica atordoado até o fim do seu próximo turno.");
+      }
+      return;
+    }
+
+    if (feature.id === "monk-level-6") {
+      addNote("Golpes com Ki: seus ataques desarmados contam como mágicos para superar resistência e imunidade a ataques não mágicos.");
+      return;
+    }
+    if (feature.id === "monk-level-7") {
+      addNote("Evasão: em efeitos que permitem resistência de Destreza para sofrer metade do dano, você sofre zero em sucesso e metade em falha.");
+      addButton("Quietude da Mente · encerrar Amedrontado ou Enfeitiçado", () => {
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+          return {
+            ...active,
+            monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+            monkLastFeatureResult: "Quietude da Mente: sua ação foi usada para encerrar em si Amedrontado ou Enfeitiçado."
+          };
+        }, "Quietude da Mente usada. Sua ação foi gasta.");
+      }, Boolean(turn.actionUsed));
+      return;
+    }
+    if (feature.id === "monk-level-9") {
+      addNote("Movimento sem Armadura aprimorado: durante seu turno, você pode correr por superfícies verticais e sobre líquidos sem cair durante o movimento.");
+      return;
+    }
+    if (feature.id === "monk-level-10") {
+      addNote("Pureza Corporal: imunidade a doenças e venenos.");
+      return;
+    }
+    if (feature.id === "monk-level-13") {
+      addNote("Língua do Sol e da Lua: compreende todos os idiomas falados e pode ser compreendido por qualquer criatura que conheça ao menos um idioma.");
+      return;
+    }
+    if (feature.id === "monk-level-14") {
+      addNote("Alma de Diamante: proficiência em todos os testes de resistência. Ao falhar em um teste, você pode gastar 1 Ki para repeti-lo.");
+      return;
+    }
+    if (feature.id === "monk-level-15") {
+      addNote("Corpo Atemporal: não sofre efeitos da velhice e não precisa de alimento ou água; ainda precisa respirar.");
+      return;
+    }
+
+    if (feature.id === "monk-level-18") {
+      const ki = getMonkKiStatus(character);
+      const remaining = Number(ki.state?.remaining || 0);
+      const emptyBodyActive = (character.monkActiveEffects || []).some((effect) =>
+        effect.id === "empty-body" && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+      );
+      if (emptyBodyActive) {
+        addButton("Encerrar Corpo Vazio", () => updateActiveCharacter((active) => ({
+          ...active,
+          monkActiveEffects: (active.monkActiveEffects || []).filter((effect) => effect.id !== "empty-body")
+        }), "Corpo Vazio encerrado."));
+      } else {
+        addButton("Corpo Vazio · ação · 4 Ki", () => {
+          updateActiveCharacter((active) => {
+            if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+            const fresh = getMonkKiStatus(active);
+            if (!fresh.definition || Number(fresh.state?.remaining || 0) < 4) throw new Error("Você precisa de 4 pontos de Ki.");
+            const spent = spendResource({
+              ...active,
+              resourceState: getResourceStateForCharacter(active, fresh.definitions)
+            }, fresh.definition.key, 4, fresh.definitions);
+            return {
+              ...spent,
+              monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+              monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "empty-body"),
+                { id: "empty-body", name: "Corpo Vazio", description: "Invisível por 1 minuto e resistente a todo dano, exceto força.", duration: "minute" }]
+            };
+          }, "Corpo Vazio ativado por 1 minuto. 4 Ki gastos e ação consumida.");
+        }, Boolean(turn.actionUsed) || remaining < 4);
+      }
+      addButton("Projeção Astral · ação · 8 Ki", () => {
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+          const fresh = getMonkKiStatus(active);
+          if (!fresh.definition || Number(fresh.state?.remaining || 0) < 8) throw new Error("Você precisa de 8 pontos de Ki.");
+          const spent = spendResource({
+            ...active,
+            resourceState: getResourceStateForCharacter(active, fresh.definitions)
+          }, fresh.definition.key, 8, fresh.definitions);
+          return {
+            ...spent,
+            monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+            monkLastFeatureResult: "Projeção Astral conjurada sobre você mesmo, sem componentes materiais; você não pode levar outras criaturas."
+          };
+        }, "Projeção Astral iniciada sobre você mesmo. 8 Ki gastos e ação consumida.");
+      }, Boolean(turn.actionUsed) || remaining < 8);
+      return;
+    }
+    if (feature.id === "monk-level-20") {
+      addNote("Eu Perfeito: quando você rola iniciativa sem nenhum ponto de Ki, recupera automaticamente até 4 pontos.");
+    }
+  }
+
   function renderGameFeatureLibrary(character) {
     game.featureList.replaceChildren();
     const characterClass = getSelectedCharacterClass(character);
     const subclass = getSelectedCharacterSubclass(character);
     const level = Number(character.level || 1);
-    const selectedInvocationIds = [...new Set([
+    const selectedInvocationIds = characterClass?.id === "warlock" ? [...new Set([
       ...(character.invocationIds || []),
       ...getKnownWarlockInvocationIds(character.advancementChoices || {})
-    ])];
+    ])] : [];
     const selectedInvocations = catalogs.features.filter((entry) =>
       entry.featureType === "warlock-invocation" &&
       selectedInvocationIds.includes(entry.id) &&
@@ -4631,6 +5215,7 @@ export async function startApp() {
         card.append(controls);
       }
       appendWildMagicControls(card,feature);
+      appendMonkFeatureControls(card,feature,character);
       game.featureList.append(card);
     }
     const classChoices = getAvailableClassChoices(characterClass, level)
@@ -4924,13 +5509,17 @@ export async function startApp() {
 
   function getEquippedWeaponProfile(character,entry,handMode="one") {
     const item=getEquipmentItem(entry.itemId)||entry;
-    const properties=(item.properties||[]).map(value=>String(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase());
+    const properties=(item.properties||[]).map(value=>String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase());
     const finesse=properties.includes("acuidade");
     const ranged=item.attackType==="ranged";
     const strengthModifier=getAbilityModifier(Number(character.abilityScores?.strength??10));
     const dexterityModifier=getAbilityModifier(Number(character.abilityScores?.dexterity??10));
     const usesCharisma = isHexbladeWeaponUsingCharisma(character, entry);
-    const ability=usesCharisma?"charisma":ranged?"dexterity":finesse?(dexterityModifier>strengthModifier?"dexterity":"strength"):"strength";
+    const restrictions = character?.classId === "monk" ? getMonkEquipmentRestrictions(character) : { wearingArmor: false, wieldingShield: false };
+    const isSimpleMeleeMonkWeapon = item.attackType === "melee" &&
+      item.weaponGroup === "simple" &&
+      !properties.includes("duas maos") && !properties.includes("pesada");
+    const isMonkWeapon = item.id === "shortsword" || isSimpleMeleeMonkWeapon;
     const infusion=entry.infusion?.effects||{};
     const infusionAttack=Number(infusion.attackBonusAt10&&Number(character.level)>=10?infusion.attackBonusAt10:infusion.attackBonus||0);
     const infusionDamage=Number(infusion.damageBonusAt10&&Number(character.level)>=10?infusion.damageBonusAt10:infusion.damageBonus||0);
@@ -4940,10 +5529,20 @@ export async function startApp() {
     const hasExistingMagicBonus=itemAttackBonus>0||itemDamageBonus>0||infusionAttack>0||infusionDamage>0;
     const pactBonus=improvedPact&&!hasExistingMagicBonus?1:0;
     const damage=item.handedness==="versatile"&&handMode==="two"&&item.versatileDamage?item.versatileDamage:(item.damage||"1");
+    const martialArtsApplied = character?.classId === "monk" &&
+      !restrictions.wearingArmor && !restrictions.wieldingShield && isMonkWeapon;
+    const martialArtsDie = martialArtsApplied ? getMartialArtsDie(Number(character.level || 1)) : "";
+    const damageDie = /^(\d*)d(\d+)/i.exec(damage);
+    const dieSides = damageDie ? Number(damageDie[2]) : 0;
+    const martialArtsSides = martialArtsDie ? Number(martialArtsDie.slice(2)) : 0;
+    const adjustedDamage = martialArtsApplied && dieSides < martialArtsSides
+      ? damage.replace(/^(\d*)d\d+/i, martialArtsDie)
+      : damage;
+    const ability=usesCharisma?"charisma":martialArtsApplied?"dexterity":ranged?"dexterity":finesse?(dexterityModifier>strengthModifier?"dexterity":"strength"):"strength";
     const conditionalExtraDamage=entry.attuned
       ? String(entry.conditionalExtraDamageFormula||item.conditionalExtraDamageFormula||"").trim()
       : "";
-    const modifierFormula=damage+(conditionalExtraDamage? " + "+conditionalExtraDamage:"")+" + MOD";
+    const modifierFormula=adjustedDamage+(conditionalExtraDamage? " + "+conditionalExtraDamage:"")+" + MOD";
     return {
       name:entry.name||item.name,
       itemInstanceId:entry.instanceId,
@@ -4955,75 +5554,10 @@ export async function startApp() {
       flatDamageBonus:itemDamageBonus+infusionDamage+pactBonus,
       handedness:handMode,
       pactWeapon:Boolean(entry.pactWeapon),
-      range:item.range||""
+      range:item.range||"",
+      attackType:item.attackType||"melee",
+      martialArtsApplied
     };
-  }
-
-  function isHexbladeWeaponUsingCharisma(character, inventoryEntry) {
-    if (character?.subclassId !== "hexblade" || !inventoryEntry) return false;
-    const pactBoon = character.advancementChoices?.[3]?.featureChoices?.["warlock-pact-boon"] || "";
-    return inventoryEntry.instanceId === character.hexWarriorWeaponInstanceId ||
-      (pactBoon === "pact-of-blade" && Boolean(inventoryEntry.pactWeapon));
-  }
-
-  function renderAttackProfile(character) {
-    const equippedWeapons=(character.inventory||[]).filter(entry=>entry.equipped&&(getEquipmentItem(entry.itemId)||entry).category==="weapon");
-    const storedProfile=character.attackProfile||{};
-    game.attackWeaponSelect.replaceChildren();
-    const manual=document.createElement("option");
-    manual.value="";
-    manual.textContent="Ataque manual / desarmado";
-    game.attackWeaponSelect.append(manual);
-    for(const entry of equippedWeapons){
-      const option=document.createElement("option");
-      option.value=entry.instanceId;
-      option.textContent=entry.name+(entry.pactWeapon?" · Arma do Pacto":"")+(entry.infusion?.name?" · "+entry.infusion.name:"");
-      game.attackWeaponSelect.append(option);
-    }
-    let selectedEntry=equippedWeapons.find(entry=>entry.instanceId===storedProfile.itemInstanceId);
-    if(!selectedEntry && character.hexWarriorWeaponInstanceId) {
-      selectedEntry=equippedWeapons.find(entry=>entry.instanceId===character.hexWarriorWeaponInstanceId)||null;
-    }
-    if(!selectedEntry) selectedEntry=equippedWeapons.find(entry=>entry.pactWeapon)||equippedWeapons[0]||null;
-    game.attackWeaponSelect.value=selectedEntry?.instanceId||"";
-    let profile=selectedEntry
-      ? getEquippedWeaponProfile(character,selectedEntry,storedProfile.handedness||"one")
-      : (storedProfile.itemInstanceId ? {
-          name:"Ataque desarmado",ability:"strength",proficient:true,damageFormula:"1 + MOD",damageType:"contundente"
-        } : (character.attackProfile||{
-          name:"Ataque desarmado",ability:"strength",proficient:true,damageFormula:"1 + MOD",damageType:"contundente"
-        }));
-    const knownInvocationIds = [...new Set([
-      ...(character.invocationIds || []),
-      ...getKnownWarlockInvocationIds(character.advancementChoices || {})
-    ])];
-    if(selectedEntry && selectedEntry.pactWeapon && profile.flatAttackBonus===0 && profile.flatDamageBonus===0 &&
-      knownInvocationIds.includes("warlock-invocation-improved-pact-weapon")) {
-      profile=getEquippedWeaponProfile(character,selectedEntry,storedProfile.handedness||"one");
-    }
-    if (selectedEntry && isHexbladeWeaponUsingCharisma(character, selectedEntry)) {
-      profile.ability = "charisma";
-    }
-    const item=selectedEntry?getEquipmentItem(selectedEntry.itemId)||selectedEntry:null;
-    const versatile=item?.handedness==="versatile"||Boolean(item?.versatileDamage);
-    game.attackHandField.hidden=!versatile;
-    if(versatile)game.attackHandMode.value=storedProfile.handedness==="two"?"two":"one";
-    game.attackName.value=profile.name||"Ataque";
-    game.attackAbility.value=profile.ability||"strength";
-    game.attackDamage.value=profile.damageFormula||"1 + MOD";
-    game.attackDamageType.value=profile.damageType||"contundente";
-    game.attackProficient.checked=profile.proficient!==false;
-    const attackCount = selectedEntry ? getWarlockPactWeaponAttackCount(character, profile) : 1;
-    game.attackRoll.textContent = attackCount > 1 ? "Rolar " + attackCount + " ataques" : "Rolar ataque";
-    const last=character.lastAttack||null;
-    lastWeaponAttack=last;
-    const damageAlreadyRolled = last?.damageTotal !== undefined && last?.damageTotal !== null;
-    game.damageRoll.disabled = !last || last.hit === false || damageAlreadyRolled;
-    game.damageRoll.textContent = damageAlreadyRolled ? "Dano já rolado" :
-      last?.attacks?.length > 1
-        ? "Rolar danos dos " + last.attacks.length + " ataques"
-        : last?.hit === null ? "Rolar dano (se acertou)" : "Rolar dano";
-    if(last){game.attackResult.textContent=last.summary||"Último ataque: "+last.total;game.attackResult.className="result-line";}
   }
 
   function getAttackProfile() {
@@ -5034,13 +5568,16 @@ export async function startApp() {
       return {
         ...base,
         name:game.attackName.value.trim()||selectedEntry.name,
-        ability:isHexbladeWeaponUsingCharisma(character, selectedEntry) ? "charisma" : game.attackAbility.value,
+        ability:isHexbladeWeaponUsingCharisma(character, selectedEntry) ? "charisma" :
+          (character?.classId === "monk" && base.martialArtsApplied ? "dexterity" : game.attackAbility.value),
         proficient:game.attackProficient.checked,
-        damageFormula:game.attackDamage.value.trim(),
+        damageFormula:character?.classId === "monk" && base.martialArtsApplied
+          ? base.damageFormula
+          : game.attackDamage.value.trim(),
         damageType:game.attackDamageType.value
       };
     }
-    return {
+    const manualProfile = {
       name:game.attackName.value.trim()||"Ataque",
       ability:game.attackAbility.value,
       proficient:game.attackProficient.checked,
@@ -5050,12 +5587,23 @@ export async function startApp() {
       flatDamageBonus:0,
       itemInstanceId:""
     };
+    if (character?.classId === "monk") {
+      const martialArts = getMonkUnarmedAttackProfile(character);
+      return { ...manualProfile, ...martialArts, name: manualProfile.name || martialArts.name };
+    }
+    return manualProfile;
   }
 
 
   function performWeaponAttack() {
     const character = findCharacter(selectedCharacterId);
     if (!character) return;
+    const monkTurn = character.monkTurnState || {};
+    if (character.classId === "monk" && (monkTurn.actionUsed || monkTurn.attackActionUsed)) {
+      game.attackResult.textContent = "Sua ação Atacar já foi usada neste turno. Avance para o próximo turno antes de rolar novamente.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
     const profile = getAttackProfile();
     const abilityModifier = getAbilityModifier(Number(character.abilityScores?.[profile.ability] ?? 10));
     const proficiency = profile.proficient ? Number(character.proficiencyBonus || getProficiencyBonus(character.level)) : 0;
@@ -5075,7 +5623,10 @@ export async function startApp() {
       : 20;
     const criticalThreshold = Math.min(classCriticalThreshold, curseBonuses.criticalThreshold);
     const lifedrinkerBonus = getLifedrinkerDamageBonus(character, profile);
-    const attackCount = getWarlockPactWeaponAttackCount(character, profile);
+    const attackCount = Math.max(
+      getClassAttackCount(character.classId, Number(character.level || 1)),
+      getWarlockPactWeaponAttackCount(character, profile)
+    );
     const attackRolls = Array.from({ length: attackCount }, () =>
       rollAttack({ attackBonus, targetAC, mode: getRollMode(), criticalThreshold })
     );
@@ -5115,6 +5666,11 @@ export async function startApp() {
       flatDamageBonus: Number(profile.flatDamageBonus || 0),
       itemInstanceId: profile.itemInstanceId || "",
       pactWeapon: Boolean(profile.pactWeapon),
+      attackType: profile.attackType || "melee",
+      unarmedStrike: character.classId === "monk" && !profile.itemInstanceId,
+      monkMartialArtsEligible: character.classId === "monk" &&
+        getMonkUnarmedAttackProfile(character).martialArtsActive &&
+        (profile.itemInstanceId ? Boolean(profile.martialArtsApplied) : true),
       targetName,
       hexbladeCurseDamageBonus: curseBonuses.damageBonus,
       lifedrinkerDamageBonus: overallHit === false ? 0 : lifedrinkerBonus,
@@ -5131,7 +5687,10 @@ export async function startApp() {
     updateActiveCharacter((active) => ({
       ...active,
       attackProfile: profile,
-      lastAttack: attackState
+      lastAttack: attackState,
+      ...(active.classId === "monk" ? {
+        monkTurnState: { ...(active.monkTurnState || {}), attackActionUsed: true, actionUsed: true }
+      } : {})
     }), "Jogada de ataque registrada.");
   }
 
@@ -6730,10 +7289,10 @@ export async function startApp() {
       .filter(({ entry }) => entry.hit !== false);
     if (!attackSequence.length) return;
 
-    const selectedIds = [...new Set([
+    const selectedIds = character.classId === "warlock" ? [...new Set([
       ...(character.invocationIds || []),
       ...getKnownWarlockInvocationIds(character.advancementChoices || {})
-    ])];
+    ])] : [];
     const hasSmite = attack.pactWeapon && selectedIds.includes("warlock-invocation-eldritch-smite");
     const hasLifedrinker = attack.pactWeapon && getLifedrinkerDamageBonus(character, attack) > 0;
     const hasHex = character.concentration?.spellId === "hex";
@@ -8564,7 +9123,9 @@ export async function startApp() {
     updateActiveCharacter((current) => ({
       ...completeLongRest(current),
       ecadia: recoverEcadiaTouches(recoverEcadiaGifts(current.ecadia, "long")),
-      mysticArcanumSpent: {}
+      mysticArcanumSpent: {},
+      monkFeatureUses: [],
+      monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false }
     }), message);
   });
 
