@@ -236,8 +236,9 @@ export function calculateArmorClass(character, equipment = [], classEntry = null
     }
   }
   const monkEffects = character?.classId === "monk" ? (character.monkActiveEffects || []) : [];
-  const agileParryBonus = monkEffects.some((effect) => effect.id === "agile-parry") ? 2 : 0;
-  const astralArmorBonus = monkEffects.some((effect) => effect.id === "astral-awakened") ? 2 : 0;
+  const activeMonkEffects = monkEffects.filter((effect) => !effect.expiresAt || Date.parse(effect.expiresAt) > Date.now());
+  const agileParryBonus = activeMonkEffects.some((effect) => effect.id === "agile-parry") ? 2 : 0;
+  const astralArmorBonus = activeMonkEffects.some((effect) => effect.id === "astral-awakened") ? 2 : 0;
   const monkFeatureAcBonus = agileParryBonus + astralArmorBonus;
   const shieldBonus = shield ? Number(shield.acBonus || 2) + Number(shield.magicAcBonus || 0) : 0;
   const armorProficient = !armor || isArmorProficient(classEntry, armor);
