@@ -4663,6 +4663,7 @@ export async function startApp() {
       }
       const drunkenFrenzy = character.subclassId === "drunken-master" && level >= 17;
       const flurryCount = drunkenFrenzy ? 5 : 2;
+      const flurryKiCost = drunkenFrenzy ? 4 : 1;
       const frenzyTargets = drunkenFrenzy ? document.createElement("input") : null;
       if (frenzyTargets) {
         frenzyTargets.type = "text";
@@ -4671,11 +4672,11 @@ export async function startApp() {
         card.append(frenzyTargets);
         addNote("Frenesi Embriagado não custa Ki adicional, mas cada um dos cinco ataques da Rajada deve mirar uma criatura diferente.");
       }
-      addButton("Rajada de Golpes · 1 Ki · " + flurryCount + " ataques desarmados", () => {
+      addButton((drunkenFrenzy ? "Rajada de Golpes + Frenesi Embriagado · 4 Ki · " : "Rajada de Golpes · 1 Ki · ") + flurryCount + " ataques desarmados", () => {
         const targets = drunkenFrenzy
           ? String(frenzyTargets.value || "").split(",").map((value) => value.trim()).filter(Boolean)
           : [];
-        performMonkBonusAttackSequence(flurryCount, "Rajada de Golpes", 1, {
+        performMonkBonusAttackSequence(flurryCount, "Rajada de Golpes", flurryKiCost, {
           requireAttackAction: true,
           flurryTechnique: flurryTechniqueSelect?.value || null,
           flurrySaveModifier: Number(flurrySaveModifierInput?.value || 0),
@@ -4684,7 +4685,7 @@ export async function startApp() {
           healingStrikes: Number(mercyHealCount?.value || 0),
           healingTargetName: mercyHealTarget?.value.trim() || "alvo tocado"
         });
-      }, !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || remaining < 1);
+      }, !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || remaining < flurryKiCost);
       addButton("Defesa Paciente · 1 Ki · Esquiva", () => {
         updateActiveCharacter((active) => {
           const state = active.monkTurnState || {};
@@ -5658,24 +5659,7 @@ export async function startApp() {
       return;
     }
     if (feature.id === "drunken-master-supp-04" && subclassId === "drunken-master") {
-      addNote("Frenesi Embriagado: depois de usar Rajada de Golpes, faça até três ataques adicionais. Cada ataque deve atingir uma criatura diferente; o custo total é 4 Ki (1 da Rajada + 3 do Frenesi).");
-      const targetInputs = Array.from({ length: 5 }, (_, index) =>
-        addInput("Alvo do ataque " + (index + 1) + " (criatura diferente)", "text", "")
-      );
-      addButton("Rajada de Golpes + Frenesi Embriagado · até 5 ataques · 4 Ki", () => {
-        const targets = targetInputs.map((input) => input.value.trim());
-        if (targets.some((name) => !name) ||
-            new Set(targets.map((name) => name.toLocaleLowerCase("pt-BR"))).size !== 5) {
-          game.restResult.textContent = "Informe cinco criaturas diferentes, uma para cada ataque.";
-          game.restResult.className = "result-line error";
-          return;
-        }
-        performMonkBonusAttackSequence(5, "Rajada de Golpes", 4, {
-          requireAttackAction: true,
-          requireDifferentTargets: true,
-          targetNames: targets
-        });
-      }, level < 17 || !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || kiRemaining < 4);
+      addNote("Frenesi Embriagado: no nível 17, a Rajada de Golpes passa a fazer até cinco ataques, cada um contra uma criatura diferente. O botão da Rajada no painel de Ki já reúne os cinco ataques e cobra 4 Ki no total (1 da Rajada + 3 adicionais).");
       return;
     }
 
