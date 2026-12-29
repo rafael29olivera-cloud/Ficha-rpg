@@ -4377,6 +4377,9 @@ export async function startApp() {
       if (options.requireAttackAction && !turn.attackActionUsed) {
         throw new Error("Use primeiro a ação Atacar neste turno.");
       }
+      if (options.requireMartialArtsAttack && !active.lastAttack?.monkMartialArtsEligible) {
+        throw new Error("A ação Atacar precisa incluir um golpe desarmado ou uma arma de monge para liberar este ataque bônus.");
+      }
       if (!options.reaction && turn.bonusActionUsed) {
         throw new Error("Sua ação bônus já foi usada neste turno.");
       }
@@ -4444,7 +4447,7 @@ export async function startApp() {
         (profile.martialArtsActive ? " · ataques desarmados podem usar Destreza." :
           " · Artes Marciais está suspensa enquanto você usa armadura ou escudo."));
       addButton("Ataque desarmado bônus · Artes Marciais", () =>
-        performMonkBonusAttackSequence(1, "Ataque desarmado bônus", 0, { requireAttackAction: true }),
+        performMonkBonusAttackSequence(1, "Ataque desarmado bônus", 0, { requireAttackAction: true, requireMartialArtsAttack: true }),
         !turn.attackActionUsed || Boolean(turn.bonusActionUsed));
       return;
     }
@@ -4710,7 +4713,7 @@ export async function startApp() {
             };
           }, "Palma Vibrante encerrada. Confira o resultado da resistência na mensagem da ficha.");
         }, Boolean(character.monkTurnState?.actionUsed));
-        addNote("Vibrações letais ativas em " + pending.targetName + ". Você pode encerrá-las com uma ação enquanto o alvo estiver no mesmo plano.");
+        addNote("Vibrações letais ativas em " + pending.targetName + ". Você pode encerrá-las com uma ação em até 30 dias, desde que ambos estejam no mesmo plano.");
         if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
       } else {
         const target = document.createElement("input");
@@ -4727,7 +4730,9 @@ export async function startApp() {
           const targetName = target.value.trim() || character.lastAttack?.targetName || "";
           if (!targetName) {
             target.focus();
-            throw new Error("Informe o alvo atingido com seu golpe desarmado.");
+            game.restResult.textContent = "Informe o alvo atingido com seu golpe desarmado.";
+            game.restResult.className = "result-line error";
+            return;
           }
           updateActiveCharacter((active) => {
             if (!active.lastAttack || active.lastAttack.hit === false || active.lastAttack.itemInstanceId) {
@@ -4751,6 +4756,7 @@ export async function startApp() {
           }, "Palma Vibrante estabelecida em " + targetName + ". Você pode encerrar as vibrações depois com uma ação.");
         }, Number(ki.state?.remaining || 0) < 3);
       }
+      if (!pending && character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
       return;
     }
 
@@ -5572,15 +5578,7 @@ export async function startApp() {
         (ownedItem.id === "shortsword" || (ownedItem.weaponGroup === "simple" &&
           !ownedProperties.includes("duas maos") && !ownedProperties.includes("pesada")));
     });
-    const martialArtsApplied = character?.classId === "monk" &&
-      !restrictions.wearingArmor && !restrictions.wieldingShield && isMonkWeapon && onlyMonkWeapons;
-    const martialArtsDie = martialArtsApplied ? getMartialArtsDie(Number(character.level || 1)) : "";
-    const damageDie = /^(\d*)d(\d+)/i.exec(damage);
-    const dieSides = damageDie ? Number(damageDie[2]) : 0;
-    const martialArtsSides = martialArtsDie ? Number(martialArtsDie.slice(2)) : 0;
-    const adjustedDamage = martialArtsApplied && dieSides < martialArtsSides
-      ? damage.replace(/^(\d*)d\d+/i, martialArtsDie)
-      : damage;
+
     const ability=usesCharisma?"charisma":martialArtsApplied?"dexterity":ranged?"dexterity":finesse?(dexterityModifier>strengthModifier?"dexterity":"strength"):"strength";
     const infusion=entry.infusion?.effects||{};
     const infusionAttack=Number(infusion.attackBonusAt10&&Number(character.level)>=10?infusion.attackBonusAt10:infusion.attackBonus||0);
@@ -5591,6 +5589,15 @@ export async function startApp() {
     const hasExistingMagicBonus=itemAttackBonus>0||itemDamageBonus>0||infusionAttack>0||infusionDamage>0;
     const pactBonus=improvedPact&&!hasExistingMagicBonus?1:0;
     const damage=item.handedness==="versatile"&&handMode==="two"&&item.versatileDamage?item.versatileDamage:(item.damage||"1");
+    const martialArtsApplied = character?.classId === "monk" &&
+      !restrictions.wearingArmor && !restrictions.wieldingShield && isMonkWeapon && onlyMonkWeapons;
+    const martialArtsDie = martialArtsApplied ? getMartialArtsDie(Number(character.level || 1)) : "";
+    const damageDie = /^(\d*)d(\d+)/i.exec(damage);
+    const dieSides = damageDie ? Number(damageDie[2]) : 0;
+    const martialArtsSides = martialArtsDie ? Number(martialArtsDie.slice(2)) : 0;
+    const adjustedDamage = martialArtsApplied && dieSides < martialArtsSides
+      ? damage.replace(/^(\d*)d\d+/i, martialArtsDie)
+      : damage;
     const conditionalExtraDamage=entry.attuned
       ? String(entry.conditionalExtraDamageFormula||item.conditionalExtraDamageFormula||"").trim()
       : "";
@@ -5780,6 +5787,9 @@ export async function startApp() {
       flatDamageBonus: Number(profile.flatDamageBonus || 0),
       itemInstanceId: profile.itemInstanceId || "",
       pactWeapon: Boolean(profile.pactWeapon),
+      monkMartialArtsEligible: character.classId === "monk" &&
+        getMonkUnarmedAttackProfile(character).martialArtsActive &&
+        (profile.itemInstanceId ? Boolean(profile.martialArtsApplied) : true),
       targetName,
       hexbladeCurseDamageBonus: curseBonuses.damageBonus,
       lifedrinkerDamageBonus: overallHit === false ? 0 : lifedrinkerBonus,
