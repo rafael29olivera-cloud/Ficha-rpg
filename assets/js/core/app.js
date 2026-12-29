@@ -4364,6 +4364,7 @@ export async function startApp() {
       flatDamageBonus: Number(profile.flatDamageBonus || 0),
       itemInstanceId: profile.itemInstanceId || "",
       pactWeapon: Boolean(profile.pactWeapon),
+      unarmedStrike: !options.useCurrentWeapon,
       targetName,
       monkBonusAction: !options.reaction,
       monkFlurryTechnique: options.flurryTechnique || null,
@@ -4602,21 +4603,16 @@ export async function startApp() {
             const targetACValue = game.attackAC.value.trim();
             const targetAC = targetACValue ? Number(targetACValue) : null;
             const attack = rollAttack({ attackBonus, targetAC, mode: getRollMode() });
-            const damage = attack.hit === false ? null : rollDice({
-              count: 1,
-              sides: 6,
-              modifier: dexterity
-            });
             const resultText = "Projétil arremessado: d20 [" + attack.rolls.join(", ") + "] + " +
               attackBonus + " = " + attack.total +
-              (targetAC === null ? " (compare com a CA do alvo)" :
-                " contra CA " + targetAC + ": " + (attack.hit ? "acerto" : "erro")) +
-              (damage ? ". Dano: 1d6 + Destreza = " + damage.total + " perfurante." : ".");
+              (targetAC === null ? " (compare com a CA do alvo; se acertar, role o dano pelo botão de dano)" :
+                " contra CA " + targetAC + ": " + (attack.hit ? "acerto; role o dano pelo botão de dano" : "erro")) +
+              ". Alcance: 6/18 m.";
             return {
               ...updated,
               monkLastDeflectCatchable: false,
               monkLastDeflectResult: resultText,
-              lastAttack: damage ? {
+              lastAttack: {
                 name: "Projétil arremessado",
                 ability: "dexterity",
                 proficient: true,
@@ -4639,9 +4635,10 @@ export async function startApp() {
                 damageType: "perfurante",
                 flatDamageBonus: 0,
                 itemInstanceId: "",
+                unarmedStrike: false,
                 targetName: game.attackTargetName?.value.trim() || "",
                 summary: resultText
-              } : null
+              }
             };
           }, "Projétil arremessado com sucesso como parte da mesma reação; 1 Ki gasto.");
         }, Number(ki.state?.remaining || 0) < 1);
@@ -4789,7 +4786,7 @@ export async function startApp() {
             return;
           }
           updateActiveCharacter((active) => {
-            if (!active.lastAttack || active.lastAttack.hit === false || active.lastAttack.itemInstanceId) {
+            if (!active.lastAttack || active.lastAttack.hit === false || !active.lastAttack.unarmedStrike) {
               throw new Error("Faça primeiro um ataque desarmado que acerte.");
             }
             const fresh = getMonkKiStatus(active);
@@ -5844,6 +5841,7 @@ export async function startApp() {
       flatDamageBonus: Number(profile.flatDamageBonus || 0),
       itemInstanceId: profile.itemInstanceId || "",
       pactWeapon: Boolean(profile.pactWeapon),
+      unarmedStrike: character.classId === "monk" && !profile.itemInstanceId,
       monkMartialArtsEligible: character.classId === "monk" &&
         getMonkUnarmedAttackProfile(character).martialArtsActive &&
         (profile.itemInstanceId ? Boolean(profile.martialArtsApplied) : true),
