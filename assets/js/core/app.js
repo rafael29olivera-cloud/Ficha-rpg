@@ -4432,17 +4432,35 @@ export async function startApp() {
     );
     const healingTotal = healingRolls.reduce((sum, roll) => sum + Math.max(1, roll.total), 0);
     const attackCount = count - healingStrikes;
-    const attacks = Array.from({ length: attackCount }, (_, index) => ({
-      ...rollAttack({
-        attackBonus,
-        targetAC,
-        mode: index === 0 && shadowStepReady ? "advantage" : getRollMode()
-      }),
-      targetName: targetNames[index] || targetName
-    }));
+    const attacks = Array.from({ length: attackCount }, (_, index) => {
+      const rollMode = index === 0 && shadowStepReady ? "advantage" : getRollMode();
+      return {
+        ...rollAttack({ attackBonus, targetAC, mode: rollMode }),
+        rollMode,
+        targetName: targetNames[index] || targetName
+      };
+    });
     const hitCount = attacks.filter((attack) => attack.hit === true).length;
     const allMissed = attacks.length > 0 && attacks.every((attack) => attack.hit === false);
     const hit = attacks.length === 0 ? null : hitCount > 0 ? true : allMissed ? false : null;
+    const flurryTechniqueResults = options.flurryTechnique && ["prone", "push", "no-reactions"].includes(options.flurryTechnique)
+      ? attacks.filter((attack) => attack.hit === true).map((attack) => {
+          if (options.flurryTechnique === "no-reactions") {
+            return (attack.targetName || "Alvo") + ": não pode usar reações até o fim do próximo turno.";
+          }
+          const saveAbility = options.flurryTechnique === "prone" ? "Destreza" : "Força";
+          const save = rollD20Test({
+            modifier: Number(options.flurrySaveModifier || 0),
+            dc: getKiSaveDC(character),
+            mode: "normal"
+          });
+          const effect = options.flurryTechnique === "prone"
+            ? (save.success ? "evita cair" : "cai no chão")
+            : (save.success ? "evita ser empurrado" : "é empurrado até 4,5 m");
+          return (attack.targetName || "Alvo") + ": resistência de " + saveAbility + " " +
+            save.total + " contra CD " + getKiSaveDC(character) + " — " + effect + ".";
+        })
+      : [];
     const summary = label + " · " + attackCount + " ataque(s)" +
       (healingStrikes ? " · " + healingStrikes + " Mão(s) da Cura: +" + healingTotal + " PV em " +
         (options.healingTargetName || "alvo tocado") : "") + ": " +
@@ -4458,6 +4476,7 @@ export async function startApp() {
       proficient: profile.proficient,
       attackBonus,
       targetAC,
+      rollMode: attacks[0]?.rollMode || getRollMode(),
       natural: attacks[0]?.natural ?? null,
       rolls: attacks.flatMap((attack) => attack.rolls),
       total: attacks.map((attack) => attack.total).join(", "),
@@ -4470,6 +4489,7 @@ export async function startApp() {
         total: attack.total,
         hit: attack.hit,
         critical: attack.critical,
+        rollMode: attack.rollMode,
         damageFormula: profile.damageFormula,
         targetName: attack.targetName
       })),
@@ -4483,7 +4503,9 @@ export async function startApp() {
       targetNames,
       monkBonusAction: !options.reaction,
       monkFlurryTechnique: options.flurryTechnique || null,
-      summary: summary + (options.flurryTechnique ? " · Técnica da Mão Aberta: " +
+      monkFlurryTechniqueResults: flurryTechniqueResults,
+      summary: summary + (flurryTechniqueResults.length ? " · " + flurryTechniqueResults.join(" | ") : "") +
+        (options.flurryTechnique ? " · Técnica da Mão Aberta: " +
         ({ prone: "resistência de Destreza ou cair", push: "resistência de Força ou ser empurrado até 4,5 m", "no-reactions": "impedir reações sem resistência" }[options.flurryTechnique]) : "")
     };
     lastWeaponAttack = attackState;
@@ -4594,6 +4616,7 @@ export async function startApp() {
       addNote("Ki: " + (ki.state ? ki.state.remaining + " / " + ki.state.maximum + " disponíveis" : "indisponível") +
         " · recupera em descanso curto ou longo.");
       let flurryTechniqueSelect = null;
+      let flurrySaveModifierInput = null;
       if (character.subclassId === "open-hand" && level >= 3) {
         flurryTechniqueSelect = document.createElement("select");
         flurryTechniqueSelect.setAttribute("aria-label", "Técnica da Mão Aberta para a Rajada de Golpes");
@@ -4608,6 +4631,14 @@ export async function startApp() {
           flurryTechniqueSelect.append(option);
         }
         card.append(flurryTechniqueSelect);
+        flurrySaveModifierInput = document.createElement("input");
+        flurrySaveModifierInput.type = "number";
+        flurrySaveModifierInput.value = "0";
+        flurrySaveModifierInput.setAttribute("aria-label", "Modificador da resistência do alvo contra a Técnica da Mão Aberta");
+        const flurrySaveLabel = document.createElement("label");
+        flurrySaveLabel.textContent = "Modificador da resistência do alvo (Destreza para derrubar; Força para empurrar) · ";
+        flurrySaveLabel.append(flurrySaveModifierInput);
+        card.append(flurrySaveLabel);
       }
       const mercyHealTarget = character.subclassId === "mercy" ? document.createElement("input") : null;
       let mercyHealCount = null;
@@ -4643,6 +4674,7 @@ export async function startApp() {
         performMonkBonusAttackSequence(flurryCount, "Rajada de Golpes", 1, {
           requireAttackAction: true,
           flurryTechnique: flurryTechniqueSelect?.value || null,
+          flurrySaveModifier: Number(flurrySaveModifierInput?.value || 0),
           targetNames: targets,
           requireDifferentTargets: drunkenFrenzy,
           healingStrikes: Number(mercyHealCount?.value || 0),
@@ -5563,9 +5595,10 @@ export async function startApp() {
     if (feature.id === "kensei-supp-01" && subclassId === "kensei") {
       const weaponOptions = catalogs.equipment.filter((item) => item.category === "weapon" &&
         (item.weaponGroup === "simple" || item.weaponGroup === "martial") &&
-        !(item.properties || []).some((property) => /pesada|especial/i.test(String(property)) ||
-          ["pesada","especial"].includes(String(property).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase())) &&
-        true);
+        !(item.properties || []).some((property) => {
+          const normalized = String(property).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+          return normalized === "especial" || (normalized === "pesada" && item.id !== "longbow");
+        }));
       const current = [...(character.monkKenseiWeaponIds || [])];
       const melee = document.createElement("select");
       melee.setAttribute("aria-label", "Arma Kensei corpo a corpo");
@@ -5662,25 +5695,55 @@ export async function startApp() {
       return;
     }
     if (feature.id === "kensei-supp-04" && subclassId === "kensei") {
-      addNote("Uma Arma com a Lâmina: ataques com armas Kensei contam como mágicos. Deft Strike: uma vez por turno, ao acertar com arma Kensei, gaste 1 Ki para causar dano adicional igual ao dado de Artes Marciais.");
+      addNote("Uma Arma com a Lâmina: ataques com armas Kensei contam como mágicos. Deft Strike: uma vez por turno, ao acertar com arma Kensei, gaste 1 Ki para acrescentar um dado de Artes Marciais ao dano de um dos acertos.");
       const equipped = (character.inventory || []).find((entry) =>
         entry.instanceId === character.lastAttack?.itemInstanceId && entry.equipped &&
         (character.monkKenseiWeaponIds || []).includes(entry.itemId));
+      const hitAttacks = (character.lastAttack?.attacks || []).map((attack, index) => ({ attack, index }))
+        .filter(({ attack }) => attack.hit === true);
+      const hitSelect = document.createElement("select");
+      hitSelect.setAttribute("aria-label", "Acerto que receberá Deft Strike");
+      for (const entry of hitAttacks) {
+        const option = document.createElement("option");
+        option.value = String(entry.index);
+        option.textContent = "Acerto " + (entry.index + 1);
+        hitSelect.append(option);
+      }
+      card.append(hitSelect);
       addButton("Deft Strike · +1 " + martialDie + " · 1 Ki", () => {
         updateActiveCharacter((active) => {
           const current = active.lastAttack;
-          if (!current || current.hit === false || !equipped) throw new Error("Deft Strike exige um acerto com uma arma Kensei.");
+          const selectedIndex = Number(hitSelect.value);
+          const selectedHit = current?.attacks?.[selectedIndex];
+          const selectedWeapon = (active.inventory || []).find((entry) =>
+            entry.instanceId === current?.itemInstanceId && entry.equipped &&
+            (active.monkKenseiWeaponIds || []).includes(entry.itemId));
+          if (!current || !selectedHit || selectedHit.hit !== true || !selectedWeapon) {
+            throw new Error("Deft Strike exige um acerto com arma Kensei.");
+          }
+          if (current.damageTotal !== undefined && current.damageTotal !== null) {
+            throw new Error("Deft Strike deve ser aplicado antes de rolar o dano.");
+          }
           if (active.monkTurnState?.deftStrikeUsed) throw new Error("Deft Strike só pode ser usado uma vez por turno.");
           const spent = spendKi(active, 1);
           const bonus = rollDice({ count: 1, sides: diceSides });
           return {
             ...spent,
+            lastAttack: {
+              ...current,
+              monkKenseiDeftStrike: {
+                attackIndex: selectedIndex,
+                roll: bonus,
+                bonus: bonus.total
+              }
+            },
             monkTurnState: { ...(active.monkTurnState || {}), deftStrikeUsed: true },
-            monkLastFeatureResult: "Deft Strike: +" + bonus.total + " de dano adicional da arma (" + martialDie + ")."
+            monkLastFeatureResult: "Deft Strike: +" + bonus.total + " de dano adicional ao acerto " +
+              (selectedIndex + 1) + " (" + martialDie + ")."
           };
-        }, "Deft Strike usado; 1 Ki gasto. Some o dano adicional à arma.");
-      }, kiRemaining < 1 || !equipped || !character.lastAttack || character.lastAttack.hit === false ||
-        Boolean(turn.deftStrikeUsed));
+        }, "Deft Strike aplicado ao acerto escolhido; 1 Ki gasto. O dano adicional será somado na rolagem de dano.");
+      }, kiRemaining < 1 || !equipped || !hitAttacks.length ||
+        Boolean(turn.deftStrikeUsed) || (character.lastAttack?.damageTotal !== undefined && character.lastAttack?.damageTotal !== null));
       return;
     }
     if (feature.id === "kensei-supp-05" && subclassId === "kensei") {
@@ -5734,9 +5797,14 @@ export async function startApp() {
       return;
     }
     if (feature.id === "kensei-supp-06" && subclassId === "kensei") {
-      const attacks = character.lastAttack?.attacks || [];
-      const missed = attacks.map((attack, index) => ({ attack, index }))
-        .filter(({ attack }) => attack.hit === false);
+      const state = character.lastAttack || null;
+      const equippedKenseiWeapon = (character.inventory || []).find((entry) =>
+        entry.instanceId === state?.itemInstanceId && entry.equipped &&
+        (character.monkKenseiWeaponIds || []).includes(entry.itemId));
+      const attacks = state?.attacks || [];
+      const missed = equippedKenseiWeapon && !state?.monkBonusAction && !state?.reaction
+        ? attacks.map((attack, index) => ({ attack, index })).filter(({ attack }) => attack.hit === false)
+        : [];
       const indexInput = document.createElement("select");
       indexInput.setAttribute("aria-label", "Ataque perdido a repetir");
       for (const item of missed) {
@@ -5754,12 +5822,16 @@ export async function startApp() {
           const idx = Number(indexInput.value);
           const original = state.attacks?.[idx];
           if (!original || original.hit !== false) throw new Error("Escolha um ataque que tenha errado.");
+          if (state.damageTotal !== undefined && state.damageTotal !== null) {
+            throw new Error("Precisão Infalível deve ser usada antes de rolar o dano.");
+          }
+          const rerollMode = original.rollMode || state.rollMode || "normal";
           const reroll = rollAttack({
             attackBonus: state.attackBonus, targetAC: state.targetAC,
-            mode: "normal", criticalThreshold: 20
+            mode: rerollMode, criticalThreshold: 20
           });
           const nextAttacks = state.attacks.map((attack, i) => i === idx ? {
-            ...reroll, damageFormula: attack.damageFormula
+            ...reroll, rollMode: rerollMode, damageFormula: attack.damageFormula
           } : attack);
           const hits = nextAttacks.filter((attack) => attack.hit === true).length;
           return {
@@ -5836,12 +5908,13 @@ export async function startApp() {
           const spent = spendKi(active, cost);
           const damage = rollDice({ count: 2 + 2 * additional, sides: 6 });
           const save = rollD20Test({ modifier: Number(saveMod.value) || 0, dc: getKiSaveDC(active), mode: "normal" });
+          const finalDamage = save.success ? Math.floor(damage.total / 2) : damage.total;
           return {
             ...spent,
             monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
             monkLastFeatureResult: "Explosão Solar Abrasadora: esfera de raio 6 m a até 45 m. Constituição " +
-              save.total + " contra CD " + getKiSaveDC(active) + " (" + (save.success ? "sucesso: sem dano" : "falha") +
-              "). Dano: " + damage.total + " radiante (" + (2 + 2 * additional) + "d6). Ki gasto: " + cost + "."
+              save.total + " contra CD " + getKiSaveDC(active) + " (" + (save.success ? "sucesso: metade do dano" : "falha: dano completo") +
+              "). Dano radiante: " + finalDamage + " (" + (2 + 2 * additional) + "d6 rolados). Ki gasto: " + cost + "."
           };
         }, "Explosão Solar Abrasadora usada; " + (3 + Number(extra.value || 0)) + " Ki gastos.");
       }, kiRemaining < 3 || Boolean(turn.actionUsed));
@@ -6077,7 +6150,7 @@ export async function startApp() {
           }
           if (active.monkTurnState?.reactionUsed) throw new Error("Sua reação já foi usada neste turno.");
           const roll = rollDice({ count: 1, sides: 10, modifier: wisdom });
-          const reduction = Math.max(1, roll.total);
+          const reduction = Math.max(0, roll.total);
           return {
             ...active,
             monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true },
@@ -6220,14 +6293,14 @@ export async function startApp() {
       addButton("Sopro do Dragão · substituir um ataque", () => {
         const needsExtraUse = available <= 0;
         const augmentCost = level >= 17 && augment.checked ? 1 : 0;
-        const totalKiCost = (needsExtraUse ? 1 : 0) + augmentCost;
+        const totalKiCost = (needsExtraUse ? 2 : 0) + augmentCost;
         updateActiveCharacter((active) => {
           if (active.monkTurnState?.attackActionUsed) throw new Error("Sua ação Atacar já foi usada neste turno.");
           if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
           let spent = active;
           const nextUsed = Number(active.monkDragonBreathUsesSpent || 0);
           if (nextUsed >= proficiency) {
-            spent = spendKi(spent, 1);
+            spent = spendKi(spent, 2);
           }
           if (augmentCost) spent = spendKi(spent, augmentCost);
           const modifier = Number(saveMod.value);
@@ -6255,7 +6328,7 @@ export async function startApp() {
           };
         }, "Sopro do Dragão usado. Confira forma, tipo de dano e resultado.");
       }, Boolean(turn.attackActionUsed) || Boolean(turn.actionUsed) ||
-        (available === 0 && kiRemaining < (level >= 17 && augment.checked ? 2 : 1)));
+        (available === 0 && kiRemaining < (level >= 17 && augment.checked ? 3 : 2)));
       if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
       return;
     }
@@ -6309,7 +6382,7 @@ export async function startApp() {
               { id: "dragon-aspect", name: "Aspecto do Dragão",
                 mode: mode.value, damageType: damageType.value,
                 description: mode.value === "fear"
-                  ? "Aura de 9 m: criaturas escolhidas fazem resistência de Sabedoria ou ficam Amedrontadas."
+                  ? "Aura com raio de 3 m: criaturas escolhidas fazem resistência de Sabedoria ou ficam Amedrontadas."
                   : "Você e aliados na aura têm resistência a " + damageType.value + ".",
                 duration: "minute" }]
           };
@@ -7197,9 +7270,10 @@ export async function startApp() {
     const shadowStepReady = character.classId === "monk" &&
       (profile.attackType === "melee" || !profile.itemInstanceId) &&
       (character.monkActiveEffects || []).some((effect) => effect.id === "shadow-step-advantage");
-    const attackRolls = Array.from({ length: attackCount }, (_, index) =>
-      rollAttack({ attackBonus, targetAC, mode: shadowStepReady && index === 0 ? "advantage" : getRollMode(), criticalThreshold })
-    );
+    const attackRolls = Array.from({ length: attackCount }, (_, index) => {
+      const rollMode = shadowStepReady && index === 0 ? "advantage" : getRollMode();
+      return { ...rollAttack({ attackBonus, targetAC, mode: rollMode, criticalThreshold }), rollMode };
+    });
     const attackDetails = attackRolls.map((result, index) =>
       "Ataque " + (index + 1) + "/" + attackCount + ": d20 [" + result.rolls.join(", ") + "] " +
       (attackBonus >= 0 ? "+" : "−") + " " + Math.abs(attackBonus) + " = " + result.total +
@@ -7229,8 +7303,10 @@ export async function startApp() {
         total: result.total,
         hit: result.hit,
         critical: result.critical,
+        rollMode: result.rollMode,
         damageFormula: profile.damageFormula
       })),
+      rollMode: attackRolls[0].rollMode || getRollMode(),
       damageFormula: profile.damageFormula,
       damageType: profile.damageType,
       flatDamageBonus: Number(profile.flatDamageBonus || 0),
@@ -7268,7 +7344,7 @@ export async function startApp() {
 
   function rollLastAttackDamage() {
     const character = findCharacter(selectedCharacterId);
-    const attack = lastWeaponAttack || character?.lastAttack;
+    const attack = character?.lastAttack || lastWeaponAttack;
     if (!character || !attack) return;
     if (attack.hit === false) {
       game.attackResult.textContent = "Todos os ataques erraram. Não há dano para rolar.";
@@ -7348,6 +7424,15 @@ export async function startApp() {
           damage.totalDamage += shot.total;
         }
       }
+      const deftStrike = attack.monkKenseiDeftStrike;
+      if (deftStrike) {
+        const targetAttack = damage.attacks.find((entry) => entry.attackNumber === deftStrike.attackIndex + 1);
+        if (!targetAttack) throw new Error("O acerto escolhido para Deft Strike não está mais disponível.");
+        targetAttack.kenseiDeftStrikeRoll = deftStrike.roll;
+        targetAttack.kenseiDeftStrikeBonus = Number(deftStrike.bonus || 0);
+        targetAttack.total += targetAttack.kenseiDeftStrikeBonus;
+        damage.totalDamage += targetAttack.kenseiDeftStrikeBonus;
+      }
       const activeEcadiaWeaponEffect = (updated.activeEcadiaEffects || []).find((effect) =>
         effect.touchId === "essencia-da-criacao" &&
         !effect.usedThisTurn &&
@@ -7394,6 +7479,7 @@ export async function startApp() {
         ];
         if (entry.equipmentBonus) parts.push("arma/equipamento +" + entry.equipmentBonus);
         if (entry.kenseiShotRoll) parts.push("Disparo Kensei +1d4 [" + entry.kenseiShotRoll.rolls.join(", ") + "] +" + entry.kenseiShotBonus);
+        if (entry.kenseiDeftStrikeRoll) parts.push("Deft Strike +" + entry.kenseiDeftStrikeBonus + " [" + entry.kenseiDeftStrikeRoll.rolls.join(", ") + "]");
         if (entry.curseBonus) parts.push("Maldição da Lâmina +" + entry.curseBonus);
         if (entry.lifedrinkerBonus) parts.push("Bebedor de Vida +" + entry.lifedrinkerBonus + " necrótico");
         if (entry.hexRoll) parts.push("Bruxaria " + (entry.critical ? "2d6" : "1d6") +
