@@ -4366,7 +4366,9 @@ export async function startApp() {
       pactWeapon: Boolean(profile.pactWeapon),
       targetName,
       monkBonusAction: !options.reaction,
-      summary
+      monkFlurryTechnique: options.flurryTechnique || null,
+      summary: summary + (options.flurryTechnique ? " · Técnica da Mão Aberta: " +
+        ({ prone: "derrubar", push: "empurrar até 4,5 m", "no-reactions": "impedir reações" }[options.flurryTechnique]) : "")
     };
     lastWeaponAttack = attackState;
     updateActiveCharacter((active) => {
@@ -4437,9 +4439,13 @@ export async function startApp() {
 
     if (feature.id === "monk-level-1") {
       const profile = getMonkUnarmedAttackProfile(character);
+      const turn = character.monkTurnState || {};
       addNote("Dado de Artes Marciais: " + getMartialArtsDie(level) +
         (profile.martialArtsActive ? " · ataques desarmados podem usar Destreza." :
           " · Artes Marciais está suspensa enquanto você usa armadura ou escudo."));
+      addButton("Ataque desarmado bônus · Artes Marciais", () =>
+        performMonkBonusAttackSequence(1, "Ataque desarmado bônus", 0, { requireAttackAction: true }),
+        !turn.attackActionUsed || Boolean(turn.bonusActionUsed));
       return;
     }
 
@@ -4460,8 +4466,27 @@ export async function startApp() {
       const remaining = Number(ki.state?.remaining || 0);
       addNote("Ki: " + (ki.state ? ki.state.remaining + " / " + ki.state.maximum + " disponíveis" : "indisponível") +
         " · recupera em descanso curto ou longo.");
+      let flurryTechniqueSelect = null;
+      if (character.subclassId === "open-hand" && level >= 3) {
+        flurryTechniqueSelect = document.createElement("select");
+        flurryTechniqueSelect.setAttribute("aria-label", "Técnica da Mão Aberta para a Rajada de Golpes");
+        for (const [value, label] of [
+          ["prone", "Derrubar: teste de Destreza ou Força para evitar cair"],
+          ["push", "Empurrar: até 4,5 m para longe"],
+          ["no-reactions", "Impedir reações até o fim do próximo turno"]
+        ]) {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = label;
+          flurryTechniqueSelect.append(option);
+        }
+        card.append(flurryTechniqueSelect);
+      }
       addButton("Rajada de Golpes · 1 Ki · 2 ataques desarmados", () =>
-        performMonkBonusAttackSequence(2, "Rajada de Golpes", 1, { requireAttackAction: true }),
+        performMonkBonusAttackSequence(2, "Rajada de Golpes", 1, {
+          requireAttackAction: true,
+          flurryTechnique: flurryTechniqueSelect?.value || null
+        }),
         !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || remaining < 1);
       addButton("Defesa Paciente · 1 Ki · Esquiva", () => {
         updateActiveCharacter((active) => {
@@ -4536,8 +4561,16 @@ export async function startApp() {
           result.textContent = "Informe um dano válido.";
           return;
         }
+        if (character.monkTurnState?.reactionUsed) {
+          result.textContent = "Sua reação já foi usada neste turno.";
+          return;
+        }
         const dex = getAbilityModifier(Number(character.abilityScores?.dexterity ?? 10));
         const roll = rollDice({ count: 1, sides: 10 });
+        updateActiveCharacter((active) => ({
+          ...active,
+          monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true }
+        }), "Aparar Projéteis usado: sua reação está gasta até o próximo turno.");
         const reduction = Math.max(0, roll.total + dex + level);
         result.textContent = "Redução: d10 (" + roll.total + ") + Destreza (" + formatModifier(dex) +
           ") + nível (" + level + ") = " + reduction + ". Dano restante: " + Math.max(0, incoming - reduction) +
@@ -4578,8 +4611,16 @@ export async function startApp() {
           output.textContent = "Informe um dano válido.";
           return;
         }
+        if (character.monkTurnState?.reactionUsed) {
+          output.textContent = "Sua reação já foi usada neste turno.";
+          return;
+        }
         const reduction = 5 * level;
         output.textContent = "Reduz " + reduction + " de dano de queda. Dano recebido: " + Math.max(0, incoming - reduction) + ".";
+        updateActiveCharacter((active) => ({
+          ...active,
+          monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true }
+        }), "Queda Lenta usada: sua reação está gasta até o próximo turno.");
       });
       card.append(label, output);
       return;
@@ -4617,13 +4658,113 @@ export async function startApp() {
       return;
     }
 
+    if (feature.id === "open-hand-level-6" && character.subclassId === "open-hand") {
+      const used = (character.monkFeatureUses || []).includes("open-hand-wholeness-of-body");
+      addNote("Integridade Corporal restaura pontos de vida iguais a 3 × seu nível de Monge, uma vez por descanso longo. Não gasta Ki.");
+      addButton("Usar Integridade Corporal · curar " + (3 * level) + " PV", () => {
+        updateActiveCharacter((active) => {
+          const usedFeatures = active.monkFeatureUses || [];
+          if (usedFeatures.includes("open-hand-wholeness-of-body")) {
+            throw new Error("Integridade Corporal já foi usada desde o último descanso longo.");
+          }
+          const healed = applyHealingToCharacter(active, 3 * Number(active.level || 1));
+          return {
+            ...healed,
+            monkFeatureUses: [...usedFeatures, "open-hand-wholeness-of-body"]
+          };
+        }, "Integridade Corporal usada: até " + (3 * level) + " PV restaurados.");
+      }, used);
+      return;
+    }
+
+    if (feature.id === "open-hand-level-17" && character.subclassId === "open-hand") {
+      const pending = character.monkQuiveringPalm || null;
+      if (pending) {
+        const saveModifier = document.createElement("input");
+        saveModifier.type = "number";
+        saveModifier.value = String(pending.targetConstitutionSaveModifier || 0);
+        saveModifier.setAttribute("aria-label", "Modificador de resistência de Constituição do alvo");
+        const saveLabel = document.createElement("label");
+        saveLabel.textContent = "Modificador de resistência de Constituição do alvo · ";
+        saveLabel.append(saveModifier);
+        card.append(saveLabel);
+        addButton("Encerrar as vibrações · ação", () => {
+          updateActiveCharacter((active) => {
+            if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+            const targetModifier = Number(saveModifier.value);
+            if (!Number.isInteger(targetModifier) || targetModifier < -20 || targetModifier > 30) {
+              throw new Error("Informe um modificador de resistência válido.");
+            }
+            const save = rollD20Test({ modifier: targetModifier, mode: "normal", dc: Number(pending.saveDC) });
+            const success = save.success;
+            const damage = success ? rollDice({ count: 10, sides: 10 }) : null;
+            const resultText = pending.targetName + ": resistência de Constituição d20 [" + save.rolls.join(", ") +
+              "] + " + targetModifier + " = " + save.total + " contra CD " + pending.saveDC + ". " +
+              (success ? "Sucesso: sofre " + damage.total + " de dano necrótico (10d10)." :
+                "Falha: os pontos de vida do alvo caem para 0.");
+            return {
+              ...active,
+              monkQuiveringPalm: null,
+              monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+              monkLastFeatureResult: resultText
+            };
+          }, "Palma Vibrante encerrada. Confira o resultado da resistência na mensagem da ficha.");
+        }, Boolean(character.monkTurnState?.actionUsed));
+        addNote("Vibrações letais ativas em " + pending.targetName + ". Você pode encerrá-las com uma ação enquanto o alvo estiver no mesmo plano.");
+        if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
+      } else {
+        const target = document.createElement("input");
+        target.type = "text";
+        target.maxLength = 80;
+        target.placeholder = "Nome da criatura atingida";
+        target.setAttribute("aria-label", "Alvo da Palma Vibrante");
+        const label = document.createElement("label");
+        label.textContent = "Alvo atingido com golpe desarmado · ";
+        label.append(target);
+        card.append(label);
+        const ki = getMonkKiStatus(character);
+        addButton("Estabelecer vibrações letais · 3 Ki", () => {
+          const targetName = target.value.trim() || character.lastAttack?.targetName || "";
+          if (!targetName) {
+            target.focus();
+            throw new Error("Informe o alvo atingido com seu golpe desarmado.");
+          }
+          updateActiveCharacter((active) => {
+            if (!active.lastAttack || active.lastAttack.hit === false || active.lastAttack.itemInstanceId) {
+              throw new Error("Faça primeiro um ataque desarmado que acerte.");
+            }
+            const fresh = getMonkKiStatus(active);
+            if (!fresh.definition || Number(fresh.state?.remaining || 0) < 3) throw new Error("Você precisa de 3 pontos de Ki.");
+            const spent = spendResource({
+              ...active,
+              resourceState: getResourceStateForCharacter(active, fresh.definitions)
+            }, fresh.definition.key, 3, fresh.definitions);
+            return {
+              ...spent,
+              monkQuiveringPalm: {
+                targetName,
+                saveDC: getKiSaveDC(active),
+                targetConstitutionSaveModifier: 0,
+                createdAt: new Date().toISOString()
+              }
+            };
+          }, "Palma Vibrante estabelecida em " + targetName + ". Você pode encerrar as vibrações depois com uma ação.");
+        }, Number(ki.state?.remaining || 0) < 3);
+      }
+      return;
+    }
+
     if (feature.id === "monk-level-7") {
       addButton("Usar Quietude da Mente · encerrar medo ou encantamento", () => {
-        updateActiveCharacter((active) => ({
-          ...active,
-          monkActionNotice: "Use sua ação para encerrar em si a condição Amedrontado ou Enfeitiçado."
-        }), "Quietude da Mente usada. Escolha em si o efeito de medo ou encantamento a encerrar.");
-      });
+        updateActiveCharacter((active) => {
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+          return {
+            ...active,
+            monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+            monkActionNotice: "Use sua ação para encerrar em si a condição Amedrontado ou Enfeitiçado."
+          };
+        }, "Quietude da Mente usada. Sua ação foi gasta; escolha em si o efeito de medo ou encantamento a encerrar.");
+      }, Boolean(character.monkTurnState?.actionUsed));
       return;
     }
 
@@ -4684,6 +4825,7 @@ export async function startApp() {
         const selected = select.options[select.selectedIndex];
         const spellName = selected?.textContent || "Magia das Sombras";
         updateActiveCharacter((active) => {
+          if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
           const fresh = getMonkKiStatus(active);
           if (!fresh.definition || Number(fresh.state?.remaining || 0) < 2) throw new Error("Você precisa de 2 pontos de Ki.");
           const updated = spendResource({ ...active, resourceState: getResourceStateForCharacter(active, fresh.definitions) },
@@ -4691,6 +4833,7 @@ export async function startApp() {
           const concentration = ["darkness", "pass-without-trace", "silence"].includes(select.value);
           return {
             ...updated,
+            monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
             monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "shadow-arts"),
               { id: "shadow-arts", name: spellName, description: "Efeito da magia selecionada; sem componentes materiais. " +
                 (concentration ? "Exige concentração." : "Não exige concentração."), duration: "spell" }]
@@ -5464,6 +5607,7 @@ export async function startApp() {
       handedness:handMode,
       pactWeapon:Boolean(entry.pactWeapon),
       range:item.range||"",
+      attackType:item.attackType||"melee",
       martialArtsApplied
     };
   }
@@ -5595,6 +5739,7 @@ export async function startApp() {
     const lifedrinkerBonus = getLifedrinkerDamageBonus(character, profile);
     const attackCount = Math.max(getClassAttackCount(character.classId, Number(character.level || 1)), getWarlockPactWeaponAttackCount(character, profile));
     const shadowStepReady = character.classId === "monk" &&
+      (profile.attackType === "melee" || !profile.itemInstanceId) &&
       (character.monkActiveEffects || []).some((effect) => effect.id === "shadow-step-advantage");
     const attackRolls = Array.from({ length: attackCount }, (_, index) =>
       rollAttack({ attackBonus, targetAC, mode: shadowStepReady && index === 0 ? "advantage" : getRollMode(), criticalThreshold })
@@ -9090,7 +9235,9 @@ export async function startApp() {
     updateActiveCharacter((current) => ({
       ...completeLongRest(current),
       ecadia: recoverEcadiaTouches(recoverEcadiaGifts(current.ecadia, "long")),
-      mysticArcanumSpent: {}
+      mysticArcanumSpent: {},
+      monkFeatureUses: [],
+      monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false }
     }), message);
   });
 
