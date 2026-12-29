@@ -4346,8 +4346,11 @@ export async function startApp() {
       proficient: true,
       damageFormula: martialArtsActive ? getMartialArtsDie(level) + " + MOD" : "1 + MOD",
       damageType: astralArmsActive ? "força" :
+        (character?.monkActiveEffects || []).some((effect) => effect.id === "fangs-fire-snake")
+          ? "fogo" :
         character?.subclassId === "ascendant-dragon" && dragonDamageTypes.includes(character?.monkDragonDamageType)
           ? dragonDamageType : "contundente",
+      astralArmsActive,
       itemInstanceId: "",
       flatAttackBonus: 0,
       flatDamageBonus: 0,
@@ -5306,58 +5309,105 @@ export async function startApp() {
       for (const id of known) {
         const discipline = disciplines.find((entry) => entry.id === id);
         if (!discipline) continue;
+        const allowsExtraKi = ["fist-unbroken-air","water-whip"].includes(discipline.id);
         const extraInput = document.createElement("input");
         extraInput.type = "number";
         extraInput.min = "0";
         extraInput.max = String(Math.max(0, kiRemaining - discipline.cost));
         extraInput.value = "0";
+        extraInput.disabled = !allowsExtraKi;
         extraInput.setAttribute("aria-label", "Ki adicional para " + discipline.name);
         const extraLabel = document.createElement("label");
-        extraLabel.textContent = discipline.name + " · Ki adicional (quando permitido) ";
+        extraLabel.textContent = discipline.name + (allowsExtraKi ? " · Ki adicional para dano" : " · custo fixo");
         extraLabel.append(extraInput);
         card.append(extraLabel);
+        const saveModInput = ["fist-unbroken-air","water-whip"].includes(discipline.id)
+          ? addInput("Modificador de resistência do alvo", "number", 0)
+          : null;
+        const targetInput = ["fist-unbroken-air","water-whip"].includes(discipline.id)
+          ? addInput("Nome do alvo", "text", "")
+          : null;
         addButton("Ativar " + discipline.name + (discipline.cost ? " · " + discipline.cost + " Ki" : ""), () => {
-          const extra = Number(extraInput.value || 0);
+          const extra = allowsExtraKi ? Number(extraInput.value || 0) : 0;
           if (!Number.isInteger(extra) || extra < 0 || discipline.cost + extra > kiRemaining) {
             game.restResult.textContent = "Quantidade de Ki adicional inválida ou insuficiente.";
             game.restResult.className = "result-line error";
             return;
           }
-          if (discipline.kind === "attack" && discipline.id === "fist-unbroken-air") {
-            const saveModInput = addInput("Modificador de resistência de Força do alvo", "number", 0);
-            const targetInput = addInput("Nome do alvo", "text", "");
-            addNote("Informe os dados acima e pressione novamente Ativar para resolver.");
-            return;
-          }
-          if (discipline.kind === "attack" && discipline.id === "water-whip") {
-            addNote("Chicote d'Água: informe o alvo, faça resistência de Destreza e aplique metade do dano no sucesso; na falha, escolha puxar ou derrubar.");
-            const targetInput = addInput("Nome do alvo", "text", "");
+          if (discipline.id === "fist-unbroken-air" || discipline.id === "water-whip") {
+            const modifier = Number(saveModInput?.value || 0);
+            if (!Number.isInteger(modifier) || modifier < -20 || modifier > 30) {
+              game.restResult.textContent = "Informe um modificador de resistência válido.";
+              game.restResult.className = "result-line error";
+              return;
+            }
+            updateActiveCharacter((active) => {
+              if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+              const cost = discipline.cost + extra;
+              const spent = spendKi(active, cost);
+              const save = rollD20Test({
+                modifier,
+                dc: getKiSaveDC(active),
+                mode: "normal"
+              });
+              const damageRoll = rollDice({ count: 3 + extra, sides: 10 });
+              const damage = save.success ? Math.floor(damageRoll.total / 2) : damageRoll.total;
+              const failed = !save.success;
+              const effect = discipline.id === "fist-unbroken-air"
+                ? (failed ? "O alvo também é empurrado até 6 m e derrubado." : "O alvo não é empurrado nem derrubado.")
+                : (failed ? "Na falha, escolha puxar o alvo até 7,5 m ou derrubá-lo." : "O alvo não é puxado nem derrubado.");
+              return {
+                ...spent,
+                monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
+                monkLastFeatureResult: discipline.name + " contra " + (targetInput?.value.trim() || "o alvo") +
+                  ": resistência de " + (discipline.id === "fist-unbroken-air" ? "Força" : "Destreza") +
+                  " " + save.total + " contra CD " + getKiSaveDC(active) + " (" +
+                  (save.success ? "sucesso, metade do dano" : "falha, dano completo") + "). Dano: " +
+                  damage + " contundente (" + (3 + extra) + "d10). " + effect + " Ki gasto: " + cost + "."
+              };
+            }, discipline.name + " ativado; " + (discipline.cost + extra) + " Ki gastos.");
             return;
           }
           if (discipline.id === "fangs-fire-snake") {
             updateActiveCharacter((active) => {
-              if (active.monkTurnState?.attackActionUsed === false) throw new Error("Use a ação Atacar para ativar as Presas da Serpente de Fogo.");
+              if (!active.monkTurnState?.attackActionUsed) throw new Error("Use primeiro a ação Atacar para ativar as Presas da Serpente de Fogo.");
               return setEffect(spendKi(active, discipline.cost), {
                 id: "fangs-fire-snake", name: discipline.name,
                 description: "Até o fim do turno: golpes desarmados têm +3 m de alcance e causam fogo.",
                 duration: "turn"
               });
-            }, "Presas da Serpente de Fogo ativadas; 1 Ki gasto. No acerto, você pode gastar mais 1 Ki para +1d10 fogo.");
+            }, "Presas da Serpente de Fogo ativadas; 1 Ki gasto. Em um acerto, gaste mais 1 Ki para +1d10 fogo.");
             return;
           }
           updateActiveCharacter((active) => {
             if (active.monkTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
-            const cost = discipline.cost + extra;
+            const cost = discipline.cost;
             const spent = cost ? spendKi(active, cost) : active;
             return {
               ...spent,
               monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
               monkLastFeatureResult: discipline.name + ": " + discipline.text +
-                (discipline.spell ? " Magia conjurada como disciplina elemental; sem espaços de magia." : "") +
-                (extra ? " Ki gasto: " + cost + "." : " Ki gasto: " + discipline.cost + ".")
+                (discipline.spell ? " Magia conjurada como disciplina elemental; não gasta espaço de magia." : "") +
+                " Ki gasto: " + cost + "."
             };
           }, discipline.name + " ativada; confira a resolução e os alvos na descrição.");
-        }, kiRemaining < discipline.cost || (discipline.kind !== "attack" && Boolean(turn.actionUsed)));
+        }, kiRemaining < discipline.cost || Boolean(turn.actionUsed));
+        if (discipline.id === "fangs-fire-snake" &&
+            (character.monkActiveEffects || []).some((effect) => effect.id === "fangs-fire-snake")) {
+          addButton("Presas da Serpente · +1d10 fogo no acerto · 1 Ki", () => {
+            updateActiveCharacter((active) => {
+              if (!active.lastAttack || active.lastAttack.hit === false || !active.lastAttack.unarmedStrike) {
+                throw new Error("Faça primeiro um ataque desarmado que acerte.");
+              }
+              const spent = spendKi(active, 1);
+              const extraDamage = rollDice({ count: 1, sides: 10 });
+              return {
+                ...spent,
+                monkLastFeatureResult: "Presas da Serpente de Fogo: +" + extraDamage.total + " de dano de fogo adicional (1d10)."
+              };
+            }, "Dano adicional das Presas da Serpente de Fogo rolado; 1 Ki gasto.");
+          }, kiRemaining < 1 || !character.lastAttack || character.lastAttack.hit === false);
+        }
       }
       if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
       return;
@@ -5380,8 +5430,9 @@ export async function startApp() {
           game.restResult.className = "result-line error";
           return;
         }
-        if (total >= ac) {
-          game.restResult.textContent = "Esse ataque também acertaria o novo alvo; escolha uma criatura com CA maior que o total da jogada.";
+        const monkAC = calculateArmorClass(character, catalogs.equipment, getSelectedCharacterClass(character)).value;
+        if (total >= monkAC) {
+          game.restResult.textContent = "A jogada informada não errou sua CA (" + monkAC + ").";
           game.restResult.className = "result-line error";
           return;
         }
@@ -5391,10 +5442,11 @@ export async function startApp() {
           return {
             ...spent,
             monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true },
-            monkLastFeatureResult: "Sorte do Bêbado: o ataque " + total + " foi redirecionado para " +
-              (targetName.value.trim() || "o novo alvo") + " e errou contra CA " + ac + "."
+            monkLastFeatureResult: "Redirecionar Ataque: a jogada " + total + " errou sua CA " + monkAC +
+              " e foi redirecionada para " + (targetName.value.trim() || "o novo alvo") +
+              (total >= ac ? ", acertando CA " + ac + "." : ", mas errou CA " + ac + ".")
           };
-        }, "Ataque redirecionado; 1 Ki gasto e reação usada.");
+        }, "Ataque redirecionado para o novo alvo; 1 Ki gasto e reação usada.");
       }, kiRemaining < 1 || Boolean(turn.reactionUsed));
       return;
     }
@@ -5442,13 +5494,34 @@ export async function startApp() {
       if (current[0]) melee.value = current[0];
       if (current[1]) ranged.value = current[1];
       card.append(melee, ranged);
-      addButton("Confirmar armas Kensei", () => {
+      const extraWeapon = document.createElement("select");
+      extraWeapon.setAttribute("aria-label", "Arma Kensei adicional");
+      const emptyExtra = document.createElement("option");
+      emptyExtra.value = "";
+      emptyExtra.textContent = "Adicionar arma (níveis 6, 11 e 17)";
+      extraWeapon.append(emptyExtra);
+      for (const item of weaponOptions) {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.name + (item.attackType === "ranged" ? " · à distância" : " · corpo a corpo");
+        extraWeapon.append(option);
+      }
+      card.append(extraWeapon);
+      addButton("Confirmar / atualizar armas Kensei", () => {
         updateActiveCharacter((active) => {
-          const ids = [...new Set([melee.value, ranged.value].filter(Boolean))];
-          if (ids.length < 2) throw new Error("Escolha uma arma corpo a corpo e uma à distância.");
-          return { ...active, monkKenseiWeaponIds: ids };
+          const existing = [...(active.monkKenseiWeaponIds || [])];
+          const ids = existing.length ? existing : [melee.value, ranged.value].filter(Boolean);
+          if (!existing.length && ids.length < 2) throw new Error("Escolha uma arma corpo a corpo e uma à distância.");
+          if (extraWeapon.value && !ids.includes(extraWeapon.value)) {
+            const max = 2 + (level >= 6 ? 1 : 0) + (level >= 11 ? 1 : 0) + (level >= 17 ? 1 : 0);
+            if (ids.length >= max) throw new Error("Você já escolheu o número máximo de armas Kensei para seu nível.");
+            ids.push(extraWeapon.value);
+          }
+          return { ...active, monkKenseiWeaponIds: [...new Set(ids)] };
         }, "Armas Kensei registradas. Você recebe proficiência com as armas escolhidas.");
       });
+      addNote("Armas já escolhidas: " + (current.length ? current.map((id) => getEquipmentItem(id)?.name || id).join(", ") : "nenhuma") + ".");
+
       addNote("Nos níveis 6, 11 e 17 você pode adicionar outra arma elegível; confirme novamente a lista completa de escolhas.");
       return;
     }
@@ -5496,7 +5569,25 @@ export async function startApp() {
       return;
     }
     if (feature.id === "kensei-supp-04" && subclassId === "kensei") {
-      addNote("Uma Arma com a Lâmina: seus ataques com armas Kensei contam como mágicos para superar resistência e imunidade a ataques não mágicos.");
+      addNote("Uma Arma com a Lâmina: ataques com armas Kensei contam como mágicos. Deft Strike: uma vez por turno, ao acertar com arma Kensei, gaste 1 Ki para causar dano adicional igual ao dado de Artes Marciais.");
+      const equipped = (character.inventory || []).find((entry) =>
+        entry.instanceId === character.lastAttack?.itemInstanceId && entry.equipped &&
+        (character.monkKenseiWeaponIds || []).includes(entry.itemId));
+      addButton("Deft Strike · +1 " + martialDie + " · 1 Ki", () => {
+        updateActiveCharacter((active) => {
+          const current = active.lastAttack;
+          if (!current || current.hit === false || !equipped) throw new Error("Deft Strike exige um acerto com uma arma Kensei.");
+          if (active.monkTurnState?.deftStrikeUsed) throw new Error("Deft Strike só pode ser usado uma vez por turno.");
+          const spent = spendKi(active, 1);
+          const bonus = rollDice({ count: 1, sides: diceSides });
+          return {
+            ...spent,
+            monkTurnState: { ...(active.monkTurnState || {}), deftStrikeUsed: true },
+            monkLastFeatureResult: "Deft Strike: +" + bonus.total + " de dano adicional da arma (" + martialDie + ")."
+          };
+        }, "Deft Strike usado; 1 Ki gasto. Some o dano adicional à arma.");
+      }, kiRemaining < 1 || !equipped || !character.lastAttack || character.lastAttack.hit === false ||
+        Boolean(turn.deftStrikeUsed));
       return;
     }
     if (feature.id === "kensei-supp-05" && subclassId === "kensei") {
