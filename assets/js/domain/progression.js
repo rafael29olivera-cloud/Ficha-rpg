@@ -26,7 +26,7 @@ export function getUnlockedClassFeatureIds(classEntry, level) {
 
 export function getUnlockedFeatures(classEntry, level, featureCatalog) {
   const unlockedIds = new Set(getUnlockedClassFeatureIds(classEntry, level));
-  return featureCatalog.filter((feature) => unlockedIds.has(feature.id));
+  return featureCatalog.filter((feature) => unlockedIds.has(feature.id) && (!feature.classId || feature.classId === classEntry?.id) && feature.category !== "subclass");
 }
 
 export function getUnlockedSubclassFeatureIds(subclassEntry, level) {
@@ -38,7 +38,7 @@ export function getUnlockedSubclassFeatureIds(subclassEntry, level) {
 
 export function getUnlockedSubclassFeatures(subclassEntry, level, featureCatalog) {
   const unlockedIds = new Set(getUnlockedSubclassFeatureIds(subclassEntry, level));
-  return featureCatalog.filter((feature) => unlockedIds.has(feature.id));
+  return featureCatalog.filter((feature) => unlockedIds.has(feature.id) && (!feature.classId || feature.classId === subclassEntry?.classId) && (!feature.subclassId || feature.subclassId === subclassEntry?.id));
 }
 
 /**
