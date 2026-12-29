@@ -6580,6 +6580,7 @@ export async function startApp() {
           return {
             ...spent,
             monkDragonBreathUsesSpent: nextUsed < proficiency ? nextUsed + 1 : nextUsed,
+            monkAttackReplacementsRemaining: Math.max(0, getClassAttackCount("monk", Number(active.level || 1)) - 1),
             monkTurnState: { ...(active.monkTurnState || {}), attackActionUsed: true, actionUsed: true },
             monkLastFeatureResult: "Sopro do Dragão (" +
               (shape.value === "cone" ? (augmentCost ? "cone 18 m" : "cone 6 m") :
@@ -7545,9 +7546,15 @@ export async function startApp() {
     game.attackProficient.checked=profile.proficient!==false;
     const astralAwakenedAttack = character.classId === "monk" && character.subclassId === "astral-self" &&
       profile.astralArmsActive && (character.monkActiveEffects || []).some((effect) => effect.id === "astral-awakened");
-    const attackCount = astralAwakenedAttack ? 3 :
+    const normalAttackCount = astralAwakenedAttack ? 3 :
       Math.max(getClassAttackCount(character.classId, Number(character.level || 1)), getWarlockPactWeaponAttackCount(character, profile));
-    game.attackRoll.textContent = attackCount > 1 ? "Rolar " + attackCount + " ataques" : "Rolar ataque";
+    const replacementAttacks = character.classId === "monk" && character.monkTurnState?.attackActionUsed
+      ? Number(character.monkAttackReplacementsRemaining || 0)
+      : 0;
+    const attackCount = replacementAttacks > 0 ? replacementAttacks : normalAttackCount;
+    game.attackRoll.textContent = replacementAttacks > 0
+      ? "Rolar " + attackCount + " ataque(s) restante(s)"
+      : attackCount > 1 ? "Rolar " + attackCount + " ataques" : "Rolar ataque";
     const last=character.lastAttack||null;
     lastWeaponAttack=last;
     const damageAlreadyRolled = last?.damageTotal !== undefined && last?.damageTotal !== null;
@@ -7598,7 +7605,12 @@ export async function startApp() {
   function performWeaponAttack() {
     const character = findCharacter(selectedCharacterId);
     if (!character) return;
-    if (character.classId === "monk" && (character.monkTurnState?.attackActionUsed || character.monkTurnState?.actionUsed)) {
+    const monkAttackReplacementsRemaining = Number(character.monkAttackReplacementsRemaining || 0);
+    const monkAttackContinuation = character.classId === "monk" &&
+      Boolean(character.monkTurnState?.attackActionUsed) && monkAttackReplacementsRemaining > 0;
+    if (character.classId === "monk" &&
+        (character.monkTurnState?.actionUsed || character.monkTurnState?.attackActionUsed) &&
+        !monkAttackContinuation) {
       game.attackResult.textContent = "Sua ação Atacar já foi usada neste turno. Avance para o próximo turno antes de rolar novamente.";
       game.attackResult.className = "result-line error";
       return;
@@ -7626,8 +7638,9 @@ export async function startApp() {
       Boolean(profile.astralArmsActive) && (character.monkActiveEffects || []).some((effect) =>
         effect.id === "astral-awakened" && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
       );
-    const attackCount = astralAwakenedAttack ? 3 :
+    const normalAttackCount = astralAwakenedAttack ? 3 :
       Math.max(getClassAttackCount(character.classId, Number(character.level || 1)), getWarlockPactWeaponAttackCount(character, profile));
+    const attackCount = monkAttackContinuation ? monkAttackReplacementsRemaining : normalAttackCount;
     const shadowStepReady = character.classId === "monk" &&
       (profile.attackType === "melee" || !profile.itemInstanceId) &&
       (character.monkActiveEffects || []).some((effect) => effect.id === "shadow-step-advantage");
@@ -7699,6 +7712,7 @@ export async function startApp() {
       lastAttack: attackState,
       ...(active.classId === "monk" ? {
         monkTurnState: { ...(active.monkTurnState || {}), attackActionUsed: true, actionUsed: true },
+        monkAttackReplacementsRemaining: 0,
         monkActiveEffects: (active.monkActiveEffects || []).filter((effect) =>
           effect.id !== "shadow-step-advantage" && effect.id !== "shadow-invisibility"
         )
