@@ -2577,7 +2577,16 @@ export async function startApp() {
   }
 
   function getRollMode() {
-    return game.rollMode.value || "normal";
+    const mode = game.rollMode.value || "normal";
+    const character = findCharacter(selectedCharacterId);
+    if (mode === "disadvantage" && character?.classId === "monk" &&
+        character.monkCancelDisadvantageNextRoll) {
+      persistCharacter({ ...character, monkCancelDisadvantageNextRoll: false });
+      game.restResult.textContent = "Sorte do Bêbado cancelou a desvantagem desta jogada.";
+      game.restResult.className = "result-line";
+      return "normal";
+    }
+    return mode;
   }
 
   function formatTestResult(label, result) {
@@ -4369,17 +4378,28 @@ export async function startApp() {
     const proficiency = profile.proficient ? Number(character.proficiencyBonus || getProficiencyBonus(character.level)) : 0;
     const attackBonus = abilityModifier + proficiency + Number(profile.flatAttackBonus || 0);
     const targetName = game.attackTargetName?.value.trim() || "";
+    const targetNames = Array.isArray(options.targetNames) ? options.targetNames.map((name) => String(name || "").trim()) : [];
+    if (options.requireDifferentTargets &&
+        (targetNames.length !== count || targetNames.some((name) => !name) || new Set(targetNames.map((name) => name.toLocaleLowerCase("pt-BR"))).size !== count)) {
+      game.restResult.textContent = "Frenesi Embriagado exige um alvo diferente e identificado para cada ataque.";
+      game.restResult.className = "result-line error";
+      return;
+    }
     const shadowStepReady = (character.monkActiveEffects || []).some((effect) => effect.id === "shadow-step-advantage");
-    const attacks = Array.from({ length: count }, (_, index) => rollAttack({
-      attackBonus,
-      targetAC,
-      mode: index === 0 && shadowStepReady ? "advantage" : getRollMode()
+    const attacks = Array.from({ length: count }, (_, index) => ({
+      ...rollAttack({
+        attackBonus,
+        targetAC,
+        mode: index === 0 && shadowStepReady ? "advantage" : getRollMode()
+      }),
+      targetName: targetNames[index] || targetName
     }));
     const hitCount = attacks.filter((attack) => attack.hit === true).length;
     const allMissed = attacks.every((attack) => attack.hit === false);
     const hit = hitCount > 0 ? true : allMissed ? false : null;
     const summary = label + " · " + count + " ataque(s): " + attacks.map((attack, index) =>
-      "Ataque " + (index + 1) + ": d20 [" + attack.rolls.join(", ") + "] + " + attackBonus +
+      "Ataque " + (index + 1) + (attack.targetName ? " vs. " + attack.targetName : "") +
+      ": d20 [" + attack.rolls.join(", ") + "] + " + attackBonus +
       " = " + attack.total + (targetAC === null ? " (compare com a CA)" :
         " contra CA " + targetAC + ": " + (attack.critical ? "crítico" : attack.hit ? "acerto" : "erro"))
     ).join(" | ") + (shadowStepReady ? " · vantagem do Passo das Sombras no primeiro ataque" : "");
@@ -4400,7 +4420,8 @@ export async function startApp() {
         total: attack.total,
         hit: attack.hit,
         critical: attack.critical,
-        damageFormula: profile.damageFormula
+        damageFormula: profile.damageFormula,
+        targetName: attack.targetName
       })),
       damageFormula: profile.damageFormula,
       damageType: profile.damageType || "contundente",
@@ -4409,6 +4430,7 @@ export async function startApp() {
       pactWeapon: Boolean(profile.pactWeapon),
       unarmedStrike: !options.useCurrentWeapon,
       targetName,
+      targetNames,
       monkBonusAction: !options.reaction,
       monkFlurryTechnique: options.flurryTechnique || null,
       summary: summary + (options.flurryTechnique ? " · Técnica da Mão Aberta: " +
@@ -4424,7 +4446,7 @@ export async function startApp() {
       if (options.requireMartialArtsAttack && !active.lastAttack?.monkMartialArtsEligible) {
         throw new Error("A ação Atacar precisa incluir um golpe desarmado ou uma arma de monge para liberar este ataque bônus.");
       }
-      if (!options.reaction && turn.bonusActionUsed) {
+      if (!options.skipBonusActionValidation && !options.reaction && turn.bonusActionUsed) {
         throw new Error("Sua ação bônus já foi usada neste turno.");
       }
       if (options.reaction && turn.reactionUsed) {
@@ -4532,12 +4554,27 @@ export async function startApp() {
         }
         card.append(flurryTechniqueSelect);
       }
-      addButton("Rajada de Golpes · 1 Ki · 2 ataques desarmados", () =>
-        performMonkBonusAttackSequence(2, "Rajada de Golpes", 1, {
+      const drunkenFrenzy = character.subclassId === "drunken-master" && level >= 17;
+      const flurryCount = drunkenFrenzy ? 5 : 2;
+      const frenzyTargets = drunkenFrenzy ? document.createElement("input") : null;
+      if (frenzyTargets) {
+        frenzyTargets.type = "text";
+        frenzyTargets.placeholder = "5 alvos diferentes, separados por vírgula";
+        frenzyTargets.setAttribute("aria-label", "Alvos do Frenesi Embriagado");
+        card.append(frenzyTargets);
+        addNote("Frenesi Embriagado não custa Ki adicional, mas cada um dos cinco ataques da Rajada deve mirar uma criatura diferente.");
+      }
+      addButton("Rajada de Golpes · 1 Ki · " + flurryCount + " ataques desarmados", () => {
+        const targets = drunkenFrenzy
+          ? String(frenzyTargets.value || "").split(",").map((value) => value.trim()).filter(Boolean)
+          : [];
+        performMonkBonusAttackSequence(flurryCount, "Rajada de Golpes", 1, {
           requireAttackAction: true,
-          flurryTechnique: flurryTechniqueSelect?.value || null
-        }),
-        !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || remaining < 1);
+          flurryTechnique: flurryTechniqueSelect?.value || null,
+          targetNames: targets,
+          requireDifferentTargets: drunkenFrenzy
+        });
+      }, !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || remaining < 1);
       addButton("Defesa Paciente · 1 Ki · Esquiva", () => {
         updateActiveCharacter((active) => {
           const state = active.monkTurnState || {};
@@ -4570,7 +4607,7 @@ export async function startApp() {
             : "Você pode usar Desengajar como ação bônus; sua distância de salto é dobrada até o fim do turno.";
           return {
             ...updated,
-            monkTurnState: { ...state, bonusActionUsed: true },
+            monkTurnState: { ...state, bonusActionUsed: true, stepOfWindUsed: true },
             monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "step-of-wind"),
               { id: "step-of-wind", name: "Passo do Vento", description: effectText, duration: "turn" }]
           };
@@ -5181,7 +5218,7 @@ export async function startApp() {
     const hasUse = (id) => (character.monkFeatureUses || []).includes(id);
 
     // Way of the Four Elements: choose disciplines at 3rd level and each subclass milestone.
-    if (subclassId === "four-elements" && ["four-elements-level-3","four-elements-level-6","four-elements-level-11","four-elements-level-17"].includes(feature.id)) {
+    if (subclassId === "four-elements" && feature.id === "four-elements-level-3") {
       const disciplines = [
         { id:"elemental-attunement",name:"Sintonia Elemental",level:3,cost:0,kind:"utility",text:"Ação: efeito sensorial, acender/apagar chama, aquecer/esfriar até 0,45 kg ou moldar até 30 cm cúbicos de elemento." },
         { id:"fangs-fire-snake",name:"Presas da Serpente de Fogo",level:3,cost:1,kind:"attack",text:"Ao usar Atacar, gasta 1 Ki: alcance dos golpes desarmados +3 m, dano de fogo. Pode gastar 1 Ki adicional no acerto para +1d10 fogo." },
@@ -5383,7 +5420,7 @@ export async function startApp() {
         (item.weaponGroup === "simple" || item.weaponGroup === "martial") &&
         !(item.properties || []).some((property) => /pesada|especial/i.test(String(property)) ||
           ["pesada","especial"].includes(String(property).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase())) &&
-        (item.id === "longbow" || !["two-handed"].includes(item.handedness)));
+        true);
       const current = [...(character.monkKenseiWeaponIds || [])];
       const melee = document.createElement("select");
       melee.setAttribute("aria-label", "Arma Kensei corpo a corpo");
@@ -5396,7 +5433,7 @@ export async function startApp() {
         melee.append(option);
       }
       for (const item of weaponOptions.filter((entry) => entry.attackType === "ranged" &&
-        (entry.id === "longbow" || entry.handedness !== "two-handed"))) {
+        (entry.id === "longbow" || !(entry.properties || []).some((property) => /pesada|especial/i.test(String(property)))))) {
         const option = document.createElement("option");
         option.value = item.id;
         option.textContent = item.name;
@@ -10443,7 +10480,17 @@ export async function startApp() {
       ecadia: recoverEcadiaTouches(recoverEcadiaGifts(current.ecadia, "long")),
       mysticArcanumSpent: {},
       monkFeatureUses: [],
-      monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false }
+      monkDragonBreathUsesSpent: 0,
+      monkDragonWingsSpent: 0,
+      monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false },
+      monkActiveEffects: [
+        ...(current.monkActiveEffects || []).filter((effect) => effect.id !== "open-hand-tranquility" && effect.duration !== "turn"),
+        ...(current.classId === "monk" && current.subclassId === "open-hand" && Number(current.level || 1) >= 11
+          ? [{ id: "open-hand-tranquility", name: "Tranquilidade · Santuário",
+              description: "Efeito de Santuário até o próximo descanso longo ou até terminar antes.",
+              duration: "long-rest" }]
+          : [])
+      ]
     }), message);
   });
 
