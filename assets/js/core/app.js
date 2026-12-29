@@ -4501,6 +4501,7 @@ export async function startApp() {
       pactWeapon: Boolean(profile.pactWeapon),
       unarmedStrike: !options.useCurrentWeapon,
       attackType: profile.attackType || "melee",
+      monkTurnNumber: Number(character.monkTurnNumber || 0),
       astralArmsAttack: Boolean(profile.astralArmsActive),
       targetName,
       targetNames,
@@ -4727,6 +4728,7 @@ export async function startApp() {
       addButton("Novo turno · resetar ações e reações", () => {
         updateActiveCharacter((active) => ({
           ...active,
+          monkTurnNumber: Number(active.monkTurnNumber || 0) + 1,
           monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false,
             stepOfWindUsed: false, mercyHarmUsed: false, deftStrikeUsed: false, unerringAccuracyUsed: false, astralEmpoweredArmsUsed: false },
           monkActiveEffects: (active.monkActiveEffects || []).filter((effect) => effect.duration !== "turn")
@@ -5871,11 +5873,11 @@ export async function startApp() {
     }
     if (feature.id === "kensei-supp-06" && subclassId === "kensei") {
       const state = character.lastAttack || null;
-      const equippedKenseiWeapon = (character.inventory || []).find((entry) =>
-        entry.instanceId === state?.itemInstanceId && entry.equipped &&
-        (character.monkKenseiWeaponIds || []).includes(entry.itemId));
       const attacks = state?.attacks || [];
-      const missed = equippedKenseiWeapon && !state?.reaction
+      const currentTurnAttack = state &&
+        Number(state.monkTurnNumber ?? -1) === Number(character.monkTurnNumber || 0) &&
+        !state.reaction && ["melee", "ranged"].includes(state.attackType);
+      const missed = currentTurnAttack
         ? attacks.map((attack, index) => ({ attack, index })).filter(({ attack }) => attack.hit === false)
         : [];
       const indexInput = document.createElement("select");
@@ -5887,36 +5889,41 @@ export async function startApp() {
         indexInput.append(option);
       }
       card.append(indexInput);
+      addNote("Uma vez em cada um dos seus turnos, quando errar com um ataque com arma, pode repetir a jogada. O novo resultado substitui o anterior.");
       addButton("Precisão Infalível · repetir ataque perdido", () => {
         updateActiveCharacter((active) => {
           if (active.monkTurnState?.unerringAccuracyUsed) throw new Error("Precisão Infalível já foi usada neste turno.");
-          const state = active.lastAttack;
-          if (!state || state.targetAC === null) throw new Error("Informe a CA do alvo na jogada original.");
+          const current = active.lastAttack;
+          if (!current || Number(current.monkTurnNumber ?? -1) !== Number(active.monkTurnNumber || 0) ||
+              current.reaction || !["melee", "ranged"].includes(current.attackType)) {
+            throw new Error("Precisão Infalível exige um ataque com arma realizado no seu turno atual.");
+          }
+          if (current.targetAC === null) throw new Error("Informe a CA do alvo na jogada original.");
           const idx = Number(indexInput.value);
-          const original = state.attacks?.[idx];
+          const original = current.attacks?.[idx];
           if (!original || original.hit !== false) throw new Error("Escolha um ataque que tenha errado.");
-          if (state.damageTotal !== undefined && state.damageTotal !== null) {
+          if (current.damageTotal !== undefined && current.damageTotal !== null) {
             throw new Error("Precisão Infalível deve ser usada antes de rolar o dano.");
           }
-          const rerollMode = original.rollMode || state.rollMode || "normal";
+          const rerollMode = original.rollMode || current.rollMode || "normal";
           const reroll = rollAttack({
-            attackBonus: state.attackBonus, targetAC: state.targetAC,
+            attackBonus: current.attackBonus, targetAC: current.targetAC,
             mode: rerollMode, criticalThreshold: 20
           });
-          const nextAttacks = state.attacks.map((attack, i) => i === idx ? {
+          const nextAttacks = current.attacks.map((attack, i) => i === idx ? {
             ...reroll, rollMode: rerollMode, damageFormula: attack.damageFormula
           } : attack);
           const hits = nextAttacks.filter((attack) => attack.hit === true).length;
           return {
             ...active,
             lastAttack: {
-              ...state, attacks: nextAttacks,
+              ...current, attacks: nextAttacks,
               hit: hits > 0 ? true : nextAttacks.every((attack) => attack.hit === false) ? false : null,
               rolls: nextAttacks.flatMap((attack) => attack.rolls),
-              natural: nextAttacks[0]?.natural ?? state.natural,
+              natural: nextAttacks[0]?.natural ?? current.natural,
               critical: nextAttacks.some((attack) => attack.critical),
               total: nextAttacks.map((attack) => attack.total).join(", "),
-              summary: state.summary + " · Precisão Infalível: ataque " + (idx + 1) +
+              summary: current.summary + " · Precisão Infalível: ataque " + (idx + 1) +
                 " repetido: " + reroll.total + (reroll.hit ? " acertou." : " errou.")
             },
             monkTurnState: { ...(active.monkTurnState || {}), unerringAccuracyUsed: true }
@@ -7591,6 +7598,11 @@ export async function startApp() {
   function performWeaponAttack() {
     const character = findCharacter(selectedCharacterId);
     if (!character) return;
+    if (character.classId === "monk" && (character.monkTurnState?.attackActionUsed || character.monkTurnState?.actionUsed)) {
+      game.attackResult.textContent = "Sua ação Atacar já foi usada neste turno. Avance para o próximo turno antes de rolar novamente.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
     const profile = getAttackProfile();
     const abilityModifier = getAbilityModifier(Number(character.abilityScores?.[profile.ability] ?? 10));
     const proficiency = profile.proficient ? Number(character.proficiencyBonus || getProficiencyBonus(character.level)) : 0;
@@ -7662,6 +7674,7 @@ export async function startApp() {
       itemInstanceId: profile.itemInstanceId || "",
       pactWeapon: Boolean(profile.pactWeapon),
       attackType: profile.attackType || "melee",
+      monkTurnNumber: Number(character.monkTurnNumber || 0),
       unarmedStrike: character.classId === "monk" && !profile.itemInstanceId,
       astralArmsAttack: Boolean(profile.astralArmsActive),
       monkMartialArtsEligible: character.classId === "monk" &&
