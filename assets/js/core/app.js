@@ -2657,6 +2657,28 @@ export async function startApp() {
       return null;
     }
     const result = rollD20Test({ modifier, mode: getRollMode(), dc });
+    if (kind === "initiative" && character.classId === "monk" && Number(character.level || 1) >= 20) {
+      const ki = getMonkKiStatus(character);
+      if (ki.state && Number(ki.state.remaining || 0) === 0) {
+        updateActiveCharacter((active) => {
+          const fresh = getMonkKiStatus(active);
+          if (!fresh.definition || Number(fresh.state?.remaining || 0) > 0) return active;
+          const recovered = Math.min(4, Number(fresh.state.maximum || 0));
+          const restored = {
+            ...fresh.state,
+            spent: Math.max(0, fresh.state.maximum - recovered),
+            remaining: recovered
+          };
+          return {
+            ...active,
+            resourceState: {
+              ...getResourceStateForCharacter(active, fresh.definitions),
+              [fresh.definition.key]: restored
+            }
+          };
+        }, "Eu Perfeito: como você estava sem Ki ao rolar iniciativa, recuperou até 4 pontos de Ki.");
+      }
+    }
     const label = kind === "save" ? "Resistência de " + ability.label :
       kind === "initiative" ? "Iniciativa" : "Teste de " + ability.label;
     game.checkResult.textContent = formatTestResult(label, result) + (proficient ? " (inclui proficiência)" : "");
@@ -4345,8 +4367,9 @@ export async function startApp() {
           !properties.includes("duas maos") && !properties.includes("pesada"));
     });
     const martialArtsActive = !restrictions.wearingArmor && !restrictions.wieldingShield && onlyMonkWeapons;
+    const effectIsActive = (effect) => !effect.expiresAt || Date.parse(effect.expiresAt) > Date.now();
     const astralArmsActive = (character?.monkActiveEffects || []).some((effect) =>
-      effect.id === "astral-arms" || effect.id === "astral-awakened"
+      effectIsActive(effect) && (effect.id === "astral-arms" || effect.id === "astral-awakened")
     );
     const dragonDamageTypes = ["ácido", "frio", "fogo", "elétrico", "veneno"];
     const dragonDamageType = dragonDamageTypes.includes(character?.monkDragonDamageType)
@@ -4358,7 +4381,7 @@ export async function startApp() {
       proficient: true,
       damageFormula: martialArtsActive ? getMartialArtsDie(level) + " + MOD" : "1 + MOD",
       damageType: astralArmsActive ? "força" :
-        (character?.monkActiveEffects || []).some((effect) => effect.id === "fangs-fire-snake")
+        (character?.monkActiveEffects || []).some((effect) => effect.id === "fangs-fire-snake" && effectIsActive(effect))
           ? "fogo" :
         character?.subclassId === "ascendant-dragon" && dragonDamageTypes.includes(character?.monkDragonDamageType)
           ? dragonDamageType : "contundente",
@@ -4664,9 +4687,6 @@ export async function startApp() {
           };
         }, "Passo do Vento usado. 1 ponto de Ki gasto; aplique o efeito escolhido.");
       }, Boolean(turn.bonusActionUsed) || remaining < 1);
-      addButton("Ataque desarmado bônus · sem Ki", () =>
-        performMonkBonusAttackSequence(1, "Ataque desarmado bônus", 0, { requireAttackAction: true }),
-        !turn.attackActionUsed || Boolean(turn.bonusActionUsed));
       addButton("Novo turno · resetar ações e reações", () => {
         updateActiveCharacter((active) => ({
           ...active,
@@ -4981,7 +5001,8 @@ export async function startApp() {
               ...updated,
               monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
               monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "empty-body"),
-                { id: "empty-body", name: "Corpo Vazio", description: "Invisível por 1 minuto e resistente a todo dano, exceto força.", duration: "minute" }]
+                { id: "empty-body", name: "Corpo Vazio", description: "Invisível por 1 minuto e resistente a todo dano, exceto força.",
+                  expiresAt: new Date(Date.now() + 60000).toISOString(), duration: "minute" }]
             };
           }, "Corpo Vazio ativado por 1 minuto; sua ação foi gasta e 4 Ki foram gastos.");
         }, remaining < 4 || Boolean(character.monkTurnState?.actionUsed));
@@ -5036,12 +5057,28 @@ export async function startApp() {
           const updated = spendResource({ ...active, resourceState: getResourceStateForCharacter(active, fresh.definitions) },
             fresh.definition.key, 2, fresh.definitions);
           const concentration = ["darkness", "pass-without-trace", "silence"].includes(select.value);
+          const durationMs = select.value === "darkvision" ? 8 * 60 * 60 * 1000 :
+            select.value === "pass-without-trace" ? 60 * 60 * 1000 : 10 * 60 * 1000;
+          const startedAt = new Date();
+          const monkEffects = (active.monkActiveEffects || []).filter((effect) =>
+            effect.id !== "shadow-arts" && !(concentration && effect.concentration)
+          );
           return {
             ...updated,
+            concentration: concentration ? {
+              spellId: select.value,
+              spellName,
+              source: "Caminho da Sombra",
+              startedAt: startedAt.toISOString()
+            } : active.concentration,
             monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
-            monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "shadow-arts"),
-              { id: "shadow-arts", name: spellName, description: "Efeito da magia selecionada; sem componentes materiais. " +
-                (concentration ? "Exige concentração." : "Não exige concentração."), duration: "spell" }]
+            monkActiveEffects: [...monkEffects,
+              { id: "shadow-arts", name: spellName, concentration,
+                description: "Efeito da magia selecionada; sem componentes materiais. " +
+                  (concentration ? "Exige concentração." : "Não exige concentração."),
+                startedAt: startedAt.toISOString(),
+                expiresAt: new Date(startedAt.getTime() + durationMs).toISOString(),
+                duration: "spell" }]
           };
         }, spellName + " conjurada pelas Artes das Sombras. 2 Ki gastos; nenhum componente material é necessário.");
       }, Number(ki.state?.remaining || 0) < 2);
@@ -5260,13 +5297,20 @@ export async function startApp() {
         resourceState: getResourceStateForCharacter(active, fresh.definitions)
       }, fresh.definition.key, amount, fresh.definitions);
     };
-    const setEffect = (active, effect) => ({
-      ...active,
-      monkActiveEffects: [
-        ...(active.monkActiveEffects || []).filter((entry) => entry.id !== effect.id),
-        effect
-      ]
-    });
+    const setEffect = (active, effect) => {
+      const durationMs = effect.duration === "minute" ? 60 * 1000 :
+        effect.duration === "ten-minutes" ? 10 * 60 * 1000 : null;
+      const timedEffect = durationMs && !effect.expiresAt
+        ? { ...effect, expiresAt: new Date(Date.now() + durationMs).toISOString() }
+        : effect;
+      return {
+        ...active,
+        monkActiveEffects: [
+          ...(active.monkActiveEffects || []).filter((entry) => entry.id !== effect.id),
+          timedEffect
+        ]
+      };
+    };
     const hasUse = (id) => (character.monkFeatureUses || []).includes(id);
 
     // Way of the Four Elements: choose disciplines at 3rd level and each subclass milestone.
@@ -5940,20 +5984,35 @@ export async function startApp() {
     if (feature.id === "astral-self-supp-01" && subclassId === "astral-self") {
       const active = (character.monkActiveEffects || []).some((effect) => effect.id === "astral-arms" || effect.id === "astral-awakened");
       addNote("Braços Astrais: ataques desarmados usam Sabedoria, causam dano de força e têm +1,5 m de alcance por 10 minutos. A manifestação causa 2 dados de Artes Marciais de dano de força (resistência de Destreza) a criaturas escolhidas a até 3 m.");
+      const pulseSave = addInput("Modificador de resistência de Destreza dos alvos no raio de 3 m", "number", 0);
       addButton("Manifestar Braços Astrais · ação bônus · 1 Ki", () => {
+        const modifier = Number(pulseSave.value);
+        if (!Number.isInteger(modifier) || modifier < -20 || modifier > 30) {
+          game.restResult.textContent = "Informe um modificador de resistência válido.";
+          game.restResult.className = "result-line error";
+          return;
+        }
         updateActiveCharacter((current) => {
           if (current.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
           const spent = spendKi(current, 1);
+          const save = rollD20Test({ modifier, dc: getKiSaveDC(current), mode: "normal" });
+          const pulse = rollDice({ count: 2, sides: diceSides });
+          const effect = {
+            id: "astral-arms", name: "Braços Astrais",
+            description: "Duração 10 minutos; ataques desarmados usam Sabedoria, dano de força e alcance +1,5 m.",
+            duration: "ten-minutes"
+          };
           return {
-            ...setEffect(spent, {
-              id: "astral-arms", name: "Braços Astrais",
-              description: "Duração 10 minutos; ataques desarmados usam Sabedoria, dano de força e alcance +1,5 m.",
-              duration: "ten-minutes"
-            }),
-            monkTurnState: { ...(current.monkTurnState || {}), bonusActionUsed: true }
+            ...setEffect(spent, effect),
+            monkTurnState: { ...(current.monkTurnState || {}), bonusActionUsed: true },
+            monkLastFeatureResult: "Manifestação dos Braços Astrais: criatura escolhida a até 3 m faz resistência de Destreza (" +
+              save.total + " contra CD " + getKiSaveDC(current) + "). " +
+              (save.success ? "Sucesso: metade" : "Falha: dano completo") + " de " +
+              (save.success ? Math.floor(pulse.total / 2) : pulse.total) + " de dano de força (2 dados de Artes Marciais)."
           };
         }, "Braços Astrais manifestados por 10 minutos; 1 Ki gasto.");
       }, active || kiRemaining < 1 || Boolean(turn.bonusActionUsed));
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
       return;
     }
     if (feature.id === "astral-self-supp-02" && subclassId === "astral-self") {
@@ -10647,7 +10706,9 @@ export async function startApp() {
       monkDragonWingsSpent: 0,
       monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false },
       monkActiveEffects: [
-        ...(current.monkActiveEffects || []).filter((effect) => effect.id !== "open-hand-tranquility" && effect.duration !== "turn"),
+        ...(current.monkActiveEffects || []).filter((effect) =>
+          effect.id !== "open-hand-tranquility" && effect.duration !== "turn" &&
+          (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())),
         ...(current.classId === "monk" && current.subclassId === "open-hand" && Number(current.level || 1) >= 11
           ? [{ id: "open-hand-tranquility", name: "Tranquilidade · Santuário",
               description: "Efeito de Santuário até o próximo descanso longo ou até terminar antes.",
