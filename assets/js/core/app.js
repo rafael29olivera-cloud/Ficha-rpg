@@ -5579,7 +5579,6 @@ export async function startApp() {
           !ownedProperties.includes("duas maos") && !ownedProperties.includes("pesada")));
     });
 
-    const ability=usesCharisma?"charisma":martialArtsApplied?"dexterity":ranged?"dexterity":finesse?(dexterityModifier>strengthModifier?"dexterity":"strength"):"strength";
     const infusion=entry.infusion?.effects||{};
     const infusionAttack=Number(infusion.attackBonusAt10&&Number(character.level)>=10?infusion.attackBonusAt10:infusion.attackBonus||0);
     const infusionDamage=Number(infusion.damageBonusAt10&&Number(character.level)>=10?infusion.damageBonusAt10:infusion.damageBonus||0);
@@ -5598,6 +5597,7 @@ export async function startApp() {
     const adjustedDamage = martialArtsApplied && dieSides < martialArtsSides
       ? damage.replace(/^(\d*)d\d+/i, martialArtsDie)
       : damage;
+    const ability=usesCharisma?"charisma":martialArtsApplied?"dexterity":ranged?"dexterity":finesse?(dexterityModifier>strengthModifier?"dexterity":"strength"):"strength";
     const conditionalExtraDamage=entry.attuned
       ? String(entry.conditionalExtraDamageFormula||item.conditionalExtraDamageFormula||"").trim()
       : "";
