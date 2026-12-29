@@ -4499,6 +4499,7 @@ export async function startApp() {
       itemInstanceId: profile.itemInstanceId || "",
       pactWeapon: Boolean(profile.pactWeapon),
       unarmedStrike: !options.useCurrentWeapon,
+      astralArmsAttack: Boolean(profile.astralArmsActive),
       targetName,
       targetNames,
       monkBonusAction: !options.reaction,
@@ -4724,7 +4725,7 @@ export async function startApp() {
         updateActiveCharacter((active) => ({
           ...active,
           monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false,
-            stepOfWindUsed: false, mercyHarmUsed: false, deftStrikeUsed: false, unerringAccuracyUsed: false },
+            stepOfWindUsed: false, mercyHarmUsed: false, deftStrikeUsed: false, unerringAccuracyUsed: false, astralEmpoweredArmsUsed: false },
           monkActiveEffects: (active.monkActiveEffects || []).filter((effect) => effect.duration !== "turn")
         }), "Turno do Monge reiniciado. Ações, ação bônus e reação estão disponíveis.");
       });
@@ -6133,6 +6134,53 @@ export async function startApp() {
           });
         }, "Corpo Astral manifestado sem custo adicional.");
       }, !arms || !visage || Boolean((character.monkActiveEffects || []).some((effect) => effect.id === "astral-body" || effect.id === "astral-awakened")));
+      const astralHits = character.lastAttack?.astralArmsAttack
+        ? (character.lastAttack.attacks || []).map((attack, index) => ({ attack, index }))
+            .filter(({ attack }) => attack.hit === true)
+        : [];
+      const astralHitSelect = document.createElement("select");
+      astralHitSelect.setAttribute("aria-label", "Acerto que receberá Braços Empoderados");
+      for (const entry of astralHits) {
+        const option = document.createElement("option");
+        option.value = String(entry.index);
+        option.textContent = "Acerto " + (entry.index + 1);
+        astralHitSelect.append(option);
+      }
+      card.append(astralHitSelect);
+      addButton("Braços Empoderados · +1 " + martialDie + " de força", () => {
+        updateActiveCharacter((active) => {
+          const bodyActive = (active.monkActiveEffects || []).some((effect) =>
+            (effect.id === "astral-body" || effect.id === "astral-awakened") &&
+            (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+          );
+          if (!bodyActive || !active.lastAttack?.astralArmsAttack) {
+            throw new Error("Braços Empoderados exige Corpo Astral ativo e um ataque com os Braços Astrais.");
+          }
+          if (active.monkTurnState?.astralEmpoweredArmsUsed) {
+            throw new Error("Braços Empoderados só pode ser usado uma vez por turno.");
+          }
+          if (active.lastAttack.damageTotal !== undefined && active.lastAttack.damageTotal !== null) {
+            throw new Error("Aplique Braços Empoderados antes de rolar o dano.");
+          }
+          const attackIndex = Number(astralHitSelect.value);
+          const selectedHit = active.lastAttack.attacks?.[attackIndex];
+          if (!selectedHit || selectedHit.hit !== true) {
+            throw new Error("Escolha um ataque dos Braços Astrais que tenha acertado.");
+          }
+          const roll = rollDice({ count: 1, sides: diceSides });
+          return {
+            ...active,
+            lastAttack: {
+              ...active.lastAttack,
+              monkAstralEmpoweredArms: { attackIndex, roll, bonus: roll.total }
+            },
+            monkTurnState: { ...(active.monkTurnState || {}), astralEmpoweredArmsUsed: true },
+            monkLastFeatureResult: "Braços Empoderados: +" + roll.total + " de dano de força no acerto " +
+              (attackIndex + 1) + " (" + martialDie + ")."
+          };
+        }, "Braços Empoderados aplicado; o dado adicional será somado na rolagem de dano.");
+      }, !arms || !visage || !astralHits.length || Boolean(turn.astralEmpoweredArmsUsed) ||
+        (character.lastAttack?.damageTotal !== undefined && character.lastAttack?.damageTotal !== null));
       const damageType = document.createElement("select");
       for (const type of ["ácido","frio","fogo","força","elétrico","trovão"]) {
         const option = document.createElement("option");
@@ -6156,7 +6204,7 @@ export async function startApp() {
           }
           if (active.monkTurnState?.reactionUsed) throw new Error("Sua reação já foi usada neste turno.");
           const roll = rollDice({ count: 1, sides: 10, modifier: wisdom });
-          const reduction = Math.max(0, roll.total);
+          const reduction = Math.max(1, roll.total);
           return {
             ...active,
             monkTurnState: { ...(active.monkTurnState || {}), reactionUsed: true },
@@ -7369,7 +7417,12 @@ export async function startApp() {
       : 20;
     const criticalThreshold = Math.min(classCriticalThreshold, curseBonuses.criticalThreshold);
     const lifedrinkerBonus = getLifedrinkerDamageBonus(character, profile);
-    const attackCount = Math.max(getClassAttackCount(character.classId, Number(character.level || 1)), getWarlockPactWeaponAttackCount(character, profile));
+    const astralAwakenedAttack = character.classId === "monk" && character.subclassId === "astral-self" &&
+      Boolean(profile.astralArmsActive) && (character.monkActiveEffects || []).some((effect) =>
+        effect.id === "astral-awakened" && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+      );
+    const attackCount = astralAwakenedAttack ? 3 :
+      Math.max(getClassAttackCount(character.classId, Number(character.level || 1)), getWarlockPactWeaponAttackCount(character, profile));
     const shadowStepReady = character.classId === "monk" &&
       (profile.attackType === "melee" || !profile.itemInstanceId) &&
       (character.monkActiveEffects || []).some((effect) => effect.id === "shadow-step-advantage");
@@ -7416,6 +7469,7 @@ export async function startApp() {
       itemInstanceId: profile.itemInstanceId || "",
       pactWeapon: Boolean(profile.pactWeapon),
       unarmedStrike: character.classId === "monk" && !profile.itemInstanceId,
+      astralArmsAttack: Boolean(profile.astralArmsActive),
       monkMartialArtsEligible: character.classId === "monk" &&
         getMonkUnarmedAttackProfile(character).martialArtsActive &&
         (profile.itemInstanceId ? Boolean(profile.martialArtsApplied) : true),
