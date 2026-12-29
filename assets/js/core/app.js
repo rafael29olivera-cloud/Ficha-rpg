@@ -5589,7 +5589,24 @@ export async function startApp() {
       return;
     }
     if (feature.id === "drunken-master-supp-04" && subclassId === "drunken-master") {
-      addNote("Frenesi Embriagado: no nível 17, sua Rajada de Golpes pode fazer até 5 ataques, cada um contra uma criatura diferente; não custa Ki adicional além da Rajada normal.");
+      addNote("Frenesi Embriagado: depois de usar Rajada de Golpes, faça até três ataques adicionais. Cada ataque deve atingir uma criatura diferente; o custo total é 4 Ki (1 da Rajada + 3 do Frenesi).");
+      const targetInputs = Array.from({ length: 5 }, (_, index) =>
+        addInput("Alvo do ataque " + (index + 1) + " (criatura diferente)", "text", "")
+      );
+      addButton("Rajada de Golpes + Frenesi Embriagado · até 5 ataques · 4 Ki", () => {
+        const targets = targetInputs.map((input) => input.value.trim());
+        if (targets.some((name) => !name) ||
+            new Set(targets.map((name) => name.toLocaleLowerCase("pt-BR"))).size !== 5) {
+          game.restResult.textContent = "Informe cinco criaturas diferentes, uma para cada ataque.";
+          game.restResult.className = "result-line error";
+          return;
+        }
+        performMonkBonusAttackSequence(5, "Rajada de Golpes", 4, {
+          requireAttackAction: true,
+          requireDifferentTargets: true,
+          targetNames: targets
+        });
+      }, level < 17 || !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || kiRemaining < 4);
       return;
     }
 
@@ -7350,6 +7367,12 @@ export async function startApp() {
       selectedEntry=equippedWeapons.find(entry=>entry.instanceId===character.hexWarriorWeaponInstanceId)||null;
     }
     if(!selectedEntry) selectedEntry=equippedWeapons.find(entry=>entry.pactWeapon)||equippedWeapons[0]||null;
+    const astralArmsReady = character.classId === "monk" && character.subclassId === "astral-self" &&
+      (character.monkActiveEffects || []).some((effect) =>
+        ["astral-arms", "astral-awakened"].includes(effect.id) &&
+        (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+      );
+    if (astralArmsReady) selectedEntry = null;
     game.attackWeaponSelect.value=selectedEntry?.instanceId||"";
     let profile=selectedEntry
       ? getEquippedWeaponProfile(character,selectedEntry,storedProfile.handedness||"one")
