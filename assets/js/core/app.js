@@ -5914,12 +5914,12 @@ export async function startApp() {
           const spent = spendKi(active, cost);
           const damage = rollDice({ count: 2 + 2 * additional, sides: 6 });
           const save = rollD20Test({ modifier: Number(saveMod.value) || 0, dc: getKiSaveDC(active), mode: "normal" });
-          const finalDamage = save.success ? Math.floor(damage.total / 2) : damage.total;
+          const finalDamage = save.success ? 0 : damage.total;
           return {
             ...spent,
             monkTurnState: { ...(active.monkTurnState || {}), actionUsed: true },
             monkLastFeatureResult: "Explosão Solar Abrasadora: esfera de raio 6 m a até 45 m. Constituição " +
-              save.total + " contra CD " + getKiSaveDC(active) + " (" + (save.success ? "sucesso: metade do dano" : "falha: dano completo") +
+              save.total + " contra CD " + getKiSaveDC(active) + " (" + (save.success ? "sucesso: sem dano" : "falha: dano completo") +
               "). Dano radiante: " + finalDamage + " (" + (2 + 2 * additional) + "d6 rolados). Ki gasto: " + cost + "."
           };
         }, "Explosão Solar Abrasadora usada; " + (3 + Number(extra.value || 0)) + " Ki gastos.");
@@ -5984,25 +5984,64 @@ export async function startApp() {
     }
     if (feature.id === "mercy-supp-03" && subclassId === "mercy") {
       const target = addInput("Nome do alvo atingido", "text", character.lastAttack?.targetName || "");
+      const hitAttacks = (character.lastAttack?.attacks || []).map((attack, index) => ({ attack, index }))
+        .filter(({ attack }) => attack.hit === true);
+      const hitSelect = document.createElement("select");
+      hitSelect.setAttribute("aria-label", "Acerto que receberá Mão do Dano");
+      for (const entry of hitAttacks) {
+        const option = document.createElement("option");
+        option.value = String(entry.index);
+        option.textContent = "Acerto " + (entry.index + 1) + (entry.attack.targetName ? " · " + entry.attack.targetName : "");
+        hitSelect.append(option);
+      }
+      card.append(hitSelect);
       const canFree = level >= 11 && character.lastAttack?.monkBonusAction &&
         ["Rajada de Golpes", "Rajada da Misericórdia"].includes(character.lastAttack?.name);
+      addNote("Uma vez por turno quando acertar com golpe desarmado. No nível 11+, Mão do Dano não custa Ki quando usada em um golpe da Rajada de Golpes.");
       addButton("Mão do Dano · " + (canFree ? "sem Ki pela Rajada" : "1 Ki"), () => {
+        if (!target.value.trim()) {
+          game.restResult.textContent = "Informe o alvo atingido.";
+          game.restResult.className = "result-line error";
+          target.focus();
+          return;
+        }
         updateActiveCharacter((active) => {
-          if (!active.lastAttack || active.lastAttack.hit === false || !active.lastAttack.unarmedStrike) {
+          const current = active.lastAttack;
+          if (!current || current.hit === false || !current.unarmedStrike) {
             throw new Error("Mão do Dano exige um acerto com golpe desarmado.");
           }
+          if (!current.attacks?.length) throw new Error("Não há acertos individuais para aplicar Mão do Dano.");
+          const attackIndex = Number(hitSelect.value);
+          const selectedHit = current.attacks?.[attackIndex];
+          if (!selectedHit || selectedHit.hit !== true) throw new Error("Escolha um golpe desarmado que tenha acertado.");
+          if (current.damageTotal !== undefined && current.damageTotal !== null) {
+            throw new Error("Aplique Mão do Dano antes de rolar o dano.");
+          }
           if (active.monkTurnState?.mercyHarmUsed) throw new Error("Mão do Dano só pode ser usada uma vez por turno.");
-          const spent = canFree ? active : spendKi(active, 1);
+          const freeInFlurry = Number(active.level || 1) >= 11 && current.monkBonusAction &&
+            ["Rajada de Golpes", "Rajada da Misericórdia"].includes(current.name);
+          const spent = freeInFlurry ? active : spendKi(active, 1);
           const extraDamage = rollDice({ count: 1, sides: diceSides, modifier: wisdom });
           return {
             ...spent,
+            lastAttack: {
+              ...current,
+              monkMercyHarm: {
+                attackIndex,
+                roll: extraDamage,
+                bonus: extraDamage.total,
+                targetName: target.value.trim()
+              }
+            },
             monkTurnState: { ...(active.monkTurnState || {}), mercyHarmUsed: true },
             monkLastFeatureResult: "Mão do Dano contra " + target.value.trim() + ": +" +
-              extraDamage.total + " necrótico (" + martialDie + " + Sabedoria)."
+              extraDamage.total + " de dano necrótico (" + martialDie + " + Sabedoria)."
           };
-        }, "Mão do Dano aplicada. Confira o dano necrótico adicional.");
-      }, !character.lastAttack || character.lastAttack.hit === false || !character.lastAttack.unarmedStrike ||
-        (!canFree && kiRemaining < 1) || Boolean(turn.mercyHarmUsed));
+        }, "Mão do Dano aplicada ao acerto escolhido." + (canFree ? " Sem custo de Ki." : " 1 Ki gasto."));
+      }, !hitAttacks.length || !character.lastAttack?.unarmedStrike ||
+        (!canFree && kiRemaining < 1) || Boolean(turn.mercyHarmUsed) ||
+        (character.lastAttack?.damageTotal !== undefined && character.lastAttack?.damageTotal !== null));
+      if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
       return;
     }
     if (feature.id === "mercy-supp-04" && subclassId === "mercy") {
@@ -6011,6 +6050,7 @@ export async function startApp() {
     }
     if (feature.id === "mercy-supp-05" && subclassId === "mercy") {
       const healingCount = addInput("Ataques da Rajada substituídos por Mão da Cura (0 a 2)", "number", 0);
+      const healingTarget = addInput("Nome da criatura que receberá a cura", "text", "");
       addButton("Rajada de Cura e Dano · 1 Ki", () => {
         const number = Number(healingCount.value);
         if (!Number.isInteger(number) || number < 0 || number > 2) {
@@ -6018,21 +6058,17 @@ export async function startApp() {
           game.restResult.className = "result-line error";
           return;
         }
-        const heal = number ? rollDice({ count: number, sides: diceSides, modifier: wisdom * number }) : { total: 0, rolls: [] };
-        const attacks = 2 - number;
-        updateActiveCharacter((active) => {
-          if (!active.monkTurnState?.attackActionUsed) throw new Error("Use primeiro a ação Atacar.");
-          if (active.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
-          const spent = spendKi(active, 1);
-          const healed = number ? applyHealingToCharacter(spent, Math.max(0, heal.total)) : spent;
-          return {
-            ...healed,
-            monkTurnState: { ...(active.monkTurnState || {}), bonusActionUsed: true },
-            monkLastFeatureResult: "Rajada da Misericórdia: " + number + " Mão(s) da Cura sem custo de Ki, restaurando " +
-              Math.max(0, heal.total) + " PV; " + attacks + " ataque(s) desarmado(s) restante(s)."
-          };
-        }, "Rajada da Misericórdia usada; 1 Ki gasto. " + number + " golpe(s) convertido(s) em cura.");
-        if (attacks > 0) performMonkBonusAttackSequence(attacks, "Rajada da Misericórdia", 0, { requireAttackAction: false, skipBonusActionValidation: true });
+        if (number > 0 && !healingTarget.value.trim()) {
+          game.restResult.textContent = "Informe a criatura tocada que receberá a cura.";
+          game.restResult.className = "result-line error";
+          healingTarget.focus();
+          return;
+        }
+        performMonkBonusAttackSequence(2, "Rajada da Misericórdia", 1, {
+          requireAttackAction: true,
+          healingStrikes: number,
+          healingTargetName: healingTarget.value.trim()
+        });
       }, kiRemaining < 1 || !turn.attackActionUsed || Boolean(turn.bonusActionUsed));
       if (character.monkLastFeatureResult) addNote(character.monkLastFeatureResult);
       return;
@@ -7590,6 +7626,24 @@ export async function startApp() {
         targetAttack.total += targetAttack.kenseiDeftStrikeBonus;
         damage.totalDamage += targetAttack.kenseiDeftStrikeBonus;
       }
+      const astralEmpowered = attack.monkAstralEmpoweredArms;
+      if (astralEmpowered) {
+        const targetAttack = damage.attacks.find((entry) => entry.attackNumber === astralEmpowered.attackIndex + 1);
+        if (!targetAttack) throw new Error("O acerto escolhido para Braços Empoderados não está mais disponível.");
+        targetAttack.astralEmpoweredRoll = astralEmpowered.roll;
+        targetAttack.astralEmpoweredBonus = Number(astralEmpowered.bonus || 0);
+        targetAttack.total += targetAttack.astralEmpoweredBonus;
+        damage.totalDamage += targetAttack.astralEmpoweredBonus;
+      }
+      const mercyHarm = attack.monkMercyHarm;
+      if (mercyHarm) {
+        const targetAttack = damage.attacks.find((entry) => entry.attackNumber === mercyHarm.attackIndex + 1);
+        if (!targetAttack) throw new Error("O acerto escolhido para Mão do Dano não está mais disponível.");
+        targetAttack.monkMercyHarmRoll = mercyHarm.roll;
+        targetAttack.monkMercyHarmBonus = Number(mercyHarm.bonus || 0);
+        targetAttack.total += targetAttack.monkMercyHarmBonus;
+        damage.totalDamage += targetAttack.monkMercyHarmBonus;
+      }
       const activeEcadiaWeaponEffect = (updated.activeEcadiaEffects || []).find((effect) =>
         effect.touchId === "essencia-da-criacao" &&
         !effect.usedThisTurn &&
@@ -7637,6 +7691,9 @@ export async function startApp() {
         if (entry.equipmentBonus) parts.push("arma/equipamento +" + entry.equipmentBonus);
         if (entry.kenseiShotRoll) parts.push("Disparo Kensei +1d4 [" + entry.kenseiShotRoll.rolls.join(", ") + "] +" + entry.kenseiShotBonus);
         if (entry.kenseiDeftStrikeRoll) parts.push("Deft Strike +" + entry.kenseiDeftStrikeBonus + " [" + entry.kenseiDeftStrikeRoll.rolls.join(", ") + "]");
+        if (entry.astralEmpoweredRoll) parts.push("Braços Empoderados +" + entry.astralEmpoweredBonus + " de força [" + entry.astralEmpoweredRoll.rolls.join(", ") + "]");
+        if (entry.monkMercyHarmRoll) parts.push("Mão do Dano +" + entry.monkMercyHarmBonus + " necrótico [" + entry.monkMercyHarmRoll.rolls.join(", ") + "]");
+
         if (entry.curseBonus) parts.push("Maldição da Lâmina +" + entry.curseBonus);
         if (entry.lifedrinkerBonus) parts.push("Bebedor de Vida +" + entry.lifedrinkerBonus + " necrótico");
         if (entry.hexRoll) parts.push("Bruxaria " + (entry.critical ? "2d6" : "1d6") +
