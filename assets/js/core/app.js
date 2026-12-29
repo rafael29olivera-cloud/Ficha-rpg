@@ -4401,7 +4401,15 @@ export async function startApp() {
       return;
     }
     const shadowStepReady = (character.monkActiveEffects || []).some((effect) => effect.id === "shadow-step-advantage");
-    const attacks = Array.from({ length: count }, (_, index) => ({
+    const healingStrikes = character.subclassId === "mercy"
+      ? Math.max(0, Math.min(level, count, Number(options.healingStrikes || 0)))
+      : 0;
+    const healingRolls = Array.from({ length: healingStrikes }, () =>
+      rollDice({ count: 1, sides: Number(getMartialArtsDie(Number(character.level || 1)).slice(2)), modifier: getAbilityModifier(Number(character.abilityScores?.wisdom ?? 10)) })
+    );
+    const healingTotal = healingRolls.reduce((sum, roll) => sum + Math.max(1, roll.total), 0);
+    const attackCount = count - healingStrikes;
+    const attacks = Array.from({ length: attackCount }, (_, index) => ({
       ...rollAttack({
         attackBonus,
         targetAC,
@@ -4410,24 +4418,28 @@ export async function startApp() {
       targetName: targetNames[index] || targetName
     }));
     const hitCount = attacks.filter((attack) => attack.hit === true).length;
-    const allMissed = attacks.every((attack) => attack.hit === false);
-    const hit = hitCount > 0 ? true : allMissed ? false : null;
-    const summary = label + " · " + count + " ataque(s): " + attacks.map((attack, index) =>
-      "Ataque " + (index + 1) + (attack.targetName ? " vs. " + attack.targetName : "") +
-      ": d20 [" + attack.rolls.join(", ") + "] + " + attackBonus +
-      " = " + attack.total + (targetAC === null ? " (compare com a CA)" :
-        " contra CA " + targetAC + ": " + (attack.critical ? "crítico" : attack.hit ? "acerto" : "erro"))
-    ).join(" | ") + (shadowStepReady ? " · vantagem do Passo das Sombras no primeiro ataque" : "");
+    const allMissed = attacks.length > 0 && attacks.every((attack) => attack.hit === false);
+    const hit = attacks.length === 0 ? null : hitCount > 0 ? true : allMissed ? false : null;
+    const summary = label + " · " + attackCount + " ataque(s)" +
+      (healingStrikes ? " · " + healingStrikes + " Mão(s) da Cura: +" + healingTotal + " PV em " +
+        (options.healingTargetName || "alvo tocado") : "") + ": " +
+      attacks.map((attack, index) =>
+        "Ataque " + (index + 1) + (attack.targetName ? " vs. " + attack.targetName : "") +
+        ": d20 [" + attack.rolls.join(", ") + "] + " + attackBonus +
+        " = " + attack.total + (targetAC === null ? " (compare com a CA)" :
+          " contra CA " + targetAC + ": " + (attack.critical ? "crítico" : attack.hit ? "acerto" : "erro"))
+      ).join(" | ") + (shadowStepReady ? " · vantagem do Passo das Sombras no primeiro ataque" : "");
     const attackState = {
       name: label,
       ability: profile.ability,
       proficient: profile.proficient,
       attackBonus,
       targetAC,
-      natural: attacks[0].natural,
+      natural: attacks[0]?.natural ?? null,
       rolls: attacks.flatMap((attack) => attack.rolls),
       total: attacks.map((attack) => attack.total).join(", "),
       hit,
+      monkHealingOnly: attacks.length === 0 && healingStrikes > 0,
       critical: attacks.some((attack) => attack.critical),
       attacks: attacks.map((attack) => ({
         natural: attack.natural,
@@ -4491,6 +4503,11 @@ export async function startApp() {
       return {
         ...updated,
         lastAttack: attackState,
+        ...(healingStrikes ? {
+          monkLastFeatureResult: healingStrikes + " golpe(s) substituído(s) por Mão da Cura: " +
+            healingRolls.map((roll) => roll.rolls[0] + " + " + getAbilityModifier(Number(active.abilityScores?.wisdom ?? 10))).join(" / ") +
+            " = " + healingTotal + " PV para " + (options.healingTargetName || "o alvo tocado") + "."
+        } : {}),
         monkTurnState: {
           ...turn,
           bonusActionUsed: options.reaction ? Boolean(turn.bonusActionUsed) : true,
@@ -4569,6 +4586,23 @@ export async function startApp() {
         }
         card.append(flurryTechniqueSelect);
       }
+      const mercyHealTarget = character.subclassId === "mercy" ? document.createElement("input") : null;
+      let mercyHealCount = null;
+      if (mercyHealTarget) {
+        mercyHealTarget.type = "text";
+        mercyHealTarget.placeholder = "Alvo da Mão da Cura (self ou aliado)";
+        mercyHealTarget.setAttribute("aria-label", "Alvo que receberá a Mão da Cura");
+        mercyHealCount = document.createElement("select");
+        mercyHealCount.setAttribute("aria-label", "Golpes da Rajada substituídos por Mão da Cura");
+        const maximumFreeHeals = level >= 11 ? 2 : 1;
+        for (let n = 0; n <= maximumFreeHeals; n++) {
+          const option = document.createElement("option");
+          option.value = String(n);
+          option.textContent = n + " golpe(s) substituído(s) por cura";
+          mercyHealCount.append(option);
+        }
+        card.append(mercyHealCount, mercyHealTarget);
+      }
       const drunkenFrenzy = character.subclassId === "drunken-master" && level >= 17;
       const flurryCount = drunkenFrenzy ? 5 : 2;
       const frenzyTargets = drunkenFrenzy ? document.createElement("input") : null;
@@ -4587,7 +4621,9 @@ export async function startApp() {
           requireAttackAction: true,
           flurryTechnique: flurryTechniqueSelect?.value || null,
           targetNames: targets,
-          requireDifferentTargets: drunkenFrenzy
+          requireDifferentTargets: drunkenFrenzy,
+          healingStrikes: Number(mercyHealCount?.value || 0),
+          healingTargetName: mercyHealTarget?.value.trim() || "alvo tocado"
         });
       }, !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || remaining < 1);
       addButton("Defesa Paciente · 1 Ki · Esquiva", () => {
@@ -4634,7 +4670,8 @@ export async function startApp() {
       addButton("Novo turno · resetar ações e reações", () => {
         updateActiveCharacter((active) => ({
           ...active,
-          monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false },
+          monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false,
+            stepOfWindUsed: false, mercyHarmUsed: false, deftStrikeUsed: false, unerringAccuracyUsed: false },
           monkActiveEffects: (active.monkActiveEffects || []).filter((effect) => effect.duration !== "turn")
         }), "Turno do Monge reiniciado. Ações, ação bônus e reação estão disponíveis.");
       });
@@ -5857,7 +5894,7 @@ export async function startApp() {
           game.restResult.className = "result-line error";
           return;
         }
-        const heal = rollDice({ count: number, sides: diceSides, modifier: wisdom * number });
+        const heal = number ? rollDice({ count: number, sides: diceSides, modifier: wisdom * number }) : { total: 0, rolls: [] };
         const attacks = 2 - number;
         updateActiveCharacter((active) => {
           if (!active.monkTurnState?.attackActionUsed) throw new Error("Use primeiro a ação Atacar.");
@@ -7017,8 +7054,9 @@ export async function startApp() {
     const last=character.lastAttack||null;
     lastWeaponAttack=last;
     const damageAlreadyRolled = last?.damageTotal !== undefined && last?.damageTotal !== null;
-    game.damageRoll.disabled = !last || last.hit === false || damageAlreadyRolled;
-    game.damageRoll.textContent = damageAlreadyRolled ? "Dano já rolado" :
+    game.damageRoll.disabled = !last || last.hit === false || last.monkHealingOnly || damageAlreadyRolled;
+    game.damageRoll.textContent = last?.monkHealingOnly ? "Sem ataque para rolar dano" :
+      damageAlreadyRolled ? "Dano já rolado" :
       last?.attacks?.length > 1
         ? "Rolar danos dos " + last.attacks.length + " ataques"
         : last?.hit === null ? "Rolar dano (se acertou)" : "Rolar dano";
