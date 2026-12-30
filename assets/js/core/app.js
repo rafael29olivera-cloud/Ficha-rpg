@@ -5,6 +5,7 @@ import { getSubracesForRace, isSubraceRequired } from "../domain/races.js";
 import { ABILITIES, getAbilityModifier, formatModifier, isValidAbilityScore } from "../domain/abilities.js";
 import { getProficiencyBonus, calculateMaximumHitPoints, getUnlockedFeatures, getUnlockedSubclassFeatures, getAvailableClassChoices } from "../domain/progression.js";
 import { getMartialArtsDie, getMonkMovementSpeedFeet, getKiSaveDC, getClassAttackCount, feetToMeters } from "../domain/monk.js";
+import { MONK_ELEMENTAL_DISCIPLINES, getMonkElementalDisciplineSlots, getMonkElementalSpellKiLimit, validateMonkElementalDisciplines, getMonkElementalDiscipline } from "../domain/monk-subclasses.js";
 import {
   getPointBuyCost, getPointBuyRemaining, validatePointBuyScores,
   getRacialIncreaseTokens, makeDefaultRacialAllocations,
@@ -2577,6 +2578,9 @@ export async function startApp() {
   }
 
   function getRollMode() {
+    const character = findCharacter(selectedCharacterId);
+    if (character?.classId === "monk" && character.subclassId === "drunken-master" &&
+        character.monkCancelDisadvantageNextRoll) return "normal";
     return game.rollMode.value || "normal";
   }
 
@@ -4345,6 +4349,7 @@ export async function startApp() {
   function getMonkUnarmedAttackProfile(character) {
     const level = Number(character?.level || 1);
     const restrictions = getMonkEquipmentRestrictions(character);
+    const kenseiIds = new Set(character?.subclassId === "kensei" ? (character.monkKenseiWeaponIds || []) : []);
     const equippedWeapons = (character?.inventory || []).filter((entry) => entry.equipped &&
       (getEquipmentItem(entry.itemId) || entry.snapshot || entry).category === "weapon");
     const onlyMonkWeapons = equippedWeapons.every((entry) => {
@@ -4352,22 +4357,33 @@ export async function startApp() {
       const properties = (item.properties || []).map((value) =>
         String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       );
-      return item.id === "shortsword" ||
+      return kenseiIds.has(item.id) || item.id === "shortsword" ||
         (item.attackType === "melee" && item.weaponGroup === "simple" &&
           !properties.includes("duas maos") && !properties.includes("pesada"));
     });
     const martialArtsActive = !restrictions.wearingArmor && !restrictions.wieldingShield && onlyMonkWeapons;
+    const effectActive = (id) => (character?.monkActiveEffects || []).some((effect) =>
+      effect.id === id && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+    );
+    const astralArmsActive = character?.subclassId === "astral-self" && effectActive("astral-arms");
+    const astralAbility = astralArmsActive ? "wisdom" : martialArtsActive ? "dexterity" : "strength";
+    const dragonTypes = ["ácido", "frio", "fogo", "elétrico", "veneno"];
+    const dragonType = character?.subclassId === "ascendant-dragon" && dragonTypes.includes(character.monkDragonDamageType)
+      ? character.monkDragonDamageType : "contundente";
+    const fangsActive = character?.subclassId === "four-elements" && effectActive("four-elements-fangs");
     return {
-      name: "Golpe desarmado",
-      ability: martialArtsActive ? "dexterity" : "strength",
+      name: astralArmsActive ? "Golpe desarmado · Braços Astrais" : "Golpe desarmado",
+      ability: astralAbility,
       proficient: true,
       damageFormula: martialArtsActive ? getMartialArtsDie(level) + " + MOD" : "1 + MOD",
       attackType: "melee",
-      damageType: "contundente",
+      damageType: astralArmsActive ? "força" : fangsActive ? "fogo" : dragonType,
       itemInstanceId: "",
       flatAttackBonus: 0,
       flatDamageBonus: 0,
-      martialArtsActive
+      martialArtsActive,
+      astralArmsActive,
+      reachBonusFeet: astralArmsActive ? 5 : fangsActive ? 10 : 0
     };
   }
 
@@ -4382,68 +4398,84 @@ export async function startApp() {
   function performMonkBonusAttackSequence(count, label, kiCost = 0, options = {}) {
     const character = findCharacter(selectedCharacterId);
     if (!character || character.classId !== "monk") return;
-    if (!Number.isInteger(count) || count < 1) {
-      game.attackResult.textContent = "Quantidade de ataques inválida.";
-      game.attackResult.className = "result-line error";
-      return;
-    }
+    if (!Number.isInteger(count) || count < 1) throw new Error("Quantidade de ataques inválida.");
     const turn = character.monkTurnState || {};
-    if (options.requireAttackAction && !turn.attackActionUsed) {
-      game.attackResult.textContent = "Use primeiro a ação Atacar neste turno.";
-      game.attackResult.className = "result-line error";
-      return;
-    }
-    if (turn.bonusActionUsed) {
-      game.attackResult.textContent = "Sua ação bônus já foi usada neste turno.";
-      game.attackResult.className = "result-line error";
-      return;
+    if (options.requireAttackAction && !turn.attackActionUsed) throw new Error("Use primeiro a ação Atacar neste turno.");
+    if (options.reaction ? turn.reactionUsed : turn.bonusActionUsed) {
+      throw new Error(options.reaction ? "Sua reação já foi usada neste turno." : "Sua ação bônus já foi usada neste turno.");
     }
     if (options.requireMartialArtsAttack && !character.lastAttack?.monkMartialArtsEligible) {
-      game.attackResult.textContent = "Para o ataque bônus de Artes Marciais, a ação Atacar precisa incluir um golpe desarmado ou uma arma de monge.";
-      game.attackResult.className = "result-line error";
-      return;
+      throw new Error("A ação Atacar precisa incluir um golpe desarmado ou uma arma de monge.");
     }
-    const profile = getMonkUnarmedAttackProfile(character);
+    const profile = options.profile || (options.useCurrentWeapon ? getAttackProfile() : getMonkUnarmedAttackProfile(character));
     const targetACValue = game.attackAC.value.trim();
     const targetAC = targetACValue ? Number(targetACValue) : null;
-    if (targetAC !== null && (!Number.isInteger(targetAC) || targetAC < 0 || targetAC > 100)) {
-      game.attackResult.textContent = "Informe uma CA válida entre 0 e 100.";
-      game.attackResult.className = "result-line error";
-      return;
-    }
+    if (targetAC !== null && (!Number.isInteger(targetAC) || targetAC < 0 || targetAC > 100)) throw new Error("Informe uma CA válida entre 0 e 100.");
     const ki = kiCost > 0 ? getMonkKiStatus(character) : null;
-    if (kiCost > 0 && (!ki?.definition || Number(ki.state?.remaining || 0) < kiCost)) {
-      game.attackResult.textContent = "Você não tem pontos de Ki suficientes.";
-      game.attackResult.className = "result-line error";
-      return;
-    }
-    const abilityModifier = getAbilityModifier(Number(character.abilityScores?.[profile.ability] ?? 10));
-    const proficiency = Number(character.proficiencyBonus || getProficiencyBonus(character.level));
-    const attackBonus = abilityModifier + proficiency;
+    if (kiCost > 0 && (!ki?.definition || Number(ki.state?.remaining || 0) < kiCost)) throw new Error("Você não tem pontos de Ki suficientes.");
     const targetName = game.attackTargetName?.value.trim() || "";
-    const attacks = Array.from({ length: count }, () => ({
-      ...rollAttack({ attackBonus, targetAC, mode: getRollMode() }),
-      targetName
+    const targetNames = Array.isArray(options.targetNames) ? options.targetNames.map((name) => String(name || "").trim()) : [];
+    if (options.requireDifferentTargets &&
+        (targetNames.length !== count || targetNames.some((name) => !name) ||
+          new Set(targetNames.map((name) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase())).size !== count)) {
+      throw new Error("Frenesi Embriagado exige um alvo diferente e identificado para cada ataque.");
+    }
+    const healingStrikes = Math.max(0, Math.min(count, Number(options.healingStrikes || 0)));
+    const healingRolls = Array.from({ length: healingStrikes }, () => rollDice({
+      count: 1,
+      sides: Number(getMartialArtsDie(Number(character.level || 1)).slice(2)),
+      modifier: getAbilityModifier(Number(character.abilityScores?.wisdom ?? 10))
+    }));
+    const healingTotal = healingRolls.reduce((sum, roll) => sum + Math.max(0, roll.total), 0);
+    const attackCount = count - healingStrikes;
+    const abilityModifier = getAbilityModifier(Number(character.abilityScores?.[profile.ability] ?? 10));
+    const proficiency = Number(profile.proficient ? (character.proficiencyBonus || getProficiencyBonus(character.level)) : 0);
+    const attackBonus = abilityModifier + proficiency + Number(profile.flatAttackBonus || 0);
+    const attacks = Array.from({ length: attackCount }, (_, index) => ({
+      ...rollAttack({ attackBonus, targetAC, mode: options.rollMode || getRollMode() }),
+      targetName: targetNames[index] || targetName
     }));
     const hitCount = attacks.filter((attack) => attack.hit === true).length;
-    const allMissed = attacks.every((attack) => attack.hit === false);
-    const hit = hitCount > 0 ? true : allMissed ? false : null;
-    const summary = label + " · " + count + " ataque(s) desarmado(s): " +
-      attacks.map((attack, index) =>
-        "Ataque " + (index + 1) + ": d20 [" + attack.rolls.join(", ") + "] + " + attackBonus +
-        " = " + attack.total + (targetAC === null ? " (compare com a CA)" :
-          " contra CA " + targetAC + ": " + (attack.critical ? "crítico" : attack.hit ? "acerto" : "erro"))
-      ).join(" | ");
+    const allMissed = attacks.length > 0 && attacks.every((attack) => attack.hit === false);
+    const hit = attacks.length === 0 ? null : hitCount > 0 ? true : allMissed ? false : null;
+    const technique = options.flurryTechnique ||
+      (label === "Rajada de Golpes" && character.subclassId === "open-hand" ? character.monkOpenHandTechnique : null);
+    const techniqueModifier = Number(options.flurrySaveModifier ?? character.monkOpenHandSaveModifier ?? 0);
+    const techniqueResults = technique && ["prone", "push", "no-reactions"].includes(technique)
+      ? attacks.filter((attack) => attack.hit === true).map((attack) => {
+          if (technique === "no-reactions") return (attack.targetName || "Alvo") + ": não pode usar reações até o fim do próximo turno.";
+          const save = rollD20Test({
+            modifier: techniqueModifier,
+            dc: getKiSaveDC(character),
+            mode: "normal"
+          });
+          const ability = technique === "prone" ? "Destreza" : "Força";
+          const effect = technique === "prone"
+            ? (save.success ? "evita cair" : "cai no chão")
+            : (save.success ? "evita ser empurrado" : "é empurrado até 4,5 m");
+          return (attack.targetName || "Alvo") + ": resistência de " + ability + " " + save.total +
+            " contra CD " + getKiSaveDC(character) + " — " + effect + ".";
+        }) : [];
+    const turnNumber = Number(character.monkTurnNumber || 0);
+    const summary = label + " · " + attackCount + " ataque(s)" +
+      (healingStrikes ? " · " + healingStrikes + " Mão(s) da Cura: +" + healingTotal + " PV para " + (options.healingTargetName || "alvo tocado") : "") +
+      ": " + attacks.map((attack, index) =>
+        "Ataque " + (index + 1) + (attack.targetName ? " vs. " + attack.targetName : "") +
+        ": d20 [" + attack.rolls.join(", ") + "] + " + attackBonus + " = " + attack.total +
+        (targetAC === null ? " (compare com a CA)" : " contra CA " + targetAC + ": " +
+          (attack.critical ? "crítico" : attack.hit ? "acerto" : "erro"))
+      ).join(" | ") + (techniqueResults.length ? " · " + techniqueResults.join(" | ") : "");
     const attackState = {
       name: label,
       ability: profile.ability,
-      proficient: true,
+      proficient: Boolean(profile.proficient),
       attackBonus,
       targetAC,
-      natural: attacks[0].natural,
+      natural: attacks[0]?.natural ?? null,
       rolls: attacks.flatMap((attack) => attack.rolls),
       total: attacks.map((attack) => attack.total).join(", "),
       hit,
+      monkHealingOnly: attacks.length === 0 && healingStrikes > 0,
       critical: attacks.some((attack) => attack.critical),
       attacks: attacks.map((attack) => ({
         natural: attack.natural,
@@ -4455,40 +4487,68 @@ export async function startApp() {
         targetName: attack.targetName
       })),
       damageFormula: profile.damageFormula,
-      damageType: profile.damageType,
-      flatDamageBonus: 0,
-      itemInstanceId: "",
-      unarmedStrike: true,
-      attackType: "melee",
-      monkBonusAction: true,
+      damageType: profile.damageType || "contundente",
+      flatDamageBonus: Number(profile.flatDamageBonus || 0),
+      itemInstanceId: profile.itemInstanceId || "",
+      pactWeapon: Boolean(profile.pactWeapon),
+      unarmedStrike: options.unarmedStrike !== false && !profile.itemInstanceId,
+      attackType: profile.attackType || "melee",
+      monkBonusAction: !options.reaction,
+      reaction: Boolean(options.reaction),
+      monkTurnNumber: turnNumber,
+      monkFlurryTechnique: technique || null,
+      monkFlurryTechniqueResults: techniqueResults,
+      astralArmsAttack: Boolean(profile.astralArmsActive),
+      kenseiWeapon: Boolean(profile.kenseiWeapon),
       targetName,
+      targetNames,
       summary
     };
     lastWeaponAttack = attackState;
     updateActiveCharacter((active) => {
-      if (active.classId !== "monk") throw new Error("Esta técnica só pode ser usada por um Monge.");
       const freshTurn = active.monkTurnState || {};
-      if (options.requireAttackAction && !freshTurn.attackActionUsed) {
-        throw new Error("Use primeiro a ação Atacar neste turno.");
+      if (options.requireAttackAction && !freshTurn.attackActionUsed) throw new Error("Use primeiro a ação Atacar neste turno.");
+      if (options.reaction ? freshTurn.reactionUsed : freshTurn.bonusActionUsed) {
+        throw new Error(options.reaction ? "Sua reação já foi usada neste turno." : "Sua ação bônus já foi usada neste turno.");
       }
-      if (freshTurn.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
       if (options.requireMartialArtsAttack && !active.lastAttack?.monkMartialArtsEligible) {
         throw new Error("A ação Atacar precisa incluir um golpe desarmado ou uma arma de monge.");
       }
       let updated = active;
       if (kiCost > 0) {
         const definitions = getCharacterResourceDefinitions(active);
-        const kiDefinition = definitions.find((entry) => entry.kind === "class" && entry.resource.id === "ki");
-        if (!kiDefinition) throw new Error("Pontos de Ki não estão disponíveis para este personagem.");
-        updated = spendResource({
-          ...active,
-          resourceState: getResourceStateForCharacter(active, definitions)
-        }, kiDefinition.key, kiCost, definitions);
+        const definition = definitions.find((entry) => entry.kind === "class" && entry.resource.id === "ki");
+        if (!definition) throw new Error("Pontos de Ki não estão disponíveis para este personagem.");
+        updated = spendResource({ ...active, resourceState: getResourceStateForCharacter(active, definitions) }, definition.key, kiCost, definitions);
       }
+      const nextEffects = [...(updated.monkActiveEffects || [])];
+      if (active.subclassId === "drunken-master" && active.level >= 3 &&
+          (label === "Rajada de Golpes" || label === "Frenesi Embriagado")) {
+        nextEffects.push({
+          id: "drunken-technique",
+          name: "Técnica do Bêbado",
+          description: "Desengajar e +3 m de deslocamento até o fim do turno.",
+          duration: "turn"
+        });
+      }
+      const targetIsSelf = options.healingTargetName && String(options.healingTargetName).trim().toLocaleLowerCase("pt-BR") ===
+        String(active.name || "").trim().toLocaleLowerCase("pt-BR");
+      let healed = updated;
+      if (healingStrikes && targetIsSelf) healed = applyHealingToCharacter(updated, healingTotal);
       return {
-        ...updated,
+        ...healed,
         lastAttack: attackState,
-        monkTurnState: { ...freshTurn, bonusActionUsed: true }
+        ...(healingStrikes ? {
+          monkLastFeatureResult: healingStrikes + " golpe(s) da Rajada substituído(s) por Mão da Cura: " +
+            healingRolls.map((roll) => roll.rolls[0] + " + Sabedoria").join(" / ") +
+            " = " + healingTotal + " PV para " + (options.healingTargetName || "alvo tocado") + "."
+        } : {}),
+        monkTurnState: {
+          ...freshTurn,
+          bonusActionUsed: options.reaction ? Boolean(freshTurn.bonusActionUsed) : true,
+          reactionUsed: options.reaction ? true : Boolean(freshTurn.reactionUsed)
+        },
+        monkActiveEffects: nextEffects
       };
     }, label + (kiCost ? ": " + kiCost + " ponto(s) de Ki gasto(s)." : " usado."));
   }
