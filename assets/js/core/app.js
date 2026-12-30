@@ -5738,22 +5738,46 @@ export async function startApp() {
 
     // EU ASTRAL
     if (subclassId === "astral-self" && feature.id === "astral-self-supp-01") {
-      note("Braços do Eu Astral: ação bônus, 1 Ki, 10 minutos; golpes desarmados usam Sabedoria, causam força e têm +1,5 m de alcance. Ao manifestar, criaturas escolhidas a até 3 m fazem resistência de Destreza ou sofrem 2 dados de Artes Marciais de força.");
-      button(active("astral-arms") ? "Encerrar Braços Astrais" : "Manifestar Braços Astrais · 1 Ki", () => updateActiveCharacter((currentCharacter) => {
-        if (!active("astral-arms") && currentCharacter.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada.");
-        const spent = active("astral-arms") ? currentCharacter : spendKi(currentCharacter, 1);
-        const next = (spent.monkActiveEffects || []).filter((effect) => effect.id !== "astral-arms");
-        if (!active("astral-arms")) next.push({
-          id: "astral-arms", name: "Braços do Eu Astral", description: "Usa Sabedoria, dano de força e alcance +1,5 m.",
-          expiresAt: new Date(Date.now() + 10 * 60 * 1000).toISOString()
-        });
-        return {
-          ...spent,
-          monkActiveEffects: next,
-          monkTurnState: !active("astral-arms") ? { ...(spent.monkTurnState || {}), bonusActionUsed: true } : (spent.monkTurnState || {})
-        };
-      }, active("astral-arms") ? "Braços Astrais encerrados." : "Braços Astrais manifestados; 1 Ki gasto."), Boolean(turn.bonusActionUsed) && !active("astral-arms") ||
+      note("Braços do Eu Astral: ação bônus, 1 Ki, 10 minutos. Golpes desarmados usam Sabedoria, causam dano de força e ganham +1,5 m de alcance. Ao manifestar, cada criatura visível escolhida a até 3 m faz resistência de Destreza ou sofre 2 dados de Artes Marciais de força (metade no sucesso).");
+      const targets = Array.from({ length: 5 }, (_, index) => ({
+        name: input("Criatura " + (index + 1) + " na área de 3 m", ""),
+        modifier: input("Modificador de resistência de Destreza · criatura " + (index + 1), 0, "number", -20, 30)
+      }));
+      button(active("astral-arms") ? "Encerrar Braços Astrais" : "Manifestar Braços Astrais · 1 Ki · ação bônus", () => {
+        updateActiveCharacter((currentCharacter) => {
+          const hasArms = (currentCharacter.monkActiveEffects || []).some((effect) =>
+            effect.id === "astral-arms" && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+          );
+          if (hasArms) return {
+            ...currentCharacter,
+            monkActiveEffects: (currentCharacter.monkActiveEffects || []).filter((effect) => effect.id !== "astral-arms")
+          };
+          if (currentCharacter.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada.");
+          const spent = spendKi(currentCharacter, 1);
+          const damageRoll = rollDice({ count: 2, sides: Number(getMartialArtsDie(Number(currentCharacter.level || 1)).slice(2)) });
+          const results = targets.filter((entry) => entry.name.value.trim()).map((entry) => {
+            const save = rollD20Test({
+              modifier: Number(entry.modifier.value) || 0,
+              dc: getKiSaveDC(currentCharacter),
+              mode: "normal"
+            });
+            const damage = save.success ? Math.floor(damageRoll.total / 2) : damageRoll.total;
+            return entry.name.value.trim() + ": Destreza " + save.total + " contra CD " + getKiSaveDC(currentCharacter) +
+              (save.success ? " — sucesso, metade (" + damage + ")" : " — falha, " + damage) + " de dano de força.";
+          });
+          return {
+            ...spent,
+            monkTurnState: { ...(spent.monkTurnState || {}), bonusActionUsed: true },
+            monkActiveEffects: [...(spent.monkActiveEffects || []).filter((effect) => effect.id !== "astral-arms"),
+              { id: "astral-arms", name: "Braços do Eu Astral", description: "Usa Sabedoria, dano de força e alcance +1,5 m.",
+                expiresAt: new Date(Date.now() + 10 * 60 * 1000).toISOString() }],
+            monkLastFeatureResult: "Braços Astrais manifestados: 1 Ki, ação bônus e duração de 10 minutos." +
+              (results.length ? " Explosão inicial: " + damageRoll.total + " de força antes da resistência; " + results.join(" · ") : "")
+          };
+        }, active("astral-arms") ? "Braços Astrais encerrados." : "Braços Astrais manifestados. 1 Ki gasto.");
+      }, Boolean(turn.bonusActionUsed) && !active("astral-arms") ||
         Number(kiStatus().state?.remaining || 0) < 1 && !active("astral-arms"));
+      if (character.monkLastFeatureResult) note(character.monkLastFeatureResult);
       return;
     }
     if (subclassId === "astral-self" && feature.id === "astral-self-supp-02") {
@@ -5956,7 +5980,7 @@ export async function startApp() {
             (enhanced ? " Sopro ampliado: cone 18 m ou linha 27 m." : ""),
           monkTurnState: { ...(currentCharacter.monkTurnState || {}), actionUsed: true, attackActionUsed: true },
           monkAttackReplacementsRemaining: Math.max(0, getClassAttackCount("monk", Number(currentCharacter.level || 1)) - 1)
-        }), "Sopro do Dragão usado. " + (cost ? "2 Ki gastos." : "Uso gratuito gasto.") +
+        }), "Sopro do Dragão usado. " + (cost ? cost + " Ki gastos." : "Uso gratuito gasto.") +
           (level >= 5 ? " Há um ataque da ação Atacar ainda disponível." : ""));
       }, Boolean(turn.actionUsed) || Boolean(turn.attackActionUsed) ||
         Number(kiStatus().state?.remaining || 0) < ((freeUses <= 0 ? 2 : 0) + (augmentBreath?.checked ? 1 : 0)));
