@@ -4431,10 +4431,14 @@ export async function startApp() {
     const abilityModifier = getAbilityModifier(Number(character.abilityScores?.[profile.ability] ?? 10));
     const proficiency = Number(profile.proficient ? (character.proficiencyBonus || getProficiencyBonus(character.level)) : 0);
     const attackBonus = abilityModifier + proficiency + Number(profile.flatAttackBonus || 0);
-    const attacks = Array.from({ length: attackCount }, (_, index) => ({
-      ...rollAttack({ attackBonus, targetAC, mode: options.rollMode || getRollMode() }),
-      targetName: targetNames[index] || targetName
-    }));
+    const attacks = Array.from({ length: attackCount }, (_, index) => {
+      const rollMode = options.rollMode || getRollMode();
+      return {
+        ...rollAttack({ attackBonus, targetAC, mode: rollMode }),
+        rollMode,
+        targetName: targetNames[index] || targetName
+      };
+    });
     const hitCount = attacks.filter((attack) => attack.hit === true).length;
     const allMissed = attacks.length > 0 && attacks.every((attack) => attack.hit === false);
     const hit = attacks.length === 0 ? null : hitCount > 0 ? true : allMissed ? false : null;
@@ -4471,6 +4475,7 @@ export async function startApp() {
       proficient: Boolean(profile.proficient),
       attackBonus,
       targetAC,
+      rollMode: attacks[0]?.rollMode || options.rollMode || getRollMode(),
       natural: attacks[0]?.natural ?? null,
       rolls: attacks.flatMap((attack) => attack.rolls),
       total: attacks.map((attack) => attack.total).join(", "),
@@ -4483,6 +4488,7 @@ export async function startApp() {
         total: attack.total,
         hit: attack.hit,
         critical: attack.critical,
+        rollMode: attack.rollMode,
         damageFormula: profile.damageFormula,
         targetName: attack.targetName
       })),
@@ -4548,7 +4554,8 @@ export async function startApp() {
           bonusActionUsed: options.reaction ? Boolean(freshTurn.bonusActionUsed) : true,
           reactionUsed: options.reaction ? true : Boolean(freshTurn.reactionUsed)
         },
-        monkActiveEffects: nextEffects
+        monkActiveEffects: nextEffects,
+        monkCancelDisadvantageNextRoll: false
       };
     }, label + (kiCost ? ": " + kiCost + " ponto(s) de Ki gasto(s)." : " usado."));
   }
@@ -4614,8 +4621,30 @@ export async function startApp() {
         (restrictions.wearingArmor || restrictions.wieldingShield ? " (bônus suspenso por armadura ou escudo)." : "."));
       addNote("Ki: " + (ki.state ? ki.state.remaining + " / " + ki.state.maximum + " disponíveis" : "indisponível") +
         " · CD de resistência " + getKiSaveDC(character) + " · recupera em descanso curto ou longo.");
-      addButton("Rajada de Golpes · 1 Ki · 2 golpes desarmados", () =>
-        performMonkBonusAttackSequence(2, "Rajada de Golpes", 1, { requireAttackAction: true }),
+      let mercyHealingStrikes = null;
+      let mercyHealingTarget = null;
+      if (character.subclassId === "mercy" && level >= 3) {
+        mercyHealingStrikes = document.createElement("select");
+        mercyHealingStrikes.setAttribute("aria-label", "Golpes da Rajada substituídos por Mão da Cura");
+        for (let count = 0; count <= (level >= 11 ? 2 : 1); count += 1) {
+          const option = document.createElement("option");
+          option.value = String(count);
+          option.textContent = count + " golpe(s) substituído(s) por cura";
+          mercyHealingStrikes.append(option);
+        }
+        mercyHealingTarget = document.createElement("input");
+        mercyHealingTarget.type = "text";
+        mercyHealingTarget.maxLength = 80;
+        mercyHealingTarget.placeholder = "Nome da criatura tocada para curar";
+        mercyHealingTarget.setAttribute("aria-label", "Alvo da Mão da Cura na Rajada");
+        card.append(mercyHealingStrikes, mercyHealingTarget);
+      }
+      addButton("Rajada de Golpes · 1 Ki · 2 ataques", () =>
+        performMonkBonusAttackSequence(2, "Rajada de Golpes", 1, {
+          requireAttackAction: true,
+          healingStrikes: Number(mercyHealingStrikes?.value || 0),
+          healingTargetName: mercyHealingTarget?.value.trim() || ""
+        }),
         !turn.attackActionUsed || Boolean(turn.bonusActionUsed) || remaining < 1);
       addButton("Defesa Paciente · 1 Ki · ação bônus: Esquiva", () => {
         updateActiveCharacter((active) => {
@@ -6516,10 +6545,12 @@ export async function startApp() {
     const dexterityModifier=getAbilityModifier(Number(character.abilityScores?.dexterity??10));
     const usesCharisma = isHexbladeWeaponUsingCharisma(character, entry);
     const restrictions = character?.classId === "monk" ? getMonkEquipmentRestrictions(character) : { wearingArmor: false, wieldingShield: false };
+    const kenseiWeaponIds = new Set(character?.subclassId === "kensei" ? (character.monkKenseiWeaponIds || []) : []);
+    const isKenseiWeapon = kenseiWeaponIds.has(item.id);
     const isSimpleMeleeMonkWeapon = item.attackType === "melee" &&
       item.weaponGroup === "simple" &&
       !properties.includes("duas maos") && !properties.includes("pesada");
-    const isMonkWeapon = item.id === "shortsword" || isSimpleMeleeMonkWeapon;
+    const isMonkWeapon = isKenseiWeapon || item.id === "shortsword" || isSimpleMeleeMonkWeapon;
     const equippedWeapons = (character?.inventory || []).filter((owned) => owned.equipped &&
       (getEquipmentItem(owned.itemId) || owned.snapshot || owned).category === "weapon");
     const onlyMonkWeapons = equippedWeapons.every((owned) => {
@@ -6527,7 +6558,7 @@ export async function startApp() {
       const ownedProperties = (ownedItem.properties || []).map((value) =>
         String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       );
-      return ownedItem.id === "shortsword" ||
+      return kenseiWeaponIds.has(ownedItem.id) || ownedItem.id === "shortsword" ||
         (ownedItem.attackType === "melee" && ownedItem.weaponGroup === "simple" &&
           !ownedProperties.includes("duas maos") && !ownedProperties.includes("pesada"));
     });
@@ -6539,6 +6570,11 @@ export async function startApp() {
     const itemDamageBonus=Number(item.damageBonus||0);
     const hasExistingMagicBonus=itemAttackBonus>0||itemDamageBonus>0||infusionAttack>0||infusionDamage>0;
     const pactBonus=improvedPact&&!hasExistingMagicBonus?1:0;
+    const sharpenEffect = (character?.monkActiveEffects || []).find((effect) =>
+      effect.id === "sharpen-the-blade" && effect.weaponInstanceId === entry.instanceId &&
+      (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+    );
+    const sharpenBonus = sharpenEffect && !hasExistingMagicBonus ? Number(sharpenEffect.bonus || 0) : 0;
     const damage=item.handedness==="versatile"&&handMode==="two"&&item.versatileDamage?item.versatileDamage:(item.damage||"1");
     const martialArtsApplied = character?.classId === "monk" &&
       !restrictions.wearingArmor && !restrictions.wieldingShield && isMonkWeapon && onlyMonkWeapons;
@@ -6558,16 +6594,17 @@ export async function startApp() {
       name:entry.name||item.name,
       itemInstanceId:entry.instanceId,
       ability,
-      proficient:entry.pactWeapon||isWeaponProficient(getEquipmentClassProfile(getSelectedCharacterClass(character),getSelectedCharacterSubclass(character)),item),
+      proficient:entry.pactWeapon||isKenseiWeapon||isWeaponProficient(getEquipmentClassProfile(getSelectedCharacterClass(character),getSelectedCharacterSubclass(character)),item),
       damageFormula:modifierFormula,
       damageType:item.damageType||"perfurante",
-      flatAttackBonus:itemAttackBonus+infusionAttack+pactBonus,
-      flatDamageBonus:itemDamageBonus+infusionDamage+pactBonus,
+      flatAttackBonus:itemAttackBonus+infusionAttack+pactBonus+sharpenBonus,
+      flatDamageBonus:itemDamageBonus+infusionDamage+pactBonus+sharpenBonus,
       handedness:handMode,
       pactWeapon:Boolean(entry.pactWeapon),
       range:item.range||"",
       attackType:item.attackType||"melee",
-      martialArtsApplied
+      martialArtsApplied,
+      kenseiWeapon:isKenseiWeapon
     };
   }
 
@@ -6610,7 +6647,10 @@ export async function startApp() {
     const character = findCharacter(selectedCharacterId);
     if (!character) return;
     const monkTurn = character.monkTurnState || {};
-    if (character.classId === "monk" && (monkTurn.actionUsed || monkTurn.attackActionUsed)) {
+    const remainingBreathAttack = character.classId === "monk" && monkTurn.attackActionUsed &&
+      Number(character.monkAttackReplacementsRemaining || 0) > 0;
+    if (character.classId === "monk" &&
+        (monkTurn.actionUsed || monkTurn.attackActionUsed) && !remainingBreathAttack) {
       game.attackResult.textContent = "Sua ação Atacar já foi usada neste turno. Avance para o próximo turno antes de rolar novamente.";
       game.attackResult.className = "result-line error";
       return;
@@ -6634,12 +6674,19 @@ export async function startApp() {
       : 20;
     const criticalThreshold = Math.min(classCriticalThreshold, curseBonuses.criticalThreshold);
     const lifedrinkerBonus = getLifedrinkerDamageBonus(character, profile);
-    const attackCount = Math.max(
-      getClassAttackCount(character.classId, Number(character.level || 1)),
-      getWarlockPactWeaponAttackCount(character, profile)
-    );
+    const astralAwakened = character.classId === "monk" && character.subclassId === "astral-self" &&
+      !profile.itemInstanceId && Boolean(profile.astralArmsActive) &&
+      (character.monkActiveEffects || []).some((effect) => effect.id === "astral-awakened" &&
+        (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now()));
+    const attackCount = remainingBreathAttack
+      ? Number(character.monkAttackReplacementsRemaining || 0)
+      : astralAwakened ? 3 : Math.max(
+          getClassAttackCount(character.classId, Number(character.level || 1)),
+          getWarlockPactWeaponAttackCount(character, profile)
+        );
+    const rollMode = getRollMode();
     const attackRolls = Array.from({ length: attackCount }, () =>
-      rollAttack({ attackBonus, targetAC, mode: getRollMode(), criticalThreshold })
+      ({ ...rollAttack({ attackBonus, targetAC, mode: rollMode, criticalThreshold }), rollMode })
     );
     const attackDetails = attackRolls.map((result, index) =>
       "Ataque " + (index + 1) + "/" + attackCount + ": d20 [" + result.rolls.join(", ") + "] " +
@@ -6651,10 +6698,11 @@ export async function startApp() {
     const allMissed = attackRolls.every((result) => result.hit === false);
     const overallHit = hitCount > 0 ? true : allMissed ? false : null;
     const overallCritical = attackRolls.some((result) => result.critical);
-    const summary = profile.name + (attackCount > 1 ? " · " + attackCount + " ataques" : "") +
-      ": " + attackDetails.join(" ");
+    const summary = (remainingBreathAttack ? "Ataque restante após Sopro do Dragão · " : profile.name + " · ") +
+      attackCount + (attackCount > 1 ? " ataques: " : " ataque: ") + attackDetails.join(" ");
+    const monkTurnNumber = Number(character.monkTurnNumber || 0);
     const attackState = {
-      name: profile.name,
+      name: remainingBreathAttack ? "Ataque restante após Sopro do Dragão" : profile.name,
       ability: profile.ability,
       proficient: profile.proficient,
       attackBonus,
@@ -6670,8 +6718,10 @@ export async function startApp() {
         total: result.total,
         hit: result.hit,
         critical: result.critical,
+        rollMode: result.rollMode,
         damageFormula: profile.damageFormula
       })),
+      rollMode,
       damageFormula: profile.damageFormula,
       damageType: profile.damageType,
       flatDamageBonus: Number(profile.flatDamageBonus || 0),
@@ -6679,6 +6729,9 @@ export async function startApp() {
       pactWeapon: Boolean(profile.pactWeapon),
       attackType: profile.attackType || "melee",
       unarmedStrike: character.classId === "monk" && !profile.itemInstanceId,
+      astralArmsAttack: Boolean(profile.astralArmsActive),
+      kenseiWeapon: Boolean(profile.kenseiWeapon),
+      monkTurnNumber,
       monkMartialArtsEligible: character.classId === "monk" &&
         getMonkUnarmedAttackProfile(character).martialArtsActive &&
         (profile.itemInstanceId ? Boolean(profile.martialArtsApplied) : true),
@@ -6700,9 +6753,19 @@ export async function startApp() {
       attackProfile: profile,
       lastAttack: attackState,
       ...(active.classId === "monk" ? {
-        monkTurnState: { ...(active.monkTurnState || {}), attackActionUsed: true, actionUsed: true }
+        monkTurnState: {
+          ...(active.monkTurnState || {}),
+          attackActionUsed: true,
+          actionUsed: true,
+          monkTurnNumber
+        },
+        monkAttackReplacementsRemaining: remainingBreathAttack ? 0 : Number(active.monkAttackReplacementsRemaining || 0),
+        monkCancelDisadvantageNextRoll: false,
+        monkActiveEffects: (active.monkActiveEffects || []).filter((effect) =>
+          effect.id !== "shadow-step-advantage" && effect.id !== "shadow-invisibility"
+        )
       } : {})
-    }), "Jogada de ataque registrada.");
+    }), remainingBreathAttack ? "Ataque restante após Sopro do Dragão registrado." : "Jogada de ataque registrada.");
   }
 
   function rollLastAttackDamage() {
