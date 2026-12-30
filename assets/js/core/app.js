@@ -5614,14 +5614,17 @@ export async function startApp() {
       return;
     }
     if (subclassId === "sun-soul" && feature.id === "sun-soul-supp-02") {
-      const extra = input("Ki adicional para ampliar Mãos Flamejantes", 0, "number", 0, Math.max(0, Math.floor(level / 2) - 2));
+      const spellLimit = getMonkElementalSpellKiLimit(level);
+      const extra = input("Ki adicional para ampliar Mãos Flamejantes", 0, "number", 0, Math.max(0, spellLimit - 2));
       const modifier = saveModifier("Modificador de resistência de Destreza do alvo");
       note("Golpe Solar Abrasador: após a ação Atacar, ação bônus e 2 Ki. Cada Ki adicional aumenta o círculo de Mãos Flamejantes em um; o total gasto não pode exceder metade do nível de Monge.");
       button("Conjurar Mãos Flamejantes · ação bônus", () => {
         if (!turn.attackActionUsed || turn.bonusActionUsed) throw new Error("Use a ação Atacar e mantenha a ação bônus disponível.");
         const added = Number(extra.value);
         const totalCost = 2 + added;
-        if (!Number.isInteger(added) || added < 0 || totalCost > Math.floor(level / 2)) throw new Error("Ki total excede metade do nível de Monge.");
+        if (!Number.isInteger(added) || added < 0 || totalCost > getMonkElementalSpellKiLimit(level)) {
+          throw new Error("Ki total excede o limite de " + getMonkElementalSpellKiLimit(level) + " pontos deste nível.");
+        }
         const roll = rollDice({ count: 3 + added, sides: 6 });
         const save = rollD20Test({ modifier: Number(modifier.value) || 0, dc: getKiSaveDC(character), mode: "normal" });
         const damage = save.success ? Math.floor(roll.total / 2) : roll.total;
@@ -5996,17 +5999,67 @@ export async function startApp() {
       return;
     }
     if (subclassId === "ascendant-dragon" && feature.id === "ascendant-dragon-audit-04") {
-      const mode = select("Aspecto do Dragão", [{ value: "fear", label: "Presença Aterradora" }, { value: "resistance", label: "Resistência Elemental" }]);
-      const type = select("Tipo de dano da resistência", ["ácido","frio","fogo","elétrico","veneno"].map((value) => ({ value, label: value })), character.monkDragonDamageType || "fogo");
-      const modifier = saveModifier("Modificador de resistência de Sabedoria do alvo");
+      const mode = select("Aspecto do Dragão", [
+        { value: "fear", label: "Presença Aterradora" },
+        { value: "resistance", label: "Resistência Elemental" }
+      ], character.monkActiveEffects?.find((effect) => effect.id === "dragon-aspect")?.mode || "fear");
+      const type = select("Tipo de dano para resistência", ["ácido","frio","fogo","elétrico","veneno"].map((value) => ({ value, label: value })),
+        character.monkDragonDamageType || "fogo");
+      const fearModifier = saveModifier("Modificador de resistência de Sabedoria");
+      const fearTarget = target("Alvo da Presença Aterradora (até 9 m)");
+      const furyNames = input("Alvos da Fúria Explosiva (separados por vírgula)", "");
+      const furyModifier = saveModifier("Modificador de resistência de Destreza dos alvos");
+      const furyType = select("Dano da Fúria Explosiva", ["ácido","frio","fogo","elétrico","veneno"].map((value) => ({ value, label: value })), type.value);
+      const existingAspect = character.monkActiveEffects?.find((effect) => effect.id === "dragon-aspect" &&
+        (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now()));
       const freeUsed = Boolean(character.monkDragonAspectFreeUsed);
       const cost = freeUsed ? 3 : 0;
-      const who = target("Criatura afetada (modo medo)");
-      note("Aspecto do Dragão: ação bônus, aura 3 m por 1 minuto; uma ativação gratuita por descanso longo, ativações adicionais custam 3 Ki.");
+      if (existingAspect) {
+        note("Aspecto do Dragão ativo: aura de 9 m, duração de até 1 minuto. Modo atual: " +
+          (existingAspect.mode === "fear" ? "Presença Aterradora" : "Resistência a " + existingAspect.damageType) + ".");
+        if (existingAspect.mode === "fear") {
+          button("Presença Aterradora · escolher alvo · ação bônus", () => {
+            const name = fearTarget.value.trim();
+            if (!name) throw new Error("Informe uma criatura dentro da aura de 9 m.");
+            const save = rollD20Test({ modifier: Number(fearModifier.value) || 0, dc: getKiSaveDC(character), mode: "normal" });
+            updateActiveCharacter((currentCharacter) => {
+              if (currentCharacter.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+              return {
+                ...currentCharacter,
+                monkTurnState: { ...(currentCharacter.monkTurnState || {}), bonusActionUsed: true },
+                monkLastFeatureResult: "Presença Aterradora contra " + name + ": Sabedoria " + save.total +
+                  " contra CD " + getKiSaveDC(currentCharacter) + (save.success ? " — resistiu." : " — Amedrontado por até 1 minuto; pode repetir a resistência ao fim de cada turno.")
+              };
+            }, "Presença Aterradora aplicada a " + name + ".");
+          }, Boolean(turn.bonusActionUsed));
+        }
+        if (character.monkLastFeatureResult) note(character.monkLastFeatureResult);
+        return;
+      }
+      note("Aspecto do Dragão: ação bônus, aura de 9 m por 1 minuto. Uma ativação gratuita por descanso longo; ativações adicionais custam 3 Ki.");
+      note("Presença Aterradora pode escolher um alvo ao ativar e, nos turnos seguintes, escolher outro alvo com uma ação bônus. Resistência elemental protege você e aliados na aura.");
       button("Ativar Aspecto do Dragão" + (cost ? " · 3 Ki" : " · gratuito"), () => {
-        const save = mode.value === "fear"
-          ? rollD20Test({ modifier: Number(modifier.value) || 0, dc: getKiSaveDC(character), mode: "normal" })
+        const fearName = fearTarget.value.trim();
+        if (mode.value === "fear" && !fearName) throw new Error("Informe uma criatura a até 9 m para a Presença Aterradora.");
+        const fearSave = mode.value === "fear"
+          ? rollD20Test({ modifier: Number(fearModifier.value) || 0, dc: getKiSaveDC(character), mode: "normal" })
           : null;
+        const furyTargets = level >= 17
+          ? [...new Set(furyNames.value.split(",").map((name) => name.trim()).filter(Boolean))]
+          : [];
+        const furyRoll = furyTargets.length ? rollDice({ count: 3, sides: 10 }) : null;
+        const furyResults = furyRoll ? furyTargets.map((name) => {
+          const save = rollD20Test({ modifier: Number(furyModifier.value) || 0, dc: getKiSaveDC(character), mode: "normal" });
+          return name + ": Destreza " + save.total + " contra CD " + getKiSaveDC(character) +
+            (save.success ? " — resistiu." : " — falhou, " + furyRoll.total + " de dano " + furyType.value + ".");
+        }) : [];
+        const result = [
+          mode.value === "fear"
+            ? "Presença Aterradora contra " + fearName + ": Sabedoria " + fearSave.total + " contra CD " + getKiSaveDC(character) +
+              (fearSave.success ? " — resistiu." : " — Amedrontado por até 1 minuto; repete o teste ao fim de cada turno.")
+            : "Você e aliados a até 9 m recebem resistência a " + type.value + " por até 1 minuto.",
+          ...(furyResults.length ? ["Fúria Explosiva (3d10 " + furyType.value + "): " + furyResults.join(" · ")] : [])
+        ].join(" ");
         updateActiveCharacter((currentCharacter) => {
           if (currentCharacter.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada.");
           const spent = cost ? spendKi(currentCharacter, cost) : currentCharacter;
@@ -6016,30 +6069,20 @@ export async function startApp() {
             monkTurnState: { ...(spent.monkTurnState || {}), bonusActionUsed: true },
             monkActiveEffects: [...(spent.monkActiveEffects || []).filter((effect) => effect.id !== "dragon-aspect"),
               { id: "dragon-aspect", name: "Aspecto do Dragão", mode: mode.value, damageType: type.value,
-                description: mode.value === "fear" ? "Aura de 3 m: Presença Aterradora." : "Aura de 3 m: resistência a " + type.value + ".", duration: "minute" }],
-            monkLastFeatureResult: mode.value === "fear"
-              ? "Presença Aterradora contra " + (who.value.trim() || "alvo") + ": Sabedoria " + save.total + " vs CD " + getKiSaveDC(currentCharacter) +
-                (save.success ? " — resistiu." : " — Amedrontado; pode repetir a resistência ao fim de cada turno.")
-              : "Você e aliados a até 3 m recebem resistência a " + type.value + " por 1 minuto."
+                description: mode.value === "fear" ? "Aura de 9 m: Presença Aterradora." : "Aura de 9 m: resistência a " + type.value + ".", duration: "minute" }],
+            monkLastFeatureResult: result
           };
-        }, "Aspecto do Dragão ativado. " + (cost ? "3 Ki gastos." : "Uso gratuito gasto."));
+        }, "Aspecto do Dragão ativado. " + (cost ? "3 Ki gastos." : "Uso gratuito gasto.") +
+          (furyResults.length ? " Fúria Explosiva resolvida na ativação." : ""));
       }, Boolean(turn.bonusActionUsed) || (cost > 0 && Number(kiStatus().state?.remaining || 0) < cost));
+      return;
+    }
+        if (subclassId === "ascendant-dragon" && feature.id === "ascendant-dragon-audit-05") {
+      note("Aspecto Ascendente: visão às cegas 3 m. Sopro Ampliado: ao usar Sopro do Dragão, +1 Ki transforma a área em cone de 18 m ou linha de 27 m e aumenta o dano para 4 dados de Artes Marciais. Fúria Explosiva: é resolvida automaticamente na ativação do Aspecto do Dragão; cada criatura nomeada deve falhar em Destreza para sofrer 3d10 do tipo elemental escolhido.");
       if (character.monkLastFeatureResult) note(character.monkLastFeatureResult);
       return;
     }
-    if (subclassId === "ascendant-dragon" && feature.id === "ascendant-dragon-audit-05") {
-      const modifier = saveModifier("Modificador de resistência de Destreza");
-      const targets = target("Alvos na aura do Aspecto do Dragão");
-      note("Aspecto Ascendente: visão às cegas 3 m. Sopro Ampliado custa +1 Ki, aumenta o cone para 18 m ou linha para 27 m e o dano para 4 dados de Artes Marciais. Fúria Explosiva: quando ativa Aspecto, criaturas escolhidas na aura fazem resistência de Destreza ou sofrem 3d10.");
-      button("Fúria Explosiva · 3d10", () => {
-        if (!active("dragon-aspect")) throw new Error("Ative primeiro Aspecto do Dragão.");
-        const roll = rollDice({ count: 3, sides: 10 });
-        const save = rollD20Test({ modifier: Number(modifier.value) || 0, dc: getKiSaveDC(character), mode: "normal" });
-        updateActiveCharacter((currentCharacter) => ({
-          ...currentCharacter,
-          monkLastFeatureResult: "Fúria Explosiva contra " + (targets.value.trim() || "alvos na aura") + ": Destreza " + save.total +
-            " vs CD " + getKiSaveDC(currentCharacter) + (save.success ? " — sucesso, sem dano." : " — falha, " + roll.total + " de dano " + (currentCharacter.monkDragonDamageType || "elemental") + ".")
-        }), "Fúria Explosiva resolvida; " + (save.success ? "alvo resistiu." : "dano registrado."));
+  }), "Fúria Explosiva resolvida; " + (save.success ? "alvo resistiu." : "dano registrado."));
       }, !active("dragon-aspect"));
       return;
     }
