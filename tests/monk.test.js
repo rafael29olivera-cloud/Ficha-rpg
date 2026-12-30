@@ -42,7 +42,12 @@ test("Ataque Extra do Monge começa no nível 5 e permanece em dois ataques", ()
   assert.equal(getClassAttackCount("monk", 4), 1);
   assert.equal(getClassAttackCount("monk", 5), 2);
   assert.equal(getClassAttackCount("monk", 20), 2);
-  assert.equal(getClassAttackCount("fighter", 20), 1);
+  assert.equal(getClassAttackCount("fighter", 5), 2);
+  assert.equal(getClassAttackCount("fighter", 11), 3);
+  assert.equal(getClassAttackCount("fighter", 20), 4);
+  assert.equal(getClassAttackCount("barbarian", 5), 2);
+  assert.equal(getClassAttackCount("paladin", 5), 2);
+  assert.equal(getClassAttackCount("ranger", 5), 2);
 });
 
 test("Conversão de deslocamento arredonda em incrementos usuais de meio metro", () => {
