@@ -6082,10 +6082,6 @@ export async function startApp() {
       if (character.monkLastFeatureResult) note(character.monkLastFeatureResult);
       return;
     }
-  }), "Fúria Explosiva resolvida; " + (save.success ? "alvo resistiu." : "dano registrado."));
-      }, !active("dragon-aspect"));
-      return;
-    }
   }  function renderGameFeatureLibrary(character) {
     game.featureList.replaceChildren();
     const characterClass = getSelectedCharacterClass(character);
