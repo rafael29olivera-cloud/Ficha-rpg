@@ -6835,6 +6835,39 @@ export async function startApp() {
         smiteAttackNumber,
         smiteSlotLevel
       });
+      const pendingMonkRiders = Array.isArray(character.monkPendingDamageRiders) ? character.monkPendingDamageRiders : [];
+      const kenseiShotActive = character.classId === "monk" && character.subclassId === "kensei" &&
+        Boolean(attack.kenseiWeapon) && attack.attackType === "ranged" &&
+        (character.monkActiveEffects || []).some((effect) => effect.id === "kensei-shot" &&
+          (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now()));
+      for (const entry of damage.attacks) {
+        const chosenRiders = pendingMonkRiders.filter((rider) => Number(rider.attackNumber) === Number(entry.attackNumber));
+        for (const rider of chosenRiders) {
+          const match = /^(\d*)d(\d+)(?:\s*\+\s*MOD)?$/i.exec(String(rider.detail?.formula || "1d4"));
+          if (!match) continue;
+          const count = Math.max(1, Number(match[1] || 1));
+          const sides = Number(match[2]);
+          const riderModifier = rider.detail?.ability
+            ? getAbilityModifier(Number(character.abilityScores?.[rider.detail.ability] ?? 10))
+            : 0;
+          const roll = rollDice({ count: count * (entry.critical ? 2 : 1), sides, modifier: riderModifier });
+          entry.monkRiderRolls = entry.monkRiderRolls || [];
+          entry.monkRiderRolls.push({
+            type: rider.type,
+            formula: rider.detail.formula,
+            roll,
+            damageType: rider.detail.damageType || attack.damageType || "contundente"
+          });
+          entry.total += roll.total;
+          damage.totalDamage += roll.total;
+        }
+        if (kenseiShotActive && attack.attackType === "ranged" && attack.kenseiWeapon) {
+          const roll = rollDice({ count: entry.critical ? 2 : 1, sides: 4 });
+          entry.kenseiShotRoll = roll;
+          entry.total += roll.total;
+          damage.totalDamage += roll.total;
+        }
+      }
       const activeEcadiaWeaponEffect = (updated.activeEcadiaEffects || []).find((effect) =>
         effect.touchId === "essencia-da-criacao" &&
         !effect.usedThisTurn &&
@@ -6887,6 +6920,10 @@ export async function startApp() {
         if (entry.smiteRoll) parts.push("Golpe Místico " + (1 + smiteSlotLevel) + "d8" +
           (entry.critical ? " (dobrado no crítico)" : "") + " [" + formatRoll(entry.smiteRoll) +
           "] de força +" + entry.smiteDamage);
+        for (const rider of entry.monkRiderRolls || []) {
+          parts.push(rider.type + " [" + formatRoll(rider.roll) + "] +" + rider.roll.total + " " + rider.damageType);
+        }
+        if (entry.kenseiShotRoll) parts.push("Disparo Kensei +" + entry.kenseiShotRoll.total + " [" + formatRoll(entry.kenseiShotRoll) + "] dano da arma");
         if (entry.necroticShroud) parts.push("Manto Necrótico +" + entry.necroticShroud + " necrótico");
         if (entry.ecadiaDamageRoll) {
           parts.push("Essência da Criação [" + formatRoll(entry.ecadiaDamageRoll) + "] +" +
@@ -6907,6 +6944,7 @@ export async function startApp() {
       updated = {
         ...updated,
         lastAttack: updatedAttack,
+        monkPendingDamageRiders: [],
         eldritchSmiteUsedThisTurn: damage.smiteApplied ? true : Boolean(updated.eldritchSmiteUsedThisTurn),
         activeRacialEffects: damage.shroudApplied
           ? (updated.activeRacialEffects || []).map((effect) =>
