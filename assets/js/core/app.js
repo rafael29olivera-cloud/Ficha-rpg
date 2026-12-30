@@ -4345,7 +4345,18 @@ export async function startApp() {
   function getMonkUnarmedAttackProfile(character) {
     const level = Number(character?.level || 1);
     const restrictions = getMonkEquipmentRestrictions(character);
-    const martialArtsActive = !restrictions.wearingArmor && !restrictions.wieldingShield;
+    const equippedWeapons = (character?.inventory || []).filter((entry) => entry.equipped &&
+      (getEquipmentItem(entry.itemId) || entry.snapshot || entry).category === "weapon");
+    const onlyMonkWeapons = equippedWeapons.every((entry) => {
+      const item = getEquipmentItem(entry.itemId) || entry.snapshot || entry;
+      const properties = (item.properties || []).map((value) =>
+        String(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+      );
+      return item.id === "shortsword" ||
+        (item.attackType === "melee" && item.weaponGroup === "simple" &&
+          !properties.includes("duas maos") && !properties.includes("pesada"));
+    });
+    const martialArtsActive = !restrictions.wearingArmor && !restrictions.wieldingShield && onlyMonkWeapons;
     return {
       name: "Golpe desarmado",
       ability: martialArtsActive ? "dexterity" : "strength",
@@ -5520,6 +5531,17 @@ export async function startApp() {
       item.weaponGroup === "simple" &&
       !properties.includes("duas maos") && !properties.includes("pesada");
     const isMonkWeapon = item.id === "shortsword" || isSimpleMeleeMonkWeapon;
+    const equippedWeapons = (character?.inventory || []).filter((owned) => owned.equipped &&
+      (getEquipmentItem(owned.itemId) || owned.snapshot || owned).category === "weapon");
+    const onlyMonkWeapons = equippedWeapons.every((owned) => {
+      const ownedItem = getEquipmentItem(owned.itemId) || owned.snapshot || owned;
+      const ownedProperties = (ownedItem.properties || []).map((value) =>
+        String(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+      );
+      return ownedItem.id === "shortsword" ||
+        (ownedItem.attackType === "melee" && ownedItem.weaponGroup === "simple" &&
+          !ownedProperties.includes("duas maos") && !ownedProperties.includes("pesada"));
+    });
     const infusion=entry.infusion?.effects||{};
     const infusionAttack=Number(infusion.attackBonusAt10&&Number(character.level)>=10?infusion.attackBonusAt10:infusion.attackBonus||0);
     const infusionDamage=Number(infusion.damageBonusAt10&&Number(character.level)>=10?infusion.damageBonusAt10:infusion.damageBonus||0);
@@ -5530,7 +5552,7 @@ export async function startApp() {
     const pactBonus=improvedPact&&!hasExistingMagicBonus?1:0;
     const damage=item.handedness==="versatile"&&handMode==="two"&&item.versatileDamage?item.versatileDamage:(item.damage||"1");
     const martialArtsApplied = character?.classId === "monk" &&
-      !restrictions.wearingArmor && !restrictions.wieldingShield && isMonkWeapon;
+      !restrictions.wearingArmor && !restrictions.wieldingShield && isMonkWeapon && onlyMonkWeapons;
     const martialArtsDie = martialArtsApplied ? getMartialArtsDie(Number(character.level || 1)) : "";
     const damageDie = /^(\d*)d(\d+)/i.exec(damage);
     const dieSides = damageDie ? Number(damageDie[2]) : 0;
@@ -5570,7 +5592,7 @@ export async function startApp() {
         name:game.attackName.value.trim()||selectedEntry.name,
         ability:isHexbladeWeaponUsingCharisma(character, selectedEntry) ? "charisma" :
           (character?.classId === "monk" && base.martialArtsApplied ? "dexterity" : game.attackAbility.value),
-        proficient:game.attackProficient.checked,
+        proficient:character?.classId === "monk" ? base.proficient : game.attackProficient.checked,
         damageFormula:character?.classId === "monk" && base.martialArtsApplied
           ? base.damageFormula
           : game.attackDamage.value.trim(),
