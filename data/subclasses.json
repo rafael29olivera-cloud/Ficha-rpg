@@ -5200,7 +5200,18 @@
           ]
         }
       ],
-      "resourcePools": []
+      "resourcePools": [
+        {
+          "id": "unleash-incarnation",
+          "name": "Incorporação Liberada",
+          "availableAt": 3,
+          "maximumByAbility": "constitution",
+          "minimum": 1,
+          "recovery": "long-rest",
+          "activation": "Parte da ação Atacar",
+          "notes": "Usos iguais ao modificador de Constituição, mínimo 1. Um ataque corpo a corpo adicional a partir do espaço do Eco por ação Atacar."
+        }
+      ]
     },
     {
       "id": "long-death",
