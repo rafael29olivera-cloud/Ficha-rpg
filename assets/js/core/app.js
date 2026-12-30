@@ -2666,6 +2666,35 @@ export async function startApp() {
       updateActiveCharacter((active) => ({ ...active, monkCancelDisadvantageNextRoll: false }),
         "Sorte do Bêbado consumida: a desvantagem desta jogada foi cancelada.");
     }
+    if (kind === "initiative" && character.classId === "fighter" &&
+        ((character.subclassId === "battle-master" && Number(character.level || 1) >= 15) ||
+         (character.subclassId === "echo-knight" && Number(character.level || 1) >= 18))) {
+      const definitions = getCharacterResourceDefinitions(character);
+      const targetResourceId = character.subclassId === "battle-master" ? "superiority-dice" : "unleash-incarnation";
+      const definition = definitions.find((entry) => entry.resource?.id === targetResourceId);
+      const state = definition ? getResourceStateForCharacter(character, definitions)[definition.key] : null;
+      if (definition && state && Number(state.remaining || 0) === 0) {
+        updateActiveCharacter((active) => {
+          const currentDefinitions = getCharacterResourceDefinitions(active);
+          const currentDefinition = currentDefinitions.find((entry) => entry.resource?.id === targetResourceId);
+          if (!currentDefinition) return active;
+          const currentState = getResourceStateForCharacter(active, currentDefinitions);
+          const remaining = Number(currentState[currentDefinition.key]?.remaining || 0);
+          if (remaining > 0) return active;
+          const recovered = {
+            ...currentState[currentDefinition.key],
+            spent: Math.max(0, Number(currentState[currentDefinition.key]?.spent || 0) - 1),
+            remaining: Math.min(Number(currentState[currentDefinition.key]?.maximum || 0), 1)
+          };
+          return {
+            ...active,
+            resourceState: { ...currentState, [currentDefinition.key]: recovered }
+          };
+        }, character.subclassId === "battle-master"
+          ? "Implacável: ao rolar iniciativa sem dados de superioridade, recuperou um dado."
+          : "Legião de Um: ao rolar iniciativa sem usos de Incorporação Liberada, recuperou um uso.");
+      }
+    }
     if (kind === "initiative" && character.classId === "monk" && Number(character.level || 1) >= 20) {
       const ki = getMonkKiStatus(character);
       if (ki.state && Number(ki.state.remaining || 0) === 0) {
@@ -6347,26 +6376,7 @@ export async function startApp() {
       return;
     }
     if (character.subclassId === "battle-master" && feature.id === "battle-master-level-15") {
-      const superiority = resource("superiority-dice");
-      note("Implacável: quando rola iniciativa sem nenhum dado de superioridade restante, recupera um dado de superioridade.");
-      if (superiority.state && Number(superiority.state.remaining) === 0) {
-        button("Implacável · recuperar um dado de superioridade", () => updateActiveCharacter((current) => {
-          const currentResource = resource("superiority-dice");
-          if (!currentResource.definition || Number(currentResource.state?.remaining || 0) > 0) throw new Error("Você já possui dados de superioridade disponíveis.");
-          const state = getResourceStateForCharacter(current, currentResource.definitions);
-          return {
-            ...current,
-            resourceState: {
-              ...state,
-              [currentResource.definition.key]: {
-                ...state[currentResource.definition.key],
-                spent: Math.max(0, state[currentResource.definition.key].spent - 1),
-                remaining: Math.min(state[currentResource.definition.key].maximum, state[currentResource.definition.key].remaining + 1)
-              }
-            }
-          };
-        }, "Implacável: um dado de superioridade recuperado."));
-      }
+      note("Implacável: quando rola iniciativa sem nenhum dado de superioridade restante, recupera automaticamente um dado de superioridade.");
       return;
     }
     if (character.subclassId === "battle-master" && feature.id === "battle-master-level-18") {
@@ -7310,6 +7320,7 @@ export async function startApp() {
         ...(active.classId === "fighter" ? {
           fighterTurnState: {
             ...(active.fighterTurnState || {}),
+            actionUsed: true,
             attackActionsTaken: Number(active.fighterTurnState?.attackActionsTaken || 0) + 1
           },
           fighterEchoIncarnationPending: false
