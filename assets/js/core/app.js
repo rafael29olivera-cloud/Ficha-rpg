@@ -4350,7 +4350,7 @@ export async function startApp() {
     const onlyMonkWeapons = equippedWeapons.every((entry) => {
       const item = getEquipmentItem(entry.itemId) || entry.snapshot || entry;
       const properties = (item.properties || []).map((value) =>
-        String(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+        String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       );
       return item.id === "shortsword" ||
         (item.attackType === "melee" && item.weaponGroup === "simple" &&
@@ -5536,7 +5536,7 @@ export async function startApp() {
     const onlyMonkWeapons = equippedWeapons.every((owned) => {
       const ownedItem = getEquipmentItem(owned.itemId) || owned.snapshot || owned;
       const ownedProperties = (ownedItem.properties || []).map((value) =>
-        String(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+        String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
       );
       return ownedItem.id === "shortsword" ||
         (ownedItem.attackType === "melee" && ownedItem.weaponGroup === "simple" &&
