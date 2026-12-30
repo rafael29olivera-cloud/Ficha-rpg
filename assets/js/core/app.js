@@ -2694,6 +2694,41 @@ export async function startApp() {
     game.checkResult.className = "result-line";
     game.diceResult.textContent = game.checkResult.textContent;
     if (kind === "save" && result.success === false &&
+        character.classId === "fighter" && Number(character.level || 1) >= 9) {
+      const definitions = getCharacterResourceDefinitions(character);
+      const definition = definitions.find((entry) => entry.resource?.id === "indomitable");
+      const state = definition ? getResourceStateForCharacter(character, definitions)[definition.key] : null;
+      const reroll = document.createElement("button");
+      reroll.type = "button";
+      reroll.className = "button button-secondary";
+      reroll.textContent = "Indomável · gastar 1 uso e repetir a resistência";
+      reroll.disabled = !state || Number(state.remaining || 0) < 1;
+      reroll.addEventListener("click", () => {
+        let newResult = null;
+        updateActiveCharacter((active) => {
+          const currentDefinitions = getCharacterResourceDefinitions(active);
+          const currentDefinition = currentDefinitions.find((entry) => entry.resource?.id === "indomitable");
+          if (!currentDefinition) throw new Error("Recurso Indomável não encontrado.");
+          const currentState = getResourceStateForCharacter(active, currentDefinitions);
+          if (Number(currentState[currentDefinition.key]?.remaining || 0) < 1) {
+            throw new Error("Você não tem usos de Indomável restantes.");
+          }
+          const spent = spendResource({ ...active, resourceState: currentState }, currentDefinition.key, 1, currentDefinitions);
+          newResult = rollD20Test({ modifier, mode: "normal", dc });
+          return {
+            ...spent,
+            fighterLastFeatureResult: "Indomável: nova resistência de " + ability.label + " — " +
+              formatTestResult("Resultado", newResult) + "."
+          };
+        }, "Indomável usado. Você deve aceitar o novo resultado.");
+        const updated = findCharacter(selectedCharacterId);
+        game.checkResult.textContent = updated?.fighterLastFeatureResult || formatTestResult("Indomável", newResult);
+        game.checkResult.className = "result-line";
+        game.diceResult.textContent = game.checkResult.textContent;
+      });
+      game.checkResult.append(document.createTextNode(" "), reroll);
+    }
+    if (kind === "save" && result.success === false &&
         character.classId === "monk" && Number(character.level || 1) >= 14) {
       const reroll = document.createElement("button");
       reroll.type = "button";
@@ -7110,6 +7145,16 @@ export async function startApp() {
     const monkTurn = character.monkTurnState || {};
     const remainingBreathAttack = character.classId === "monk" && monkTurn.attackActionUsed &&
       Number(character.monkAttackReplacementsRemaining || 0) > 0;
+    const fighterTurn = character.classId === "fighter" ? (character.fighterTurnState || {}) : {};
+    const fighterAttackActionsTaken = Number(fighterTurn.attackActionsTaken || 0);
+    const fighterActionsAllowed = 1 + Number(fighterTurn.actionsGrantedBySurge || 0);
+    if (character.classId === "fighter" && fighterAttackActionsTaken >= fighterActionsAllowed) {
+      game.attackResult.textContent = fighterTurn.actionsGrantedBySurge
+        ? "Você já usou as ações Atacar disponíveis neste turno. Surto de Ação não pode ser usado novamente no mesmo turno."
+        : "Sua ação Atacar já foi usada neste turno. Use Surto de Ação para liberar outra ação ou avance para o próximo turno.";
+      game.attackResult.className = "result-line error";
+      return;
+    }
     if (character.classId === "monk" &&
         (monkTurn.actionUsed || monkTurn.attackActionUsed) && !remainingBreathAttack) {
       game.attackResult.textContent = "Sua ação Atacar já foi usada neste turno. Avance para o próximo turno antes de rolar novamente.";
@@ -7117,6 +7162,30 @@ export async function startApp() {
       return;
     }
     const profile = getAttackProfile();
+    const echoIncarnation = character.classId === "fighter" &&
+      character.subclassId === "echo-knight" && Boolean(character.fighterEchoIncarnationPending);
+    let echoResource = null;
+    if (echoIncarnation) {
+      if (!character.fighterEchoState?.active) {
+        game.attackResult.textContent = "Incorporação Liberada exige que seu Eco esteja manifestado.";
+        game.attackResult.className = "result-line error";
+        return;
+      }
+      if (profile.attackType !== "melee") {
+        game.attackResult.textContent = "Incorporação Liberada exige um ataque corpo a corpo. Selecione uma arma corpo a corpo.";
+        game.attackResult.className = "result-line error";
+        return;
+      }
+      const definitions = getCharacterResourceDefinitions(character);
+      const definition = definitions.find((entry) => entry.resource?.id === "unleash-incarnation");
+      const state = getResourceStateForCharacter(character, definitions);
+      echoResource = definition ? { definition, state: state[definition.key], definitions } : null;
+      if (!echoResource?.state || Number(echoResource.state.remaining || 0) < 1) {
+        game.attackResult.textContent = "Você não tem usos restantes de Incorporação Liberada.";
+        game.attackResult.className = "result-line error";
+        return;
+      }
+    }
     const abilityModifier = getAbilityModifier(Number(character.abilityScores?.[profile.ability] ?? 10));
     const proficiency = profile.proficient ? Number(character.proficiencyBonus || getProficiencyBonus(character.level)) : 0;
     const targetACValue = game.attackAC.value.trim();
@@ -7139,18 +7208,22 @@ export async function startApp() {
       !profile.itemInstanceId && Boolean(profile.astralArmsActive) &&
       (character.monkActiveEffects || []).some((effect) => effect.id === "astral-awakened" &&
         (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now()));
-    const attackCount = remainingBreathAttack
-      ? Number(character.monkAttackReplacementsRemaining || 0)
-      : astralAwakened ? 3 : Math.max(
-          getClassAttackCount(character.classId, Number(character.level || 1)),
-          getWarlockPactWeaponAttackCount(character, profile)
-        );
-    const rollMode = getRollMode();
-    const attackRolls = Array.from({ length: attackCount }, () =>
-      ({ ...rollAttack({ attackBonus, targetAC, mode: rollMode, criticalThreshold }), rollMode })
+    const classAttackCount = Math.max(
+      getClassAttackCount(character.classId, Number(character.level || 1)),
+      getWarlockPactWeaponAttackCount(character, profile)
     );
+    const attackCount = (remainingBreathAttack
+      ? Number(character.monkAttackReplacementsRemaining || 0)
+      : astralAwakened ? 3 : classAttackCount) + (echoIncarnation ? 1 : 0);
+    const rollMode = getRollMode();
+    const attackRolls = Array.from({ length: attackCount }, (_, index) => ({
+      ...rollAttack({ attackBonus, targetAC, mode: rollMode, criticalThreshold }),
+      rollMode,
+      echoAttack: echoIncarnation && index === attackCount - 1
+    }));
     const attackDetails = attackRolls.map((result, index) =>
-      "Ataque " + (index + 1) + "/" + attackCount + ": d20 [" + result.rolls.join(", ") + "] " +
+      (result.echoAttack ? "Ataque do Eco" : "Ataque " + (index + 1)) + "/" + attackCount +
+      ": d20 [" + result.rolls.join(", ") + "] " +
       (attackBonus >= 0 ? "+" : "−") + " " + Math.abs(attackBonus) + " = " + result.total +
       (targetAC === null ? " · compare com a CA do alvo" : " contra CA " + targetAC + ": " +
         (result.hit ? (result.critical ? "ACERTO CRÍTICO" : "ACERTO") : "ERRO"))
@@ -7163,7 +7236,8 @@ export async function startApp() {
       ? " · alcance corpo a corpo aumentado em " + feetToMeters(Number(profile.reachBonusFeet)) + " m"
       : "";
     const summary = (remainingBreathAttack ? "Ataque restante após Sopro do Dragão · " : profile.name + " · ") +
-      attackCount + (attackCount > 1 ? " ataques: " : " ataque: ") + attackDetails.join(" ") + reachText;
+      attackCount + (attackCount > 1 ? " ataques: " : " ataque: ") + attackDetails.join(" ") + reachText +
+      (echoIncarnation ? " · Incorporação Liberada: +1 ataque corpo a corpo a partir do Eco." : "");
     const monkTurnNumber = Number(character.monkTurnNumber || 0);
     const attackState = {
       name: remainingBreathAttack ? "Ataque restante após Sopro do Dragão" : profile.name,
@@ -7184,6 +7258,7 @@ export async function startApp() {
         hit: result.hit,
         critical: result.critical,
         rollMode: result.rollMode,
+        echoAttack: Boolean(result.echoAttack),
         damageFormula: profile.damageFormula
       })),
       rollMode,
@@ -7200,6 +7275,10 @@ export async function startApp() {
       monkMartialArtsEligible: character.classId === "monk" &&
         getMonkUnarmedAttackProfile(character).martialArtsActive &&
         (profile.itemInstanceId ? Boolean(profile.martialArtsApplied) : true),
+      fighterTurnNumber: Number(character.fighterTurnNumber || 0),
+      fighterActionIndex: fighterAttackActionsTaken + 1,
+      fighterSurgeAction: character.classId === "fighter" && fighterAttackActionsTaken > 0,
+      echoIncarnation,
       targetName,
       hexbladeCurseDamageBonus: curseBonuses.damageBonus,
       lifedrinkerDamageBonus: overallHit === false ? 0 : lifedrinkerBonus,
@@ -7213,24 +7292,46 @@ export async function startApp() {
     game.damageRoll.textContent = attackCount > 1
       ? "Rolar danos dos " + attackCount + " ataques"
       : overallHit === null ? "Rolar dano (se acertou)" : "Rolar dano";
-    updateActiveCharacter((active) => ({
-      ...active,
-      attackProfile: profile,
-      lastAttack: attackState,
-      ...(active.classId === "monk" ? {
-        monkTurnState: {
-          ...(active.monkTurnState || {}),
-          attackActionUsed: true,
-          actionUsed: true,
-          monkTurnNumber
-        },
-        monkAttackReplacementsRemaining: remainingBreathAttack ? 0 : Number(active.monkAttackReplacementsRemaining || 0),
-        monkCancelDisadvantageNextRoll: false,
-        monkActiveEffects: (active.monkActiveEffects || []).filter((effect) =>
-          effect.id !== "shadow-step-advantage" && effect.id !== "shadow-invisibility"
-        )
-      } : {})
-    }), remainingBreathAttack ? "Ataque restante após Sopro do Dragão registrado." : "Jogada de ataque registrada.");
+    updateActiveCharacter((active) => {
+      let updated = active;
+      if (echoIncarnation) {
+        const definitions = getCharacterResourceDefinitions(active);
+        const definition = definitions.find((entry) => entry.resource?.id === "unleash-incarnation");
+        if (!definition) throw new Error("Recurso Incorporação Liberada não encontrado.");
+        updated = spendResource({
+          ...active,
+          resourceState: getResourceStateForCharacter(active, definitions)
+        }, definition.key, 1, definitions);
+      }
+      return {
+        ...updated,
+        attackProfile: profile,
+        lastAttack: attackState,
+        ...(active.classId === "fighter" ? {
+          fighterTurnState: {
+            ...(active.fighterTurnState || {}),
+            attackActionsTaken: Number(active.fighterTurnState?.attackActionsTaken || 0) + 1
+          },
+          fighterEchoIncarnationPending: false
+        } : {}),
+        ...(active.classId === "monk" ? {
+          monkTurnState: {
+            ...(active.monkTurnState || {}),
+            attackActionUsed: true,
+            actionUsed: true,
+            monkTurnNumber
+          },
+          monkAttackReplacementsRemaining: remainingBreathAttack ? 0 : Number(active.monkAttackReplacementsRemaining || 0),
+          monkCancelDisadvantageNextRoll: false,
+          monkActiveEffects: (active.monkActiveEffects || []).filter((effect) =>
+            effect.id !== "shadow-step-advantage" && effect.id !== "shadow-invisibility"
+          )
+        } : {})
+      };
+    }, remainingBreathAttack ? "Ataque restante após Sopro do Dragão registrado." :
+      echoIncarnation ? "Ataque Atacar registrado com +1 ataque do Eco; 1 uso de Incorporação Liberada gasto." :
+      character.classId === "fighter" && fighterAttackActionsTaken > 0 ? "Segunda ação Atacar do Surto de Ação registrada." :
+      "Jogada de ataque registrada.");
   }
 
   function rollLastAttackDamage() {
