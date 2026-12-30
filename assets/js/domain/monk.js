@@ -40,11 +40,17 @@ export function getKiSaveDC(character) {
 /** Monge recebe Ataque Extra no 5º nível; não altera a progressão de outras classes. */
 export function getClassAttackCount(classId, level) {
   if (!VALID_LEVELS(level) || level < 1 || level > 20) {
-    throw new RangeError("O nível precisa estar entre 1 e 20.");
+    throw new RangeError("O nível precisa ser um número inteiro entre 1 e 20.");
   }
-  return classId === "monk" && level >= 5 ? 2 : 1;
+  if (classId === "fighter") {
+    if (level >= 20) return 4;
+    if (level >= 11) return 3;
+    if (level >= 5) return 2;
+    return 1;
+  }
+  if (["barbarian", "monk", "paladin", "ranger"].includes(classId) && level >= 5) return 2;
+  return 1;
 }
-
 export function feetToMeters(feet) {
   if (!Number.isFinite(feet) || feet < 0) throw new RangeError("A distância em pés precisa ser não negativa.");
   return Math.round(feet * 0.3048 * 2) / 2;
