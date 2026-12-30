@@ -5681,14 +5681,25 @@ export async function startApp() {
       return;
     }
     if (subclassId === "astral-self" && feature.id === "astral-self-supp-03") {
-      note("Corpo do Eu Astral exige Braços e Visagem ativos; Defletir Energia usa reação e reduz ácido, frio, fogo, força, elétrico ou trovejante em 1d10 + Sabedoria (mínimo 1). Uma vez por turno, Braços Empoderados adiciona dado de Artes Marciais a um acerto dos braços.");
-      if (active("astral-arms") && active("astral-visage") && !active("astral-body")) {
-        updateActiveCharacter((currentCharacter) => ({
-          ...currentCharacter,
-          monkActiveEffects: [...(currentCharacter.monkActiveEffects || []).filter((effect) => effect.id !== "astral-body"),
-            { id: "astral-body", name: "Corpo do Eu Astral", description: "Corpo Astral manifestado com braços e visagem.", expiresAt: new Date(Date.now() + 10 * 60 * 1000).toISOString() }]
-        }), "Corpo do Eu Astral manifestado automaticamente.");
-      }
+      note("Corpo do Eu Astral: ação bônus, 1 Ki, duração de 10 minutos; exige Braços e Visagem ativos. Enquanto os três estão manifestados, Defletir Energia usa reação para reduzir dano ácido, frio, fogo, força, elétrico ou trovejante em 1d10 + Sabedoria; uma vez por turno, Braços Empoderados adiciona um dado de Artes Marciais a um acerto dos braços.");
+      button(active("astral-body") ? "Encerrar Corpo Astral" : "Manifestar Corpo Astral · 1 Ki · ação bônus", () => {
+        updateActiveCharacter((currentCharacter) => {
+          const currentEffects = currentCharacter.monkActiveEffects || [];
+          const hasArms = currentEffects.some((effect) => effect.id === "astral-arms" && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now()));
+          const hasVisage = currentEffects.some((effect) => effect.id === "astral-visage" && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now()));
+          const hasBody = currentEffects.some((effect) => effect.id === "astral-body" && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now()));
+          if (hasBody) return { ...currentCharacter, monkActiveEffects: currentEffects.filter((effect) => effect.id !== "astral-body") };
+          if (!hasArms || !hasVisage) throw new Error("Manifestar Braços e Visagem antes do Corpo Astral.");
+          if (currentCharacter.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada.");
+          const spent = spendKi(currentCharacter, 1);
+          return {
+            ...spent,
+            monkTurnState: { ...(spent.monkTurnState || {}), bonusActionUsed: true },
+            monkActiveEffects: [...(spent.monkActiveEffects || []).filter((effect) => effect.id !== "astral-body"),
+              { id: "astral-body", name: "Corpo do Eu Astral", description: "Defletir Energia e Braços Empoderados disponíveis.", expiresAt: new Date(Date.now() + 10 * 60 * 1000).toISOString() }]
+          };
+        }, active("astral-body") ? "Corpo Astral encerrado." : "Corpo Astral manifestado; 1 Ki gasto.");
+      }, Boolean(turn.bonusActionUsed) && !active("astral-body") || Number(kiStatus().state?.remaining || 0) < 1 && !active("astral-body"));
       const type = select("Tipo de dano a defletir", ["ácido","frio","fogo","força","elétrico","trovejante"].map((value) => ({ value, label: value })));
       const damage = input("Dano recebido", 10, "number", 0, 9999);
       button("Defletir Energia · reação", () => {
@@ -7006,13 +7017,35 @@ export async function startApp() {
       : adjustment === "vulnerability"
         ? amount * 2
         : adjustment === "immunity" ? 0 : amount;
-    const updated = applyDamageToCharacter(character, effectiveDamage, damageType);
+    let updated = applyDamageToCharacter(character, effectiveDamage, damageType);
+    const massiveDamage = Number.isInteger(character.maxHp) && character.maxHp > 0 &&
+      effectiveDamage >= character.maxHp + beforeHp && effectiveDamage > 0;
     const adjustmentLabel = adjustment === "resistance" ? " (resistência)" :
       adjustment === "vulnerability" ? " (vulnerabilidade)" :
         adjustment === "immunity" ? " (imunidade)" : "";
     const lines = ["Recebeu " + amount + " de dano " + damageType + adjustmentLabel +
       (effectiveDamage !== amount ? "; dano aplicado: " + effectiveDamage : "") +
       ". PV: " + updated.currentHp + "/" + updated.maxHp + "."];
+    if (character.classId === "monk" && character.subclassId === "long-death" &&
+        Number(character.level || 1) >= 11 && character.monkAutoMasteryOfDeath &&
+        beforeHp > 0 && updated.currentHp === 0 && !massiveDamage && effectiveDamage > 0) {
+      const ki = getMonkKiStatus(character);
+      if (ki.definition && Number(ki.state?.remaining || 0) >= 1) {
+        const spent = spendResource({
+          ...character,
+          resourceState: getResourceStateForCharacter(character, ki.definitions)
+        }, ki.definition.key, 1, ki.definitions);
+        updated = {
+          ...updated,
+          resourceState: spent.resourceState,
+          currentHp: 1,
+          deathSaves: { successes: 0, failures: 0, stable: false, dead: false }
+        };
+        lines.push("Maestria da Morte automática: 1 Ki gasto; você permanece com 1 PV.");
+      } else {
+        lines.push("Maestria da Morte não ativou: não há 1 Ki disponível.");
+      }
+    }
     if (updated.damageAbsorbedByTemporaryHp > 0) {
       lines.push(updated.damageAbsorbedByTemporaryHp + " de dano foram absorvidos pelos PV temporários; restam " + updated.temporaryHp + ".");
     }
@@ -7041,7 +7074,7 @@ export async function startApp() {
       };
       lines.push("Dano recebido a 0 PV: " + (game.damageCritical.checked ? "duas" : "uma") + " falha(s) adicional(is) no salvamento contra morte.");
     }
-    if (Number.isInteger(character.maxHp) && character.maxHp > 0 && updated.currentHp === 0 && effectiveDamage >= character.maxHp + beforeHp && effectiveDamage > 0) {
+    if (massiveDamage && updated.currentHp === 0) {
       updated.deathSaves = { successes: 0, failures: 0, stable: false, dead: true };
       lines.push("Dano massivo: o personagem morreu instantaneamente.");
     }
@@ -8460,7 +8493,9 @@ export async function startApp() {
     const monkRiderPossible = character.classId === "monk" && [
       ["mercy", Boolean(attack.unarmedStrike) && Number(character.level || 1) >= 3 && !character.monkTurnState?.mercyHarmUsed],
       ["kensei", Boolean(attack.kenseiWeapon) && !character.monkTurnState?.deftStrikeUsed],
-      ["astral-self", Boolean(attack.astralArmsAttack) && monkEffectActive("astral-awakened") && !character.monkTurnState?.astralEmpoweredUsed],
+      ["astral-self", Boolean(attack.astralArmsAttack) &&
+        (monkEffectActive("astral-body") || monkEffectActive("astral-awakened")) &&
+        !character.monkTurnState?.astralEmpoweredUsed],
       ["four-elements", Boolean(attack.unarmedStrike) && monkEffectActive("four-elements-fangs")]
     ].some(([id,available]) => id === character.subclassId && available);
     const kenseiShotActive = character.classId === "monk" && character.subclassId === "kensei" &&
@@ -8547,7 +8582,8 @@ export async function startApp() {
           "kensei-deft-strike", 1, "deftStrikeUsed",
           { formula: getMartialArtsDie(Number(character.level || 1)), damageType: attack.damageType || "da arma" });
       }
-      if (character.subclassId === "astral-self" && attack.astralArmsAttack && monkEffectActive("astral-awakened") && !turn.astralEmpoweredUsed) {
+      if (character.subclassId === "astral-self" && attack.astralArmsAttack &&
+          (monkEffectActive("astral-body") || monkEffectActive("astral-awakened")) && !turn.astralEmpoweredUsed) {
         appendMonkRider("Braços Empoderados · +dado de Artes Marciais",
           "astral-empowered-arms", 0, "astralEmpoweredUsed",
           { formula: getMartialArtsDie(Number(character.level || 1)), damageType: "força" });
@@ -10359,13 +10395,34 @@ export async function startApp() {
     const message = Number.isInteger(character?.maxHp)
       ? "Descanso longo concluído: PV restaurados, parte dos dados de vida recuperada, espaços de magia e dádivas renovados."
       : "Descanso longo concluído: dados de vida, espaços de magia e dádivas recuperados. Selecione uma classe para calcular os PV automaticamente.";
-    updateActiveCharacter((current) => ({
-      ...completeLongRest(current),
-      ecadia: recoverEcadiaTouches(recoverEcadiaGifts(current.ecadia, "long")),
-      mysticArcanumSpent: {},
-      monkFeatureUses: [],
-      monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false }
-    }), message);
+    updateActiveCharacter((current) => {
+      const rested = completeLongRest(current);
+      const tranquility = current.classId === "monk" && current.subclassId === "open-hand" &&
+        Number(current.level || 1) >= 11;
+      return {
+        ...rested,
+        ecadia: recoverEcadiaTouches(recoverEcadiaGifts(current.ecadia, "long")),
+        mysticArcanumSpent: {},
+        monkFeatureUses: [],
+        monkTurnNumber: Number(current.monkTurnNumber || 0) + 1,
+        monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false },
+        monkActiveEffects: tranquility ? [{
+          id: "open-hand-tranquility",
+          name: "Tranquilidade",
+          description: "Efeito de Santuário ativo até o próximo descanso longo ou até terminar normalmente.",
+          duration: "until-long-rest"
+        }] : [],
+        monkTranquilityActive: tranquility,
+        monkDragonBreathUsesSpent: 0,
+        monkDragonWingsSpent: 0,
+        monkDragonPresenceUsed: false,
+        monkDragonAspectFreeUsed: false,
+        monkCancelDisadvantageNextRoll: false,
+        monkPendingDamageRiders: [],
+        monkQuiveringPalm: null,
+        monkPendingStun: null
+      };
+    }, message);
   });
 
   game.diceRoll.addEventListener("click", () => {
