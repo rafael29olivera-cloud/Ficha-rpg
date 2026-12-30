@@ -5533,7 +5533,11 @@ export async function startApp() {
         const owned = weapons.find((entry) => entry.instanceId === weapon.value);
         if (!owned) throw new Error("Escolha uma arma Kensei.");
         const item = getEquipmentItem(owned.itemId) || owned.snapshot || owned;
-        if (Number(item.attackBonus || 0) || Number(item.damageBonus || 0)) throw new Error("Afiar a Lâmina não funciona em arma que já concede bônus mágico de ataque/dano.");
+        const infusionEffects = owned.infusion?.effects || {};
+        const alreadyEnhanced = Number(item.attackBonus || 0) > 0 || Number(item.damageBonus || 0) > 0 ||
+          Number(infusionEffects.attackBonusAt10 && Number(character.level) >= 10 ? infusionEffects.attackBonusAt10 : infusionEffects.attackBonus || 0) > 0 ||
+          Number(infusionEffects.damageBonusAt10 && Number(character.level) >= 10 ? infusionEffects.damageBonusAt10 : infusionEffects.damageBonus || 0) > 0;
+        if (alreadyEnhanced) throw new Error("Afiar a Lâmina não funciona em arma mágica ou infundida que já concede bônus de ataque/dano.");
         if (!Number.isInteger(amount) || amount < 1 || amount > 3) throw new Error("Escolha de 1 a 3 Ki.");
         updateActiveCharacter((currentCharacter) => {
           if (currentCharacter.monkTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada.");
