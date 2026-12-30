@@ -2651,7 +2651,12 @@ export async function startApp() {
       game.checkResult.className = "result-line error";
       return null;
     }
-    const result = rollD20Test({ modifier, mode: getRollMode(), dc });
+    const rollMode = getRollMode();
+    const result = rollD20Test({ modifier, mode: rollMode, dc });
+    if (character.classId === "monk" && character.monkCancelDisadvantageNextRoll) {
+      updateActiveCharacter((active) => ({ ...active, monkCancelDisadvantageNextRoll: false }),
+        "Sorte do Bêbado consumida: a desvantagem desta jogada foi cancelada.");
+    }
     if (kind === "initiative" && character.classId === "monk" && Number(character.level || 1) >= 20) {
       const ki = getMonkKiStatus(character);
       if (ki.state && Number(ki.state.remaining || 0) === 0) {
@@ -4690,11 +4695,18 @@ export async function startApp() {
           const effectText = stepChoice.value === "dash"
             ? "Disparada como ação bônus; distância de salto dobrada até o fim do turno."
             : "Desengajar como ação bônus; distância de salto dobrada até o fim do turno.";
+          const wingUses = Number(active.monkDragonWingsSpent || 0);
+          const wingMaximum = Number(active.proficiencyBonus || getProficiencyBonus(active.level || 1));
+          const gainsWings = active.subclassId === "ascendant-dragon" && Number(active.level || 1) >= 6 && wingUses < wingMaximum;
           return {
             ...updated,
+            monkDragonWingsSpent: gainsWings ? wingUses + 1 : wingUses,
             monkTurnState: { ...state, bonusActionUsed: true },
-            monkActiveEffects: [...(active.monkActiveEffects || []).filter((effect) => effect.id !== "step-of-wind"),
-              { id: "step-of-wind", name: "Passo do Vento", description: effectText, duration: "turn" }]
+            monkActiveEffects: [
+              ...(active.monkActiveEffects || []).filter((effect) => effect.id !== "step-of-wind" && effect.id !== "dragon-wings"),
+              { id: "step-of-wind", name: "Passo do Vento", description: effectText, duration: "turn" },
+              ...(gainsWings ? [{ id: "dragon-wings", name: "Asas Desdobradas", description: "Voo igual ao deslocamento de caminhada até o fim do turno.", duration: "turn" }] : [])
+            ]
           };
         }, "Passo do Vento ativado. 1 Ki gasto; distância de salto dobrada até o fim do turno.");
       }, Boolean(turn.bonusActionUsed) || remaining < 1);
@@ -4702,6 +4714,7 @@ export async function startApp() {
       addButton("Novo turno · restaurar ações e reação", () => {
         updateActiveCharacter((active) => ({
           ...active,
+          monkTurnNumber: Number(active.monkTurnNumber || 0) + 1,
           monkTurnState: { attackActionUsed: false, actionUsed: false, bonusActionUsed: false, reactionUsed: false },
           monkActiveEffects: (active.monkActiveEffects || []).filter((effect) => effect.duration !== "turn")
         }), "Novo turno do Monge: ações, ação bônus e reação restauradas.");
@@ -5806,30 +5819,41 @@ export async function startApp() {
       const shape = select("Formato do Sopro", [{ value: "cone", label: "Cone de 6 m" }, { value: "line", label: "Linha de 9 m × 1,5 m" }]);
       const type = select("Tipo de dano", ["ácido","frio","fogo","elétrico","veneno"].map((value) => ({ value, label: value })), character.monkDragonDamageType || "fogo");
       const modifier = saveModifier("Modificador de resistência de Destreza");
+      let augmentBreath = null;
+      if (level >= 17) {
+        augmentBreath = document.createElement("input");
+        augmentBreath.type = "checkbox";
+        const augmentLabel = document.createElement("label");
+        augmentLabel.append(augmentBreath, document.createTextNode(" Ampliar Sopro · +1 Ki · área maior e 4 dados"));
+        card.append(augmentLabel);
+      }
       const used = Number(character.monkDragonBreathUsesSpent || 0);
       const maximum = Number(character.proficiencyBonus || getProficiencyBonus(level));
       const freeUses = Math.max(0, maximum - used);
       note("Sopro do Dragão substitui um ataque da ação Atacar. Usos gratuitos: " + used + "/" + maximum + " por descanso longo; após esgotar, cada uso custa 2 Ki. Dano: 2 dados de Artes Marciais (3 no nível 11+).");
       button("Sopro do Dragão · substituir um ataque", () => {
         if (turn.actionUsed || turn.attackActionUsed) throw new Error("Escolha o Sopro antes de iniciar a ação Atacar.");
+        const enhanced = Boolean(augmentBreath?.checked);
         const die = Number(getMartialArtsDie(level).slice(2));
-        const dice = level >= 11 ? 3 : 2;
+        const dice = enhanced ? 4 : level >= 11 ? 3 : 2;
         const roll = rollDice({ count: dice, sides: die });
         const save = rollD20Test({ modifier: Number(modifier.value) || 0, dc: getKiSaveDC(character), mode: "normal" });
         const damage = save.success ? Math.floor(roll.total / 2) : roll.total;
-        const cost = freeUses > 0 ? 0 : 2;
+        const cost = (freeUses > 0 ? 0 : 2) + (enhanced ? 1 : 0);
         updateActiveCharacter((currentCharacter) => ({
           ...(cost ? spendKi(currentCharacter, cost) : currentCharacter),
           monkDragonBreathUsesSpent: freeUses > 0 ? Number(currentCharacter.monkDragonBreathUsesSpent || 0) + 1 : Number(currentCharacter.monkDragonBreathUsesSpent || 0),
           monkDragonDamageType: type.value,
           monkDragonBreathResult: "Sopro do Dragão (" + shape.value + ", " + type.value + "): " + dice + "d" + die + " = " + roll.total +
             "; Destreza " + save.total + " vs CD " + getKiSaveDC(currentCharacter) +
-            (save.success ? " — sucesso, metade (" + damage + ")" : " — falha, dano (" + damage + ")") + ".",
+            (save.success ? " — sucesso, metade (" + damage + ")" : " — falha, dano (" + damage + ")") + "." +
+            (enhanced ? " Sopro ampliado: cone 18 m ou linha 27 m." : ""),
           monkTurnState: { ...(currentCharacter.monkTurnState || {}), actionUsed: true, attackActionUsed: true },
           monkAttackReplacementsRemaining: Math.max(0, getClassAttackCount("monk", Number(currentCharacter.level || 1)) - 1)
         }), "Sopro do Dragão usado. " + (cost ? "2 Ki gastos." : "Uso gratuito gasto.") +
           (level >= 5 ? " Há um ataque da ação Atacar ainda disponível." : ""));
-      }, Boolean(turn.actionUsed) || Boolean(turn.attackActionUsed) || (freeUses <= 0 && Number(kiStatus().state?.remaining || 0) < 2));
+      }, Boolean(turn.actionUsed) || Boolean(turn.attackActionUsed) ||
+        Number(kiStatus().state?.remaining || 0) < ((freeUses <= 0 ? 2 : 0) + (augmentBreath?.checked ? 1 : 0)));
       if (character.monkDragonBreathResult) note(character.monkDragonBreathResult);
       return;
     }
@@ -5837,6 +5861,7 @@ export async function startApp() {
       const used = Number(character.monkDragonWingsSpent || 0);
       const maximum = Number(character.proficiencyBonus || getProficiencyBonus(level));
       note("Asas Desdobradas: ao usar Passo do Vento, ganha voo igual ao deslocamento de caminhada até o fim do turno. Usos: " + used + "/" + maximum + " por descanso longo. O Ki é o custo de Passo do Vento.");
+      if (active("dragon-wings")) note("Asas espectrais ativas: voo igual ao deslocamento de caminhada até o fim do turno.");
       return;
     }
     if (subclassId === "ascendant-dragon" && feature.id === "ascendant-dragon-audit-04") {
