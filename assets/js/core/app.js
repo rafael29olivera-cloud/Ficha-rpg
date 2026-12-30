@@ -962,7 +962,14 @@ export async function startApp() {
   function getAutomaticSkillProficiencies() {
     const background = getSelectedBackground();
     const racial = getSelectedRaceFeatures().flatMap((feature) => feature.effects?.skillProficiencies || []);
-    return new Set([...(background?.skillProficiencies || []), ...racial]);
+    const subclass = getSelectedSubclass();
+    const monkTraditionSkills = classSelect.value === "monk"
+      ? ({
+          "drunken-master": ["performance"],
+          mercy: ["insight", "medicine"]
+        }[subclass?.id] || [])
+      : [];
+    return new Set([...(background?.skillProficiencies || []), ...racial, ...monkTraditionSkills]);
   }
 
   function getSelectedSubclassSkillIds() {
@@ -4267,7 +4274,9 @@ export async function startApp() {
     const bonusProficiencies = subclass?.bonusProficiencies || {};
     const armor = [...(characterClass?.armorProficiencies || []), ...(bonusProficiencies.armor || [])];
     const weapons = [...(characterClass?.weaponProficiencies || []), ...(bonusProficiencies.weapons || [])];
-    const tools = [...(characterClass?.toolProficiencies || []), ...(bonusProficiencies.tools || [])];
+    const tools = [...(characterClass?.toolProficiencies || []), ...(bonusProficiencies.tools || []),
+      ...(character.classId === "monk" && character.subclassId === "drunken-master" ? ["Suprimentos de cervejeiro"] : []),
+      ...(character.classId === "monk" && character.subclassId === "mercy" ? ["Kit de herbalismo"] : [])];
     if (bonusProficiencies.shields && !armor.some((item) => /escudos?/i.test(item))) armor.push("Escudos");
     const background = catalogs.backgrounds.find((entry) => entry.id === character.backgroundId);
     const race = catalogs.races.find((entry) => entry.id === character.raceId);
@@ -4278,12 +4287,19 @@ export async function startApp() {
       .flatMap((feature) => feature.effects?.skillProficiencies || []);
     const subclassSkillChoices = (subclass?.skillChoices || []).filter((choice) => (choice.level || 1) <= Number(character.level));
     const subclassSkills = subclassSkillChoices.flatMap((choice) => character.skillSelections?.subclassSkills?.[choice.id] || []);
+    const monkTraditionSkills = character.classId === "monk"
+      ? ({
+          "drunken-master": ["performance"],
+          mercy: ["insight", "medicine"]
+        }[character.subclassId] || [])
+      : [];
     const proficient = new Set([
       ...(background?.skillProficiencies || []),
       ...racialSkills,
       ...(character.skillSelections?.classSkills || []),
       ...(character.skillSelections?.raceSkills || []),
-      ...subclassSkills
+      ...subclassSkills,
+      ...monkTraditionSkills
     ]);
     const subclassExpertise = subclassSkillChoices.filter((choice) => choice.expertise)
       .flatMap((choice) => character.skillSelections?.subclassSkills?.[choice.id] || []);
@@ -5358,8 +5374,13 @@ export async function startApp() {
         if (!attacker.value.trim() || !victim.value.trim() || attacker.value.trim().toLowerCase() === victim.value.trim().toLowerCase()) {
           throw new Error("Informe atacante e alvo diferente.");
         }
-        if (!Number.isInteger(Number(total.value)) || !Number.isInteger(Number(ac.value)) || Number(total.value) > Number(ac.value)) {
-          throw new Error("O mesmo total precisa errar você e também acertar a CA do novo alvo; revise os valores.");
+        const attackTotal = Number(total.value);
+        const victimAC = Number(ac.value);
+        const monkAC = calculateArmorClass(character, catalogs.equipment, getSelectedCharacterClass(character)).value;
+        if (!Number.isInteger(attackTotal) || !Number.isInteger(victimAC) ||
+            attackTotal >= monkAC || attackTotal < victimAC) {
+          throw new Error("O mesmo total precisa ser menor que sua CA (" + monkAC +
+            ") e igual ou maior que a CA do novo alvo (" + victimAC + ").");
         }
         updateActiveCharacter((currentCharacter) => ({
           ...spendKi(currentCharacter, 1),
@@ -5390,29 +5411,25 @@ export async function startApp() {
 
     // KENSEI
     if (subclassId === "kensei" && feature.id === "kensei-supp-01") {
-      const weapons = (character.inventory || []).map((owned) => ({
-        entry: owned, item: getEquipmentItem(owned.itemId) || owned.snapshot || owned
-      })).filter(({ item }) => {
+      const weapons = (catalogs.equipment || []).filter((item) => {
         if (item?.category !== "weapon") return false;
         const properties = (item.properties || []).map((value) => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase());
-        return !properties.includes("pesada") && !properties.includes("especial") || item.id === "longbow";
-      });
+        return !properties.includes("pesada") && !properties.includes("especial");
+      }).map((item) => ({ item }));
       const selected = new Set(character.monkKenseiWeaponIds || []);
       const melee = select("Arma Kensei corpo a corpo", [{ value: "", label: "Escolha arma corpo a corpo" },
         ...weapons.filter(({ item }) => item.attackType === "melee").map(({ item }) => ({ value: item.id, label: item.name }))]);
       const ranged = select("Arma Kensei à distância", [{ value: "", label: "Escolha arma à distância" },
         ...weapons.filter(({ item }) => item.attackType === "ranged").map(({ item }) => ({ value: item.id, label: item.name }))]);
-      const extra = select("Arma Kensei adicional (níveis 6/11/17)", [{ value: "", label: "Nenhuma" },
-        ...weapons.map(({ item }) => ({ value: item.id, label: item.name }))]);
       note("Armas Kensei atuais: " + [...selected].map((id) => weapons.find(({ item }) => item.id === id)?.item.name || id).join(", "));
       button("Salvar escolhas Kensei", () => {
         updateActiveCharacter((currentCharacter) => {
           const ids = new Set(currentCharacter.monkKenseiWeaponIds || []);
-          if (level === 3) {
-            if (!melee.value || !ranged.value || melee.value === ranged.value) throw new Error("Escolha uma arma corpo a corpo e outra à distância.");
-            ids.add(melee.value); ids.add(ranged.value);
-          } else if (!ids.size) throw new Error("Primeiro escolha uma arma corpo a corpo e uma à distância.");
-          if (extra.value) ids.add(extra.value);
+          if (!melee.value || !ranged.value || melee.value === ranged.value) throw new Error("Escolha uma arma corpo a corpo e outra à distância.");
+          if (ids.size && (ids.size < 2 || !ids.has(melee.value) || !ids.has(ranged.value))) {
+            throw new Error("As armas iniciais já foram escolhidas. Use os cartões dos níveis 6, 11 e 17 para escolhas adicionais ou substituições.");
+          }
+          if (!ids.size) { ids.add(melee.value); ids.add(ranged.value); }
           return { ...currentCharacter, monkKenseiWeaponIds: [...ids] };
         }, "Armas Kensei salvas. Elas passam a contar como armas de Monge.");
       }, weapons.length < 2);
@@ -5449,10 +5466,62 @@ export async function startApp() {
       return;
     }
     if (subclassId === "kensei" && feature.id === "kensei-supp-04") {
-      note("Uma Arma com a Lâmina: armas Kensei contam como mágicas para superar resistência/imunidade a dano não mágico. Deft Strike: uma vez por turno, ao acertar com arma Kensei, 1 Ki adiciona um dado de Artes Marciais ao dano; o botão aparecerá após o acerto.");
+      const chosen = character.monkKenseiWeaponIds || [];
+      const choices = catalogs.equipment.filter((item) => item.category === "weapon" &&
+        !chosen.includes(item.id) &&
+        !(item.properties || []).some((property) => ["pesada", "especial"].includes(
+          String(property).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        )));
+      const replace = select("Arma Kensei a substituir (opcional)", [
+        { value: "", label: "Adicionar nova escolha" },
+        ...chosen.map((id) => ({ value: id, label: "Substituir " + (getEquipmentItem(id)?.name || id) }))
+      ]);
+      const added = select("Nova arma Kensei", choices.map((item) => ({ value: item.id, label: item.name })));
+      button("Salvar escolha adicional do 6º nível", () => {
+        const ids = [...(character.monkKenseiWeaponIds || [])];
+        if (!added.value) throw new Error("Escolha uma arma válida.");
+        if (replace.value) {
+          const index = ids.indexOf(replace.value);
+          if (index < 0) throw new Error("A arma a substituir não está selecionada.");
+          ids.splice(index, 1, added.value);
+        } else {
+          if (ids.length >= 3) throw new Error("A escolha adicional do 6º nível já foi preenchida; selecione uma arma para substituir.");
+          ids.push(added.value);
+        }
+        if (new Set(ids).size !== ids.length) throw new Error("A arma escolhida já está na lista.");
+        updateActiveCharacter((currentCharacter) => ({ ...currentCharacter, monkKenseiWeaponIds: ids }),
+          "Escolha adicional do Kensei salva. Total de armas Kensei: " + ids.length + ".");
+      }, !choices.length);
+      note("Uma Arma com a Lâmina: suas armas Kensei contam como mágicas. Deft Strike: uma vez por turno, ao acertar com arma Kensei, 1 Ki adiciona um dado de Artes Marciais ao dano; o botão aparece após o acerto.");
       return;
     }
     if (subclassId === "kensei" && feature.id === "kensei-supp-05") {
+      const chosen = character.monkKenseiWeaponIds || [];
+      const choices = catalogs.equipment.filter((item) => item.category === "weapon" &&
+        !chosen.includes(item.id) &&
+        !(item.properties || []).some((property) => ["pesada", "especial"].includes(
+          String(property).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        )));
+      const replace = select("Arma Kensei a substituir (opcional)", [
+        { value: "", label: "Adicionar nova escolha" },
+        ...chosen.map((id) => ({ value: id, label: "Substituir " + (getEquipmentItem(id)?.name || id) }))
+      ]);
+      const added = select("Nova arma Kensei", choices.map((item) => ({ value: item.id, label: item.name })));
+      button("Salvar escolha adicional do 11º nível", () => {
+        const ids = [...(character.monkKenseiWeaponIds || [])];
+        if (!added.value) throw new Error("Escolha uma arma válida.");
+        if (replace.value) {
+          const index = ids.indexOf(replace.value);
+          if (index < 0) throw new Error("A arma a substituir não está selecionada.");
+          ids.splice(index, 1, added.value);
+        } else {
+          if (ids.length >= 4) throw new Error("A escolha adicional do 11º nível já foi preenchida; selecione uma arma para substituir.");
+          ids.push(added.value);
+        }
+        if (new Set(ids).size !== ids.length) throw new Error("A arma escolhida já está na lista.");
+        updateActiveCharacter((currentCharacter) => ({ ...currentCharacter, monkKenseiWeaponIds: ids }),
+          "Escolha adicional do Kensei salva. Total de armas Kensei: " + ids.length + ".");
+      }, !choices.length);
       const weapons = (character.inventory || []).filter((owned) => (character.monkKenseiWeaponIds || []).includes(owned.itemId));
       const weapon = select("Arma Kensei para afiar", weapons.map((owned) => ({ value: owned.instanceId, label: owned.name || owned.itemId })));
       const cost = input("Pontos de Ki (1 a 3)", 1, "number", 1, 3);
@@ -5478,6 +5547,32 @@ export async function startApp() {
       return;
     }
     if (subclassId === "kensei" && feature.id === "kensei-supp-06") {
+      const chosen = character.monkKenseiWeaponIds || [];
+      const choices = catalogs.equipment.filter((item) => item.category === "weapon" &&
+        !chosen.includes(item.id) &&
+        !(item.properties || []).some((property) => ["pesada", "especial"].includes(
+          String(property).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        )));
+      const replace = select("Arma Kensei a substituir (opcional)", [
+        { value: "", label: "Adicionar nova escolha" },
+        ...chosen.map((id) => ({ value: id, label: "Substituir " + (getEquipmentItem(id)?.name || id) }))
+      ]);
+      const added = select("Nova arma Kensei", choices.map((item) => ({ value: item.id, label: item.name })));
+      button("Salvar escolha adicional do 17º nível", () => {
+        const ids = [...(character.monkKenseiWeaponIds || [])];
+        if (!added.value) throw new Error("Escolha uma arma válida.");
+        if (replace.value) {
+          const index = ids.indexOf(replace.value);
+          if (index < 0) throw new Error("A arma a substituir não está selecionada.");
+          ids.splice(index, 1, added.value);
+        } else {
+          if (ids.length >= 5) throw new Error("A escolha adicional do 17º nível já foi preenchida; selecione uma arma para substituir.");
+          ids.push(added.value);
+        }
+        if (new Set(ids).size !== ids.length) throw new Error("A arma escolhida já está na lista.");
+        updateActiveCharacter((currentCharacter) => ({ ...currentCharacter, monkKenseiWeaponIds: ids }),
+          "Escolha adicional do Kensei salva. Total de armas Kensei: " + ids.length + ".");
+      }, !choices.length);
       const attack = character.lastAttack;
       const misses = (attack?.attacks || []).map((entry, index) => ({ entry, index }))
         .filter(({ entry }) => entry.hit === false && attack?.kenseiWeapon && attack.monkTurnNumber === Number(character.monkTurnNumber || 0));
