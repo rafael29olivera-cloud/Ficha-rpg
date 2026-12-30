@@ -8391,11 +8391,14 @@ export async function startApp() {
     );
     const curseBonus = Number(attack.hexbladeCurseDamageBonus || 0);
     const alreadyRolled = attack.damageTotal !== undefined && attack.damageTotal !== null;
+    const monkEffectActive = (id) => (character.monkActiveEffects || []).some((effect) =>
+      effect.id === id && (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now())
+    );
     const monkRiderPossible = character.classId === "monk" && [
       ["mercy", Boolean(attack.unarmedStrike) && Number(character.level || 1) >= 3 && !character.monkTurnState?.mercyHarmUsed],
       ["kensei", Boolean(attack.kenseiWeapon) && !character.monkTurnState?.deftStrikeUsed],
-      ["astral-self", Boolean(attack.astralArmsAttack) && active("astral-awakened") && !character.monkTurnState?.astralEmpoweredUsed],
-      ["four-elements", Boolean(attack.unarmedStrike) && active("four-elements-fangs")]
+      ["astral-self", Boolean(attack.astralArmsAttack) && monkEffectActive("astral-awakened") && !character.monkTurnState?.astralEmpoweredUsed],
+      ["four-elements", Boolean(attack.unarmedStrike) && monkEffectActive("four-elements-fangs")]
     ].some(([id,available]) => id === character.subclassId && available);
     const kenseiShotActive = character.classId === "monk" && character.subclassId === "kensei" &&
       Boolean(attack.kenseiWeapon) && attack.attackType === "ranged" &&
@@ -8481,12 +8484,12 @@ export async function startApp() {
           "kensei-deft-strike", 1, "deftStrikeUsed",
           { formula: getMartialArtsDie(Number(character.level || 1)), damageType: attack.damageType || "da arma" });
       }
-      if (character.subclassId === "astral-self" && attack.astralArmsAttack && active("astral-awakened") && !turn.astralEmpoweredUsed) {
+      if (character.subclassId === "astral-self" && attack.astralArmsAttack && monkEffectActive("astral-awakened") && !turn.astralEmpoweredUsed) {
         appendMonkRider("Braços Empoderados · +dado de Artes Marciais",
           "astral-empowered-arms", 0, "astralEmpoweredUsed",
           { formula: getMartialArtsDie(Number(character.level || 1)), damageType: "força" });
       }
-      if (character.subclassId === "four-elements" && attack.unarmedStrike && active("four-elements-fangs")) {
+      if (character.subclassId === "four-elements" && attack.unarmedStrike && monkEffectActive("four-elements-fangs")) {
         appendMonkRider("Presas da Serpente · +1d10 fogo", "four-elements-fangs", 1, null,
           { formula: "1d10", damageType: "fogo" });
       }
