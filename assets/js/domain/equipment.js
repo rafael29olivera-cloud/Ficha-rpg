@@ -235,20 +235,26 @@ export function calculateArmorClass(character, equipment = [], classEntry = null
       formula = "Armadura Arcana (13 + Destreza)";
     }
   }
+  const monkEffects = character?.classId === "monk" ? (character.monkActiveEffects || []) : [];
+  const activeMonkEffects = monkEffects.filter((effect) => !effect.expiresAt || Date.parse(effect.expiresAt) > Date.now());
+  const agileParryBonus = activeMonkEffects.some((effect) => effect.id === "agile-parry") ? 2 : 0;
+  const astralArmorBonus = activeMonkEffects.some((effect) => effect.id === "astral-awakened") ? 2 : 0;
+  const monkFeatureAcBonus = agileParryBonus + astralArmorBonus;
   const shieldBonus = shield ? Number(shield.acBonus || 2) + Number(shield.magicAcBonus || 0) : 0;
   const armorProficient = !armor || isArmorProficient(classEntry, armor);
   const shieldProficient = !shield || isArmorProficient(classEntry, shield);
   const strengthRequirementMet = !armor?.strengthRequirement ||
     Number(character?.abilityScores?.strength || 10) >= Number(armor.strengthRequirement);
-  const bonuses = shieldBonus + magicArmorBonus + acMagicItems;
+  const bonuses = shieldBonus + magicArmorBonus + acMagicItems + monkFeatureAcBonus;
   const bonusLabels = [
     shield ? shieldBonus + " do escudo" : "",
     magicArmorBonus ? magicArmorBonus + " da armadura mágica" : "",
     acMagicItems ? acMagicItems + " de itens mágicos equipados" : ""
   ].filter(Boolean);
   return {
-    value: Math.max(0, base + shieldBonus + acMagicItems),
-    formula: formula + (bonusLabels.length ? " + " + bonusLabels.join(" + ") : ""),
+    value: Math.max(0, base + shieldBonus + acMagicItems + monkFeatureAcBonus),
+    formula: formula + (bonusLabels.length || monkFeatureAcBonus ? " + " +
+      [...bonusLabels, monkFeatureAcBonus ? monkFeatureAcBonus + " de técnica monástica" : ""].filter(Boolean).join(" + ") : ""),
     armorName: armor?.name || "Sem armadura",
     shieldName: shield?.name || "Sem escudo",
     armorProficient,
