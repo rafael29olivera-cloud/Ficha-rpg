@@ -8391,7 +8391,18 @@ export async function startApp() {
     );
     const curseBonus = Number(attack.hexbladeCurseDamageBonus || 0);
     const alreadyRolled = attack.damageTotal !== undefined && attack.damageTotal !== null;
-    if (!hasSmite && !hasLifedrinker && !hasHex && !activeShroud && !activeEcadiaWeaponEffect && !curseBonus) return;
+    const monkRiderPossible = character.classId === "monk" && [
+      ["mercy", Boolean(attack.unarmedStrike) && Number(character.level || 1) >= 3 && !character.monkTurnState?.mercyHarmUsed],
+      ["kensei", Boolean(attack.kenseiWeapon) && !character.monkTurnState?.deftStrikeUsed],
+      ["astral-self", Boolean(attack.astralArmsAttack) && active("astral-awakened") && !character.monkTurnState?.astralEmpoweredUsed],
+      ["four-elements", Boolean(attack.unarmedStrike) && active("four-elements-fangs")]
+    ].some(([id,available]) => id === character.subclassId && available);
+    const kenseiShotActive = character.classId === "monk" && character.subclassId === "kensei" &&
+      Boolean(attack.kenseiWeapon) && attack.attackType === "ranged" &&
+      (character.monkActiveEffects || []).some((effect) => effect.id === "kensei-shot" &&
+        (!effect.expiresAt || Date.parse(effect.expiresAt) > Date.now()));
+    if (!hasSmite && !hasLifedrinker && !hasHex && !activeShroud && !activeEcadiaWeaponEffect &&
+        !curseBonus && !monkRiderPossible && !kenseiShotActive) return;
 
     const card = document.createElement("article");
     card.className = "resource-rule-card";
@@ -8405,6 +8416,94 @@ export async function startApp() {
         attack.ability === "dexterity" ? "Destreza" : attack.ability) +
       " (" + formatModifier(abilityModifier) + ") em cada acerto.";
     card.append(title, note);
+
+    if (monkRiderPossible || kenseiShotActive) {
+      const monkNote = document.createElement("p");
+      monkNote.className = "resource-rule-note";
+      monkNote.textContent = "Características de tradição que aumentam o dano podem ser escolhidas por acerto abaixo. Os custos de Ki são debitados imediatamente.";
+      card.append(monkNote);
+      const hitChoices = attackSequence.map(({ entry, attackNumber }) => ({
+        value: String(attackNumber),
+        label: "Ataque " + attackNumber + " · " + (entry.targetName || attack.targetName || "alvo") +
+          " · total " + entry.total
+      }));
+      const appendMonkRider = (label, type, cost, usedFlag, detail) => {
+        const targetSelect = document.createElement("select");
+        targetSelect.setAttribute("aria-label", "Ataque que recebe " + label);
+        for (const optionData of hitChoices) {
+          const option = document.createElement("option");
+          option.value = optionData.value;
+          option.textContent = optionData.label;
+          targetSelect.append(option);
+        }
+        const use = document.createElement("button");
+        use.type = "button";
+        use.className = "button button-secondary";
+        use.textContent = label + (cost ? " · " + cost + " Ki" : "");
+        use.addEventListener("click", () => {
+          try {
+            updateActiveCharacter((current) => {
+              const state = current.monkTurnState || {};
+              if (usedFlag && state[usedFlag]) throw new Error(label + " já foi usado neste turno.");
+              let updated = current;
+              if (cost > 0) {
+                const definitions = getCharacterResourceDefinitions(current);
+                const kiDef = definitions.find((entry) => entry.kind === "class" && entry.resource.id === "ki");
+                if (!kiDef) throw new Error("Pontos de Ki não disponíveis.");
+                updated = spendResource({ ...current, resourceState: getResourceStateForCharacter(current, definitions) },
+                  kiDef.key, cost, definitions);
+              }
+              return {
+                ...updated,
+                monkPendingDamageRiders: [
+                  ...(updated.monkPendingDamageRiders || []).filter((rider) => rider.type !== type),
+                  { type, attackNumber: Number(targetSelect.value), detail }
+                ],
+                monkTurnState: usedFlag ? { ...(updated.monkTurnState || {}), [usedFlag]: true } : (updated.monkTurnState || {})
+              };
+            }, label + " preparado para o ataque " + targetSelect.value + (cost ? "; " + cost + " Ki gastos." : "."));
+          } catch (error) {
+            game.attackResult.textContent = error.message || "Não foi possível aplicar o bônus.";
+            game.attackResult.className = "result-line error";
+          }
+        });
+        card.append(targetSelect, use);
+      };
+      const turn = character.monkTurnState || {};
+      if (character.subclassId === "mercy" && attack.unarmedStrike && !turn.mercyHarmUsed && Number(character.level || 1) >= 3) {
+        const freeFlurry = Number(character.level || 1) >= 11 && /Rajada|Frenesi/.test(attack.name || "");
+        appendMonkRider("Mão do Dano · +dado de Artes Marciais + Sabedoria necrótico",
+          "mercy-harm", freeFlurry ? 0 : 1, "mercyHarmUsed",
+          { formula: getMartialArtsDie(Number(character.level || 1)) + " + MOD", ability: "wisdom", damageType: "necrótico" });
+      }
+      if (character.subclassId === "kensei" && attack.kenseiWeapon && !turn.deftStrikeUsed) {
+        appendMonkRider("Deft Strike · +dado de Artes Marciais",
+          "kensei-deft-strike", 1, "deftStrikeUsed",
+          { formula: getMartialArtsDie(Number(character.level || 1)), damageType: attack.damageType || "da arma" });
+      }
+      if (character.subclassId === "astral-self" && attack.astralArmsAttack && active("astral-awakened") && !turn.astralEmpoweredUsed) {
+        appendMonkRider("Braços Empoderados · +dado de Artes Marciais",
+          "astral-empowered-arms", 0, "astralEmpoweredUsed",
+          { formula: getMartialArtsDie(Number(character.level || 1)), damageType: "força" });
+      }
+      if (character.subclassId === "four-elements" && attack.unarmedStrike && active("four-elements-fangs")) {
+        appendMonkRider("Presas da Serpente · +1d10 fogo", "four-elements-fangs", 1, null,
+          { formula: "1d10", damageType: "fogo" });
+      }
+      if (kenseiShotActive) {
+        const shot = document.createElement("p");
+        shot.className = "resource-rule-note";
+        shot.textContent = "Disparo Kensei ativo: +1d4 do tipo da arma em cada acerto à distância desta rolagem.";
+        card.append(shot);
+      }
+      const pending = character.monkPendingDamageRiders || [];
+      if (pending.length) {
+        const status = document.createElement("p");
+        status.className = "resource-rule-note";
+        status.textContent = "Bônus aguardando rolagem de dano: " + pending.map((rider) => rider.type + " no ataque " + rider.attackNumber).join(" · ");
+        card.append(status);
+      }
+    }
 
     if (hasLifedrinker) {
       const lifedrinker = document.createElement("p");
