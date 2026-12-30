@@ -2586,9 +2586,10 @@ export async function startApp() {
 
   function getRollMode() {
     const character = findCharacter(selectedCharacterId);
+    const selectedMode = game.rollMode.value || "normal";
     if (character?.classId === "monk" && character.subclassId === "drunken-master" &&
-        character.monkCancelDisadvantageNextRoll) return "normal";
-    return game.rollMode.value || "normal";
+        character.monkCancelDisadvantageNextRoll && selectedMode === "disadvantage") return "normal";
+    return selectedMode;
   }
 
   function formatTestResult(label, result) {
