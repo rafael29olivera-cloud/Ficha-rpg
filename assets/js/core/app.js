@@ -4489,7 +4489,8 @@ export async function startApp() {
         ": d20 [" + attack.rolls.join(", ") + "] + " + attackBonus + " = " + attack.total +
         (targetAC === null ? " (compare com a CA)" : " contra CA " + targetAC + ": " +
           (attack.critical ? "crítico" : attack.hit ? "acerto" : "erro"))
-      ).join(" | ") + (techniqueResults.length ? " · " + techniqueResults.join(" | ") : "");
+      ).join(" | ") + (techniqueResults.length ? " · " + techniqueResults.join(" | ") : "") +
+      (Number(profile.reachBonusFeet || 0) > 0 ? " · alcance aumentado em " + feetToMeters(Number(profile.reachBonusFeet)) + " m" : "");
     const attackState = {
       name: label,
       ability: profile.ability,
@@ -6853,11 +6854,15 @@ export async function startApp() {
     const allMissed = attackRolls.every((result) => result.hit === false);
     const overallHit = hitCount > 0 ? true : allMissed ? false : null;
     const overallCritical = attackRolls.some((result) => result.critical);
+    const reachText = Number(profile.reachBonusFeet || 0) > 0
+      ? " · alcance corpo a corpo aumentado em " + feetToMeters(Number(profile.reachBonusFeet)) + " m"
+      : "";
     const summary = (remainingBreathAttack ? "Ataque restante após Sopro do Dragão · " : profile.name + " · ") +
-      attackCount + (attackCount > 1 ? " ataques: " : " ataque: ") + attackDetails.join(" ");
+      attackCount + (attackCount > 1 ? " ataques: " : " ataque: ") + attackDetails.join(" ") + reachText;
     const monkTurnNumber = Number(character.monkTurnNumber || 0);
     const attackState = {
       name: remainingBreathAttack ? "Ataque restante após Sopro do Dragão" : profile.name,
+      reachBonusFeet: Number(profile.reachBonusFeet || 0),
       ability: profile.ability,
       proficient: profile.proficient,
       attackBonus,
