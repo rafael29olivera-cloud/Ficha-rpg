@@ -5,6 +5,7 @@ import { getSubracesForRace, isSubraceRequired } from "../domain/races.js";
 import { ABILITIES, getAbilityModifier, formatModifier, isValidAbilityScore } from "../domain/abilities.js";
 import { getProficiencyBonus, calculateMaximumHitPoints, getUnlockedFeatures, getUnlockedSubclassFeatures, getAvailableClassChoices } from "../domain/progression.js";
 import { getMartialArtsDie, getMonkMovementSpeedFeet, getKiSaveDC, getClassAttackCount, feetToMeters } from "../domain/monk.js";
+import { getBattleMasterSuperiorityDiceMaximum, getBattleMasterSuperiorityDie, getEchoUnleashIncarnationMaximum } from "../domain/fighter.js";
 import { MONK_ELEMENTAL_DISCIPLINES, getMonkElementalDisciplineSlots, getMonkElementalSpellKiLimit, validateMonkElementalDisciplines, getMonkElementalDiscipline } from "../domain/monk-subclasses.js";
 import {
   getPointBuyCost, getPointBuyRemaining, validatePointBuyScores,
@@ -6087,7 +6088,266 @@ export async function startApp() {
       if (character.monkLastFeatureResult) note(character.monkLastFeatureResult);
       return;
     }
-  }  function renderGameFeatureLibrary(character) {
+  }  function appendFighterFeatureControls(card, feature, character) {
+    if (character?.classId !== "fighter") return;
+    const level = Number(character.level || 1);
+    const turn = character.fighterTurnState || {};
+    const note = (message) => {
+      const p = document.createElement("p");
+      p.className = "resource-rule-note";
+      p.textContent = message;
+      card.append(p);
+    };
+    const button = (label, handler, disabled = false) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "button button-secondary";
+      b.textContent = label;
+      b.disabled = Boolean(disabled);
+      b.addEventListener("click", () => {
+        try { handler(); }
+        catch (error) {
+          game.restResult.textContent = error.message || "Não foi possível usar esta característica.";
+          game.restResult.className = "result-line error";
+        }
+      });
+      card.append(b);
+      return b;
+    };
+    const resource = (id) => {
+      const definitions = getCharacterResourceDefinitions(findCharacter(selectedCharacterId) || character);
+      const definition = definitions.find((entry) => entry.resource?.id === id);
+      const state = definition
+        ? getResourceStateForCharacter(findCharacter(selectedCharacterId) || character, definitions)[definition.key]
+        : null;
+      return { definition, state, definitions };
+    };
+    const spend = (current, id, amount = 1) => {
+      const definitions = getCharacterResourceDefinitions(current);
+      const definition = definitions.find((entry) => entry.resource?.id === id);
+      if (!definition) throw new Error("Recurso " + id + " não encontrado.");
+      const state = getResourceStateForCharacter(current, definitions);
+      if (Number(state[definition.key]?.remaining || 0) < amount) {
+        throw new Error("Usos insuficientes de " + (definition.resource.name || id) + ".");
+      }
+      return spendResource({ ...current, resourceState: state }, definition.key, amount, definitions);
+    };
+
+    if (feature.id === "fighter-level-1") {
+      const secondWind = resource("second-wind");
+      note("Segundo Fôlego: ação bônus; recupera 1d10 + " + level + " PV. " +
+        (secondWind.state ? secondWind.state.remaining + "/" + secondWind.state.maximum + " uso(s) restante(s)." : "Recurso indisponível."));
+      button("Usar Segundo Fôlego · 1d10 + " + level + " PV", () => {
+        let recovered = 0;
+        updateActiveCharacter((current) => {
+          if (current.fighterTurnState?.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+          const roll = rollDice({ count: 1, sides: 10, modifier: Number(current.level || 1) });
+          recovered = roll.total;
+          const healed = applyHealingToCharacter(spend(current, "second-wind"), recovered);
+          return {
+            ...healed,
+            fighterTurnState: { ...(current.fighterTurnState || {}), bonusActionUsed: true },
+            fighterLastFeatureResult: "Segundo Fôlego: 1d10 (" + roll.rolls[0] + ") + " +
+              Number(current.level || 1) + " = " + recovered + " PV potenciais; cura efetiva: " +
+              (healed.currentHp - Number(current.currentHp || 0)) + "."
+          };
+        }, "Segundo Fôlego usado. Recuperação rolada: " + recovered + " PV.");
+      }, !secondWind.state || Number(secondWind.state.remaining || 0) < 1 || Boolean(turn.bonusActionUsed));
+      if (character.fighterLastFeatureResult) note(character.fighterLastFeatureResult);
+      button("Novo turno do Guerreiro · restaurar ações e reação", () => updateActiveCharacter((current) => ({
+        ...current,
+        fighterTurnNumber: Number(current.fighterTurnNumber || 0) + 1,
+        fighterTurnState: {
+          attackActionsTaken: 0,
+          actionsGrantedBySurge: 0,
+          actionSurgeUsedThisTurn: false,
+          bonusActionUsed: false,
+          reactionUsed: false
+        }
+      }), "Novo turno do Guerreiro: ações, ação bônus e reação restauradas."));
+      return;
+    }
+
+    if (feature.id === "fighter-level-2") {
+      const surge = resource("action-surge");
+      const extraActions = Number(turn.actionsGrantedBySurge || 0);
+      const actionsTaken = Number(turn.attackActionsTaken || 0);
+      note("Surto de Ação: ganha uma ação adicional neste turno. " +
+        (surge.state ? surge.state.remaining + "/" + surge.state.maximum + " uso(s) restante(s)." : "Recurso indisponível.") +
+        (level >= 17 ? " No nível 17, são dois usos por descanso curto ou longo, mas somente um por turno." : ""));
+      note("Ações Atacar já realizadas neste turno: " + actionsTaken + ". Ações adicionais concedidas por Surto: " + extraActions + ".");
+      button("Ativar Surto de Ação · liberar uma ação adicional", () => updateActiveCharacter((current) => {
+        const state = current.fighterTurnState || {};
+        if (state.actionSurgeUsedThisTurn) throw new Error("Surto de Ação só pode ser usado uma vez por turno.");
+        const spent = spend(current, "action-surge");
+        return {
+          ...spent,
+          fighterTurnState: {
+            ...state,
+            actionSurgeUsedThisTurn: true,
+            actionsGrantedBySurge: Number(state.actionsGrantedBySurge || 0) + 1
+          }
+        };
+      }, "Surto de Ação ativado: uma ação adicional liberada neste turno. Use a ação Atacar novamente, se desejar."),
+      !surge.state || Number(surge.state.remaining || 0) < 1 || Boolean(turn.actionSurgeUsedThisTurn));
+      return;
+    }
+
+    if (feature.id === "fighter-level-9" || feature.id === "fighter-level-13" || feature.id === "fighter-level-17") {
+      const indomitable = resource("indomitable");
+      note("Indomável: quando falhar em um teste de resistência, pode repetir a jogada e deve usar o novo resultado. Não adiciona o nível de Guerreiro ao teste (regra de 2014). " +
+        (indomitable.state ? indomitable.state.remaining + "/" + indomitable.state.maximum + " uso(s) restante(s)." : "Recurso indisponível."));
+      return;
+    }
+
+    if (feature.id === "fighter-level-5") {
+      note("Ataque Extra: a partir do 5º nível, duas jogadas de ataque na ação Atacar.");
+      return;
+    }
+    if (feature.id === "fighter-level-11") {
+      note("Ataque Extra aprimorado: três jogadas de ataque na ação Atacar.");
+      return;
+    }
+    if (feature.id === "fighter-level-17") {
+      note("Surto de Ação aprimorado: dois usos entre descansos curtos ou longos, mas somente um por turno. Indomável: três usos por descanso longo.");
+      return;
+    }
+    if (feature.id === "fighter-level-20") {
+      note("Ataque Extra aprimorado: quatro jogadas de ataque sempre que usar a ação Atacar. Surto de Ação pode liberar uma segunda ação Atacar no mesmo turno.");
+      return;
+    }
+
+    if (character.subclassId === "echo-knight" && feature.id === "echo-knight-audit-01") {
+      const echo = character.fighterEchoState || { active: false, count: 0 };
+      const maximumEchos = level >= 18 ? 2 : 1;
+      note("Manifestar Eco: ação bônus; cria uma imagem translúcida em espaço desocupado que você veja a até 4,5 m. CA 14 + proficiência, 1 PV, imunidade a condições. Pode mover o eco até 9 m sem ação.");
+      note(echo.active
+        ? "Eco ativo: " + Number(echo.count || 1) + " manifestação(ões). CA " + (14 + Number(character.proficiencyBonus || getProficiencyBonus(level))) + "; 1 PV cada."
+        : "Nenhum Eco está manifestado.");
+      button(echo.active ? "Dissipar Eco · ação bônus" : "Manifestar Eco · ação bônus", () => updateActiveCharacter((current) => {
+        const currentTurn = current.fighterTurnState || {};
+        if (currentTurn.bonusActionUsed) throw new Error("Sua ação bônus já foi usada neste turno.");
+        const active = Boolean(current.fighterEchoState?.active);
+        return {
+          ...current,
+          fighterEchoState: active
+            ? { active: false, count: 0, hp: 0, remoteView: false }
+            : { active: true, count: Number(current.level || 1) >= 18 ? 2 : 1, hp: 1, ac: 14 + Number(current.proficiencyBonus || getProficiencyBonus(current.level || 1)), remoteView: false },
+          fighterTurnState: { ...currentTurn, bonusActionUsed: true }
+        };
+      }, echo.active ? "Eco dissipado." : "Eco manifestado. Lembre-se de posicioná-lo em um espaço desocupado a até 4,5 m."),
+      Boolean(turn.bonusActionUsed));
+      if (echo.active) {
+        button("Trocar de lugar com o Eco · ação bônus · 4,5 m de movimento", () => updateActiveCharacter((current) => {
+          const state = current.fighterTurnState || {};
+          if (state.bonusActionUsed) throw new Error("Sua ação bônus já foi usada.");
+          if (!current.fighterEchoState?.active) throw new Error("Nenhum Eco ativo.");
+          return {
+            ...current,
+            fighterTurnState: { ...state, bonusActionUsed: true },
+            fighterLastFeatureResult: "Você e o Eco trocaram de lugar. O custo foi 4,5 m do deslocamento."
+          };
+        }, "Troca de lugar com o Eco realizada."),
+        Boolean(turn.bonusActionUsed));
+        const moved = document.createElement("p");
+        moved.className = "resource-rule-note";
+        moved.textContent = "O Eco pode ser movido mentalmente até 9 m sem ação. Quando você usa a ação Atacar, cada ataque pode partir do seu espaço ou do espaço do Eco; confirme o posicionamento na mesa.";
+        card.append(moved);
+      }
+      if (character.fighterLastFeatureResult) note(character.fighterLastFeatureResult);
+      return;
+    }
+
+    if (character.subclassId === "echo-knight" && feature.id === "echo-knight-audit-02") {
+      const incarnation = resource("unleash-incarnation");
+      const uses = incarnation.state?.remaining ?? 0;
+      const pending = Boolean(character.fighterEchoIncarnationPending);
+      note("Incorporação Liberada: quando realiza a ação Atacar, pode fazer um ataque corpo a corpo adicional a partir da posição do Eco. Usos iguais ao modificador de Constituição (mínimo 1), recuperados em descanso longo.");
+      note("Incorporação Liberada: " + uses + "/" + (incarnation.state?.maximum || getEchoUnleashIncarnationMaximum(Number(character.abilityScores?.constitution ?? 10))) +
+        " uso(s) restante(s)." + (pending ? " O ataque adicional está preparado para a próxima ação Atacar." : ""));
+      button(pending ? "Cancelar ataque adicional do Eco" : "Preparar Incorporação Liberada · +1 ataque corpo a corpo", () => {
+        if (pending) {
+          updateActiveCharacter((current) => ({ ...current, fighterEchoIncarnationPending: false }), "Ataque adicional do Eco cancelado.");
+          return;
+        }
+        if (!character.fighterEchoState?.active) throw new Error("Manifeste o Eco antes de usar Incorporação Liberada.");
+        const profile = getAttackProfile();
+        if (profile.attackType !== "melee") throw new Error("Incorporação Liberada exige um ataque corpo a corpo. Selecione uma arma corpo a corpo.");
+        if (!incarnation.state || Number(incarnation.state.remaining || 0) < 1) throw new Error("Você não tem usos de Incorporação Liberada.");
+        updateActiveCharacter((current) => ({
+          ...current,
+          fighterEchoIncarnationPending: true
+        }), "Incorporação Liberada preparada. A próxima ação Atacar fará um ataque adicional a partir do Eco.");
+      }, !pending && (!echoActive(character) || uses < 1));
+      return;
+    }
+
+    if (character.subclassId === "echo-knight" && feature.id === "echo-knight-audit-03") {
+      note("Avatar do Eco: ação para ver e ouvir pelos sentidos do Eco; você fica cego e surdo em relação ao próprio corpo. Dura até 10 minutos e permite que o Eco se afaste até 300 m.");
+      button(character.fighterEchoState?.remoteView ? "Encerrar Avatar do Eco" : "Ativar Avatar do Eco · ação", () => updateActiveCharacter((current) => {
+        if (!current.fighterEchoState?.active) throw new Error("Manifeste o Eco primeiro.");
+        if (current.fighterTurnState?.actionUsed) throw new Error("Sua ação já foi usada neste turno.");
+        return {
+          ...current,
+          fighterTurnState: { ...(current.fighterTurnState || {}), actionUsed: true },
+          fighterEchoState: { ...(current.fighterEchoState || {}), remoteView: !current.fighterEchoState?.remoteView }
+        };
+      }, character.fighterTurnState?.actionUsed && !character.fighterEchoState?.remoteView));
+      return;
+    }
+
+    if (character.subclassId === "battle-master" && feature.id === "battle-master-level-3") {
+      const superiority = resource("superiority-dice");
+      const die = getBattleMasterSuperiorityDie(level);
+      const maximum = getBattleMasterSuperiorityDiceMaximum(level);
+      note("Superioridade em Combate: aprende 3 manobras no nível 3, mais 2 nos níveis 7, 10 e 15. Só pode usar uma manobra por ataque.");
+      note("Dados de Superioridade: " + (superiority.state?.remaining ?? maximum) + "/" + maximum +
+        " disponíveis · dado atual " + (die || "—") + " · recupera todos em descanso curto ou longo.");
+      if (level >= 10) note("Superioridade Aprimorada: d10 desde o nível 10.");
+      if (level >= 18) note("Inimigo Superior: seus dados de superioridade agora são d12.");
+      return;
+    }
+    if (character.subclassId === "battle-master" && feature.id === "battle-master-level-10") {
+      note("Superioridade Aprimorada: seus dados de superioridade passam a ser d10. O tamanho aumenta para d12 no nível 18.");
+      return;
+    }
+    if (character.subclassId === "battle-master" && feature.id === "battle-master-level-15") {
+      const superiority = resource("superiority-dice");
+      note("Implacável: quando rola iniciativa sem nenhum dado de superioridade restante, recupera um dado de superioridade.");
+      if (superiority.state && Number(superiority.state.remaining) === 0) {
+        button("Implacável · recuperar um dado de superioridade", () => updateActiveCharacter((current) => {
+          const currentResource = resource("superiority-dice");
+          if (!currentResource.definition || Number(currentResource.state?.remaining || 0) > 0) throw new Error("Você já possui dados de superioridade disponíveis.");
+          const state = getResourceStateForCharacter(current, currentResource.definitions);
+          return {
+            ...current,
+            resourceState: {
+              ...state,
+              [currentResource.definition.key]: {
+                ...state[currentResource.definition.key],
+                spent: Math.max(0, state[currentResource.definition.key].spent - 1),
+                remaining: Math.min(state[currentResource.definition.key].maximum, state[currentResource.definition.key].remaining + 1)
+              }
+            }
+          };
+        }, "Implacável: um dado de superioridade recuperado."));
+      }
+      return;
+    }
+    if (character.subclassId === "battle-master" && feature.id === "battle-master-level-18") {
+      const superiority = resource("superiority-dice");
+      note("Inimigo Superior: dados de superioridade d12. Dados disponíveis: " +
+        (superiority.state?.remaining ?? getBattleMasterSuperiorityDiceMaximum(level)) + "/" +
+        getBattleMasterSuperiorityDiceMaximum(level) + ".");
+      return;
+    }
+  }
+
+  function echoActive(character) {
+    return Boolean(character?.fighterEchoState?.active);
+  }
+
+  function renderGameFeatureLibrary(character) {
     game.featureList.replaceChildren();
     const characterClass = getSelectedCharacterClass(character);
     const subclass = getSelectedCharacterSubclass(character);
@@ -6445,6 +6705,7 @@ export async function startApp() {
       appendWildMagicControls(card,feature);
       appendMonkFeatureControls(card,feature,character);
       appendMonkSubclassFeatureControls(card,feature,character);
+      appendFighterFeatureControls(card,feature,character);
       game.featureList.append(card);
     }
     const classChoices = getAvailableClassChoices(characterClass, level)
