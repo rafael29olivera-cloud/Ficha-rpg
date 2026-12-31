@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   getSorceryPointMaximum, getMetamagicCost, spendSorceryPoints, recoverSorceryPoints,
   convertSpellSlotToSorceryPoints, createSpellSlotFromSorceryPoints,
-  expireCreatedSpellSlotsOnLongRest, validateMetamagicUse
+  expireCreatedSpellSlotsOnLongRest, useSorcerousRestoration, validateMetamagicUse
 } from "../assets/js/domain/sorcerer.js";
 
 test("pontos máximos acompanham o nível e não existem no nível 1", () => {
@@ -63,4 +63,13 @@ test("valida seleção, combinação, pré-requisitos e custo da Metamagia", () 
   });
   assert.equal(bad.valid, false);
   assert.ok(bad.errors.length >= 2);
+});
+
+test("Restauração Mística recupera até 4 pontos uma vez por descanso longo no nível 20", () => {
+  const state = useSorcerousRestoration({ sorceryPoints: 17 }, 20);
+  assert.equal(state.sorceryPoints, 20);
+  assert.equal(state.sorcerousRestorationUsed, true);
+  assert.throws(() => useSorcerousRestoration(state, 20), /já foi usada/);
+  assert.equal(expireCreatedSpellSlotsOnLongRest(state).sorcerousRestorationUsed, false);
+  assert.throws(() => useSorcerousRestoration({ sorceryPoints: 0 }, 19), /nível 20/);
 });
