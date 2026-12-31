@@ -30,6 +30,10 @@ test("Clérigo mantém progressão completa de 1 a 20 e tabela de espaços", () 
   assert.equal(cleric.hitDie, "d8");
   assert.equal(cleric.spellcasting.ability, "wisdom");
   assert.deepEqual(cleric.spellcasting.slotsByCharacterLevel["20"], {"1":4,"2":3,"3":3,"4":3,"5":3,"6":2,"7":2,"8":1,"9":1});
+  const features = readJson("../data/features.json").entries;
+  assert.match(features.find((entry) => entry.id === "cleric-level-10").description, /se a intervenção ocorrer, você não pode usar esta característica novamente por 7 dias/i);
+  assert.match(features.find((entry) => entry.id === "cleric-level-20").description, /7 dias/i);
+  assert.doesNotMatch(features.find((entry) => entry.id === "cleric-level-20").description, /após um descanso longo/i);
 });
 
 test("os seis domínios PHB que estavam sem listas agora têm dez magias sempre preparadas", () => {
