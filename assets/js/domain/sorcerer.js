@@ -100,8 +100,8 @@ export function validateMetamagicUse({ knownIds = [], optionIds = [], spellLevel
   const unique = [...new Set(optionIds)];
   if (unique.length !== optionIds.length) errors.push("A mesma Metamagia não pode ser aplicada duas vezes.");
   for (const id of unique) if (!knownIds.includes(id)) errors.push(`Você não conhece a Metamagia: ${id}.`);
-  if (unique.length === 2 && !unique.every(id => ["empowered-spell", "seeking-spell"].includes(id))) {
-    errors.push("Somente Magia Potencializada e Magia Buscadora permitem combinação com outra opção.");
+  if (unique.length === 2 && !unique.some(id => ["empowered-spell", "seeking-spell"].includes(id))) {
+    errors.push("Esta combinação não é permitida: somente Magia Potencializada ou Magia Buscadora podem ser combinadas com outra opção.");
   }
   const level = integer(spellLevel, "Círculo da magia");
   if (unique.includes("quickened-spell") && spell.castingTime !== "1 ação") errors.push("Magia Acelerada exige tempo de conjuração de 1 ação.");
