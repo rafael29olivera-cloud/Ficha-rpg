@@ -269,7 +269,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 10,
-      "description": "Intervenção Divina: como ação, pede auxílio à sua divindade. A chance de sucesso é igual ao seu nível de Clérigo em porcentagem. Em sucesso, o Mestre escolhe o efeito divino; se falhar, não pode usar novamente por 7 dias.",
+      "description": "Intervenção Divina: como ação, pede auxílio à sua divindade e rola dados percentuais. Se o resultado for igual ou inferior ao seu nível de Clérigo, a divindade intervém e o Mestre escolhe a natureza do efeito. Se a intervenção ocorrer, você não pode usar esta característica novamente por 7 dias; se não ocorrer, pode tentar novamente após concluir um descanso longo.",
       "source": "Player's Handbook 2014"
     },
     {
@@ -2994,7 +2994,7 @@
       "category": "class",
       "classId": "cleric",
       "level": 20,
-      "description": "Intervenção Divina Aprimorada: seu pedido de Intervenção Divina tem sucesso automaticamente, sem rolagem. Depois de usá-la, precisa terminar um descanso longo para usá-la novamente.",
+      "description": "Intervenção Divina Aprimorada: seu pedido de Intervenção Divina tem sucesso automaticamente, sem rolagem. A regra de recuperação continua a mesma: se a divindade intervier, você não pode usar a característica novamente por 7 dias.",
       "source": "SRD 5.1"
     },
     {
