@@ -60,6 +60,11 @@ export function applyInfusionToInventory(character, instanceId, infusion, artifi
   const target = inventory.find((entry) => entry.instanceId === instanceId);
   if (!target) throw new Error("O item escolhido não está no inventário.");
   if (target.infusionId) throw new Error("Este objeto já possui uma infusão ativa.");
+  // Cada receita de infusão só pode estar ativa em um objeto por vez.
+  // Replicar Item Mágico é a exceção: cada opção aprendida é uma receita distinta.
+  if (!infusion.effects?.replicateMagicItem && inventory.some((entry) => entry.infusionId === infusion.id)) {
+    throw new Error("Esta infusão já está aplicada a outro objeto.");
+  }
   if (target.magic || target.category === "magic-item") throw new Error("A infusão só pode ser aplicada a um objeto não mágico.");
   if (!(infusion.targetCategories || []).includes(target.category)) throw new Error("Esta infusão não é compatível com o tipo de objeto selecionado.");
   const active = inventory.filter((entry) => entry.infusionId).length;
