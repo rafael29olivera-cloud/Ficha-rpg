@@ -408,6 +408,43 @@
           "recovery": "shared:channel-divinity",
           "cost": "Consome um uso de Canalizar Divindade; cura PV até um total de 5 × nível de clérigo, sem elevar acima da metade do máximo."
         }
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "bless",
+            "cure-wounds"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "lesser-restoration",
+            "spiritual-weapon"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "beacon-of-hope",
+            "revivify"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "death-ward",
+            "guardian-of-faith"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "mass-cure-wounds",
+            "raise-dead"
+          ]
+        }
       ]
     },
     {
@@ -465,6 +502,43 @@
           "availableAt": 2,
           "maximum": "Usos de Canalizar Divindade do Clérigo",
           "recovery": "shared:channel-divinity"
+        }
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "burning-hands",
+            "faerie-fire"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "flaming-sphere",
+            "scorching-ray"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "daylight",
+            "fireball"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "guardian-of-faith",
+            "wall-of-fire"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "flame-strike",
+            "scrying"
+          ]
         }
       ]
     },
@@ -527,6 +601,43 @@
           "availableAt": 2,
           "maximum": "Usos de Canalizar Divindade do Clérigo",
           "recovery": "shared:channel-divinity"
+        }
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "animal-friendship",
+            "speak-with-animals"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "barkskin",
+            "spike-growth"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "plant-growth",
+            "wind-wall"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "dominate-beast",
+            "grasping-vine"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "insect-plague",
+            "tree-stride"
+          ]
         }
       ]
     },
@@ -594,6 +705,43 @@
           "maximum": "Usos de Canalizar Divindade do Clérigo",
           "recovery": "shared:channel-divinity"
         }
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "fog-cloud",
+            "thunderwave"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "gust-of-wind",
+            "shatter"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "call-lightning",
+            "sleet-storm"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "control-water",
+            "ice-storm"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "destructive-wave",
+            "insect-plague"
+          ]
+        }
       ]
     },
     {
@@ -641,6 +789,43 @@
           "availableAt": 2,
           "maximum": "Usos de Canalizar Divindade do Clérigo",
           "recovery": "shared:channel-divinity"
+        }
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "charm-person",
+            "disguise-self"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "mirror-image",
+            "pass-without-trace"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "blink",
+            "dispel-magic"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "dimension-door",
+            "polymorph"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "dominate-person",
+            "modify-memory"
+          ]
         }
       ]
     },
@@ -707,6 +892,43 @@
           "availableAt": 2,
           "maximum": "Usos de Canalizar Divindade do Clérigo",
           "recovery": "shared:channel-divinity"
+        }
+      ],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "divine-favor",
+            "shield-of-faith"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "magic-weapon",
+            "spiritual-weapon"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "crusaders-mantle",
+            "spirit-guardians"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "freedom-of-movement",
+            "stoneskin"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "flame-strike",
+            "hold-monster"
+          ]
         }
       ]
     },
