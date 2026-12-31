@@ -3294,7 +3294,44 @@
           ]
         }
       ],
-      "resourcePools": []
+      "resourcePools": [],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "identify",
+            "searing-smite"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "heat-metal",
+            "magic-weapon"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "elemental-weapon",
+            "protection-from-energy"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "fabricate",
+            "wall-of-fire"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "animate-objects",
+            "creation"
+          ]
+        }
+      ]
     },
     {
       "id": "grave",
@@ -3336,7 +3373,44 @@
           ]
         }
       ],
-      "resourcePools": []
+      "resourcePools": [],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "bane",
+            "false-life"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "gentle-repose",
+            "ray-of-enfeeblement"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "revivify",
+            "vampiric-touch"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "blight",
+            "death-ward"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "antilife-shell",
+            "raise-dead"
+          ]
+        }
+      ]
     },
     {
       "id": "dreams",
@@ -4314,7 +4388,44 @@
           ]
         }
       ],
-      "resourcePools": []
+      "resourcePools": [],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "command",
+            "heroism"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "hold-person",
+            "zone-of-truth"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "mass-healing-word",
+            "slow"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "compulsion",
+            "locate-creature"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "commune",
+            "dominate-person"
+          ]
+        }
+      ]
     },
     {
       "id": "peace-domain",
@@ -4356,7 +4467,44 @@
           ]
         }
       ],
-      "resourcePools": []
+      "resourcePools": [],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "heroism",
+            "sanctuary"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "aid",
+            "warding-bond"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "beacon-of-hope",
+            "sending"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "aura-of-purity",
+            "resilient-sphere"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "greater-restoration",
+            "rarys-telepathic-bond"
+          ]
+        }
+      ]
     },
     {
       "id": "twilight-domain",
@@ -4399,7 +4547,44 @@
           ]
         }
       ],
-      "resourcePools": []
+      "resourcePools": [],
+      "alwaysPreparedSpells": [
+        {
+          "level": 1,
+          "spellIds": [
+            "faerie-fire",
+            "sleep"
+          ]
+        },
+        {
+          "level": 3,
+          "spellIds": [
+            "moonbeam",
+            "see-invisibility"
+          ]
+        },
+        {
+          "level": 5,
+          "spellIds": [
+            "aura-of-vitality",
+            "leomunds-tiny-hut"
+          ]
+        },
+        {
+          "level": 7,
+          "spellIds": [
+            "aura-of-life",
+            "greater-invisibility"
+          ]
+        },
+        {
+          "level": 9,
+          "spellIds": [
+            "circle-of-power",
+            "mislead"
+          ]
+        }
+      ]
     },
     {
       "id": "spores",
