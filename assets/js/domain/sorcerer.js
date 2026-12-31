@@ -74,6 +74,13 @@ export function createSpellSlotFromSorceryPoints(state, slotLevel, level) {
   return { ...spent, spellSlots: slots, createdSpellSlots: created };
 }
 
+export function useSorcerousRestoration(state, level) {
+  if (integer(level, "Nível", 1) < 20) throw new RangeError("Restauração Mística só é recebida no nível 20.");
+  if (state?.sorcerousRestorationUsed) throw new RangeError("Restauração Mística já foi usada desde o último descanso longo.");
+  const restored = recoverSorceryPoints(state, 4, level);
+  return { ...restored, sorcerousRestorationUsed: true };
+}
+
 export function expireCreatedSpellSlotsOnLongRest(state) {
   const created = { ...(state?.createdSpellSlots || {}) };
   const slots = { ...(state?.spellSlots || {}) };
@@ -81,7 +88,7 @@ export function expireCreatedSpellSlotsOnLongRest(state) {
     const slot = Number(rawLevel);
     slots[slot] = Math.max(0, Number(slots[slot] || 0) - Number(rawCount || 0));
   }
-  return { ...state, spellSlots: slots, createdSpellSlots: {} };
+  return { ...state, spellSlots: slots, createdSpellSlots: {}, sorcerousRestorationUsed: false };
 }
 
 export function validateMetamagicUse({ knownIds = [], optionIds = [], spellLevel = 0, spell = {}, sorceryPoints = 0 } = {}) {
