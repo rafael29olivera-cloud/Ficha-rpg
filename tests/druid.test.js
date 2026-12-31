@@ -31,7 +31,11 @@ test("Forma Selvagem exige besta vista e respeita movimento e ND", () => {
 
 test("Círculo da Lua usa progressão de ND e libera elementais no nível 10", () => {
   assert.equal(getWildShapeLimits(2, "moon").maxCR, 1);
+  assert.equal(getWildShapeLimits(2, "moon").canSwim, false);
+  assert.equal(getWildShapeLimits(2, "moon").canFly, false);
   assert.equal(getWildShapeLimits(6, "moon").maxCR, 2);
+  assert.equal(getWildShapeLimits(6, "moon").canSwim, true);
+  assert.equal(getWildShapeLimits(6, "moon").canFly, false);
   assert.equal(getWildShapeLimits(9, "moon").maxCR, 3);
   assert.equal(getWildShapeLimits(12, "moon").maxCR, 4);
   assert.equal(getWildShapeLimits(15, "moon").maxCR, 5);
