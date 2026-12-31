@@ -15,7 +15,12 @@ const expectedDomains = {
   nature: [["animal-friendship", "speak-with-animals"], ["barkskin", "spike-growth"], ["plant-growth", "wind-wall"], ["dominate-beast", "grasping-vine"], ["insect-plague", "tree-stride"]],
   tempest: [["fog-cloud", "thunderwave"], ["gust-of-wind", "shatter"], ["call-lightning", "sleet-storm"], ["control-water", "ice-storm"], ["destructive-wave", "insect-plague"]],
   trickery: [["charm-person", "disguise-self"], ["mirror-image", "pass-without-trace"], ["blink", "dispel-magic"], ["dimension-door", "polymorph"], ["dominate-person", "modify-memory"]],
-  war: [["divine-favor", "shield-of-faith"], ["magic-weapon", "spiritual-weapon"], ["crusaders-mantle", "spirit-guardians"], ["freedom-of-movement", "stoneskin"], ["flame-strike", "hold-monster"]]
+  war: [["divine-favor", "shield-of-faith"], ["magic-weapon", "spiritual-weapon"], ["crusaders-mantle", "spirit-guardians"], ["freedom-of-movement", "stoneskin"], ["flame-strike", "hold-monster"]],
+  forge: [["identify", "searing-smite"], ["heat-metal", "magic-weapon"], ["elemental-weapon", "protection-from-energy"], ["fabricate", "wall-of-fire"], ["animate-objects", "creation"]],
+  grave: [["bane", "false-life"], ["gentle-repose", "ray-of-enfeeblement"], ["revivify", "vampiric-touch"], ["blight", "death-ward"], ["antilife-shell", "raise-dead"]],
+  "order-domain": [["command", "heroism"], ["hold-person", "zone-of-truth"], ["mass-healing-word", "slow"], ["compulsion", "locate-creature"], ["commune", "dominate-person"]],
+  "peace-domain": [["heroism", "sanctuary"], ["aid", "warding-bond"], ["beacon-of-hope", "sending"], ["aura-of-purity", "resilient-sphere"], ["greater-restoration", "rarys-telepathic-bond"]],
+  "twilight-domain": [["faerie-fire", "sleep"], ["moonbeam", "see-invisibility"], ["aura-of-vitality", "leomunds-tiny-hut"], ["aura-of-life", "greater-invisibility"], ["circle-of-power", "mislead"]]
 };
 const unlockLevels = [1, 3, 5, 7, 9];
 
