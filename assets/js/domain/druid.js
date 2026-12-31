@@ -23,8 +23,8 @@ export function getWildShapeLimits(level, circleId = null) {
   if (moon) {
     const entry = MOON_CR_BY_LEVEL.find(item => level >= item.from && level <= item.to);
     maxCR = entry.maxCR;
-    canSwim = true;
-    canFly = true;
+    canSwim = level >= 4;
+    canFly = level >= 8;
   }
   return {
     available: true,
